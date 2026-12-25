@@ -7,8 +7,10 @@ from pathlib import Path
 import subprocess
 import sys
 
+PACKAGE_ROOT = Path(__file__).resolve().parents[1] / "src" / "kda_operator"
+
 # Both historical harnesses have identical bytes, including their version string.
-HARNESS = Path(__file__).resolve().parents[1] / "nvidia" / "native_harness.py"
+HARNESS = PACKAGE_ROOT / "nvidia" / "native_harness.py"
 
 
 def read_json(path):

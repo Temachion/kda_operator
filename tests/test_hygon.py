@@ -1,13 +1,13 @@
 """Check migrated BW1000 artifacts and opt in to the frozen HIP benchmarks."""
 
-from pathlib import Path
 import os
+from pathlib import Path
 
 import pytest
 
-from kda_operator.tests._replay import read_json, run_replay, sha256, verify_snapshot
+from ._replay import PACKAGE_ROOT, read_json, run_replay, sha256, verify_snapshot
 
-ROOT = Path(__file__).resolve().parents[1] / "hygon"
+ROOT = PACKAGE_ROOT / "hygon"
 OPERATORS = sorted(path.parent.name for path in ROOT.glob("*/score.json"))
 
 

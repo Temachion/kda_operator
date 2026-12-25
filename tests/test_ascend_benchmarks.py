@@ -4,13 +4,13 @@ from __future__ import annotations
 import importlib.util
 import statistics
 import time
-from pathlib import Path
 
 import pytest
 
+from ._replay import PACKAGE_ROOT
+
 torch = pytest.importorskip("torch")
 pytest.importorskip("torch_npu")
-ROOT = Path(__file__).resolve().parents[3]
 CASES = ("selu_", "log10_")
 SHAPE = (1 << 20,)
 
@@ -25,7 +25,7 @@ def load_module(path: Path, name: str):
 
 
 def load_pair(operator: str):
-    directory = ROOT / "src" / "kda_operator" / "ascend" / operator
+    directory = PACKAGE_ROOT / "ascend" / operator
     baseline = load_module(directory / "baseline.py", f"flag_gems_{operator}")
     optimized = load_module(directory / "optimized.py", f"kda_{operator}")
     return getattr(baseline, operator), optimized.run

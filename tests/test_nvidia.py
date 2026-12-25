@@ -1,13 +1,12 @@
 """Re-run migrated NVIDIA benchmarks with their original timing denominators."""
 
 import os
-from pathlib import Path
 
 import pytest
 
-from kda_operator.tests._replay import run_replay, verify_snapshot
+from ._replay import PACKAGE_ROOT, run_replay, verify_snapshot
 
-ROOT = Path(__file__).resolve().parents[1] / "nvidia"
+ROOT = PACKAGE_ROOT / "nvidia"
 OPERATORS = sorted(path.parent.name for path in ROOT.glob("*/score.json"))
 
 

@@ -1,14 +1,18 @@
-"""Small console wrappers for listing scores and running pytest."""
+"""Command-line interface for archived operator scores."""
 
-from __future__ import annotations
+from argparse import ArgumentParser
 
-import sys
-from pathlib import Path
+from . import records
 
 
-def run_tests() -> None:
-    import pytest
-
-    project = Path(__file__).resolve().parents[2]
-    tests = project / "tests" / "test_ascend_benchmarks.py"
-    raise SystemExit(pytest.main(["-q", "-s", str(tests), *sys.argv[1:]]))
+def main() -> None:
+    parser = ArgumentParser(description="List archived operator scores by backend.")
+    parser.add_argument("--backend", choices=("ascend", "nvidia", "hygon"), default="ascend")
+    backend = parser.parse_args().backend
+    for row in records(backend):
+        if backend != "ascend":
+            print(f"{row['operator']}\t{row['speedup']:.6f}x\t{row['baseline']}")
+            continue
+        score = row.get("cann_score")
+        display = "n/a" if score is None else f"{score:.6f}x"
+        print(f"{row['operator']}\t{display}")

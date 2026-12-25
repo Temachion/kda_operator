@@ -1,5 +1,19 @@
 # kda_operator
 
+归档 Ascend、NVIDIA 和 Hygon 的算子源码、历史评测结果和复测用例。
+
+## 快速开始
+
+在仓库根目录使用 [uv](https://docs.astral.sh/uv/) 查看归档成绩、校验快照，无需加速卡：
+
+```bash
+uv run kda-operator --backend ascend  # 也可选 nvidia 或 hygon
+uv run --group test pytest -q -k frozen_snapshot
+```
+安装后也可在任意目录运行 `python -m kda_operator --backend nvidia`。
+
+`src/kda_operator/` 保存可安装的 Python 包和三个后端的快照；`tests/` 保存离线校验和设备复测。设备复测使用各平台已有的 Python 环境，见下文。
+
 ## 0. 测试环境
 
 测试环境如下：
@@ -104,8 +118,7 @@ NVIDIA 迁入 **14 个**算子，Hygon 迁入 **15 个**算子，见下方分设
 Ascend A/B 需要在已有 PyTorch、`torch_npu`、Triton、CANN、FlagGems 和 pytest 的设备环境执行。用该环境的 Python 运行，不用项目虚拟环境替换设备栈：
 
 ```bash
-cd kda_operator
-python -m pytest -q -s src/kda_operator/tests/test_ascend_benchmarks.py
+python -m pytest -q -s tests/test_ascend_benchmarks.py
 ```
 
 pytest 仅对 `selu_` 与 `log10_` 运行 Ascend baseline / optimized 对照。输入固定为 1M 元素和 seed `20261225`；计时各 warmup 5 次、测量 20 次并取中位数。另以 FP16、FP32 检查正确性和原地 alias。这是微基准，不是 KGS 的 36-case 正式评测。没有 Ascend / `torch_npu` 时跳过。
@@ -114,14 +127,14 @@ NVIDIA 源码与历史证据校验（无需 GPU）：
 
 ```bash
 uv run kda-operator --backend nvidia
-uv run --with pytest pytest -q src/kda_operator/tests/test_nvidia.py -k frozen_snapshot
+uv run --group test pytest -q tests/test_nvidia.py -k frozen_snapshot
 ```
 
 在独占 NVIDIA GPU、使用已配置 pytest 的 CUDA Python 环境时，复测单个算子：
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 KDA_RUN_NVIDIA=1 python -m pytest -q -s \
-  src/kda_operator/tests/test_nvidia.py -k 'test_replay and gcd'
+  tests/test_nvidia.py -k 'test_replay and gcd'
 ```
 
 去掉 `-k` 可以依次复测全部算子。不启用 `KDA_RUN_NVIDIA=1` 时只跑离线检查。原评测设备为 RTX 5090，主要运行环境为 PyTorch `2.14.1+cu130`、Triton `3.8.0`。除常规 CUDA / PyTorch / Triton 环境外，`cross_entropy_loss` 需要 QuACK 0.6.5 及其 CUDA/CuTe DSL 依赖；`selective_scan` 需要为 `sm_120` 构建的 `mamba-ssm==2.3.2.post1` CUDA 扩展。复测调用原评测器，先验正确性、再报告实测加速比；不要求跨设备逐字复现历史数值。
@@ -130,14 +143,14 @@ Hygon 源码与历史证据校验（无需 DCU）：
 
 ```bash
 uv run kda-operator --backend hygon
-uv run --with pytest pytest -q src/kda_operator/tests/test_hygon.py -k frozen_snapshot
+uv run --group test pytest -q tests/test_hygon.py -k frozen_snapshot
 ```
 
 在独占 BW1000 上，用已有 pytest 的设备 Python 复测单个算子。以下示例选择设备 0；使用已分配的实际设备号：
 
 ```bash
 HIP_VISIBLE_DEVICES=0 DTK_VISIBLE_DEVICES=0 KDA_RUN_HYGON=1 \
-  python -m pytest -q -s src/kda_operator/tests/test_hygon.py -k 'test_replay and gcd'
+  python -m pytest -q -s tests/test_hygon.py -k 'test_replay and gcd'
 ```
 
 常规环境为 PyTorch `2.9.0`、HIP `6.3.26045`、DTK 和 FlagTree Triton `3.6.0`，部分评测也使用 NumPy。`gcd` 需要固定源码的 FlagGems 5.4.0；`apply_rotary_pos_emb` 需要对应 DTK 构建的 FlashAttention 2.8.3 和 FlagGems 5.4.0；`selective_scan` 需要原固定哈希的 Mamba HIP 扩展，通过 `KDA_MAMBA_BASELINE_SITE` 指定其 `site-packages`。这三项的部署细节见各目录 `baseline-notes.md`；项目不安装或替换设备依赖。去掉 `-k` 可依次复测全部算子。没有 `KDA_RUN_HYGON=1` 时不执行设备任务。
