@@ -1,0 +1,1229 @@
+[
+ {
+  "case_id": "S01",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=5 D=64 lead=[1] T=1",
+  "purpose": "Single-token T=1 ([1,5,64]) with n=5: exercises n=5 (official only 4/6/8) and the degenerate single-token case where the token loop has one iteration.",
+  "input_shape": [
+   [
+    1,
+    5,
+    64
+   ],
+   [
+    1,
+    5,
+    64
+   ],
+   [
+    1,
+    5,
+    5
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 134375245
+ },
+ {
+  "case_id": "S02",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=7 D=48 lead=[2, 3] T=6",
+  "purpose": "n=7 with multiple leading dims ([2,3,7,48], T=6, D=48=3*16 not a multiple of 32/64): exercises n=7 and batch flattening of two leading dimensions.",
+  "input_shape": [
+   [
+    2,
+    3,
+    7,
+    48
+   ],
+   [
+    2,
+    3,
+    7,
+    48
+   ],
+   [
+    2,
+    3,
+    7,
+    7
+   ],
+   [
+    2,
+    3,
+    48
+   ],
+   [
+    2,
+    3,
+    7
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1550427095
+ },
+ {
+  "case_id": "S03",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=4 D=128 lead=[7] T=7",
+  "purpose": "n=4 with odd T=7 and small D=128 (fp16): baseline n=4 shape outside the official case geometries.",
+  "input_shape": [
+   [
+    7,
+    4,
+    128
+   ],
+   [
+    7,
+    4,
+    128
+   ],
+   [
+    7,
+    4,
+    4
+   ],
+   [
+    7,
+    128
+   ],
+   [
+    7,
+    4
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 2009372337
+ },
+ {
+  "case_id": "S04",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=6 D=128 lead=[9] T=9",
+  "purpose": "n=6 with odd T=9 and small D=128 (bf16): exercises n=6 and bf16 rounding at a small feature width.",
+  "input_shape": [
+   [
+    9,
+    6,
+    128
+   ],
+   [
+    9,
+    6,
+    128
+   ],
+   [
+    9,
+    6,
+    6
+   ],
+   [
+    9,
+    128
+   ],
+   [
+    9,
+    6
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 263968872
+ },
+ {
+  "case_id": "S05",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=8 D=128 lead=[5] T=5",
+  "purpose": "n=8 with odd T=5 and small D=128 (fp16): completes the n=4..8 sweep at small D.",
+  "input_shape": [
+   [
+    5,
+    8,
+    128
+   ],
+   [
+    5,
+    8,
+    128
+   ],
+   [
+    5,
+    8,
+    8
+   ],
+   [
+    5,
+    128
+   ],
+   [
+    5,
+    8
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1144207430
+ },
+ {
+  "case_id": "S06",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=6 D=384 lead=[3] T=3",
+  "purpose": "D=384 with n=6, bf16, odd T=3: official D=384 shapes are n=4/6/8 but this pairs bf16 n=6 with a small T and checks the D-tiled path.",
+  "input_shape": [
+   [
+    3,
+    6,
+    384
+   ],
+   [
+    3,
+    6,
+    384
+   ],
+   [
+    3,
+    6,
+    6
+   ],
+   [
+    3,
+    384
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1438161516
+ },
+ {
+  "case_id": "S07",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=5 D=2560 lead=[2] T=2",
+  "purpose": "n=5 at official large D=2560 (fp16): n=5 alongside a wide feature dim.",
+  "input_shape": [
+   [
+    2,
+    5,
+    2560
+   ],
+   [
+    2,
+    5,
+    2560
+   ],
+   [
+    2,
+    5,
+    5
+   ],
+   [
+    2,
+    2560
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1334530447
+ },
+ {
+  "case_id": "S08",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=7 D=3264 lead=[2] T=2",
+  "purpose": "n=7 at official D=3264 (bf16): n=7 alongside a wide non-power-of-two D (3264 = 51*64) that stresses D masking and bf16 output rounding.",
+  "input_shape": [
+   [
+    2,
+    7,
+    3264
+   ],
+   [
+    2,
+    7,
+    3264
+   ],
+   [
+    2,
+    7,
+    7
+   ],
+   [
+    2,
+    3264
+   ],
+   [
+    2,
+    7
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1328200676
+ },
+ {
+  "case_id": "S09",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=8 D=4368 lead=[1, 2] T=2",
+  "purpose": "D=4368 with n=8 and multiple leading dims [1,2,8,4368] (T=2, bf16): checks D=4368 and batch flattening with a size-1 leading dim.",
+  "input_shape": [
+   [
+    1,
+    2,
+    8,
+    4368
+   ],
+   [
+    1,
+    2,
+    8,
+    4368
+   ],
+   [
+    1,
+    2,
+    8,
+    8
+   ],
+   [
+    1,
+    2,
+    4368
+   ],
+   [
+    1,
+    2,
+    8
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1391755213
+ },
+ {
+  "case_id": "S10",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=6 D=5120 lead=[4, 1] T=4",
+  "purpose": "S=1 with leading batch dim ([4,1,6,5120], T=4) at D=5120 and small values [-0.001,0.001] (fp16): exercises S=1 batch layout and the subnormal/small-value region of grad_x/grad_h_out and the removal of cancellation.",
+  "input_shape": [
+   [
+    4,
+    1,
+    6,
+    5120
+   ],
+   [
+    4,
+    1,
+    6,
+    5120
+   ],
+   [
+    4,
+    1,
+    6,
+    6
+   ],
+   [
+    4,
+    1,
+    5120
+   ],
+   [
+    4,
+    1,
+    6
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ]
+  ],
+  "seed": 1941778934
+ },
+ {
+  "case_id": "S11",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=4 D=6544 lead=[3] T=3",
+  "purpose": "D=6544 with n=4 (bf16) at large values [-5,5]: largest official feature width with a wide dynamic range; grad_h_res/grad_h_post sums reach ~1e3.",
+  "input_shape": [
+   [
+    3,
+    4,
+    6544
+   ],
+   [
+    3,
+    4,
+    6544
+   ],
+   [
+    3,
+    4,
+    4
+   ],
+   [
+    3,
+    6544
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -5.0,
+    5.0
+   ]
+  ],
+  "seed": 674806959
+ },
+ {
+  "case_id": "S12",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=5 D=400 lead=[7] T=7",
+  "purpose": "Tile-unaligned D=400 (400 = 25*16, not a multiple of 32/64/128) with n=5 and odd T=7 (fp16): exercises feature-tail masking when the last D tile is partial for common tile widths.",
+  "input_shape": [
+   [
+    7,
+    5,
+    400
+   ],
+   [
+    7,
+    5,
+    400
+   ],
+   [
+    7,
+    5,
+    5
+   ],
+   [
+    7,
+    400
+   ],
+   [
+    7,
+    5
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1135056117
+ },
+ {
+  "case_id": "S13",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=7 D=1000 lead=[3] T=3",
+  "purpose": "Unaligned D=1000 (1000 % 16 = 8, 1000 % 32 = 8) with n=7 (bf16): exercises D tail masking even for a 16-wide feature tile.",
+  "input_shape": [
+   [
+    3,
+    7,
+    1000
+   ],
+   [
+    3,
+    7,
+    1000
+   ],
+   [
+    3,
+    7,
+    7
+   ],
+   [
+    3,
+    1000
+   ],
+   [
+    3,
+    7
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1235044365
+ },
+ {
+  "case_id": "S14",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=5 D=400 lead=[17] T=17",
+  "purpose": "Mixed, asymmetric value ranges per input (grad_output [-1,2], x [-2,1], h_out [-1,0.5], h_post [-0.5,1]) with odd T=17, n=5, D=400 (fp16): checks non-symmetric signed accumulation and cancellation in grad_x/grad_h_out.",
+  "input_shape": [
+   [
+    17,
+    5,
+    400
+   ],
+   [
+    17,
+    5,
+    400
+   ],
+   [
+    17,
+    5,
+    5
+   ],
+   [
+    17,
+    400
+   ],
+   [
+    17,
+    5
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -1.0,
+    2.0
+   ],
+   [
+    -2.0,
+    1.0
+   ],
+   [
+    -2.0,
+    2.0
+   ],
+   [
+    -1.0,
+    0.5
+   ],
+   [
+    -0.5,
+    1.0
+   ]
+  ],
+  "seed": 203077365
+ },
+ {
+  "case_id": "S15",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=8 D=384 lead=[19] T=19",
+  "purpose": "Odd T=19 with n=8 and D=384 (bf16): largest n with a single leading dim and odd token count.",
+  "input_shape": [
+   [
+    19,
+    8,
+    384
+   ],
+   [
+    19,
+    8,
+    384
+   ],
+   [
+    19,
+    8,
+    8
+   ],
+   [
+    19,
+    384
+   ],
+   [
+    19,
+    8
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1724632954
+ },
+ {
+  "case_id": "S16",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=5 D=384 T=12, all 5 inputs padded (pad 16/8, offset 0)",
+  "purpose": "All five inputs supplied as uniform-token-stride padded views: x/grad_output row stride D+16 (backing [12,5,400] sliced [:, :, :384]), h_res [12,5,5] from [12,5,13] (pad 8), h_out [12,384] from [12,400] (pad 16), h_post [12,5] from [12,13] (pad 8), padding filled with sentinel 3.5. Checks stride-aware reads and that padding is neither read as data nor written.",
+  "input_shape": [
+   [
+    12,
+    5,
+    384
+   ],
+   [
+    12,
+    5,
+    384
+   ],
+   [
+    12,
+    5,
+    5
+   ],
+   [
+    12,
+    384
+   ],
+   [
+    12,
+    5
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 568768265,
+  "layout": {
+   "grad_output": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 16,
+    "offset": 0
+   },
+   "x": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 16,
+    "offset": 0
+   },
+   "h_res": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 8,
+    "offset": 0
+   },
+   "h_out": {
+    "kind": "strided_pad",
+    "dim": 1,
+    "pad": 16,
+    "offset": 0
+   },
+   "h_post": {
+    "kind": "strided_pad",
+    "dim": 1,
+    "pad": 8,
+    "offset": 0
+   }
+  }
+ },
+ {
+  "case_id": "S17",
+  "operator": "MhcPostGrad",
+  "note": "bfloat16 n=5 D=128 T=8, all 5 inputs padded with offsets 4/2",
+  "purpose": "All five inputs supplied as uniform-token-stride padded views with non-zero storage offsets: x/grad_output [8,5,128] from [8,5,148] (offset 4, pad 16), h_res [8,5,5] from [8,5,15] (offset 2, pad 8), h_out [8,128] from [8,148] (offset 4, pad 16), h_post [8,5] from [8,15] (offset 2, pad 8). Checks storage-offset handling (data_ptr must be offset by the slice start).",
+  "input_shape": [
+   [
+    8,
+    5,
+    128
+   ],
+   [
+    8,
+    5,
+    128
+   ],
+   [
+    8,
+    5,
+    5
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    8,
+    5
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "bfloat16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 667434402,
+  "layout": {
+   "grad_output": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 16,
+    "offset": 4
+   },
+   "x": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 16,
+    "offset": 4
+   },
+   "h_res": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 8,
+    "offset": 2
+   },
+   "h_out": {
+    "kind": "strided_pad",
+    "dim": 1,
+    "pad": 16,
+    "offset": 4
+   },
+   "h_post": {
+    "kind": "strided_pad",
+    "dim": 1,
+    "pad": 8,
+    "offset": 2
+   }
+  }
+ },
+ {
+  "case_id": "S18",
+  "operator": "MhcPostGrad",
+  "note": "float16 n=6 D=1000 T=4, all 5 inputs padded (pad 16/8, offset 0)",
+  "purpose": "All five inputs supplied as uniform-token-stride padded views combined with unaligned D=1000: x/grad_output/h_out row stride D+16=1016 ([4,6,1000] from [4,6,1016], [4,1016]), h_res [4,6,6] from [4,6,14], h_post [4,6] from [4,14]. Checks masking and strides together.",
+  "input_shape": [
+   [
+    4,
+    6,
+    1000
+   ],
+   [
+    4,
+    6,
+    1000
+   ],
+   [
+    4,
+    6,
+    6
+   ],
+   [
+    4,
+    1000
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "dtype": [
+   "float16",
+   "float16",
+   "float32",
+   "float16",
+   "float32"
+  ],
+  "attrs": {},
+  "value_range": [
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ],
+   [
+    -3.0,
+    3.0
+   ]
+  ],
+  "seed": 1707745678,
+  "layout": {
+   "grad_output": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 16,
+    "offset": 0
+   },
+   "x": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 16,
+    "offset": 0
+   },
+   "h_res": {
+    "kind": "strided_pad",
+    "dim": 2,
+    "pad": 8,
+    "offset": 0
+   },
+   "h_out": {
+    "kind": "strided_pad",
+    "dim": 1,
+    "pad": 16,
+    "offset": 0
+   },
+   "h_post": {
+    "kind": "strided_pad",
+    "dim": 1,
+    "pad": 8,
+    "offset": 0
+   }
+  }
+ }
+]

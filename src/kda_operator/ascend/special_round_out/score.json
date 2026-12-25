@@ -1,0 +1,8 @@
+{
+  "operator": "special_round_out",
+  "cann_score": 0.9997129567523506,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "2a980e3c6c59b1548027d261503c43e945f313996e3e734fd4be46e7dc6eba9b",
+  "model_generated_cann_score": null
+}

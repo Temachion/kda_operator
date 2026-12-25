@@ -1,0 +1,1305 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "full_passed": true,
+  "score": 4.991674790825579,
+  "cases": [
+    {
+      "case_id": 1,
+      "dtype": "int16",
+      "input_shapes": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "numel": 1048576,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.120521,
+      "cand_ms": 0.014716,
+      "speedup": 8.190058,
+      "timing_iters": 250,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.123265,
+          0.122539,
+          0.122913,
+          0.122386,
+          0.120401,
+          0.120521,
+          0.12066,
+          0.119639,
+          0.119812,
+          0.119813,
+          0.120276
+        ],
+        "cand_ms": [
+          0.015018,
+          0.014767,
+          0.014948,
+          0.014716,
+          0.014675,
+          0.01458,
+          0.015215,
+          0.0144,
+          0.01476,
+          0.014467,
+          0.014623
+        ]
+      }
+    },
+    {
+      "case_id": 2,
+      "dtype": "int32",
+      "input_shapes": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "numel": 4194304,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.236166,
+      "cand_ms": 0.063551,
+      "speedup": 3.716188,
+      "timing_iters": 125,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.234579,
+          0.234297,
+          0.233089,
+          0.236955,
+          0.237061,
+          0.238634,
+          0.23346,
+          0.235848,
+          0.236484,
+          0.236166,
+          0.240927
+        ],
+        "cand_ms": [
+          0.059567,
+          0.059843,
+          0.064179,
+          0.063448,
+          0.063551,
+          0.061449,
+          0.065224,
+          0.063817,
+          0.064521,
+          0.06311,
+          0.064987
+        ]
+      }
+    },
+    {
+      "case_id": 3,
+      "dtype": "int64",
+      "input_shapes": [
+        [
+          4096,
+          4096
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "numel": 16777216,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 1.841219,
+      "cand_ms": 0.33245,
+      "speedup": 5.538336,
+      "timing_iters": 16,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          1.842839,
+          1.837879,
+          1.841219,
+          1.842059,
+          1.845209,
+          1.843659,
+          1.843789,
+          1.839029,
+          1.840599,
+          1.840599,
+          1.839229
+        ],
+        "cand_ms": [
+          0.33264,
+          0.33301,
+          0.33195,
+          0.33151,
+          0.33338,
+          0.33244,
+          0.3329,
+          0.33245,
+          0.33191,
+          0.33102,
+          0.33257
+        ]
+      }
+    },
+    {
+      "case_id": 4,
+      "dtype": "int16",
+      "input_shapes": [
+        [
+          8192,
+          8192
+        ],
+        [
+          8192,
+          8192
+        ]
+      ],
+      "numel": 67108864,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 3.558498,
+      "cand_ms": 0.85346,
+      "speedup": 4.169498,
+      "timing_iters": 8,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          3.554658,
+          3.553278,
+          3.554838,
+          3.612918,
+          3.602838,
+          3.588078,
+          3.549438,
+          3.558498,
+          3.532658,
+          3.580758,
+          3.588438
+        ],
+        "cand_ms": [
+          0.85222,
+          0.85106,
+          0.864879,
+          0.863639,
+          0.85248,
+          0.85116,
+          0.85346,
+          0.851059,
+          0.858779,
+          0.8584,
+          0.865919
+        ]
+      }
+    },
+    {
+      "case_id": 5,
+      "dtype": "int32",
+      "input_shapes": [
+        [
+          4096,
+          8192
+        ],
+        [
+          4096,
+          8192
+        ]
+      ],
+      "numel": 33554432,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 3.252656,
+      "cand_ms": 0.806293,
+      "speedup": 4.034087,
+      "timing_iters": 9,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          3.250202,
+          3.253456,
+          3.250185,
+          3.249545,
+          3.253403,
+          3.253705,
+          3.250914,
+          3.253403,
+          3.252603,
+          3.275216,
+          3.252656
+        ],
+        "cand_ms": [
+          0.806488,
+          0.805795,
+          0.806062,
+          0.805031,
+          0.8072,
+          0.80624,
+          0.806879,
+          0.806293,
+          0.806488,
+          0.805066,
+          0.807253
+        ]
+      }
+    },
+    {
+      "case_id": 6,
+      "dtype": "int64",
+      "input_shapes": [
+        [
+          1023,
+          1023
+        ],
+        [
+          1023,
+          1023
+        ]
+      ],
+      "numel": 1046529,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.109555,
+      "cand_ms": 0.025398,
+      "speedup": 4.313617,
+      "timing_iters": 275,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.109555,
+          0.108802,
+          0.108595,
+          0.109679,
+          0.109069,
+          0.109655,
+          0.109648,
+          0.110211,
+          0.110056,
+          0.109411,
+          0.109138
+        ],
+        "cand_ms": [
+          0.025086,
+          0.025073,
+          0.025104,
+          0.02545,
+          0.025134,
+          0.0251,
+          0.025972,
+          0.025935,
+          0.026031,
+          0.026124,
+          0.025398
+        ]
+      }
+    },
+    {
+      "case_id": 7,
+      "dtype": "int32",
+      "input_shapes": [
+        [
+          1009,
+          1021
+        ],
+        [
+          1009,
+          1021
+        ]
+      ],
+      "numel": 1030189,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.110958,
+      "cand_ms": 0.018575,
+      "speedup": 5.973394,
+      "timing_iters": 270,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.110735,
+          0.109754,
+          0.110675,
+          0.110296,
+          0.110548,
+          0.110958,
+          0.111406,
+          0.111001,
+          0.111006,
+          0.11105,
+          0.11175
+        ],
+        "cand_ms": [
+          0.020796,
+          0.018119,
+          0.019352,
+          0.019041,
+          0.018469,
+          0.020165,
+          0.018069,
+          0.018341,
+          0.018575,
+          0.018754,
+          0.018065
+        ]
+      }
+    },
+    {
+      "case_id": 8,
+      "dtype": "int16",
+      "input_shapes": [
+        [
+          1537,
+          769
+        ],
+        [
+          1537,
+          769
+        ]
+      ],
+      "numel": 1181953,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.12139,
+      "cand_ms": 0.016058,
+      "speedup": 7.559363,
+      "timing_iters": 250,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.119548,
+          0.120866,
+          0.121666,
+          0.121274,
+          0.121082,
+          0.12174,
+          0.12194,
+          0.12136,
+          0.12139,
+          0.121943,
+          0.12183
+        ],
+        "cand_ms": [
+          0.016493,
+          0.016065,
+          0.016771,
+          0.01591,
+          0.015669,
+          0.015734,
+          0.016353,
+          0.015748,
+          0.01576,
+          0.016239,
+          0.016058
+        ]
+      }
+    },
+    {
+      "case_id": 9,
+      "dtype": "int64",
+      "input_shapes": [
+        [
+          363,
+          367,
+          186
+        ],
+        [
+          363,
+          367,
+          186
+        ]
+      ],
+      "numel": 24779106,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 2.176936,
+      "cand_ms": 0.475668,
+      "speedup": 4.576584,
+      "timing_iters": 14,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          2.175816,
+          2.174662,
+          2.180285,
+          2.17873,
+          2.173702,
+          2.183313,
+          2.180365,
+          2.185816,
+          2.172627,
+          2.175565,
+          2.176936
+        ],
+        "cand_ms": [
+          0.471737,
+          0.480263,
+          0.482583,
+          0.475668,
+          0.472663,
+          0.475577,
+          0.485794,
+          0.485074,
+          0.472571,
+          0.472148,
+          0.476114
+        ]
+      }
+    },
+    {
+      "case_id": 10,
+      "dtype": "int32",
+      "input_shapes": [
+        [
+          2049,
+          513
+        ],
+        [
+          2049,
+          513
+        ]
+      ],
+      "numel": 1051137,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.110778,
+      "cand_ms": 0.01826,
+      "speedup": 6.066594,
+      "timing_iters": 275,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.109433,
+          0.110778,
+          0.111269,
+          0.110609,
+          0.11067,
+          0.110634,
+          0.110525,
+          0.110897,
+          0.111011,
+          0.110787,
+          0.111312
+        ],
+        "cand_ms": [
+          0.019216,
+          0.018041,
+          0.017786,
+          0.017967,
+          0.018395,
+          0.018712,
+          0.01826,
+          0.018445,
+          0.018676,
+          0.018095,
+          0.01756
+        ]
+      }
+    },
+    {
+      "case_id": 11,
+      "dtype": "int32",
+      "input_shapes": [
+        [
+          1023,
+          1024
+        ],
+        [
+          1,
+          1024
+        ]
+      ],
+      "numel": 1047552,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.151055,
+      "cand_ms": 0.017931,
+      "speedup": 8.424154,
+      "timing_iters": 200,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.148408,
+          0.150563,
+          0.151499,
+          0.151055,
+          0.152075,
+          0.152281,
+          0.151601,
+          0.150712,
+          0.151229,
+          0.150451,
+          0.15047
+        ],
+        "cand_ms": [
+          0.018959,
+          0.017883,
+          0.019318,
+          0.017882,
+          0.018373,
+          0.017931,
+          0.017949,
+          0.017901,
+          0.018523,
+          0.017794,
+          0.017834
+        ]
+      }
+    },
+    {
+      "case_id": 12,
+      "dtype": "int16",
+      "input_shapes": [
+        [
+          3,
+          127,
+          687,
+          37
+        ],
+        [
+          1,
+          1,
+          687,
+          1
+        ]
+      ],
+      "numel": 9684639,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.318362,
+      "cand_ms": 0.109099,
+      "speedup": 2.918117,
+      "timing_iters": 90,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.313424,
+          0.318362,
+          0.317346,
+          0.315845,
+          0.321443,
+          0.320526,
+          0.320243,
+          0.316254,
+          0.315884,
+          0.318391,
+          0.318745
+        ],
+        "cand_ms": [
+          0.108211,
+          0.109099,
+          0.106807,
+          0.110891,
+          0.111275,
+          0.111714,
+          0.110405,
+          0.107264,
+          0.108784,
+          0.108752,
+          0.110308
+        ]
+      }
+    },
+    {
+      "case_id": 13,
+      "dtype": "int64",
+      "input_shapes": [
+        [
+          2,
+          3,
+          5,
+          1024,
+          256
+        ],
+        [
+          1,
+          1,
+          1,
+          1024,
+          1
+        ]
+      ],
+      "numel": 7864320,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.773176,
+      "cand_ms": 0.122188,
+      "speedup": 6.327758,
+      "timing_iters": 40,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.77678,
+          0.780312,
+          0.775384,
+          0.78932,
+          0.780644,
+          0.767584,
+          0.761516,
+          0.76656,
+          0.767092,
+          0.767192,
+          0.773176
+        ],
+        "cand_ms": [
+          0.122336,
+          0.124784,
+          0.1253,
+          0.125128,
+          0.121468,
+          0.123676,
+          0.121288,
+          0.121308,
+          0.122188,
+          0.121908,
+          0.122156
+        ]
+      }
+    },
+    {
+      "case_id": 14,
+      "dtype": "int32",
+      "input_shapes": [
+        [
+          1048583
+        ],
+        [
+          1048583
+        ]
+      ],
+      "numel": 1048583,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.111891,
+      "cand_ms": 0.017206,
+      "speedup": 6.503213,
+      "timing_iters": 275,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.110827,
+          0.110861,
+          0.111237,
+          0.11102,
+          0.111618,
+          0.112079,
+          0.112276,
+          0.111891,
+          0.112019,
+          0.111994,
+          0.11201
+        ],
+        "cand_ms": [
+          0.018028,
+          0.016566,
+          0.017545,
+          0.017926,
+          0.016801,
+          0.017206,
+          0.017089,
+          0.016905,
+          0.017305,
+          0.016771,
+          0.017405
+        ]
+      }
+    },
+    {
+      "case_id": 15,
+      "dtype": "int32",
+      "input_shapes": [
+        [
+          11,
+          13,
+          17,
+          67,
+          67
+        ],
+        [
+          11,
+          13,
+          17,
+          67,
+          67
+        ]
+      ],
+      "numel": 10912759,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.383437,
+      "cand_ms": 0.134539,
+      "speedup": 2.850012,
+      "timing_iters": 75,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.382754,
+          0.383437,
+          0.380742,
+          0.385532,
+          0.379556,
+          0.385367,
+          0.385433,
+          0.382931,
+          0.385732,
+          0.390829,
+          0.382056
+        ],
+        "cand_ms": [
+          0.13402,
+          0.135275,
+          0.134609,
+          0.135413,
+          0.133329,
+          0.13316,
+          0.13427,
+          0.134037,
+          0.134639,
+          0.134539,
+          0.136676
+        ]
+      }
+    },
+    {
+      "case_id": 16,
+      "dtype": "int16",
+      "input_shapes": [
+        [
+          3,
+          7,
+          11,
+          13,
+          1013
+        ],
+        [
+          1
+        ]
+      ],
+      "numel": 3042039,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.164522,
+      "cand_ms": 0.034885,
+      "speedup": 4.716073,
+      "timing_iters": 180,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.162248,
+          0.164331,
+          0.165349,
+          0.165447,
+          0.165254,
+          0.164522,
+          0.164322,
+          0.163286,
+          0.163867,
+          0.165505,
+          0.164859
+        ],
+        "cand_ms": [
+          0.034916,
+          0.034855,
+          0.034885,
+          0.034842,
+          0.034894,
+          0.034877,
+          0.035676,
+          0.034416,
+          0.034887,
+          0.035216,
+          0.034883
+        ]
+      }
+    },
+    {
+      "case_id": 17,
+      "dtype": "int64",
+      "input_shapes": [
+        [
+          512,
+          2049
+        ],
+        [
+          512,
+          2049
+        ]
+      ],
+      "numel": 1049088,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.112067,
+      "cand_ms": 0.028337,
+      "speedup": 3.954788,
+      "timing_iters": 270,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.110883,
+          0.11175,
+          0.112069,
+          0.112037,
+          0.112067,
+          0.112587,
+          0.111986,
+          0.112331,
+          0.112123,
+          0.112454,
+          0.111962
+        ],
+        "cand_ms": [
+          0.027641,
+          0.027659,
+          0.028324,
+          0.028347,
+          0.028399,
+          0.028352,
+          0.028359,
+          0.028334,
+          0.028337,
+          0.028312,
+          0.028344
+        ]
+      }
+    },
+    {
+      "case_id": 18,
+      "dtype": "int32",
+      "input_shapes": [
+        [
+          255,
+          8193
+        ],
+        [
+          1,
+          8193
+        ]
+      ],
+      "numel": 2089215,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.150691,
+      "cand_ms": 0.040599,
+      "speedup": 3.711679,
+      "timing_iters": 200,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.147018,
+          0.148793,
+          0.150446,
+          0.149589,
+          0.149354,
+          0.151302,
+          0.150811,
+          0.151358,
+          0.151066,
+          0.150691,
+          0.150953
+        ],
+        "cand_ms": [
+          0.039694,
+          0.039654,
+          0.04047,
+          0.039747,
+          0.040713,
+          0.040569,
+          0.040711,
+          0.040599,
+          0.040624,
+          0.040602,
+          0.040668
+        ]
+      }
+    },
+    {
+      "case_id": 19,
+      "dtype": "int16",
+      "input_shapes": [
+        [
+          4097,
+          511
+        ],
+        [
+          4097,
+          1
+        ]
+      ],
+      "numel": 2093567,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 0.165281,
+      "cand_ms": 0.034986,
+      "speedup": 4.724186,
+      "timing_iters": 190,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          0.166017,
+          0.166909,
+          0.161245,
+          0.161741,
+          0.162556,
+          0.165281,
+          0.163525,
+          0.166384,
+          0.165695,
+          0.165783,
+          0.163058
+        ],
+        "cand_ms": [
+          0.035767,
+          0.035608,
+          0.034986,
+          0.034832,
+          0.034429,
+          0.034885,
+          0.035311,
+          0.035496,
+          0.035036,
+          0.034854,
+          0.034985
+        ]
+      }
+    },
+    {
+      "case_id": 20,
+      "dtype": "int64",
+      "input_shapes": [
+        [
+          2,
+          3,
+          17,
+          1024,
+          101
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          101
+        ]
+      ],
+      "numel": 10549248,
+      "correctness": "passed",
+      "outputs_pass": true,
+      "baseline_ms": 1.195079,
+      "cand_ms": 0.187307,
+      "speedup": 6.380339,
+      "timing_iters": 24,
+      "error": null,
+      "timing_raw_ms": {
+        "golden_ms": [
+          1.182819,
+          1.192086,
+          1.199766,
+          1.196479,
+          1.198439,
+          1.195079,
+          1.197279,
+          1.193233,
+          1.191506,
+          1.193186,
+          1.197126
+        ],
+        "cand_ms": [
+          0.186667,
+          0.18726,
+          0.187587,
+          0.187247,
+          0.1876,
+          0.187307,
+          0.18756,
+          0.187213,
+          0.18758,
+          0.187213,
+          0.1876
+        ]
+      }
+    }
+  ],
+  "failed_cases": [],
+  "official": {
+    "passed": 20,
+    "total": 20
+  },
+  "supplementary": {
+    "passed": 33,
+    "total": 33,
+    "failed_cases": []
+  },
+  "contract_checks": {
+    "passed": 9,
+    "total": 9,
+    "rows": [
+      {
+        "case": "fresh_values_int16",
+        "passed": true,
+        "error": null
+      },
+      {
+        "case": "fresh_values_int32",
+        "passed": true,
+        "error": null
+      },
+      {
+        "case": "fresh_values_int64",
+        "passed": true,
+        "error": null
+      },
+      {
+        "case": "fresh_realloc_int16",
+        "passed": true,
+        "error": null,
+        "same_storage": true,
+        "fresh_object_version": 0
+      },
+      {
+        "case": "fresh_realloc_int32",
+        "passed": true,
+        "error": null,
+        "same_storage": true,
+        "fresh_object_version": 0
+      },
+      {
+        "case": "fresh_realloc_int64",
+        "passed": true,
+        "error": null,
+        "same_storage": true,
+        "fresh_object_version": 0
+      },
+      {
+        "case": "fresh_output_int32",
+        "passed": true,
+        "error": null
+      },
+      {
+        "case": "fresh_output_int64",
+        "passed": true,
+        "error": null
+      },
+      {
+        "case": "non_default_stream",
+        "passed": true,
+        "error": null
+      }
+    ],
+    "failed_cases": []
+  },
+  "baseline": {
+    "identity": {
+      "kind": "flag_gems_5.4.0_gcd",
+      "label": "FlagGems 5.4.0 built-in Triton gcd (flag_gems.ops.gcd.gcd, full-call) on Hygon BW1000 with HIP libdevice ffs shim",
+      "oracle_kind": "dcu_cannbench_gcd_golden_v2.1.1",
+      "known_deviations": {
+        "official": {
+          "4": 1006
+        },
+        "supplementary": {
+          "S_int16_edges": 2,
+          "S_int32_edges": 2,
+          "S_int64_edges": 2
+        }
+      },
+      "known_deviation_note": "FlagGems 5.4.0 gcd returns -gcd instead of +gcd for some INT_MIN pairs (int16 LUT built from CPU torch.gcd int16; int32/int64 signed Euclidean remainder special path). Mismatches are sign-only; timing is unaffected."
+    },
+    "passed": 49,
+    "total": 53,
+    "exact": 49,
+    "known_deviations": [
+      {
+        "case_id": 4,
+        "suite": "official",
+        "error": "1006 element(s) differ from golden",
+        "mismatch_count": 1006,
+        "mismatch_samples": [
+          {
+            "index": 105586,
+            "actual": -2,
+            "expected": 2
+          },
+          {
+            "index": 134339,
+            "actual": -1,
+            "expected": 1
+          },
+          {
+            "index": 215285,
+            "actual": -1,
+            "expected": 1
+          },
+          {
+            "index": 245028,
+            "actual": -4,
+            "expected": 4
+          },
+          {
+            "index": 290694,
+            "actual": -1,
+            "expected": 1
+          },
+          {
+            "index": 452946,
+            "actual": -2,
+            "expected": 2
+          },
+          {
+            "index": 483161,
+            "actual": -1,
+            "expected": 1
+          },
+          {
+            "index": 517617,
+            "actual": -1,
+            "expected": 1
+          },
+          {
+            "index": 619498,
+            "actual": -8,
+            "expected": 8
+          },
+          {
+            "index": 743445,
+            "actual": -4,
+            "expected": 4
+          }
+        ],
+        "known": true,
+        "expected_mismatch_count": 1006
+      },
+      {
+        "case_id": "S_int16_edges",
+        "suite": "supplementary",
+        "error": "2 element(s) differ from golden",
+        "mismatch_count": 2,
+        "mismatch_samples": [
+          {
+            "index": 2,
+            "actual": -1,
+            "expected": 1
+          },
+          {
+            "index": 6,
+            "actual": -1,
+            "expected": 1
+          }
+        ],
+        "known": true,
+        "expected_mismatch_count": 2
+      },
+      {
+        "case_id": "S_int32_edges",
+        "suite": "supplementary",
+        "error": "2 element(s) differ from golden",
+        "mismatch_count": 2,
+        "mismatch_samples": [
+          {
+            "index": 2,
+            "actual": -1,
+            "expected": 1
+          },
+          {
+            "index": 6,
+            "actual": -1,
+            "expected": 1
+          }
+        ],
+        "known": true,
+        "expected_mismatch_count": 2
+      },
+      {
+        "case_id": "S_int64_edges",
+        "suite": "supplementary",
+        "error": "2 element(s) differ from golden",
+        "mismatch_count": 2,
+        "mismatch_samples": [
+          {
+            "index": 2,
+            "actual": -1,
+            "expected": 1
+          },
+          {
+            "index": 6,
+            "actual": -1,
+            "expected": 1
+          }
+        ],
+        "known": true,
+        "expected_mismatch_count": 2
+      }
+    ],
+    "unexpected_failures": [],
+    "known_deviation_note": "FlagGems 5.4.0 gcd returns -gcd instead of +gcd for some INT_MIN pairs (int16 LUT built from CPU torch.gcd int16; int32/int64 signed Euclidean remainder special path). Mismatches are sign-only; timing is unaffected."
+  },
+  "timed_cases": 20,
+  "source_sha256": "8ee80b0adc00f3c7b5ef0a903c589c812ba108bd8d68582b9bba86ddb6485cdd",
+  "eval_seed": 0,
+  "timing": {
+    "warmup": 5,
+    "trials": 11,
+    "iters_by_case": {
+      "1": 250,
+      "2": 125,
+      "3": 16,
+      "4": 8,
+      "5": 9,
+      "6": 275,
+      "7": 270,
+      "8": 250,
+      "9": 14,
+      "10": 275,
+      "11": 200,
+      "12": 90,
+      "13": 40,
+      "14": 275,
+      "15": 75,
+      "16": 180,
+      "17": 270,
+      "18": 200,
+      "19": 190,
+      "20": 24
+    },
+    "iters_by_numel_fallback": [
+      {
+        "max_numel": 1048576,
+        "iters": 275
+      },
+      {
+        "max_numel": 4194304,
+        "iters": 125
+      },
+      {
+        "max_numel": 16777216,
+        "iters": 35
+      },
+      {
+        "max_numel": 4611686018427387904,
+        "iters": 8
+      }
+    ],
+    "metric": "median full-call CUDA-event latency (ms); performance baseline and candidate interleaved per case on the same device inputs"
+  },
+  "reason": "All 20 official cases, all supplementary cases and all contract checks passed; score = geometric mean of baseline_ms/cand_ms over the 20 official cases vs the pinned performance baseline flag_gems_5.4.0_gcd (correctness oracle: dcu_cannbench_gcd_golden_v2.1.1; baseline exact on 49/53 cases with 4 declared FlagGems INT_MIN sign deviation(s), reported in baseline.known_deviations).",
+  "device": "BW",
+  "device_index": 0,
+  "device_count": 1,
+  "torch": "2.9.0",
+  "hip": "6.3.26045",
+  "visible_env": {
+    "HIP_VISIBLE_DEVICES": "2",
+    "DTK_VISIBLE_DEVICES": "2",
+    "ROCR_VISIBLE_DEVICES": null
+  },
+  "elapsed_s": 19.935
+}

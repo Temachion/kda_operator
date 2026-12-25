@@ -1,0 +1,23 @@
+{
+  "operator": "fused_causal_conv1d",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "nvidia_cannbench_fusedcausalconv1d_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 FusedCausalConv1d golden PyTorch on local NVIDIA RTX 5090 (golden-faithful: reference.fused_causal_conv1d called by keyword on cuda:0 with the same device inputs and effective attrs; in-place conv_states and x when inplace=True; original dtype; the bundle provides no baseline_perf_us for this operator)",
+  "speedup": 135.57477508857156,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/fusedcausalconv1d-rtx5090-r1/formal-d6290957b8c0",
+  "source_sha256": "d6290957b8c0afdd1cc9f2aa4b4f8c202a5a3f762abca75221b91a8cc5b8bdcf",
+  "files": {
+    "baseline.py": "0e64dc52fc6f646e64778f5f1821a2c6335738c23ef8aafecc5d6b9aa266ed82",
+    "cases.json": "bff6409d2b7e8fb4783eed2ce4ffdb92071b1366cbc27dfe95f647fa867de11e",
+    "eval.py": "6098acb6f2a72b1d60d71282d3e48d62b0a953cae4e2babd977a0d4932dcd3f2",
+    "optimized.py": "d6290957b8c0afdd1cc9f2aa4b4f8c202a5a3f762abca75221b91a8cc5b8bdcf",
+    "reference.py": "10976cd0f19703c781ad3ca4a62e02e3c83109603468947c7010692e87ba8d51",
+    "result.json": "f897c66faca93257113972612d3ce8e356c692595b63930bf9795d43739c4af6",
+    "supplementary_cases.json": "87847a3cddef86f97bec3b843ef077b711a8f3dc65d52ec5448d7b06b24df395"
+  }
+}

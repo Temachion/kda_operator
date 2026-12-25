@@ -1,0 +1,5558 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "full_passed": true,
+  "score": 30.797910823580334,
+  "raw_score": 30.797910823580334,
+  "score_definition": "geometric mean of baseline_ms / candidate_ms over the 20 official cases; reported only when full_passed (all 20 official + all supplementary cases pass and all 20 official cases were timed)",
+  "cases": [
+    {
+      "case_id": 1,
+      "suite": "official",
+      "note": "demo_shape-B1L13HC4D1024K4dil3-\u539f\u59cb demo \u914d\u7f6e (B=1,L=13,HC=4,D=1024)",
+      "case": "case 1",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        13,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          13,
+          4,
+          1024
+        ],
+        [
+          1,
+          13,
+          4,
+          1024
+        ],
+        [
+          1,
+          13,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 13,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 148480,
+      "output_numel": 53248,
+      "state_numel": 36864,
+      "input_bytes": 354304,
+      "output_bytes": 180224,
+      "expected_output_shape": [
+        1,
+        13,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        9
+      ],
+      "elements": 53248,
+      "baseline_ms": 0.3213,
+      "cand_ms": 0.009797,
+      "reference_us": 321.3,
+      "candidate_us": 9.797,
+      "speedup": 32.796848,
+      "timing_iters": 297,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.32189,
+          0.327652,
+          0.318992,
+          0.3213,
+          0.319744,
+          0.321334,
+          0.319669
+        ],
+        "cand": [
+          0.0098,
+          0.009797,
+          0.009778,
+          0.009746,
+          0.009815,
+          0.009774,
+          0.009833
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 297,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.336808,
+        "cand_pilot_ms": 0.011572,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 285023739,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            13,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.2346777330616347e-07,
+          "mare": 0.006574411993006592,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.2346777330616347e-07,
+          "overall_mare": 0.006574411993006592,
+          "max_diff": 9.5367431640625e-07,
+          "mean_diff": 1.7910049511836126e-11,
+          "mismatch_count": 0,
+          "total_count": 53248,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.7060818346261093e-07,
+          "mare": 0.006289300075165689,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.7060818346261093e-07,
+          "overall_mare": 0.006289300075165689,
+          "max_diff": 0.00048828125,
+          "mean_diff": 1.3245476616753471e-08,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 2,
+      "suite": "official",
+      "note": "single_token_decode-B1L1HC4D1024K4dil3-decode-Decode \u5355\u6b65\u63a8\u7406 (L=1, \u9700 conv_state)",
+      "case": "case 2",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        1,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          1,
+          4,
+          1024
+        ],
+        [
+          1,
+          1,
+          4,
+          1024
+        ],
+        [
+          1,
+          1,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        [
+          1,
+          4096,
+          9
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 1,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": true,
+      "input_numel": 74752,
+      "output_numel": 4096,
+      "state_numel": 36864,
+      "input_bytes": 206848,
+      "output_bytes": 81920,
+      "expected_output_shape": [
+        1,
+        1,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        9
+      ],
+      "elements": 4096,
+      "baseline_ms": 0.317108,
+      "cand_ms": 0.009168,
+      "reference_us": 317.108,
+      "candidate_us": 9.168,
+      "speedup": 34.589666,
+      "timing_iters": 306,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.318965,
+          0.319239,
+          0.317016,
+          0.318131,
+          0.317108,
+          0.302485,
+          0.306563
+        ],
+        "cand": [
+          0.009146,
+          0.00921,
+          0.009178,
+          0.009168,
+          0.00917,
+          0.009061,
+          0.009146
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 306,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.327068,
+        "cand_pilot_ms": 0.010976,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 94180481,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 3,
+      "suite": "official",
+      "note": "short_seq-B1L16HC4D1024K4dil3-\u77ed\u5e8f\u5217 (L=16)",
+      "case": "case 3",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        16,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          16,
+          4,
+          1024
+        ],
+        [
+          1,
+          16,
+          4,
+          1024
+        ],
+        [
+          1,
+          16,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 16,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 176128,
+      "output_numel": 65536,
+      "state_numel": 36864,
+      "input_bytes": 409600,
+      "output_bytes": 204800,
+      "expected_output_shape": [
+        1,
+        16,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        9
+      ],
+      "elements": 65536,
+      "baseline_ms": 0.318759,
+      "cand_ms": 0.009831,
+      "reference_us": 318.759,
+      "candidate_us": 9.831,
+      "speedup": 32.424783,
+      "timing_iters": 308,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.31725,
+          0.320404,
+          0.318382,
+          0.320028,
+          0.318759,
+          0.318679,
+          0.3189
+        ],
+        "cand": [
+          0.009831,
+          0.009823,
+          0.009823,
+          0.009848,
+          0.009791,
+          0.009839,
+          0.009957
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 308,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.324988,
+        "cand_pilot_ms": 0.011488,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1642707678,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            16,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 65536,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 4,
+      "suite": "official",
+      "note": "medium_seq_single-B1L128HC4D1024K4dil3-\u4e2d\u7b49\u5e8f\u5217\u5355 batch (L=128)",
+      "case": "case 4",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        128,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          128,
+          4,
+          1024
+        ],
+        [
+          1,
+          128,
+          4,
+          1024
+        ],
+        [
+          1,
+          128,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 128,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 1208320,
+      "output_numel": 524288,
+      "state_numel": 36864,
+      "input_bytes": 2473984,
+      "output_bytes": 1122304,
+      "expected_output_shape": [
+        1,
+        128,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        9
+      ],
+      "elements": 524288,
+      "baseline_ms": 0.319281,
+      "cand_ms": 0.009698,
+      "reference_us": 319.281,
+      "candidate_us": 9.698,
+      "speedup": 32.922711,
+      "timing_iters": 346,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.319139,
+          0.320567,
+          0.318096,
+          0.320029,
+          0.317434,
+          0.319653,
+          0.319281
+        ],
+        "cand": [
+          0.00964,
+          0.009637,
+          0.009648,
+          0.009698,
+          0.009748,
+          0.009842,
+          0.009763
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 346,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.288956,
+        "cand_pilot_ms": 0.010168,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1297382379,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            128,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 6.025306216949466e-08,
+          "mare": 0.0063693935171517885,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 6.025306216949466e-08,
+          "overall_mare": 0.0063693935171517885,
+          "max_diff": 0.0001220703125,
+          "mean_diff": 2.913385088731957e-10,
+          "mismatch_count": 0,
+          "total_count": 524288,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 5,
+      "suite": "official",
+      "note": "medium_seq_batch-B4L128HC4D1024K4dil3-\u4e2d\u7b49\u5e8f\u5217\u6279\u91cf (B=4,L=128)",
+      "case": "case 5",
+      "dtype": "bfloat16",
+      "shape": [
+        4,
+        128,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          4,
+          128,
+          4,
+          1024
+        ],
+        [
+          4,
+          128,
+          4,
+          1024
+        ],
+        [
+          4,
+          128,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 4,
+      "L": 128,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 4747264,
+      "output_numel": 2097152,
+      "state_numel": 147456,
+      "input_bytes": 9551872,
+      "output_bytes": 4489216,
+      "expected_output_shape": [
+        4,
+        128,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        4,
+        4096,
+        9
+      ],
+      "elements": 2097152,
+      "baseline_ms": 0.318447,
+      "cand_ms": 0.01229,
+      "reference_us": 318.447,
+      "candidate_us": 12.29,
+      "speedup": 25.910817,
+      "timing_iters": 343,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.317608,
+          0.333766,
+          0.318447,
+          0.318886,
+          0.313766,
+          0.319159,
+          0.317625
+        ],
+        "cand": [
+          0.01229,
+          0.012285,
+          0.012291,
+          0.012288,
+          0.012291,
+          0.012285,
+          0.012291
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 343,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.291596,
+        "cand_pilot_ms": 0.013664,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 669076516,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            4,
+            128,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 7.309453669920933e-08,
+          "mare": 0.007462504081094231,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 7.309453669920933e-08,
+          "overall_mare": 0.007462504081094231,
+          "max_diff": 0.000244140625,
+          "mean_diff": 8.663520179030826e-10,
+          "mismatch_count": 0,
+          "total_count": 2097152,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            4,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 3.831455469467218e-08,
+          "mare": 0.005649710977057581,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 3.831455469467218e-08,
+          "overall_mare": 0.005649710977057581,
+          "max_diff": 0.00048828125,
+          "mean_diff": 3.311369154188368e-09,
+          "mismatch_count": 0,
+          "total_count": 147456,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 6,
+      "suite": "official",
+      "note": "prefill_medium-B4L512HC4D1024K4dil3-Prefill \u4e2d\u7b49\u957f\u5ea6 (B=4,L=512)",
+      "case": "case 6",
+      "dtype": "bfloat16",
+      "shape": [
+        4,
+        512,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          4,
+          512,
+          4,
+          1024
+        ],
+        [
+          4,
+          512,
+          4,
+          1024
+        ],
+        [
+          4,
+          512,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 4,
+      "L": 512,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 18903040,
+      "output_numel": 8388608,
+      "state_numel": 147456,
+      "input_bytes": 37863424,
+      "output_bytes": 17072128,
+      "expected_output_shape": [
+        4,
+        512,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        4,
+        4096,
+        9
+      ],
+      "elements": 8388608,
+      "baseline_ms": 0.596455,
+      "cand_ms": 0.022655,
+      "reference_us": 596.455,
+      "candidate_us": 22.655,
+      "speedup": 26.327693,
+      "timing_iters": 168,
+      "timing_iters_cand": 4014,
+      "timing_raw_ms": {
+        "baseline": [
+          0.595006,
+          0.597008,
+          0.596035,
+          0.596873,
+          0.596176,
+          0.596908,
+          0.596455
+        ],
+        "cand": [
+          0.022611,
+          0.023474,
+          0.022617,
+          0.023633,
+          0.022635,
+          0.023808,
+          0.022655
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 168,
+        "iters_cand": 4014,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.593692,
+        "cand_pilot_ms": 0.024912,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 872027270,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            4,
+            512,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 8.471282444169618e-08,
+          "mare": 0.008525196727712495,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 8.471282444169618e-08,
+          "overall_mare": 0.008525196727712495,
+          "max_diff": 0.000244140625,
+          "mean_diff": 7.585227584927523e-10,
+          "mismatch_count": 0,
+          "total_count": 8388608,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            4,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 3.068612557298479e-08,
+          "mare": 0.004524853332490046,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 3.068612557298479e-08,
+          "overall_mare": 0.004524853332490046,
+          "max_diff": 6.103515625e-05,
+          "mean_diff": 4.13921144273546e-10,
+          "mismatch_count": 0,
+          "total_count": 147456,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 7,
+      "suite": "official",
+      "note": "long_ctx-B1L2048HC4D1024K4dil3-\u957f\u4e0a\u4e0b\u6587 (L=2048)",
+      "case": "case 7",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        2048,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          2048,
+          4,
+          1024
+        ],
+        [
+          1,
+          2048,
+          4,
+          1024
+        ],
+        [
+          1,
+          2048,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 2048,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 18903040,
+      "output_numel": 8388608,
+      "state_numel": 36864,
+      "input_bytes": 37863424,
+      "output_bytes": 16850944,
+      "expected_output_shape": [
+        1,
+        2048,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        9
+      ],
+      "elements": 8388608,
+      "baseline_ms": 0.60132,
+      "cand_ms": 0.021423,
+      "reference_us": 601.32,
+      "candidate_us": 21.423,
+      "speedup": 28.068277,
+      "timing_iters": 166,
+      "timing_iters_cand": 4162,
+      "timing_raw_ms": {
+        "baseline": [
+          0.600755,
+          0.604102,
+          0.600998,
+          0.602278,
+          0.60132,
+          0.602162,
+          0.601191
+        ],
+        "cand": [
+          0.021209,
+          0.023324,
+          0.021276,
+          0.023426,
+          0.021316,
+          0.023397,
+          0.021423
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 166,
+        "iters_cand": 4162,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.600748,
+        "cand_pilot_ms": 0.024028,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 774966109,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            2048,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 8.030778381078715e-08,
+          "mare": 0.007692259219240366,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 8.030778381078715e-08,
+          "overall_mare": 0.007692259219240366,
+          "max_diff": 0.000244140625,
+          "mean_diff": 7.276542571613143e-10,
+          "mismatch_count": 0,
+          "total_count": 8388608,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.1071989103743739e-07,
+          "mare": 0.004081578063204092,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.1071989103743739e-07,
+          "overall_mare": 0.004081578063204092,
+          "max_diff": 3.0517578125e-05,
+          "mean_diff": 8.27842288547092e-10,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 8,
+      "suite": "official",
+      "note": "large_batch-B8L256HC4D1024K4dil3-\u5927\u6279\u91cf\u63a8\u7406 (B=8,L=256)",
+      "case": "case 8",
+      "dtype": "bfloat16",
+      "shape": [
+        8,
+        256,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          8,
+          256,
+          4,
+          1024
+        ],
+        [
+          8,
+          256,
+          4,
+          1024
+        ],
+        [
+          8,
+          256,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 8,
+      "L": 256,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 18903040,
+      "output_numel": 8388608,
+      "state_numel": 294912,
+      "input_bytes": 37863424,
+      "output_bytes": 17367040,
+      "expected_output_shape": [
+        8,
+        256,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        8,
+        4096,
+        9
+      ],
+      "elements": 8388608,
+      "baseline_ms": 0.595106,
+      "cand_ms": 0.022577,
+      "reference_us": 595.106,
+      "candidate_us": 22.577,
+      "speedup": 26.358363,
+      "timing_iters": 168,
+      "timing_iters_cand": 4056,
+      "timing_raw_ms": {
+        "baseline": [
+          0.594015,
+          0.595901,
+          0.594948,
+          0.596054,
+          0.594811,
+          0.595775,
+          0.595106
+        ],
+        "cand": [
+          0.022563,
+          0.023173,
+          0.022577,
+          0.023305,
+          0.022573,
+          0.023286,
+          0.022572
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 168,
+        "iters_cand": 4056,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.593608,
+        "cand_pilot_ms": 0.024656,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 158051758,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            8,
+            256,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 6.131143756252534e-08,
+          "mare": 0.007751913370668863,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 6.131143756252534e-08,
+          "overall_mare": 0.007751913370668863,
+          "max_diff": 0.000244140625,
+          "mean_diff": 6.883384418010507e-10,
+          "mismatch_count": 0,
+          "total_count": 8388608,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            8,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 3.2046668524328676e-08,
+          "mare": 0.004926068616399896,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 3.2046668524328676e-08,
+          "overall_mare": 0.004926068616399896,
+          "max_diff": 0.000244140625,
+          "mean_diff": 1.034802860683865e-09,
+          "mismatch_count": 0,
+          "total_count": 294912,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 9,
+      "suite": "official",
+      "note": "non_aligned_len-B2L77HC4D1024K4dil3-\u975e\u5bf9\u9f50\u5e8f\u5217\u957f\u5ea6 (L=77 \u8d28\u6570)",
+      "case": "case 9",
+      "dtype": "bfloat16",
+      "shape": [
+        2,
+        77,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          2,
+          77,
+          4,
+          1024
+        ],
+        [
+          2,
+          77,
+          4,
+          1024
+        ],
+        [
+          2,
+          77,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 2,
+      "L": 77,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 1447936,
+      "output_numel": 630784,
+      "state_numel": 73728,
+      "input_bytes": 2953216,
+      "output_bytes": 1409024,
+      "expected_output_shape": [
+        2,
+        77,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        2,
+        4096,
+        9
+      ],
+      "elements": 630784,
+      "baseline_ms": 0.316696,
+      "cand_ms": 0.010255,
+      "reference_us": 316.696,
+      "candidate_us": 10.255,
+      "speedup": 30.882721,
+      "timing_iters": 350,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.316696,
+          0.316347,
+          0.317449,
+          0.317403,
+          0.31625,
+          0.324372,
+          0.316114
+        ],
+        "cand": [
+          0.010255,
+          0.010249,
+          0.010255,
+          0.010248,
+          0.010256,
+          0.010248,
+          0.010255
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 350,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.28544,
+        "cand_pilot_ms": 0.012148,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 647555019,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            77,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 8.144421769437689e-08,
+          "mare": 0.007042233207755479,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 8.144421769437689e-08,
+          "overall_mare": 0.007042233207755479,
+          "max_diff": 0.000244140625,
+          "mean_diff": 4.602078256716418e-10,
+          "mismatch_count": 0,
+          "total_count": 630784,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 73728,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 10,
+      "suite": "official",
+      "note": "small_hidden-B1L64HC4D512K4dil3-\u5c0f hidden size \u53d8\u4f53 (D=512)",
+      "case": "case 10",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        64,
+        4,
+        512
+      ],
+      "input_shape": [
+        [
+          1,
+          64,
+          4,
+          512
+        ],
+        [
+          1,
+          64,
+          4,
+          512
+        ],
+        [
+          1,
+          64,
+          512
+        ],
+        [
+          4,
+          512
+        ],
+        [
+          4,
+          512
+        ],
+        [
+          4,
+          512
+        ],
+        [
+          2048,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 64,
+      "HC": 4,
+      "D": 512,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 309248,
+      "output_numel": 131072,
+      "state_numel": 18432,
+      "input_bytes": 647168,
+      "output_bytes": 299008,
+      "expected_output_shape": [
+        1,
+        64,
+        4,
+        512
+      ],
+      "conv_state_out_shape": [
+        1,
+        2048,
+        9
+      ],
+      "elements": 131072,
+      "baseline_ms": 0.317896,
+      "cand_ms": 0.009716,
+      "reference_us": 317.896,
+      "candidate_us": 9.716,
+      "speedup": 32.719469,
+      "timing_iters": 305,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.317388,
+          0.318424,
+          0.317896,
+          0.317561,
+          0.319401,
+          0.318311,
+          0.316559
+        ],
+        "cand": [
+          0.009748,
+          0.009697,
+          0.009699,
+          0.009716,
+          0.009736,
+          0.00968,
+          0.009739
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 305,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.327536,
+        "cand_pilot_ms": 0.011544,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 439620441,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            64,
+            4,
+            512
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 7.447441815577131e-08,
+          "mare": 0.005542568308030726,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 7.447441815577131e-08,
+          "overall_mare": 0.005542568308030726,
+          "max_diff": 3.814697265625e-06,
+          "mean_diff": 2.916067387559451e-11,
+          "mismatch_count": 0,
+          "total_count": 131072,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            2048,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 2.1876327827155105e-07,
+          "mare": 0.004032244745101229,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 2.1876327827155105e-07,
+          "overall_mare": 0.004032244745101229,
+          "max_diff": 0.0001220703125,
+          "mean_diff": 6.622738308376736e-09,
+          "mismatch_count": 0,
+          "total_count": 18432,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 11,
+      "suite": "official",
+      "note": "decode_state_prefill-B1L8HC4D1024K4dil3-decode-8-token chunk with state (Decode-after-Prefill \u573a\u666f)",
+      "case": "case 11",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        8,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          8,
+          4,
+          1024
+        ],
+        [
+          1,
+          8,
+          4,
+          1024
+        ],
+        [
+          1,
+          8,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        [
+          1,
+          4096,
+          9
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 8,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": true,
+      "input_numel": 139264,
+      "output_numel": 32768,
+      "state_numel": 36864,
+      "input_bytes": 335872,
+      "output_bytes": 139264,
+      "expected_output_shape": [
+        1,
+        8,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        9
+      ],
+      "elements": 32768,
+      "baseline_ms": 0.317494,
+      "cand_ms": 0.009131,
+      "reference_us": 317.494,
+      "candidate_us": 9.131,
+      "speedup": 34.770818,
+      "timing_iters": 305,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.317281,
+          0.317494,
+          0.316882,
+          0.319063,
+          0.317292,
+          0.319794,
+          0.318154
+        ],
+        "cand": [
+          0.009043,
+          0.008233,
+          0.009162,
+          0.009131,
+          0.009121,
+          0.00917,
+          0.009162
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 305,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.328316,
+        "cand_pilot_ms": 0.010752,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 886181972,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            8,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 32768,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.3982838904256204e-07,
+          "mare": 0.005154633733665007,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.3982838904256204e-07,
+          "overall_mare": 0.005154633733665007,
+          "max_diff": 0.00048828125,
+          "mean_diff": 1.3245476616753471e-08,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 12,
+      "suite": "official",
+      "note": "alignment_aligned-B2L64HC4D1024K4dil3-\u6807\u51c6\u5bf9\u9f50\u57fa\u7ebf (B=2,L=64,HC=4,D=1024)",
+      "case": "case 12",
+      "dtype": "bfloat16",
+      "shape": [
+        2,
+        64,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          2,
+          64,
+          4,
+          1024
+        ],
+        [
+          2,
+          64,
+          4,
+          1024
+        ],
+        [
+          2,
+          64,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 2,
+      "L": 64,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 1208320,
+      "output_numel": 524288,
+      "state_numel": 73728,
+      "input_bytes": 2473984,
+      "output_bytes": 1196032,
+      "expected_output_shape": [
+        2,
+        64,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        2,
+        4096,
+        9
+      ],
+      "elements": 524288,
+      "baseline_ms": 0.315827,
+      "cand_ms": 0.009738,
+      "reference_us": 315.827,
+      "candidate_us": 9.738,
+      "speedup": 32.433033,
+      "timing_iters": 352,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.32249,
+          0.315827,
+          0.314492,
+          0.317594,
+          0.315301,
+          0.31654,
+          0.315169
+        ],
+        "cand": [
+          0.009721,
+          0.009751,
+          0.009893,
+          0.009738,
+          0.009694,
+          0.009703,
+          0.009782
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 352,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.284348,
+        "cand_pilot_ms": 0.010704,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1473611464,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            64,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 9.165687059757467e-08,
+          "mare": 0.007633563918261214,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.165687059757467e-08,
+          "overall_mare": 0.007633563918261214,
+          "max_diff": 0.000244140625,
+          "mean_diff": 9.938858624991553e-10,
+          "mismatch_count": 0,
+          "total_count": 524288,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.525371799413466e-07,
+          "mare": 0.007246366057566894,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.525371799413466e-07,
+          "overall_mare": 0.007246366057566894,
+          "max_diff": 0.00048828125,
+          "mean_diff": 6.829698880513509e-09,
+          "mismatch_count": 0,
+          "total_count": 73728,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 13,
+      "suite": "official",
+      "note": "prime_seq_prime_D-B2L127HC4D769K4dil3-\u8d28\u6570 L=127 + \u8d28\u6570 D=769 (kernel \u8fb9\u754c)",
+      "case": "case 13",
+      "dtype": "bfloat16",
+      "shape": [
+        2,
+        127,
+        4,
+        769
+      ],
+      "input_shape": [
+        [
+          2,
+          127,
+          4,
+          769
+        ],
+        [
+          2,
+          127,
+          4,
+          769
+        ],
+        [
+          2,
+          127,
+          769
+        ],
+        [
+          4,
+          769
+        ],
+        [
+          4,
+          769
+        ],
+        [
+          4,
+          769
+        ],
+        [
+          3076,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 2,
+      "L": 127,
+      "HC": 4,
+      "D": 769,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 1779466,
+      "output_numel": 781304,
+      "state_numel": 55368,
+      "input_bytes": 3601996,
+      "output_bytes": 1673344,
+      "expected_output_shape": [
+        2,
+        127,
+        4,
+        769
+      ],
+      "conv_state_out_shape": [
+        2,
+        3076,
+        9
+      ],
+      "elements": 781304,
+      "baseline_ms": 0.318129,
+      "cand_ms": 0.009849,
+      "reference_us": 318.129,
+      "candidate_us": 9.849,
+      "speedup": 32.301561,
+      "timing_iters": 346,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.317028,
+          0.318145,
+          0.318129,
+          0.318282,
+          0.31687,
+          0.319248,
+          0.317078
+        ],
+        "cand": [
+          0.009881,
+          0.009921,
+          0.009839,
+          0.00982,
+          0.009841,
+          0.009849,
+          0.009862
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 346,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.288616,
+        "cand_pilot_ms": 0.01146,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 2099505013,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            127,
+            4,
+            769
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 6.975471541506053e-08,
+          "mare": 0.006992966932597824,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 6.975471541506053e-08,
+          "overall_mare": 0.006992966932597824,
+          "max_diff": 0.0001220703125,
+          "mean_diff": 3.12883685064161e-10,
+          "mismatch_count": 0,
+          "total_count": 781304,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            3076,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 55368,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 14,
+      "suite": "official",
+      "note": "tiny_smoke-B1L4HC4D256K4dil3-\u6700\u5c0f\u5192\u70df (B=1,L=4,D=256)",
+      "case": "case 14",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        4,
+        4,
+        256
+      ],
+      "input_shape": [
+        [
+          1,
+          4,
+          4,
+          256
+        ],
+        [
+          1,
+          4,
+          4,
+          256
+        ],
+        [
+          1,
+          4,
+          256
+        ],
+        [
+          4,
+          256
+        ],
+        [
+          4,
+          256
+        ],
+        [
+          4,
+          256
+        ],
+        [
+          1024,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 4,
+      "HC": 4,
+      "D": 256,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 16384,
+      "output_numel": 4096,
+      "state_numel": 9216,
+      "input_bytes": 47104,
+      "output_bytes": 26624,
+      "expected_output_shape": [
+        1,
+        4,
+        4,
+        256
+      ],
+      "conv_state_out_shape": [
+        1,
+        1024,
+        9
+      ],
+      "elements": 4096,
+      "baseline_ms": 0.320214,
+      "cand_ms": 0.009784,
+      "reference_us": 320.214,
+      "candidate_us": 9.784,
+      "speedup": 32.72762,
+      "timing_iters": 306,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.320214,
+          0.320655,
+          0.321607,
+          0.321313,
+          0.31897,
+          0.318891,
+          0.314995
+        ],
+        "cand": [
+          0.009812,
+          0.009729,
+          0.009784,
+          0.009765,
+          0.009804,
+          0.00974,
+          0.009854
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 306,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.32654,
+        "cand_pilot_ms": 0.011328,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1526484107,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4,
+            4,
+            256
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1024,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 9216,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 15,
+      "suite": "official",
+      "note": "wide_HC-B1L128HC8D1024K4dil3-HC=8 hyper-connection \u53d8\u4f53",
+      "case": "case 15",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        128,
+        8,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          128,
+          8,
+          1024
+        ],
+        [
+          1,
+          128,
+          8,
+          1024
+        ],
+        [
+          1,
+          128,
+          1024
+        ],
+        [
+          8,
+          1024
+        ],
+        [
+          8,
+          1024
+        ],
+        [
+          8,
+          1024
+        ],
+        [
+          8192,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 128,
+      "HC": 8,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 2285568,
+      "output_numel": 1048576,
+      "state_numel": 73728,
+      "input_bytes": 4685824,
+      "output_bytes": 2244608,
+      "expected_output_shape": [
+        1,
+        128,
+        8,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        8192,
+        9
+      ],
+      "elements": 1048576,
+      "baseline_ms": 0.314372,
+      "cand_ms": 0.009785,
+      "reference_us": 314.372,
+      "candidate_us": 9.785,
+      "speedup": 32.128456,
+      "timing_iters": 354,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.313245,
+          0.314372,
+          0.303127,
+          0.316887,
+          0.313628,
+          0.31796,
+          0.326686
+        ],
+        "cand": [
+          0.009821,
+          0.009785,
+          0.00975,
+          0.009753,
+          0.009841,
+          0.009818,
+          0.00977
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 354,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.282684,
+        "cand_pilot_ms": 0.010552,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1182732265,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            128,
+            8,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 6.713822702197952e-08,
+          "mare": 0.007812300005119868,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 6.713822702197952e-08,
+          "overall_mare": 0.007812300005119868,
+          "max_diff": 0.000244140625,
+          "mean_diff": 7.613079056056904e-10,
+          "mismatch_count": 0,
+          "total_count": 1048576,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            8192,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 8.220141440459512e-08,
+          "mare": 0.006060545881221989,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 8.220141440459512e-08,
+          "overall_mare": 0.006060545881221989,
+          "max_diff": 6.103515625e-05,
+          "mean_diff": 8.27842288547092e-10,
+          "mismatch_count": 0,
+          "total_count": 73728,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 16,
+      "suite": "official",
+      "note": "narrow_HC-B1L128HC2D1024K4dil3-HC=2 hyper-connection \u53d8\u4f53",
+      "case": "case 16",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        128,
+        2,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          128,
+          2,
+          1024
+        ],
+        [
+          1,
+          128,
+          2,
+          1024
+        ],
+        [
+          1,
+          128,
+          1024
+        ],
+        [
+          2,
+          1024
+        ],
+        [
+          2,
+          1024
+        ],
+        [
+          2,
+          1024
+        ],
+        [
+          2048,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 128,
+      "HC": 2,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 669696,
+      "output_numel": 262144,
+      "state_numel": 18432,
+      "input_bytes": 1368064,
+      "output_bytes": 561152,
+      "expected_output_shape": [
+        1,
+        128,
+        2,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        2048,
+        9
+      ],
+      "elements": 262144,
+      "baseline_ms": 0.315181,
+      "cand_ms": 0.009784,
+      "reference_us": 315.181,
+      "candidate_us": 9.784,
+      "speedup": 32.212929,
+      "timing_iters": 308,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.314802,
+          0.316097,
+          0.314815,
+          0.317657,
+          0.315216,
+          0.315181,
+          0.313852
+        ],
+        "cand": [
+          0.009856,
+          0.009784,
+          0.009863,
+          0.009739,
+          0.009849,
+          0.009777,
+          0.009742
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 308,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.32464,
+        "cand_pilot_ms": 0.011496,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1801118552,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            128,
+            2,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.4736880510995746e-07,
+          "mare": 0.007058272738344205,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.4736880510995746e-07,
+          "overall_mare": 0.007058272738344205,
+          "max_diff": 0.000244140625,
+          "mean_diff": 1.2269083526916802e-09,
+          "mismatch_count": 0,
+          "total_count": 262144,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            2048,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 18432,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 17,
+      "suite": "official",
+      "note": "large_kernel-B1L128HC4D1024K8dil3-K=8 \u8f83\u5927\u5377\u79ef\u6838",
+      "case": "case 17",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        128,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          128,
+          4,
+          1024
+        ],
+        [
+          1,
+          128,
+          4,
+          1024
+        ],
+        [
+          1,
+          128,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          8
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 128,
+      "HC": 4,
+      "D": 1024,
+      "K": 8,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 21,
+      "state_present": false,
+      "input_numel": 1224704,
+      "output_numel": 524288,
+      "state_numel": 86016,
+      "input_bytes": 2539520,
+      "output_bytes": 1220608,
+      "expected_output_shape": [
+        1,
+        128,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        21
+      ],
+      "elements": 524288,
+      "baseline_ms": 0.316259,
+      "cand_ms": 0.014337,
+      "reference_us": 316.259,
+      "candidate_us": 14.337,
+      "speedup": 22.058556,
+      "timing_iters": 344,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.315841,
+          0.316259,
+          0.314866,
+          0.318461,
+          0.31612,
+          0.3168,
+          0.317481
+        ],
+        "cand": [
+          0.014337,
+          0.014332,
+          0.014338,
+          0.014334,
+          0.014337,
+          0.014332,
+          0.014337
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 344,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.2907,
+        "cand_pilot_ms": 0.016548,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1742957561,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            128,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 9.0700725793738e-08,
+          "mare": 0.007021513828495132,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.0700725793738e-08,
+          "overall_mare": 0.007021513828495132,
+          "max_diff": 0.000244140625,
+          "mean_diff": 9.827734182010772e-10,
+          "mismatch_count": 0,
+          "total_count": 524288,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            21
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 86016,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 18,
+      "suite": "official",
+      "note": "small_dilation-B1L128HC4D1024K4dil1-dilation=1 \u666e\u901a\u56e0\u679c\u5377\u79ef",
+      "case": "case 18",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        128,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          128,
+          4,
+          1024
+        ],
+        [
+          1,
+          128,
+          4,
+          1024
+        ],
+        [
+          1,
+          128,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 128,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 1,
+      "norm_eps": 1e-05,
+      "state_len": 3,
+      "state_present": false,
+      "input_numel": 1208320,
+      "output_numel": 524288,
+      "state_numel": 12288,
+      "input_bytes": 2473984,
+      "output_bytes": 1073152,
+      "expected_output_shape": [
+        1,
+        128,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        3
+      ],
+      "elements": 524288,
+      "baseline_ms": 0.318749,
+      "cand_ms": 0.009698,
+      "reference_us": 318.749,
+      "candidate_us": 9.698,
+      "speedup": 32.868092,
+      "timing_iters": 307,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.316229,
+          0.31763,
+          0.318749,
+          0.319572,
+          0.321614,
+          0.319658,
+          0.317777
+        ],
+        "cand": [
+          0.00964,
+          0.009698,
+          0.009696,
+          0.010257,
+          0.009698,
+          0.009702,
+          0.009734
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 307,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.325892,
+        "cand_pilot_ms": 0.012236,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 844094926,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            128,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.5328737947540895e-07,
+          "mare": 0.007188821564201076,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.5328737947540895e-07,
+          "overall_mare": 0.007188821564201076,
+          "max_diff": 0.000244140625,
+          "mean_diff": 1.9301609199828818e-09,
+          "mismatch_count": 0,
+          "total_count": 524288,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            3
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 12288,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 19,
+      "suite": "official",
+      "note": "boundary_bf16_values-B1L64HC4D1024K4dil3-bfloat16 \u5927\u503c\u57df (|x|<=100)",
+      "case": "case 19",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        64,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          64,
+          4,
+          1024
+        ],
+        [
+          1,
+          64,
+          4,
+          1024
+        ],
+        [
+          1,
+          64,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 64,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 618496,
+      "output_numel": 262144,
+      "state_numel": 36864,
+      "input_bytes": 1294336,
+      "output_bytes": 598016,
+      "expected_output_shape": [
+        1,
+        64,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        9
+      ],
+      "elements": 262144,
+      "baseline_ms": 0.316964,
+      "cand_ms": 0.009794,
+      "reference_us": 316.964,
+      "candidate_us": 9.794,
+      "speedup": 32.364171,
+      "timing_iters": 310,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.316946,
+          0.318101,
+          0.316964,
+          0.319788,
+          0.316928,
+          0.318208,
+          0.316704
+        ],
+        "cand": [
+          0.009854,
+          0.009743,
+          0.009794,
+          0.009818,
+          0.009778,
+          0.009716,
+          0.009804
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 310,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.322732,
+        "cand_pilot_ms": 0.011568,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 242862047,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            64,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 9.574933163130513e-08,
+          "mare": 0.007401658369387896,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.574933163130513e-08,
+          "overall_mare": 0.007401658369387896,
+          "max_diff": 0.0001220703125,
+          "mean_diff": 8.194547262974083e-10,
+          "mismatch_count": 0,
+          "total_count": 262144,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 20,
+      "suite": "official",
+      "note": "tiny_values-B1L64HC4D1024K4dil3-\u5fae\u5c0f\u503c\u57df\uff0c\u6d4b\u8bd5 RMSNorm + gate \u6570\u503c\u7a33\u5b9a\u6027",
+      "case": "case 20",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        64,
+        4,
+        1024
+      ],
+      "input_shape": [
+        [
+          1,
+          64,
+          4,
+          1024
+        ],
+        [
+          1,
+          64,
+          4,
+          1024
+        ],
+        [
+          1,
+          64,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4,
+          1024
+        ],
+        [
+          4096,
+          1,
+          4
+        ],
+        null
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 64,
+      "HC": 4,
+      "D": 1024,
+      "K": 4,
+      "dilation": 3,
+      "norm_eps": 1e-05,
+      "state_len": 9,
+      "state_present": false,
+      "input_numel": 618496,
+      "output_numel": 262144,
+      "state_numel": 36864,
+      "input_bytes": 1294336,
+      "output_bytes": 598016,
+      "expected_output_shape": [
+        1,
+        64,
+        4,
+        1024
+      ],
+      "conv_state_out_shape": [
+        1,
+        4096,
+        9
+      ],
+      "elements": 262144,
+      "baseline_ms": 0.31811,
+      "cand_ms": 0.00965,
+      "reference_us": 318.11,
+      "candidate_us": 9.65,
+      "speedup": 32.964581,
+      "timing_iters": 301,
+      "timing_iters_cand": 5000,
+      "timing_raw_ms": {
+        "baseline": [
+          0.318147,
+          0.31811,
+          0.316637,
+          0.317179,
+          0.319593,
+          0.318186,
+          0.316057
+        ],
+        "cand": [
+          0.009668,
+          0.009671,
+          0.00965,
+          0.009625,
+          0.009646,
+          0.009645,
+          0.00967
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 301,
+        "iters_cand": 5000,
+        "warmup_base": 16,
+        "warmup_cand": 16,
+        "base_pilot_ms": 0.332268,
+        "cand_pilot_ms": 0.011488,
+        "pilot_batch": 8,
+        "pilot_repeats": 3,
+        "min_iters_base": 16,
+        "min_iters_cand": 64
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1946887993,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            64,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 5.041048304413087e-08,
+          "mare": 0.007042091017437704,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 5.041048304413087e-08,
+          "overall_mare": 0.007042091017437704,
+          "max_diff": 3.0517578125e-05,
+          "mean_diff": 2.3283064365386963e-10,
+          "mismatch_count": 0,
+          "total_count": 262144,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    }
+  ],
+  "supplementary_cases": [
+    {
+      "case_id": "S01",
+      "suite": "supplementary",
+      "note": "S01: B=1 L=7 HC=4 D=256 K=1 dil=3 eps=1e-06 state=None",
+      "purpose": "K=1 (minimum kernel) with dilation=3: state_len=(1-1)*3=0, conv_state=None, so conv_state_out must be an empty [1,1024,0] bf16 tensor while output is [1,7,4,256]; also exercises norm_eps=1e-6 (variant).",
+      "seed": 1850780928,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.005728721618652344,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            7,
+            4,
+            256
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 7168,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1024,
+            0
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 0,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0,
+          "no_valid_positions": true
+        }
+      ]
+    },
+    {
+      "case_id": "S02",
+      "suite": "supplementary",
+      "note": "S02: B=2 L=2 HC=2 D=128 K=2 dil=3 eps=1e-05 state=yes",
+      "purpose": "K=2 with dilation=3 -> state_len=3 and conv_state present, L=2 < state_len: exercises the conv_state_out boundary where the tail state columns come partly from conv_state and partly from x (conv_state_out = [conv_state[2:3], x[0:2]]).",
+      "seed": 1532394168,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.004767179489135742,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            2,
+            2,
+            128
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1024,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            256,
+            3
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1536,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S03",
+      "suite": "supplementary",
+      "note": "S03: B=1 L=32 HC=4 D=256 K=16 dil=1 eps=1e-05 state=None",
+      "purpose": "K=16 (maximum kernel) with dilation=1 -> state_len=15, prefill conv_state=None and L=32 > state_len: exercises the largest K kernel loop and left-padding by 15 columns.",
+      "seed": 365410010,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.03286170959472656,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            32,
+            4,
+            256
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 32768,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1024,
+            15
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 15360,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S04",
+      "suite": "supplementary",
+      "note": "S04: B=1 L=1 HC=4 D=1024 K=8 dil=3 eps=1e-05 state=yes",
+      "purpose": "K=8, dilation=3 -> state_len=21 with L=1 decode and conv_state present at the official D=1024/HC=4 geometry: the conv window reads only conv_state (all x_cat indices are in the state region) and conv_state_out = [conv_state[1:21], x[0:1]].",
+      "seed": 1951898487,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.010343313217163086,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            21
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 86016,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S05",
+      "suite": "supplementary",
+      "note": "S05: B=1 L=53 HC=2 D=128 K=4 dil=16 eps=1e-05 state=yes",
+      "purpose": "dilation=16 (maximum) with K=4 -> state_len=48, L=state_len+5=53 and conv_state present: exercises the largest dilation lag indexing (k*dil up to 48) and the L > state_len state update.",
+      "seed": 1895707863,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.006750822067260742,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            53,
+            2,
+            128
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 3.4055551321088426e-07,
+          "mare": 0.004620657203245278,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 3.4055551321088426e-07,
+          "overall_mare": 0.004620657203245278,
+          "max_diff": 2.384185791015625e-07,
+          "mean_diff": 1.757212404934865e-11,
+          "mismatch_count": 0,
+          "total_count": 13568,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            256,
+            48
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 12288,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S06",
+      "suite": "supplementary",
+      "note": "S06: B=2 L=9 HC=4 D=256 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "L=state_len=9 with conv_state present (exact boundary: conv_state_out is exactly x[0:9], independent of conv_state); B=2 exercises per-batch state slices.",
+      "seed": 2003200210,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0074269771575927734,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            9,
+            4,
+            256
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 18432,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            1024,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 3.5923215342291084e-07,
+          "mare": 0.0066213670518910925,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 3.5923215342291084e-07,
+          "overall_mare": 0.0066213670518910925,
+          "max_diff": 3.814697265625e-06,
+          "mean_diff": 2.06960572136773e-10,
+          "mismatch_count": 0,
+          "total_count": 18432,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S07",
+      "suite": "supplementary",
+      "note": "S07: B=1 L=4 HC=4 D=256 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "L=4 with conv_state present (L < state_len=9): conv_state_out = [conv_state[4:9], x[0:4]]; exercises short-chunk state shift.",
+      "seed": 1336034070,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0052525997161865234,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4,
+            4,
+            256
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1024,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 4.54003173576337e-07,
+          "mare": 0.004184093247679522,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 4.54003173576337e-07,
+          "overall_mare": 0.004184093247679522,
+          "max_diff": 0.000244140625,
+          "mean_diff": 2.6490953233506943e-08,
+          "mismatch_count": 0,
+          "total_count": 9216,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S08",
+      "suite": "supplementary",
+      "note": "S08: B=1 L=32 HC=4 D=256 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "L=32 (prefill-with-state chunk) with conv_state present (state_len=9): conv_state_out = x[23:32], output conv reads both state and chunk.",
+      "seed": 1190796908,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.008265256881713867,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            32,
+            4,
+            256
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.235525381002461e-07,
+          "mare": 0.004048569568468864,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.235525381002461e-07,
+          "overall_mare": 0.004048569568468864,
+          "max_diff": 0.0001220703125,
+          "mean_diff": 3.725290298461914e-09,
+          "mismatch_count": 0,
+          "total_count": 32768,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1024,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 9216,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S09",
+      "suite": "supplementary",
+      "note": "S09: B=1 L=1 HC=4 D=1024 K=4 dil=3 eps=1e-05 state=None",
+      "purpose": "Prefill single token L=1 with conv_state=None at the official HC=4/D=1024 geometry: left-pads state_len=9 zeros; conv_state_out = [0*8, x[0]].",
+      "seed": 1163491620,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.007179975509643555,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S10",
+      "suite": "supplementary",
+      "note": "S10: B=2 L=2 HC=2 D=128 K=4 dil=3 eps=1e-05 state=None",
+      "purpose": "Prefill L=2 with conv_state=None (state_len=9 left pad): conv_state_out = [0*7, x[0], x[1]].",
+      "seed": 2068226338,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0048406124114990234,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            2,
+            2,
+            128
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1024,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            256,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.0960252071971675e-06,
+          "mare": 0.005050484154764548,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.0960252071971675e-06,
+          "overall_mare": 0.005050484154764548,
+          "max_diff": 0.0001220703125,
+          "mean_diff": 2.6490953233506943e-08,
+          "mismatch_count": 0,
+          "total_count": 4608,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S11",
+      "suite": "supplementary",
+      "note": "S11: B=1 L=13 HC=1 D=64 K=4 dil=3 eps=1e-05 state=None",
+      "purpose": "HC=1 (minimum hyper-connection count) and D=64 (minimum hidden size), prefill L=13, conv_state=None.",
+      "seed": 324605501,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.004633188247680664,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            13,
+            1,
+            64
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 832,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            64,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 576,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S12",
+      "suite": "supplementary",
+      "note": "S12: B=2 L=5 HC=16 D=64 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "HC=16 (maximum) with D=64 (minimum), B=2, L=5, conv_state present (state_len=9): 1024 conv channels and a 16-channel gate.",
+      "seed": 217402641,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.006712675094604492,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            5,
+            16,
+            64
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 10240,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            1024,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 18432,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S13",
+      "suite": "supplementary",
+      "note": "S13: B=1 L=8 HC=2 D=2048 K=4 dil=3 eps=1e-05 state=None",
+      "purpose": "D=2048 (maximum hidden size), HC=2, prefill L=8 with conv_state=None: widest reduction in raw_gate and RMSNorm.",
+      "seed": 183929621,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.01688098907470703,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            8,
+            2,
+            2048
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 32768,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.273545889828757e-07,
+          "mare": 0.00469479956826473,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.273545889828757e-07,
+          "overall_mare": 0.00469479956826473,
+          "max_diff": 6.103515625e-05,
+          "mean_diff": 1.655684577094184e-09,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S14",
+      "suite": "supplementary",
+      "note": "S14: B=1 L=17 HC=3 D=333 K=4 dil=3 eps=0.001 state=yes",
+      "purpose": "Odd D=333 (not a multiple of 2/4/8/16 and not the official 769), HC=3, norm_eps=1e-3 (variant), conv_state present (state_len=9), L=17: odd feature tail masking and odd channel count.",
+      "seed": 95094802,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0067975521087646484,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            17,
+            3,
+            333
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 16983,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            999,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 8991,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S15",
+      "suite": "supplementary",
+      "note": "S15: B=8 L=1 HC=4 D=256 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "B=8, L=1 batch decode with conv_state present (state_len=9): 8 independent decode states in one call.",
+      "seed": 1062564579,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.00826120376586914,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            8,
+            1,
+            4,
+            256
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 8192,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            8,
+            1024,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 73728,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S16",
+      "suite": "supplementary",
+      "note": "S16: B=1 L=1024 HC=4 D=1024 K=4 dil=3 eps=1e-05 state=None",
+      "purpose": "Large prefill case B=1 L=1024 HC=4 D=1024, conv_state=None: largest supplementary workload (kept modest for CPU golden cost); exercises long-sequence conv lags and state tail.",
+      "seed": 657370756,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.30530619621276855,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            1024,
+            4,
+            1024
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 9.838664022212444e-08,
+          "mare": 0.007812475000079999,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.838664022212444e-08,
+          "overall_mare": 0.007812475000079999,
+          "max_diff": 0.000244140625,
+          "mean_diff": 8.294554071364146e-10,
+          "mismatch_count": 0,
+          "total_count": 4194304,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            1,
+            4096,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 36864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S17",
+      "suite": "supplementary",
+      "note": "S17: B=2 L=8 HC=2 D=128 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "Large activation value range [-100,100] (weights stay [-0.1,0.1]) with conv_state present: wide dynamic range in the residual, conv_state and bf16 output rounding.",
+      "seed": 116411774,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.006276369094848633,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            8,
+            2,
+            128
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            256,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4608,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S18",
+      "suite": "supplementary",
+      "note": "S18: B=2 L=8 HC=2 D=128 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "Small value range [-1e-3,1e-3] on activations and weights with conv_state present: RMSNorm eps=1e-5 dominates the tiny mean square and the gate clamp_min(1e-6) region is exercised.",
+      "seed": 798813928,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.003155231475830078,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            8,
+            2,
+            128
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            256,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4608,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S19",
+      "suite": "supplementary",
+      "note": "S19: B=2 L=8 HC=2 D=128 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "Zero weights (norm1/norm2/conv_norm/conv_weight range [0,0]) with normal activations: raw_gate=0 -> gate=sigmoid(0)=0.5, value_gated=0.5*value, x=0, y=0, output=0.5*value, and with L=8 < state_len=9 conv_state_out = [conv_state[8], 0*8].",
+      "seed": 283142506,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.003103494644165039,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            8,
+            2,
+            128
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            256,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4608,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "S20",
+      "suite": "supplementary",
+      "note": "S20: B=2 L=8 HC=2 D=128 K=4 dil=3 eps=1e-05 state=yes",
+      "purpose": "All-zero activations (keys/hidden/value/conv_state range [0,0]) with normal weights: degenerate zero-range generation branch, raw_gate=0 -> gate=0.5, value_gated=0, output=0 and conv_state_out=0.",
+      "seed": 1921789601,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0028731822967529297,
+      "outputs": [
+        {
+          "name": "output",
+          "index": 0,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            8,
+            2,
+            128
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        },
+        {
+          "name": "conv_state_out",
+          "index": 1,
+          "dtype": "bfloat16",
+          "shape": [
+            2,
+            256,
+            9
+          ],
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4608,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    }
+  ],
+  "failed_cases": [],
+  "official": {
+    "passed": 20,
+    "total": 20
+  },
+  "supplementary": {
+    "passed": 20,
+    "total": 20,
+    "failed_cases": []
+  },
+  "timed_cases": 20,
+  "source_sha256": "381caf0490cd2209bf55c495051b9b05a344248f53a3bf6b5b83df1c297e2824",
+  "device": {
+    "device": "NVIDIA GeForce RTX 5090",
+    "device_index": 0,
+    "gcn_arch": "NVIDIA GeForce RTX 5090",
+    "compute_capability": "12.0",
+    "hip": null,
+    "cuda": "13.0",
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "cpu_threads": 4
+  },
+  "operator": "EngramGateFusion",
+  "function": "engram_gate_fusion",
+  "golden_precision": "fp64_cpu",
+  "native_precision": "native_cpu",
+  "golden_reference_device": "cpu_fp64",
+  "native_reference_device": "cpu",
+  "checker": "relative_error",
+  "cases_sha256": "f9e6e9cc849c229c6768c799c7ced0695aeaea939b3d42f1ea466b4c27543700",
+  "reference_sha256": "f9052793360d02f999d8ef63334cc3e6ff327ba6f54a3210abc313d82122d5f5",
+  "supplementary_sha256": "a8b114b8a4e83d31705736a30e26e676c97e928b1e02e557c410d8f9a736c0e5",
+  "thresholds": {
+    "float16": {
+      "threshold": 0.0009765625,
+      "small_value_threshold": 0.00048828125,
+      "small_value_error": 1.52587890625e-05,
+      "cancel_boundary": 0.03125,
+      "cancel_zero_threshold": 0.03125
+    },
+    "bfloat16": {
+      "threshold": 0.0078125,
+      "small_value_threshold": 0.00390625,
+      "small_value_error": 1.52587890625e-05,
+      "cancel_boundary": 0.125,
+      "cancel_zero_threshold": 0.125
+    },
+    "float32": {
+      "threshold": 0.0001220703125,
+      "small_value_threshold": 6.103515625e-05,
+      "small_value_error": 9.313225746154785e-10,
+      "cancel_boundary": 0.00390625,
+      "cancel_zero_threshold": 0.00390625
+    }
+  },
+  "output_names": [
+    "output",
+    "conv_state_out"
+  ],
+  "output_dtypes": [
+    "bfloat16",
+    "bfloat16"
+  ],
+  "eval_seed": 0,
+  "timing": {
+    "trials": 7,
+    "target_batch_ms": 100.0,
+    "max_iters_base": 1000,
+    "max_iters_cand": 5000,
+    "warmup_target_ms": 100.0,
+    "warmup_base_max": 16,
+    "warmup_cand_max": 16,
+    "min_iters_base": 16,
+    "min_iters_cand": 64,
+    "warmup_floor_base": 3,
+    "warmup_floor_cand": 5,
+    "pilot_batch": 8,
+    "pilot_repeats": 3,
+    "iters_base_formula": "clamp(round(100 / baseline_pilot_ms), 16, 1000)",
+    "iters_cand_formula": "clamp(round(100 / cand_pilot_ms), 64, 5000)",
+    "pilot_method": "warmup floor (3 baseline / 5 candidate calls), then median of 3 event-timed batches of 8 calls per side; a single-call pilot is NOT used (host jitter could inflate it and collapse iters)",
+    "warmup_formula": "baseline: clamp(ceil(100 / baseline_pilot_ms), 3, 16); candidate: clamp(ceil(100 / cand_pilot_ms), 5, 16)",
+    "metric": "median full-call CUDA-event latency (ms); baseline and candidate interleaved per trial (order alternates); per-call ms = elapsed/iters; the two sides are batched independently to ~100 ms per trial",
+    "baseline": "golden-faithful PyTorch device path on the local NVIDIA RTX 5090: reference.engram_gate_fusion(**params) executed on cuda:0 inputs (fp32 internal compute, output/conv_state_out cast to keys.dtype; the golden has no input validation to omit)",
+    "device": "NVIDIA GeForce RTX 5090 (sm_120, 170 SMs), torch 2.14.1+cu130 / CUDA 13.0, Triton 3.8.0"
+  },
+  "reason": "20 official cases + 20 supplementary cases passed; score is the geometric mean of per-case speedups vs the golden-faithful PyTorch device baseline on local NVIDIA RTX 5090 (reference.engram_gate_fusion, fp32-internal compute)",
+  "elapsed_s": 28.023,
+  "checks": {
+    "task_evaluate": {
+      "status": "passed",
+      "official": "20/20",
+      "supplementary": "20/20",
+      "timed_cases": "20/20"
+    }
+  }
+}

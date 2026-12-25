@@ -1,0 +1,24 @@
+{
+  "operator": "scatter_block_update",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "PyTorch 原地高级索引",
+  "reference_kind": "pytorch",
+  "baseline_scope": "in-place PyTorch advanced-indexing assignment on local RTX 5090 (contract-equivalent baseline; official golden clones input)",
+  "speedup": 3.4772318428518503,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/scatter-block-update/formal-e8a05dc6d53e",
+  "source_sha256": "e8a05dc6d53edc130a69f4efbfd61f0d669dbb1ec4ec0f46aa933420deb3b959",
+  "files": {
+    "baseline.py": "cdbdfa8ab91eadc65e7f26d4a94fb457ee744fff11e91ccdba811ef822c623ce",
+    "cases.json": "da6325127d4db1b70e05da27a9bb3bb514578646aef27226e3870088dbd2ad3d",
+    "eval.py": "783b0df5d589d98866e17042cba48ab3135bf5944a1372a27694a487add82b12",
+    "optimized.py": "e8a05dc6d53edc130a69f4efbfd61f0d669dbb1ec4ec0f46aa933420deb3b959",
+    "proto.json": "44430c988bcd2059c143e958b2e101382abdbccc7a76dbefb43862df6d61e6fb",
+    "reference_golden.py": "e188a1b3c9852fc801465902c66196352d78315102c043a670a17261db17f2f2",
+    "result.json": "79297f6d907019ca26c648dab9c6fc4e1dffc81b62395f702e5ad4ae2049b715",
+    "supplementary_cases.json": "87de60cc183a6019c7c4dc15063c77ac2ab5bc964a728d688000f4b347b277e3"
+  }
+}

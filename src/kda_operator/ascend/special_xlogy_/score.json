@@ -1,0 +1,8 @@
+{
+  "operator": "special_xlogy_",
+  "cann_score": 1.0710401123466489,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "d93e11e96221fb94c081ef3d3b17b80b0c6a6ce7bc1647cc3eb70e9f0411d51a",
+  "model_generated_cann_score": null
+}

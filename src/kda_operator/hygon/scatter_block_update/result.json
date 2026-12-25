@@ -1,0 +1,2427 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "full_passed": true,
+  "score": 6.289116526005127,
+  "score_basis": "in-place PyTorch baseline (contract-equivalent)",
+  "auxiliary_golden_clone_geomean_speedup": 43.406733343212416,
+  "cases": [
+    {
+      "case_id": 1,
+      "suite": "official",
+      "note": "S-bfloat16-int32-bfloat16-2048x128x1-2048x2-2048x1",
+      "geometry": {
+        "bn": 2048,
+        "bs": 128,
+        "D": 1,
+        "T": 2048,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          2048,
+          128,
+          1
+        ],
+        "indices_shape": [
+          2048,
+          2
+        ],
+        "update_shape": [
+          2048,
+          1
+        ],
+        "elems": 262144,
+        "nbytes": 40960,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 2058726859,
+      "baseline_ms": 0.049108,
+      "cand_ms": 0.007372,
+      "speedup": 6.661077,
+      "golden_clone_ms": 0.306122,
+      "golden_clone_speedup": 41.522947,
+      "timing_raw_ms": {
+        "baseline": [
+          0.046618,
+          0.046478,
+          0.046282,
+          0.049108,
+          0.053867,
+          0.054272,
+          0.053413
+        ],
+        "candidate": [
+          0.007372,
+          0.007261,
+          0.007263,
+          0.007365,
+          0.010022,
+          0.00844,
+          0.00974
+        ],
+        "golden_clone": [
+          0.30726,
+          0.306815,
+          0.306172,
+          0.306122,
+          0.30124,
+          0.300162,
+          0.300614
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 2,
+      "suite": "official",
+      "note": "S-bfloat16-int32-bfloat16-4096x128x1-65536x2-65536x1",
+      "geometry": {
+        "bn": 4096,
+        "bs": 128,
+        "D": 1,
+        "T": 65536,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          4096,
+          128,
+          1
+        ],
+        "indices_shape": [
+          65536,
+          2
+        ],
+        "update_shape": [
+          65536,
+          1
+        ],
+        "elems": 524288,
+        "nbytes": 1310720,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1708953065,
+      "baseline_ms": 0.054074,
+      "cand_ms": 0.009668,
+      "speedup": 5.593349,
+      "golden_clone_ms": 0.335486,
+      "golden_clone_speedup": 34.702436,
+      "timing_raw_ms": {
+        "baseline": [
+          0.053311,
+          0.055003,
+          0.053779,
+          0.054921,
+          0.053782,
+          0.05427,
+          0.054074
+        ],
+        "candidate": [
+          0.009668,
+          0.008357,
+          0.009723,
+          0.008164,
+          0.009697,
+          0.008601,
+          0.009671
+        ],
+        "golden_clone": [
+          0.335486,
+          0.334838,
+          0.335372,
+          0.334881,
+          0.336629,
+          0.335829,
+          0.336014
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 3,
+      "suite": "official",
+      "note": "S-float32-int32-float32-10240x128x1-1x2-1x1",
+      "geometry": {
+        "bn": 10240,
+        "bs": 128,
+        "D": 1,
+        "T": 1,
+        "dtype": "float32",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "float32",
+        "input_shape": [
+          10240,
+          128,
+          1
+        ],
+        "indices_shape": [
+          1,
+          2
+        ],
+        "update_shape": [
+          1,
+          1
+        ],
+        "elems": 1310720,
+        "nbytes": 24,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1541618793,
+      "baseline_ms": 0.054622,
+      "cand_ms": 0.008711,
+      "speedup": 6.270568,
+      "golden_clone_ms": 0.291298,
+      "golden_clone_speedup": 33.440578,
+      "timing_raw_ms": {
+        "baseline": [
+          0.053144,
+          0.05509,
+          0.054901,
+          0.054546,
+          0.054646,
+          0.054622,
+          0.054578
+        ],
+        "candidate": [
+          0.009833,
+          0.008071,
+          0.008711,
+          0.008023,
+          0.008856,
+          0.00802,
+          0.008803
+        ],
+        "golden_clone": [
+          0.291298,
+          0.290524,
+          0.292189,
+          0.290843,
+          0.29237,
+          0.29101,
+          0.292049
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 4,
+      "suite": "official",
+      "note": "S-int8-int32-int8-8192x128x256-240x2-240x256",
+      "geometry": {
+        "bn": 8192,
+        "bs": 128,
+        "D": 256,
+        "T": 240,
+        "dtype": "int8",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "int8",
+        "input_shape": [
+          8192,
+          128,
+          256
+        ],
+        "indices_shape": [
+          240,
+          2
+        ],
+        "update_shape": [
+          240,
+          256
+        ],
+        "elems": 268435456,
+        "nbytes": 126720,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1075832974,
+      "baseline_ms": 0.045273,
+      "cand_ms": 0.007038,
+      "speedup": 6.432707,
+      "golden_clone_ms": 0.60491,
+      "golden_clone_speedup": 85.95081,
+      "timing_raw_ms": {
+        "baseline": [
+          0.048964,
+          0.045273,
+          0.045202,
+          0.045473,
+          0.045248,
+          0.045278,
+          0.045044
+        ],
+        "candidate": [
+          0.007023,
+          0.007053,
+          0.007063,
+          0.007027,
+          0.007038,
+          0.007065,
+          0.006982
+        ],
+        "golden_clone": [
+          0.605619,
+          0.605739,
+          0.604532,
+          0.60491,
+          0.605561,
+          0.604669,
+          0.603685
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 5,
+      "suite": "official",
+      "note": "L-bfloat16-int32-bfloat16-4096x256x256-262144x2-262144x256",
+      "geometry": {
+        "bn": 4096,
+        "bs": 256,
+        "D": 256,
+        "T": 262144,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          4096,
+          256,
+          256
+        ],
+        "indices_shape": [
+          262144,
+          2
+        ],
+        "update_shape": [
+          262144,
+          256
+        ],
+        "elems": 268435456,
+        "nbytes": 272629760,
+        "timing_iters": 220,
+        "layout": "contiguous"
+      },
+      "seed": 1249295040,
+      "baseline_ms": 1.177565,
+      "cand_ms": 0.200491,
+      "speedup": 5.873413,
+      "golden_clone_ms": 2.291777,
+      "golden_clone_speedup": 11.430834,
+      "timing_raw_ms": {
+        "baseline": [
+          1.177342,
+          1.178828,
+          1.17755,
+          1.179315,
+          1.178706,
+          1.176847,
+          1.177565
+        ],
+        "candidate": [
+          0.199969,
+          0.200491,
+          0.200032,
+          0.201077,
+          0.20055,
+          0.199672,
+          0.200575
+        ],
+        "golden_clone": [
+          2.291446,
+          2.291294,
+          2.292028,
+          2.291777,
+          2.292384,
+          2.291649,
+          2.292125
+        ]
+      },
+      "timing_iters": 220,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 6,
+      "suite": "official",
+      "note": "M-bfloat16-int32-bfloat16-10240x512x256-16384x2-16384x256",
+      "geometry": {
+        "bn": 1024,
+        "bs": 128,
+        "D": 128,
+        "T": 2048,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          1024,
+          128,
+          128
+        ],
+        "indices_shape": [
+          2048,
+          2
+        ],
+        "update_shape": [
+          2048,
+          128
+        ],
+        "elems": 16777216,
+        "nbytes": 1081344,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1033590118,
+      "baseline_ms": 0.056301,
+      "cand_ms": 0.010514,
+      "speedup": 5.355085,
+      "golden_clone_ms": 0.306503,
+      "golden_clone_speedup": 29.153067,
+      "timing_raw_ms": {
+        "baseline": [
+          0.05479,
+          0.056762,
+          0.056301,
+          0.056406,
+          0.056087,
+          0.056712,
+          0.055915
+        ],
+        "candidate": [
+          0.010514,
+          0.008967,
+          0.010581,
+          0.009054,
+          0.01073,
+          0.009149,
+          0.010632
+        ],
+        "golden_clone": [
+          0.307367,
+          0.30617,
+          0.305939,
+          0.305316,
+          0.307012,
+          0.306503,
+          0.306962
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 7,
+      "suite": "official",
+      "note": "M-float32-int32-float32-4096x512x1-240x2-240x1",
+      "geometry": {
+        "bn": 4096,
+        "bs": 512,
+        "D": 1,
+        "T": 240,
+        "dtype": "float32",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "float32",
+        "input_shape": [
+          4096,
+          512,
+          1
+        ],
+        "indices_shape": [
+          240,
+          2
+        ],
+        "update_shape": [
+          240,
+          1
+        ],
+        "elems": 2097152,
+        "nbytes": 5760,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1551650072,
+      "baseline_ms": 0.056137,
+      "cand_ms": 0.010383,
+      "speedup": 5.406647,
+      "golden_clone_ms": 0.294995,
+      "golden_clone_speedup": 28.411576,
+      "timing_raw_ms": {
+        "baseline": [
+          0.055535,
+          0.056137,
+          0.055786,
+          0.057102,
+          0.056174,
+          0.056998,
+          0.055772
+        ],
+        "candidate": [
+          0.010453,
+          0.00884,
+          0.010383,
+          0.008618,
+          0.010465,
+          0.008624,
+          0.010513
+        ],
+        "golden_clone": [
+          0.295703,
+          0.294703,
+          0.295575,
+          0.294691,
+          0.29563,
+          0.294481,
+          0.294995
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 8,
+      "suite": "official",
+      "note": "S-int8-int32-int8-2048x512x1-262144x2-262144x1",
+      "geometry": {
+        "bn": 2048,
+        "bs": 512,
+        "D": 1,
+        "T": 262144,
+        "dtype": "int8",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "int8",
+        "input_shape": [
+          2048,
+          512,
+          1
+        ],
+        "indices_shape": [
+          262144,
+          2
+        ],
+        "update_shape": [
+          262144,
+          1
+        ],
+        "elems": 1048576,
+        "nbytes": 4718592,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1934793632,
+      "baseline_ms": 0.05624,
+      "cand_ms": 0.010439,
+      "speedup": 5.387228,
+      "golden_clone_ms": 0.428536,
+      "golden_clone_speedup": 41.049667,
+      "timing_raw_ms": {
+        "baseline": [
+          0.055525,
+          0.056723,
+          0.056343,
+          0.056169,
+          0.05624,
+          0.056356,
+          0.05589
+        ],
+        "candidate": [
+          0.01058,
+          0.009259,
+          0.010712,
+          0.008873,
+          0.01075,
+          0.00886,
+          0.010439
+        ],
+        "golden_clone": [
+          0.428675,
+          0.428295,
+          0.428523,
+          0.428586,
+          0.428536,
+          0.427889,
+          0.428863
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 9,
+      "suite": "official",
+      "note": "M-int8-int32-int8-10240x512x128-65536x2-65536x128",
+      "geometry": {
+        "bn": 10240,
+        "bs": 512,
+        "D": 128,
+        "T": 65536,
+        "dtype": "int8",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "int8",
+        "input_shape": [
+          10240,
+          512,
+          128
+        ],
+        "indices_shape": [
+          65536,
+          2
+        ],
+        "update_shape": [
+          65536,
+          128
+        ],
+        "elems": 671088640,
+        "nbytes": 17825792,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1801356350,
+      "baseline_ms": 0.171431,
+      "cand_ms": 0.015124,
+      "speedup": 11.334666,
+      "golden_clone_ms": 1.370567,
+      "golden_clone_speedup": 90.61917,
+      "timing_raw_ms": {
+        "baseline": [
+          0.171225,
+          0.169859,
+          0.172319,
+          0.17251,
+          0.172043,
+          0.171431,
+          0.169815
+        ],
+        "candidate": [
+          0.015163,
+          0.015117,
+          0.015152,
+          0.015117,
+          0.01511,
+          0.015124,
+          0.015164
+        ],
+        "golden_clone": [
+          1.370567,
+          1.370325,
+          1.370477,
+          1.370169,
+          1.370962,
+          1.370899,
+          1.370761
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 10,
+      "suite": "official",
+      "note": "M-bfloat16-int64-bfloat16-2048x128x128-16384x2-16384x128",
+      "geometry": {
+        "bn": 2048,
+        "bs": 128,
+        "D": 128,
+        "T": 16384,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int64",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          2048,
+          128,
+          128
+        ],
+        "indices_shape": [
+          16384,
+          2
+        ],
+        "update_shape": [
+          16384,
+          128
+        ],
+        "elems": 33554432,
+        "nbytes": 8650752,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1728786506,
+      "baseline_ms": 0.060631,
+      "cand_ms": 0.00781,
+      "speedup": 7.763286,
+      "golden_clone_ms": 0.334491,
+      "golden_clone_speedup": 42.828379,
+      "timing_raw_ms": {
+        "baseline": [
+          0.060576,
+          0.060637,
+          0.060631,
+          0.060724,
+          0.060638,
+          0.060602,
+          0.060615
+        ],
+        "candidate": [
+          0.007913,
+          0.007651,
+          0.007829,
+          0.007664,
+          0.00781,
+          0.007631,
+          0.007845
+        ],
+        "golden_clone": [
+          0.334567,
+          0.334442,
+          0.334491,
+          0.334781,
+          0.334508,
+          0.33419,
+          0.334254
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 11,
+      "suite": "official",
+      "note": "S-bfloat16-int32-bfloat16-8192x128x128-1x2-1x128",
+      "geometry": {
+        "bn": 8192,
+        "bs": 128,
+        "D": 128,
+        "T": 1,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          8192,
+          128,
+          128
+        ],
+        "indices_shape": [
+          1,
+          2
+        ],
+        "update_shape": [
+          1,
+          128
+        ],
+        "elems": 134217728,
+        "nbytes": 528,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 555696682,
+      "baseline_ms": 0.049871,
+      "cand_ms": 0.008291,
+      "speedup": 6.01522,
+      "golden_clone_ms": 0.580938,
+      "golden_clone_speedup": 70.070509,
+      "timing_raw_ms": {
+        "baseline": [
+          0.049387,
+          0.050346,
+          0.049871,
+          0.050221,
+          0.049848,
+          0.05026,
+          0.049492
+        ],
+        "candidate": [
+          0.008515,
+          0.007645,
+          0.008356,
+          0.007883,
+          0.008291,
+          0.007665,
+          0.008421
+        ],
+        "golden_clone": [
+          0.581373,
+          0.580827,
+          0.581226,
+          0.580938,
+          0.580983,
+          0.580677,
+          0.580675
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 12,
+      "suite": "official",
+      "note": "M-bfloat16-int32-bfloat16-1048577x8x64-1024x2-1024x64",
+      "geometry": {
+        "bn": 16384,
+        "bs": 8,
+        "D": 64,
+        "T": 1024,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          16384,
+          8,
+          64
+        ],
+        "indices_shape": [
+          1024,
+          2
+        ],
+        "update_shape": [
+          1024,
+          64
+        ],
+        "elems": 8388608,
+        "nbytes": 278528,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 496777954,
+      "baseline_ms": 0.048001,
+      "cand_ms": 0.007854,
+      "speedup": 6.111416,
+      "golden_clone_ms": 0.291457,
+      "golden_clone_speedup": 37.107952,
+      "timing_raw_ms": {
+        "baseline": [
+          0.047736,
+          0.048024,
+          0.047719,
+          0.048374,
+          0.048001,
+          0.048389,
+          0.047804
+        ],
+        "candidate": [
+          0.007855,
+          0.007419,
+          0.007878,
+          0.00738,
+          0.007883,
+          0.007559,
+          0.007854
+        ],
+        "golden_clone": [
+          0.291059,
+          0.291457,
+          0.291308,
+          0.291413,
+          0.291518,
+          0.291553,
+          0.291523
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 13,
+      "suite": "official",
+      "note": "S-bfloat16-int32-bfloat16-64x8x2048-8x2-8x2048",
+      "geometry": {
+        "bn": 64,
+        "bs": 8,
+        "D": 256,
+        "T": 8,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          64,
+          8,
+          256
+        ],
+        "indices_shape": [
+          8,
+          2
+        ],
+        "update_shape": [
+          8,
+          256
+        ],
+        "elems": 131072,
+        "nbytes": 8320,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 311021977,
+      "baseline_ms": 0.048202,
+      "cand_ms": 0.00788,
+      "speedup": 6.117147,
+      "golden_clone_ms": 0.286442,
+      "golden_clone_speedup": 36.351563,
+      "timing_raw_ms": {
+        "baseline": [
+          0.048202,
+          0.048308,
+          0.047811,
+          0.048116,
+          0.047799,
+          0.04849,
+          0.048219
+        ],
+        "candidate": [
+          0.007927,
+          0.007489,
+          0.00788,
+          0.007617,
+          0.007972,
+          0.007601,
+          0.007969
+        ],
+        "golden_clone": [
+          0.286442,
+          0.28592,
+          0.285792,
+          0.285788,
+          0.286945,
+          0.287019,
+          0.286856
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 14,
+      "suite": "official",
+      "note": "M-bfloat16-int32-bfloat16-3072x512x1-1048576x2-1048576x1",
+      "geometry": {
+        "bn": 3072,
+        "bs": 512,
+        "D": 1,
+        "T": 262144,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          3072,
+          512,
+          1
+        ],
+        "indices_shape": [
+          262144,
+          2
+        ],
+        "update_shape": [
+          262144,
+          1
+        ],
+        "elems": 1572864,
+        "nbytes": 5242880,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1431004382,
+      "baseline_ms": 0.048463,
+      "cand_ms": 0.007983,
+      "speedup": 6.070791,
+      "golden_clone_ms": 0.424651,
+      "golden_clone_speedup": 53.194842,
+      "timing_raw_ms": {
+        "baseline": [
+          0.048463,
+          0.048585,
+          0.048321,
+          0.04853,
+          0.048089,
+          0.048762,
+          0.0481
+        ],
+        "candidate": [
+          0.008019,
+          0.007816,
+          0.008094,
+          0.007876,
+          0.008045,
+          0.007628,
+          0.007983
+        ],
+        "golden_clone": [
+          0.42452,
+          0.424651,
+          0.424982,
+          0.42529,
+          0.424601,
+          0.425047,
+          0.424527
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 15,
+      "suite": "official",
+      "note": "S-float16-int32-3071x160x1-T1536-\u975e\u5bf9\u9f50 | [dedup: was exact clone of c1]",
+      "geometry": {
+        "bn": 3071,
+        "bs": 160,
+        "D": 1,
+        "T": 1536,
+        "dtype": "float16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "float16",
+        "input_shape": [
+          3071,
+          160,
+          1
+        ],
+        "indices_shape": [
+          1536,
+          2
+        ],
+        "update_shape": [
+          1536,
+          1
+        ],
+        "elems": 491360,
+        "nbytes": 30720,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 275259309,
+      "baseline_ms": 0.045664,
+      "cand_ms": 0.007017,
+      "speedup": 6.50741,
+      "golden_clone_ms": 0.303856,
+      "golden_clone_speedup": 43.301075,
+      "timing_raw_ms": {
+        "baseline": [
+          0.046426,
+          0.045985,
+          0.045555,
+          0.045761,
+          0.045642,
+          0.045664,
+          0.045468
+        ],
+        "candidate": [
+          0.007103,
+          0.00703,
+          0.00698,
+          0.006982,
+          0.007017,
+          0.007028,
+          0.006994
+        ],
+        "golden_clone": [
+          0.303963,
+          0.303961,
+          0.303452,
+          0.303219,
+          0.303473,
+          0.303856,
+          0.304122
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 16,
+      "suite": "official",
+      "note": "S-float16-int32-float16-4096x128x128-240x2-240x128",
+      "geometry": {
+        "bn": 4096,
+        "bs": 128,
+        "D": 128,
+        "T": 240,
+        "dtype": "float16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "float16",
+        "input_shape": [
+          4096,
+          128,
+          128
+        ],
+        "indices_shape": [
+          240,
+          2
+        ],
+        "update_shape": [
+          240,
+          128
+        ],
+        "elems": 67108864,
+        "nbytes": 126720,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 872865863,
+      "baseline_ms": 0.047084,
+      "cand_ms": 0.007588,
+      "speedup": 6.20466,
+      "golden_clone_ms": 0.382984,
+      "golden_clone_speedup": 50.469211,
+      "timing_raw_ms": {
+        "baseline": [
+          0.046605,
+          0.047205,
+          0.046858,
+          0.047371,
+          0.047084,
+          0.047279,
+          0.046759
+        ],
+        "candidate": [
+          0.007676,
+          0.007334,
+          0.007619,
+          0.00757,
+          0.007628,
+          0.00744,
+          0.007588
+        ],
+        "golden_clone": [
+          0.382915,
+          0.382984,
+          0.382847,
+          0.382786,
+          0.383039,
+          0.38308,
+          0.383156
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 17,
+      "suite": "official",
+      "note": "M-float16-int64-float16-4096x128x128-16384x2-16384x128",
+      "geometry": {
+        "bn": 4096,
+        "bs": 128,
+        "D": 128,
+        "T": 16384,
+        "dtype": "float16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int64",
+        "update_dtype": "float16",
+        "input_shape": [
+          4096,
+          128,
+          128
+        ],
+        "indices_shape": [
+          16384,
+          2
+        ],
+        "update_shape": [
+          16384,
+          128
+        ],
+        "elems": 67108864,
+        "nbytes": 8650752,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 2012887414,
+      "baseline_ms": 0.060611,
+      "cand_ms": 0.007875,
+      "speedup": 7.696713,
+      "golden_clone_ms": 0.433371,
+      "golden_clone_speedup": 55.031369,
+      "timing_raw_ms": {
+        "baseline": [
+          0.060565,
+          0.06063,
+          0.060648,
+          0.060611,
+          0.060593,
+          0.060611,
+          0.060613
+        ],
+        "candidate": [
+          0.007955,
+          0.00762,
+          0.007938,
+          0.007682,
+          0.007875,
+          0.007788,
+          0.008273
+        ],
+        "golden_clone": [
+          0.433174,
+          0.433168,
+          0.433371,
+          0.433381,
+          0.433416,
+          0.433558,
+          0.433212
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 18,
+      "suite": "official",
+      "note": "S-float32-int64-float32-4096x128x128-240x2-240x128",
+      "geometry": {
+        "bn": 4096,
+        "bs": 128,
+        "D": 128,
+        "T": 240,
+        "dtype": "float32",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int64",
+        "update_dtype": "float32",
+        "input_shape": [
+          4096,
+          128,
+          128
+        ],
+        "indices_shape": [
+          240,
+          2
+        ],
+        "update_shape": [
+          240,
+          128
+        ],
+        "elems": 67108864,
+        "nbytes": 249600,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 2015355747,
+      "baseline_ms": 0.055484,
+      "cand_ms": 0.008989,
+      "speedup": 6.172309,
+      "golden_clone_ms": 0.610258,
+      "golden_clone_speedup": 67.88861,
+      "timing_raw_ms": {
+        "baseline": [
+          0.048641,
+          0.056646,
+          0.055368,
+          0.056495,
+          0.055484,
+          0.055937,
+          0.055476
+        ],
+        "candidate": [
+          0.008206,
+          0.008689,
+          0.010122,
+          0.008613,
+          0.010252,
+          0.008989,
+          0.0102
+        ],
+        "golden_clone": [
+          0.610582,
+          0.610258,
+          0.610311,
+          0.610214,
+          0.609948,
+          0.613261,
+          0.610133
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 19,
+      "suite": "official",
+      "note": "S-int8-int64-int8-4096x128x256-240x2-240x256",
+      "geometry": {
+        "bn": 4096,
+        "bs": 128,
+        "D": 256,
+        "T": 240,
+        "dtype": "int8",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int64",
+        "update_dtype": "int8",
+        "input_shape": [
+          4096,
+          128,
+          256
+        ],
+        "indices_shape": [
+          240,
+          2
+        ],
+        "update_shape": [
+          240,
+          256
+        ],
+        "elems": 134217728,
+        "nbytes": 126720,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1847934678,
+      "baseline_ms": 0.056704,
+      "cand_ms": 0.010537,
+      "speedup": 5.381533,
+      "golden_clone_ms": 0.385928,
+      "golden_clone_speedup": 36.626523,
+      "timing_raw_ms": {
+        "baseline": [
+          0.055319,
+          0.057387,
+          0.056467,
+          0.057069,
+          0.056704,
+          0.05726,
+          0.056081
+        ],
+        "candidate": [
+          0.010606,
+          0.00917,
+          0.010618,
+          0.009257,
+          0.010698,
+          0.008883,
+          0.010537
+        ],
+        "golden_clone": [
+          0.386185,
+          0.385558,
+          0.385928,
+          0.385771,
+          0.386213,
+          0.385528,
+          0.386285
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    },
+    {
+      "case_id": 20,
+      "suite": "official",
+      "note": "S-bfloat16-int32-bfloat16-8192x128x128-256x2-256x128",
+      "geometry": {
+        "bn": 8192,
+        "bs": 128,
+        "D": 128,
+        "T": 256,
+        "dtype": "bfloat16",
+        "indices_dtype": "int32",
+        "indices_dtype_declared": "int32",
+        "update_dtype": "bfloat16",
+        "input_shape": [
+          8192,
+          128,
+          128
+        ],
+        "indices_shape": [
+          256,
+          2
+        ],
+        "update_shape": [
+          256,
+          128
+        ],
+        "elems": 134217728,
+        "nbytes": 135168,
+        "timing_iters": 1500,
+        "layout": "contiguous"
+      },
+      "seed": 1683694542,
+      "baseline_ms": 0.05535,
+      "cand_ms": 0.010084,
+      "speedup": 5.489067,
+      "golden_clone_ms": 0.60527,
+      "golden_clone_speedup": 60.024472,
+      "timing_raw_ms": {
+        "baseline": [
+          0.054215,
+          0.056204,
+          0.055209,
+          0.056263,
+          0.05535,
+          0.056106,
+          0.055241
+        ],
+        "candidate": [
+          0.010084,
+          0.00909,
+          0.010244,
+          0.009018,
+          0.010258,
+          0.008759,
+          0.01031
+        ],
+        "golden_clone": [
+          0.60573,
+          0.605843,
+          0.605252,
+          0.605263,
+          0.605632,
+          0.605086,
+          0.60527
+        ]
+      },
+      "timing_iters": 1500,
+      "timing_checks": {
+        "cand_buffer_matches_golden": true,
+        "base_buffer_matches_golden": true,
+        "indices_unchanged": true,
+        "update_unchanged": true
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "candidate_call_ok": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mismatch_count": 0,
+      "bitwise_mismatch_count": 0,
+      "mere": 0.0,
+      "mare": 0.0,
+      "outputs": [
+        {
+          "name": "input",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0,
+          "exact_equal": true,
+          "bitwise_equal": true,
+          "bitwise_mismatch_count": 0,
+          "mismatch_count": 0,
+          "fast_path": "bitwise_equal"
+        }
+      ]
+    }
+  ],
+  "failed_cases": [],
+  "supplementary": {
+    "passed": 19,
+    "total": 19,
+    "failed_cases": []
+  },
+  "supplementary_cases": [
+    {
+      "case_id": "supp_1",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "noncontiguous_input",
+      "index_mode": "structured"
+    },
+    {
+      "case_id": "supp_2",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "noncontiguous_indices",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_3",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "noncontiguous_update",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_4",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "noncontiguous_all",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_5",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "int64_structured"
+    },
+    {
+      "case_id": "supp_6",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "negative"
+    },
+    {
+      "case_id": "supp_7",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "negative"
+    },
+    {
+      "case_id": "supp_8",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_9",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "structured"
+    },
+    {
+      "case_id": "supp_10",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_11",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "structured"
+    },
+    {
+      "case_id": "supp_12",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_13",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_14",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_15",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_16",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "noncontiguous_input",
+      "index_mode": "negative"
+    },
+    {
+      "case_id": "supp_17",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "random_distinct"
+    },
+    {
+      "case_id": "supp_18",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "contiguous",
+      "index_mode": "negative"
+    },
+    {
+      "case_id": "supp_19",
+      "outputs_pass": true,
+      "inplace_ok": true,
+      "integrity_ok": true,
+      "out_is_input": true,
+      "input_mutated": true,
+      "indices_unchanged": true,
+      "update_unchanged": true,
+      "value_pass": true,
+      "bitwise_equal": true,
+      "mere": 0.0,
+      "mare": 0.0,
+      "layout": "noncontiguous_input",
+      "index_mode": "structured"
+    }
+  ],
+  "checks": {
+    "official_correctness": {
+      "passed": 20,
+      "total": 20
+    },
+    "supplementary": {
+      "passed": 19,
+      "total": 19
+    },
+    "timed_official": {
+      "passed": 20,
+      "total": 20
+    },
+    "failed_cases": {
+      "count": 0
+    },
+    "in_place": {
+      "passed": 20,
+      "total": 20
+    },
+    "score_finite": true,
+    "score": 6.289116526005127,
+    "threshold": 1.0,
+    "accepted": true
+  },
+  "official": {
+    "passed": 20,
+    "total": 20
+  },
+  "timed_cases": 20,
+  "source_sha256": "64871a467bcbfacd0fa3bc63e856866de1708fdfaf1efb4a78a0ae14c96fe5b0",
+  "golden_precision": "same_dtype_cpu",
+  "golden_precision_note": "v2.1.1 golden is a pure copy; same-dtype CPU golden is bit-identical to the fp64_cpu golden truncated to the case dtype (deviation D6)",
+  "checker": "relative_error",
+  "thresholds": {
+    "float16": 0.0009765625,
+    "bfloat16": 0.0078125,
+    "float32": 0.0001220703125,
+    "int8": 0.0
+  },
+  "eval_seed": 0,
+  "timing": {
+    "warmup": 10,
+    "trials": 7,
+    "metric": "median full-call HIP-event latency (ms); baseline (in-place PyTorch) and candidate interleaved per trial with alternating order; auxiliary golden_clone (v2.1.1 clone implementation) also timed per trial",
+    "iters_formula": "clamp(6e10 // nbytes, 20, 1500), nbytes = T*D*itemsize*2 + T*2*index_itemsize + T*8",
+    "formal_baseline": "in-place PyTorch advanced-indexing assignment: input[indices[:,0], indices[:,1]] = update; return input",
+    "auxiliary_baseline": "v2.1.1 golden clone implementation: input.clone() + vectorized distinct-index assignment + unique duplicate check",
+    "order": "baseline/candidate order alternates per trial; golden_clone alternates first/last"
+  },
+  "reason": "20 official + 19 supplementary cases passed (in-place storage + integrity + CANNBench value criteria); formal score is the geometric mean of in-place PyTorch baseline_ms / cand_ms over the 20 official cases; auxiliary golden_clone geomean reported separately",
+  "device": "BW",
+  "device_index": 0,
+  "device_count": 1,
+  "compute_capability": "9.3",
+  "gcn_arch": "gfx936:sramecc+:xnack-",
+  "total_memory_gb": 63.98,
+  "torch": "2.9.0",
+  "hip": "6.3.26045",
+  "device_env": {
+    "HIP_VISIBLE_DEVICES": "0",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "DTK_VISIBLE_DEVICES": "0"
+  },
+  "elapsed_s": 139.086
+}

@@ -1,0 +1,1933 @@
+[
+ {
+  "case_id": "S01",
+  "operator": "EngramGateFusion",
+  "note": "S01: B=1 L=7 HC=4 D=256 K=1 dil=3 eps=1e-06 state=None",
+  "purpose": "K=1 (minimum kernel) with dilation=3: state_len=(1-1)*3=0, conv_state=None, so conv_state_out must be an empty [1,1024,0] bf16 tensor while output is [1,7,4,256]; also exercises norm_eps=1e-6 (variant).",
+  "input_shape": [
+   [
+    1,
+    7,
+    4,
+    256
+   ],
+   [
+    1,
+    7,
+    4,
+    256
+   ],
+   [
+    1,
+    7,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    1024,
+    1,
+    1
+   ],
+   null
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   null
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 256,
+   "kernel_size": 1,
+   "dilation": 3,
+   "norm_eps": 1e-06
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   null
+  ],
+  "seed": 1850780928
+ },
+ {
+  "case_id": "S02",
+  "operator": "EngramGateFusion",
+  "note": "S02: B=2 L=2 HC=2 D=128 K=2 dil=3 eps=1e-05 state=yes",
+  "purpose": "K=2 with dilation=3 -> state_len=3 and conv_state present, L=2 < state_len: exercises the conv_state_out boundary where the tail state columns come partly from conv_state and partly from x (conv_state_out = [conv_state[2:3], x[0:2]]).",
+  "input_shape": [
+   [
+    2,
+    2,
+    2,
+    128
+   ],
+   [
+    2,
+    2,
+    2,
+    128
+   ],
+   [
+    2,
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    256,
+    1,
+    2
+   ],
+   [
+    2,
+    256,
+    3
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 2,
+   "hidden_size": 128,
+   "kernel_size": 2,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 1532394168
+ },
+ {
+  "case_id": "S03",
+  "operator": "EngramGateFusion",
+  "note": "S03: B=1 L=32 HC=4 D=256 K=16 dil=1 eps=1e-05 state=None",
+  "purpose": "K=16 (maximum kernel) with dilation=1 -> state_len=15, prefill conv_state=None and L=32 > state_len: exercises the largest K kernel loop and left-padding by 15 columns.",
+  "input_shape": [
+   [
+    1,
+    32,
+    4,
+    256
+   ],
+   [
+    1,
+    32,
+    4,
+    256
+   ],
+   [
+    1,
+    32,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    1024,
+    1,
+    16
+   ],
+   null
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   null
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 256,
+   "kernel_size": 16,
+   "dilation": 1,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   null
+  ],
+  "seed": 365410010
+ },
+ {
+  "case_id": "S04",
+  "operator": "EngramGateFusion",
+  "note": "S04: B=1 L=1 HC=4 D=1024 K=8 dil=3 eps=1e-05 state=yes",
+  "purpose": "K=8, dilation=3 -> state_len=21 with L=1 decode and conv_state present at the official D=1024/HC=4 geometry: the conv window reads only conv_state (all x_cat indices are in the state region) and conv_state_out = [conv_state[1:21], x[0:1]].",
+  "input_shape": [
+   [
+    1,
+    1,
+    4,
+    1024
+   ],
+   [
+    1,
+    1,
+    4,
+    1024
+   ],
+   [
+    1,
+    1,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4096,
+    1,
+    8
+   ],
+   [
+    1,
+    4096,
+    21
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 1024,
+   "kernel_size": 8,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 1951898487
+ },
+ {
+  "case_id": "S05",
+  "operator": "EngramGateFusion",
+  "note": "S05: B=1 L=53 HC=2 D=128 K=4 dil=16 eps=1e-05 state=yes",
+  "purpose": "dilation=16 (maximum) with K=4 -> state_len=48, L=state_len+5=53 and conv_state present: exercises the largest dilation lag indexing (k*dil up to 48) and the L > state_len state update.",
+  "input_shape": [
+   [
+    1,
+    53,
+    2,
+    128
+   ],
+   [
+    1,
+    53,
+    2,
+    128
+   ],
+   [
+    1,
+    53,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    256,
+    1,
+    4
+   ],
+   [
+    1,
+    256,
+    48
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 2,
+   "hidden_size": 128,
+   "kernel_size": 4,
+   "dilation": 16,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 1895707863
+ },
+ {
+  "case_id": "S06",
+  "operator": "EngramGateFusion",
+  "note": "S06: B=2 L=9 HC=4 D=256 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "L=state_len=9 with conv_state present (exact boundary: conv_state_out is exactly x[0:9], independent of conv_state); B=2 exercises per-batch state slices.",
+  "input_shape": [
+   [
+    2,
+    9,
+    4,
+    256
+   ],
+   [
+    2,
+    9,
+    4,
+    256
+   ],
+   [
+    2,
+    9,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    1024,
+    1,
+    4
+   ],
+   [
+    2,
+    1024,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 256,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 2003200210
+ },
+ {
+  "case_id": "S07",
+  "operator": "EngramGateFusion",
+  "note": "S07: B=1 L=4 HC=4 D=256 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "L=4 with conv_state present (L < state_len=9): conv_state_out = [conv_state[4:9], x[0:4]]; exercises short-chunk state shift.",
+  "input_shape": [
+   [
+    1,
+    4,
+    4,
+    256
+   ],
+   [
+    1,
+    4,
+    4,
+    256
+   ],
+   [
+    1,
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    1024,
+    1,
+    4
+   ],
+   [
+    1,
+    1024,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 256,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 1336034070
+ },
+ {
+  "case_id": "S08",
+  "operator": "EngramGateFusion",
+  "note": "S08: B=1 L=32 HC=4 D=256 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "L=32 (prefill-with-state chunk) with conv_state present (state_len=9): conv_state_out = x[23:32], output conv reads both state and chunk.",
+  "input_shape": [
+   [
+    1,
+    32,
+    4,
+    256
+   ],
+   [
+    1,
+    32,
+    4,
+    256
+   ],
+   [
+    1,
+    32,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    1024,
+    1,
+    4
+   ],
+   [
+    1,
+    1024,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 256,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 1190796908
+ },
+ {
+  "case_id": "S09",
+  "operator": "EngramGateFusion",
+  "note": "S09: B=1 L=1 HC=4 D=1024 K=4 dil=3 eps=1e-05 state=None",
+  "purpose": "Prefill single token L=1 with conv_state=None at the official HC=4/D=1024 geometry: left-pads state_len=9 zeros; conv_state_out = [0*8, x[0]].",
+  "input_shape": [
+   [
+    1,
+    1,
+    4,
+    1024
+   ],
+   [
+    1,
+    1,
+    4,
+    1024
+   ],
+   [
+    1,
+    1,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4096,
+    1,
+    4
+   ],
+   null
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   null
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 1024,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   null
+  ],
+  "seed": 1163491620
+ },
+ {
+  "case_id": "S10",
+  "operator": "EngramGateFusion",
+  "note": "S10: B=2 L=2 HC=2 D=128 K=4 dil=3 eps=1e-05 state=None",
+  "purpose": "Prefill L=2 with conv_state=None (state_len=9 left pad): conv_state_out = [0*7, x[0], x[1]].",
+  "input_shape": [
+   [
+    2,
+    2,
+    2,
+    128
+   ],
+   [
+    2,
+    2,
+    2,
+    128
+   ],
+   [
+    2,
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    256,
+    1,
+    4
+   ],
+   null
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   null
+  ],
+  "attrs": {
+   "hc_mult": 2,
+   "hidden_size": 128,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   null
+  ],
+  "seed": 2068226338
+ },
+ {
+  "case_id": "S11",
+  "operator": "EngramGateFusion",
+  "note": "S11: B=1 L=13 HC=1 D=64 K=4 dil=3 eps=1e-05 state=None",
+  "purpose": "HC=1 (minimum hyper-connection count) and D=64 (minimum hidden size), prefill L=13, conv_state=None.",
+  "input_shape": [
+   [
+    1,
+    13,
+    1,
+    64
+   ],
+   [
+    1,
+    13,
+    1,
+    64
+   ],
+   [
+    1,
+    13,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    1,
+    64
+   ],
+   [
+    64,
+    1,
+    4
+   ],
+   null
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   null
+  ],
+  "attrs": {
+   "hc_mult": 1,
+   "hidden_size": 64,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   null
+  ],
+  "seed": 324605501
+ },
+ {
+  "case_id": "S12",
+  "operator": "EngramGateFusion",
+  "note": "S12: B=2 L=5 HC=16 D=64 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "HC=16 (maximum) with D=64 (minimum), B=2, L=5, conv_state present (state_len=9): 1024 conv channels and a 16-channel gate.",
+  "input_shape": [
+   [
+    2,
+    5,
+    16,
+    64
+   ],
+   [
+    2,
+    5,
+    16,
+    64
+   ],
+   [
+    2,
+    5,
+    64
+   ],
+   [
+    16,
+    64
+   ],
+   [
+    16,
+    64
+   ],
+   [
+    16,
+    64
+   ],
+   [
+    1024,
+    1,
+    4
+   ],
+   [
+    2,
+    1024,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 16,
+   "hidden_size": 64,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 217402641
+ },
+ {
+  "case_id": "S13",
+  "operator": "EngramGateFusion",
+  "note": "S13: B=1 L=8 HC=2 D=2048 K=4 dil=3 eps=1e-05 state=None",
+  "purpose": "D=2048 (maximum hidden size), HC=2, prefill L=8 with conv_state=None: widest reduction in raw_gate and RMSNorm.",
+  "input_shape": [
+   [
+    1,
+    8,
+    2,
+    2048
+   ],
+   [
+    1,
+    8,
+    2,
+    2048
+   ],
+   [
+    1,
+    8,
+    2048
+   ],
+   [
+    2,
+    2048
+   ],
+   [
+    2,
+    2048
+   ],
+   [
+    2,
+    2048
+   ],
+   [
+    4096,
+    1,
+    4
+   ],
+   null
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   null
+  ],
+  "attrs": {
+   "hc_mult": 2,
+   "hidden_size": 2048,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   null
+  ],
+  "seed": 183929621
+ },
+ {
+  "case_id": "S14",
+  "operator": "EngramGateFusion",
+  "note": "S14: B=1 L=17 HC=3 D=333 K=4 dil=3 eps=0.001 state=yes",
+  "purpose": "Odd D=333 (not a multiple of 2/4/8/16 and not the official 769), HC=3, norm_eps=1e-3 (variant), conv_state present (state_len=9), L=17: odd feature tail masking and odd channel count.",
+  "input_shape": [
+   [
+    1,
+    17,
+    3,
+    333
+   ],
+   [
+    1,
+    17,
+    3,
+    333
+   ],
+   [
+    1,
+    17,
+    333
+   ],
+   [
+    3,
+    333
+   ],
+   [
+    3,
+    333
+   ],
+   [
+    3,
+    333
+   ],
+   [
+    999,
+    1,
+    4
+   ],
+   [
+    1,
+    999,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 3,
+   "hidden_size": 333,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 0.001
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 95094802
+ },
+ {
+  "case_id": "S15",
+  "operator": "EngramGateFusion",
+  "note": "S15: B=8 L=1 HC=4 D=256 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "B=8, L=1 batch decode with conv_state present (state_len=9): 8 independent decode states in one call.",
+  "input_shape": [
+   [
+    8,
+    1,
+    4,
+    256
+   ],
+   [
+    8,
+    1,
+    4,
+    256
+   ],
+   [
+    8,
+    1,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    4,
+    256
+   ],
+   [
+    1024,
+    1,
+    4
+   ],
+   [
+    8,
+    1024,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 256,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 1062564579
+ },
+ {
+  "case_id": "S16",
+  "operator": "EngramGateFusion",
+  "note": "S16: B=1 L=1024 HC=4 D=1024 K=4 dil=3 eps=1e-05 state=None",
+  "purpose": "Large prefill case B=1 L=1024 HC=4 D=1024, conv_state=None: largest supplementary workload (kept modest for CPU golden cost); exercises long-sequence conv lags and state tail.",
+  "input_shape": [
+   [
+    1,
+    1024,
+    4,
+    1024
+   ],
+   [
+    1,
+    1024,
+    4,
+    1024
+   ],
+   [
+    1,
+    1024,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4,
+    1024
+   ],
+   [
+    4096,
+    1,
+    4
+   ],
+   null
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   null
+  ],
+  "attrs": {
+   "hc_mult": 4,
+   "hidden_size": 1024,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   null
+  ],
+  "seed": 657370756
+ },
+ {
+  "case_id": "S17",
+  "operator": "EngramGateFusion",
+  "note": "S17: B=2 L=8 HC=2 D=128 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "Large activation value range [-100,100] (weights stay [-0.1,0.1]) with conv_state present: wide dynamic range in the residual, conv_state and bf16 output rounding.",
+  "input_shape": [
+   [
+    2,
+    8,
+    2,
+    128
+   ],
+   [
+    2,
+    8,
+    2,
+    128
+   ],
+   [
+    2,
+    8,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    256,
+    1,
+    4
+   ],
+   [
+    2,
+    256,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 2,
+   "hidden_size": 128,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -100.0,
+    100.0
+   ],
+   [
+    -100.0,
+    100.0
+   ],
+   [
+    -100.0,
+    100.0
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -100.0,
+    100.0
+   ]
+  ],
+  "seed": 116411774
+ },
+ {
+  "case_id": "S18",
+  "operator": "EngramGateFusion",
+  "note": "S18: B=2 L=8 HC=2 D=128 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "Small value range [-1e-3,1e-3] on activations and weights with conv_state present: RMSNorm eps=1e-5 dominates the tiny mean square and the gate clamp_min(1e-6) region is exercised.",
+  "input_shape": [
+   [
+    2,
+    8,
+    2,
+    128
+   ],
+   [
+    2,
+    8,
+    2,
+    128
+   ],
+   [
+    2,
+    8,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    256,
+    1,
+    4
+   ],
+   [
+    2,
+    256,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 2,
+   "hidden_size": 128,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ],
+   [
+    -0.001,
+    0.001
+   ]
+  ],
+  "seed": 798813928
+ },
+ {
+  "case_id": "S19",
+  "operator": "EngramGateFusion",
+  "note": "S19: B=2 L=8 HC=2 D=128 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "Zero weights (norm1/norm2/conv_norm/conv_weight range [0,0]) with normal activations: raw_gate=0 -> gate=sigmoid(0)=0.5, value_gated=0.5*value, x=0, y=0, output=0.5*value, and with L=8 < state_len=9 conv_state_out = [conv_state[8], 0*8].",
+  "input_shape": [
+   [
+    2,
+    8,
+    2,
+    128
+   ],
+   [
+    2,
+    8,
+    2,
+    128
+   ],
+   [
+    2,
+    8,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    256,
+    1,
+    4
+   ],
+   [
+    2,
+    256,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 2,
+   "hidden_size": 128,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -0.1,
+    0.1
+   ]
+  ],
+  "seed": 283142506
+ },
+ {
+  "case_id": "S20",
+  "operator": "EngramGateFusion",
+  "note": "S20: B=2 L=8 HC=2 D=128 K=4 dil=3 eps=1e-05 state=yes",
+  "purpose": "All-zero activations (keys/hidden/value/conv_state range [0,0]) with normal weights: degenerate zero-range generation branch, raw_gate=0 -> gate=0.5, value_gated=0, output=0 and conv_state_out=0.",
+  "input_shape": [
+   [
+    2,
+    8,
+    2,
+    128
+   ],
+   [
+    2,
+    8,
+    2,
+    128
+   ],
+   [
+    2,
+    8,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    256,
+    1,
+    4
+   ],
+   [
+    2,
+    256,
+    9
+   ]
+  ],
+  "dtype": [
+   "bfloat16",
+   "bfloat16",
+   "bfloat16",
+   "float32",
+   "float32",
+   "float32",
+   "float32",
+   "bfloat16"
+  ],
+  "attrs": {
+   "hc_mult": 2,
+   "hidden_size": 128,
+   "kernel_size": 4,
+   "dilation": 3,
+   "norm_eps": 1e-05
+  },
+  "value_range": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    -0.1,
+    0.1
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "seed": 1921789601
+ }
+]

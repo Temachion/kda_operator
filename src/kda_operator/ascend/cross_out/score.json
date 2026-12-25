@@ -1,0 +1,8 @@
+{
+  "operator": "cross_out",
+  "cann_score": 3.8684420608103105,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 21,
+  "source_sha256": "bf9ab7a46e2ac5389e9f617ba31d6c31ae3017c42456d29dbd3e26e34fbeed62",
+  "model_generated_cann_score": null
+}

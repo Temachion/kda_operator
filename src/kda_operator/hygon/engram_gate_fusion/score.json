@@ -1,0 +1,23 @@
+{
+  "operator": "engram_gate_fusion",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "dcu_cannbench_engram_gate_fusion_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 EngramGateFusion golden PyTorch on Hygon BW1000 (golden-faithful: reference.engram_gate_fusion on HCU, fp32 internal compute, output/conv_state_out cast to input dtype)",
+  "speedup": 24.889269875951648,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/engramgatefusion-bw1000-r1/formal-a4ff3042ffc7",
+  "origin_audit_sha256": "f7384745aa51184b69ce859785d7d724f44a844dfcad9af4520e6152cede61c5",
+  "source_sha256": "a4ff3042ffc72419a1d5e3b045b557ceb54d95d175679d966483552c45a231b8",
+  "files": {
+    "baseline.py": "234a9768437b6252416ce489066625a28c4887ffbc0f3090afc4032f8ed56288",
+    "cases.json": "f9e6e9cc849c229c6768c799c7ced0695aeaea939b3d42f1ea466b4c27543700",
+    "eval.py": "a477e1a29e3fd2ec068f182267daa2e0dcd10a64336a41404fc6c1ee16b60b72",
+    "optimized.py": "a4ff3042ffc72419a1d5e3b045b557ceb54d95d175679d966483552c45a231b8",
+    "reference.py": "f9052793360d02f999d8ef63334cc3e6ff327ba6f54a3210abc313d82122d5f5",
+    "result.json": "e9d0759d70a525e61de14e991f72869f01c250f81a7fba44493b6cbe2b0b6d3a",
+    "supplementary_cases.json": "a8b114b8a4e83d31705736a30e26e676c97e928b1e02e557c410d8f9a736c0e5"
+  }
+}

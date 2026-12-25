@@ -1,0 +1,1362 @@
+[
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s01_asym_6way_pads_groups1_fp16",
+    "purpose": "asymmetric 6-way pads [Df=1,Db=2,Ht=0,Hb=2,Wl=2,Wr=1]; groups=1; fp16; stride=1; dilation=1",
+    "note": "x [2,6,8,10,12] -> grad [2,9,9,10,13]; x range [-1,1], grad [-1,1]",
+    "seed": 41001,
+    "input_shape": [
+      [
+        2,
+        6,
+        8,
+        10,
+        12
+      ],
+      [
+        2,
+        9,
+        9,
+        10,
+        13
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        2,
+        0,
+        2,
+        2,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        9,
+        6,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s02_nonsym_pads_stride2_groups1_bf16",
+    "purpose": "non-symmetric pads [1,0,0,1,2,1] with stride (2,2,2); groups=1; bf16",
+    "note": "x [2,8,12,13,11] -> grad [2,12,6,6,6]; x range [-2,2], grad [-1,1]",
+    "seed": 41002,
+    "input_shape": [
+      [
+        2,
+        8,
+        12,
+        13,
+        11
+      ],
+      [
+        2,
+        12,
+        6,
+        6,
+        6
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16"
+    ],
+    "value_range": [
+      [
+        -2,
+        2
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        2,
+        2,
+        2
+      ],
+      "pads": [
+        1,
+        0,
+        0,
+        1,
+        2,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        12,
+        8,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s03_stride2_groups2_dilation2_fp16",
+    "purpose": "mixed stride (2,1,2); groups=2 non-depthwise (C_in=8->4, C_out=12->6); dilation=2; asymmetric pads; fp16",
+    "note": "x [2,8,10,12,12] -> grad [2,12,4,10,5]; x range [-1,1], grad [-2,2]",
+    "seed": 41003,
+    "input_shape": [
+      [
+        2,
+        8,
+        10,
+        12,
+        12
+      ],
+      [
+        2,
+        12,
+        4,
+        10,
+        5
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -2,
+        2
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        2,
+        1,
+        2
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        2,
+        2,
+        2
+      ],
+      "groups": 2,
+      "filter_size": [
+        12,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s04_dilation3_groups1_bf16",
+    "purpose": "dilation (3,3,3); groups=1; bf16; symmetric pads 1",
+    "note": "x [2,8,10,10,10] -> grad [2,16,6,6,6]; x range [-1,1], grad [-1,1]",
+    "seed": 41004,
+    "input_shape": [
+      [
+        2,
+        8,
+        10,
+        10,
+        10
+      ],
+      [
+        2,
+        16,
+        6,
+        6,
+        6
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        3,
+        3,
+        3
+      ],
+      "groups": 1,
+      "filter_size": [
+        16,
+        8,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s05_mixed_kernel_dilation_stride_groups2_bf16",
+    "purpose": "non-cubic kernel (2,3,2); dilation (2,3,2); stride (1,2,1); groups=2; asymmetric pads; bf16",
+    "note": "x [2,6,9,11,10] -> grad [2,8,8,4,11]; x range [-1,1], grad [-1,1]",
+    "seed": 41005,
+    "input_shape": [
+      [
+        2,
+        6,
+        9,
+        11,
+        10
+      ],
+      [
+        2,
+        8,
+        8,
+        4,
+        11
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        2,
+        1
+      ],
+      "pads": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "dilations": [
+        2,
+        3,
+        2
+      ],
+      "groups": 2,
+      "filter_size": [
+        8,
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s06_groups2_kernel3_fp16",
+    "purpose": "groups=2 non-depthwise (C_in=8->4, C_out=10->5); 3x3x3; fp16; symmetric pads 1",
+    "note": "x [2,8,8,8,8] -> grad [2,10,8,8,8]; x range [-1,1], grad [-1,1]",
+    "seed": 41006,
+    "input_shape": [
+      [
+        2,
+        8,
+        8,
+        8,
+        8
+      ],
+      [
+        2,
+        10,
+        8,
+        8,
+        8
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 2,
+      "filter_size": [
+        10,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s07_groups64_depthwise_k3_bf16",
+    "purpose": "groups=64 depthwise (C_in=C_out=64, C_in/groups=1); 3x3x3; bf16; symmetric pads 1",
+    "note": "x [1,64,5,7,7] -> grad [1,64,5,7,7]; x range [-1,1], grad [-1,1]",
+    "seed": 41007,
+    "input_shape": [
+      [
+        1,
+        64,
+        5,
+        7,
+        7
+      ],
+      [
+        1,
+        64,
+        5,
+        7,
+        7
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 64,
+      "filter_size": [
+        64,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s08_groups8_multichannel_stride2_fp16",
+    "purpose": "groups=8 (C_in=16->2, C_out=24->3); stride (2,2,2); pads [1,0,1,0,1,0]; fp16",
+    "note": "x [2,16,8,8,8] -> grad [2,24,4,4,4]; x range [-1,1], grad [-1,1]",
+    "seed": 41008,
+    "input_shape": [
+      [
+        2,
+        16,
+        8,
+        8,
+        8
+      ],
+      [
+        2,
+        24,
+        4,
+        4,
+        4
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        2,
+        2,
+        2
+      ],
+      "pads": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 8,
+      "filter_size": [
+        24,
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s09_kernel1x1x1_stride2_groups4_bf16",
+    "purpose": "1x1x1 kernel; stride (2,2,2); groups=4 (C_in=16->4, C_out=24->6); bf16",
+    "note": "x [2,16,8,9,9] -> grad [2,24,4,5,5]; x range [-2,2], grad [-2,2]",
+    "seed": 41009,
+    "input_shape": [
+      [
+        2,
+        16,
+        8,
+        9,
+        9
+      ],
+      [
+        2,
+        24,
+        4,
+        5,
+        5
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16"
+    ],
+    "value_range": [
+      [
+        -2,
+        2
+      ],
+      [
+        -2,
+        2
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        2,
+        2,
+        2
+      ],
+      "pads": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 4,
+      "filter_size": [
+        24,
+        4,
+        1,
+        1,
+        1
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s10_kernel5x5x5_pads2_groups1_fp16",
+    "purpose": "5x5x5 kernel; pads 2; groups=1; fp16",
+    "note": "x [1,8,8,8,8] -> grad [1,16,8,8,8]; x range [-1,1], grad [-1,1]",
+    "seed": 41010,
+    "input_shape": [
+      [
+        1,
+        8,
+        8,
+        8,
+        8
+      ],
+      [
+        1,
+        16,
+        8,
+        8,
+        8
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        16,
+        8,
+        5,
+        5,
+        5
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s11_noncontig_x_rowpad_fp16",
+    "purpose": "x is a non-contiguous row-padded view (pad_left=1, pad_right=2; last-dim stride 1); grad contiguous; asymmetric pads; fp16",
+    "note": "x [1,4,6,8,10] backing W=13; grad [1,6,5,7,9]; sentinel 3.5 in x padding",
+    "seed": 41011,
+    "input_shape": [
+      [
+        1,
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        1,
+        6,
+        5,
+        7,
+        9
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        6,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {
+      "x": {
+        "kind": "row_pad",
+        "pad_left": 1,
+        "pad_right": 2
+      }
+    }
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s12_noncontig_grad_stridedpad_D_bf16",
+    "purpose": "grad is a non-contiguous view padded along dim 2 (D: pad_left=1, pad_right=2; last-dim stride 1); x contiguous; stride (1,1,2); bf16",
+    "note": "x [2,8,9,7,7] -> grad [2,8,9,7,4] with backing D=12; sentinel 3.5 in grad padding",
+    "seed": 41012,
+    "input_shape": [
+      [
+        2,
+        8,
+        9,
+        7,
+        7
+      ],
+      [
+        2,
+        8,
+        9,
+        7,
+        4
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        2
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        8,
+        8,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {
+      "grad": {
+        "kind": "strided_pad",
+        "dim": 2,
+        "pad_left": 1,
+        "pad_right": 2
+      }
+    }
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s13_noncontig_both_groups2_stride2_dilation2_fp16",
+    "purpose": "x non-contiguous strided_pad on H (dim=3, 2+1); grad non-contiguous row_pad (2+1); groups=2; stride (2,2,1); dilation=2; asymmetric pads; fp16",
+    "note": "x [1,8,8,10,9] -> grad [1,8,3,4,6]; x range [-1,1], grad [-1,1]",
+    "seed": 41013,
+    "input_shape": [
+      [
+        1,
+        8,
+        8,
+        10,
+        9
+      ],
+      [
+        1,
+        8,
+        3,
+        4,
+        6
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        2,
+        2,
+        1
+      ],
+      "pads": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "dilations": [
+        2,
+        2,
+        2
+      ],
+      "groups": 2,
+      "filter_size": [
+        8,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {
+      "x": {
+        "kind": "strided_pad",
+        "dim": 3,
+        "pad_left": 2,
+        "pad_right": 1
+      },
+      "grad": {
+        "kind": "row_pad",
+        "pad_left": 2,
+        "pad_right": 1
+      }
+    }
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s14_dense_offset_views_fp16",
+    "purpose": "x and grad are dense views with storage_offset>0 (x offset=1, grad offset=2; contiguous); fp16; groups=1",
+    "note": "x [2,4,5,6,7] -> grad [2,6,5,6,7]; data_ptr shifted into sentinel-filled backing",
+    "seed": 41014,
+    "input_shape": [
+      [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        2,
+        6,
+        5,
+        6,
+        7
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        6,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {
+      "x": {
+        "kind": "dense_offset",
+        "offset": 1
+      },
+      "grad": {
+        "kind": "dense_offset",
+        "offset": 2
+      }
+    }
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s15_tiny_values_fp16",
+    "purpose": "tiny value ranges x,grad in [-2e-3, 2e-3] on fp16: golden outputs fall in the small-value region (< 2^-11); groups=1; 3x3x3",
+    "note": "x [2,6,7,8,9] -> grad [2,8,7,8,9]; x/grad range [-2e-3, 2e-3]",
+    "seed": 41015,
+    "input_shape": [
+      [
+        2,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        2,
+        8,
+        7,
+        8,
+        9
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -0.002,
+        0.002
+      ],
+      [
+        -0.002,
+        0.002
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        8,
+        6,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s16_bf16_wide_dynamic_range",
+    "purpose": "bf16 wide dynamic range: x,grad in [-1e10, 1e10]; output finite in bf16; groups=1; 3x3x3",
+    "note": "x [1,4,4,5,6] -> grad [1,6,4,5,6]; output magnitude ~1e20 (within bf16 max ~3.39e38)",
+    "seed": 41016,
+    "input_shape": [
+      [
+        1,
+        4,
+        4,
+        5,
+        6
+      ],
+      [
+        1,
+        6,
+        4,
+        5,
+        6
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16"
+    ],
+    "value_range": [
+      [
+        -10000000000.0,
+        10000000000.0
+      ],
+      [
+        -10000000000.0,
+        10000000000.0
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        6,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s17_fp16_boundary_values_depthwise_1x1x1",
+    "purpose": "fp16 full finite range x,grad in [-65504, 65504]; depthwise groups=8; 1x1x1 kernel; outputs saturate to +/-inf (golden fp64 finite; native fp16 inf)",
+    "note": "x [1,8,2,2,2] -> grad [1,8,2,2,2]; each output sums R=8 products ~4.3e9",
+    "seed": 41017,
+    "input_shape": [
+      [
+        1,
+        8,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        8,
+        2,
+        2,
+        2
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -65504,
+        65504
+      ],
+      [
+        -65504,
+        65504
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 8,
+      "filter_size": [
+        8,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s18_min_shape_pads1_3x3x3_fp16",
+    "purpose": "shape edge: N=1, C_in=1, D=H=W=1, C_out=3, pads 1, 3x3x3 kernel (R=1); fp16",
+    "note": "x [1,1,1,1,1] -> grad [1,3,1,1,1]; x/grad range [-1,1]",
+    "seed": 41018,
+    "input_shape": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        3,
+        1,
+        1,
+        1
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        1,
+        1,
+        1
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "filter_size": [
+        3,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s19_mixed_kernel_stride3_groups2_dilation_bf16",
+    "purpose": "non-cubic kernel (2,3,4); stride (3,1,2); dilation (1,2,1); groups=2; asymmetric pads; bf16",
+    "note": "x [2,6,10,9,10] -> grad [2,8,4,6,5]; x range [-1,1], grad [-1,1]",
+    "seed": 41019,
+    "input_shape": [
+      [
+        2,
+        6,
+        10,
+        9,
+        10
+      ],
+      [
+        2,
+        8,
+        4,
+        6,
+        5
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        3,
+        1,
+        2
+      ],
+      "pads": [
+        1,
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "dilations": [
+        1,
+        2,
+        1
+      ],
+      "groups": 2,
+      "filter_size": [
+        8,
+        3,
+        2,
+        3,
+        4
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "Conv3DBackpropFilter",
+    "case_id": "s20_noncontig_x_rowpad_groups64_stride2_fp16",
+    "purpose": "x non-contiguous row_pad (1+2); groups=64 depthwise; 3x3x3; stride (2,1,2); pads 1; fp16",
+    "note": "x [1,64,5,7,9] -> grad [1,64,3,7,5]; grad contiguous",
+    "seed": 41020,
+    "input_shape": [
+      [
+        1,
+        64,
+        5,
+        7,
+        9
+      ],
+      [
+        1,
+        64,
+        3,
+        7,
+        5
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "strides": [
+        2,
+        1,
+        2
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dilations": [
+        1,
+        1,
+        1
+      ],
+      "groups": 64,
+      "filter_size": [
+        64,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {
+      "x": {
+        "kind": "row_pad",
+        "pad_left": 1,
+        "pad_right": 2
+      }
+    }
+  }
+]

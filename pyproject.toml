@@ -1,0 +1,25 @@
+[project]
+name = "kda-operator"
+version = "0.1.0"
+description = "KDA operator snapshots and benchmark replays for Ascend, NVIDIA and Hygon"
+readme = "README.md"
+authors = [{ name = "songpenglei", email = "songpenglei@ict.ac.cn" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+kda-operator = "kda_operator:main"
+
+[tool.uv.build-backend]
+module-name = "kda_operator"
+module-root = "src"
+source-include = ["src/kda_operator/nvidia/**", "src/kda_operator/hygon/**", "src/kda_operator/tests/**"]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["src/kda_operator/tests"]
+pythonpath = ["src"]
+addopts = "-ra"

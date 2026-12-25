@@ -1,0 +1,157 @@
+[
+  {
+    "case_id": "S01",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous input dim1 pad, bf16, D=128",
+    "input_shape": [[4096, 128, 128], [1024, 2], [1024, 128]],
+    "dtype": ["bfloat16", "int32", "bfloat16"],
+    "value_range": [[-5, 5], [0, 4095], [-5, 5]],
+    "kind": "regular",
+    "input_pad": [1, 37]
+  },
+  {
+    "case_id": "S02",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous input dim1 pad, fp16, D=1, unaligned",
+    "input_shape": [[3071, 160, 1], [1536, 2], [1536, 1]],
+    "dtype": ["float16", "int32", "float16"],
+    "value_range": [[-5, 5], [0, 3070], [-5, 5]],
+    "kind": "regular",
+    "input_pad": [1, 13]
+  },
+  {
+    "case_id": "S03",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous input dim1 pad, fp32, D=256",
+    "input_shape": [[512, 64, 256], [200, 2], [200, 256]],
+    "dtype": ["float32", "int32", "float32"],
+    "value_range": [[-5, 5], [0, 511], [-5, 5]],
+    "kind": "regular",
+    "input_pad": [1, 128]
+  },
+  {
+    "case_id": "S04",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous input dim1 pad, int8, int64 indices",
+    "input_shape": [[1024, 64, 256], [240, 2], [240, 256]],
+    "dtype": ["int8", "int64", "int8"],
+    "value_range": [[-128, 127], [0, 1023], [-128, 127]],
+    "kind": "regular",
+    "input_pad": [1, 5]
+  },
+  {
+    "case_id": "S05",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous update dim1 pad, bf16, D=128",
+    "input_shape": [[1024, 64, 128], [256, 2], [256, 128]],
+    "dtype": ["bfloat16", "int32", "bfloat16"],
+    "value_range": [[-5, 5], [0, 1023], [-5, 5]],
+    "kind": "regular",
+    "update_pad": [1, 17]
+  },
+  {
+    "case_id": "S06",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous update dim0 pad, fp16, D=64",
+    "input_shape": [[256, 16, 64], [100, 2], [100, 64]],
+    "dtype": ["float16", "int32", "float16"],
+    "value_range": [[-5, 5], [0, 255], [-5, 5]],
+    "kind": "regular",
+    "update_pad": [0, 7]
+  },
+  {
+    "case_id": "S07",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous indices (transposed storage), fp16, D=64",
+    "input_shape": [[256, 16, 64], [100, 2], [100, 64]],
+    "dtype": ["float16", "int32", "float16"],
+    "value_range": [[-5, 5], [0, 255], [-5, 5]],
+    "kind": "random",
+    "indices_noncontig": true
+  },
+  {
+    "case_id": "S08",
+    "operator": "ScatterBlockUpdate",
+    "note": "negative indices, fp32, D=17 (non power of two)",
+    "input_shape": [[64, 8, 17], [40, 2], [40, 17]],
+    "dtype": ["float32", "int32", "float32"],
+    "value_range": [[-5, 5], [0, 63], [-5, 5]],
+    "kind": "negative"
+  },
+  {
+    "case_id": "S09",
+    "operator": "ScatterBlockUpdate",
+    "note": "negative indices, int64, int8, D=7",
+    "input_shape": [[128, 4, 7], [50, 2], [50, 7]],
+    "dtype": ["int8", "int64", "int8"],
+    "value_range": [[-128, 127], [0, 127], [-128, 127]],
+    "kind": "negative"
+  },
+  {
+    "case_id": "S10",
+    "operator": "ScatterBlockUpdate",
+    "note": "D=3 bf16 random distinct",
+    "input_shape": [[1024, 32, 3], [300, 2], [300, 3]],
+    "dtype": ["bfloat16", "int32", "bfloat16"],
+    "value_range": [[-5, 5], [0, 1023], [-5, 5]],
+    "kind": "random"
+  },
+  {
+    "case_id": "S11",
+    "operator": "ScatterBlockUpdate",
+    "note": "D=255 fp16 int64 indices random distinct",
+    "input_shape": [[512, 16, 255], [120, 2], [120, 255]],
+    "dtype": ["float16", "int64", "float16"],
+    "value_range": [[-5, 5], [0, 511], [-5, 5]],
+    "kind": "random"
+  },
+  {
+    "case_id": "S12",
+    "operator": "ScatterBlockUpdate",
+    "note": "special values (nan/inf/-0.0) bf16 D=128",
+    "input_shape": [[512, 32, 128], [64, 2], [64, 128]],
+    "dtype": ["bfloat16", "int32", "bfloat16"],
+    "value_range": [[-5, 5], [0, 511], [-5, 5]],
+    "kind": "random",
+    "special": true
+  },
+  {
+    "case_id": "S13",
+    "operator": "ScatterBlockUpdate",
+    "note": "special values fp32 D=64",
+    "input_shape": [[256, 16, 64], [32, 2], [32, 64]],
+    "dtype": ["float32", "int32", "float32"],
+    "value_range": [[-5, 5], [0, 255], [-5, 5]],
+    "kind": "random",
+    "special": true
+  },
+  {
+    "case_id": "S14",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous input dim0 pad, fp16, D=64",
+    "input_shape": [[256, 16, 64], [100, 2], [100, 64]],
+    "dtype": ["float16", "int32", "float16"],
+    "value_range": [[-5, 5], [0, 255], [-5, 5]],
+    "kind": "regular",
+    "input_pad": [0, 11]
+  },
+  {
+    "case_id": "S15",
+    "operator": "ScatterBlockUpdate",
+    "note": "T=1 tiny case int8 D=256",
+    "input_shape": [[256, 16, 256], [1, 2], [1, 256]],
+    "dtype": ["int8", "int32", "int8"],
+    "value_range": [[-128, 127], [0, 255], [-128, 127]],
+    "kind": "regular"
+  },
+  {
+    "case_id": "S16",
+    "operator": "ScatterBlockUpdate",
+    "note": "noncontiguous input + negative indices + int64 combined, bf16 D=128",
+    "input_shape": [[512, 32, 128], [128, 2], [128, 128]],
+    "dtype": ["bfloat16", "int64", "bfloat16"],
+    "value_range": [[-5, 5], [0, 511], [-5, 5]],
+    "kind": "negative",
+    "input_pad": [1, 19]
+  }
+]

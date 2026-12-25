@@ -1,0 +1,8 @@
+{
+  "operator": "log2_",
+  "cann_score": 0.8797095024073558,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "d5d57abf6a2cf5d7f7918de636177653a50f90a1d508e60a6f4b0381203542cb",
+  "model_generated_cann_score": null
+}

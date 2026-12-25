@@ -1,0 +1,8 @@
+{
+  "operator": "native_group_norm",
+  "cann_score": 1.0038243214549267,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 27,
+  "source_sha256": "d3fe5725c97805090f88b1c81705d1c3545c3d98017f3de780f95f0660545fa7",
+  "model_generated_cann_score": null
+}

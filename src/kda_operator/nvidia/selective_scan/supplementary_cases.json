@@ -1,0 +1,1384 @@
+[
+  {
+    "case_id": "S01",
+    "operator": "SelectiveScan",
+    "note": "N=1, prime D=33, odd L=17, B=2, fp32",
+    "purpose": "State dimension N=1 (single scalar state per feature), prime D=33 and odd L=17; checks N!=16 specializations and non-aligned feature/sequence dims.",
+    "input_shape": [
+      [
+        2,
+        17,
+        33
+      ],
+      [
+        2,
+        17,
+        33
+      ],
+      [
+        33,
+        1
+      ],
+      [
+        2,
+        17,
+        1
+      ],
+      [
+        2,
+        17,
+        1
+      ],
+      [
+        33
+      ],
+      [
+        2,
+        17,
+        33
+      ]
+    ],
+    "dtype": [
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "seed": 709632231
+  },
+  {
+    "case_id": "S02",
+    "operator": "SelectiveScan",
+    "note": "L=1 single-step edge, N=8, prime D=7, B=4, fp16",
+    "purpose": "L=1 single timestep: h_0=0 so h_1 = dBu_1 and y = C_1 . dBu_1 + D_skip*u; checks L=1 edge and N=8/prime D=7.",
+    "input_shape": [
+      [
+        4,
+        1,
+        7
+      ],
+      [
+        4,
+        1,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        4,
+        1,
+        8
+      ],
+      [
+        4,
+        1,
+        8
+      ],
+      [
+        7
+      ],
+      [
+        4,
+        1,
+        7
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "seed": 1937728382
+  },
+  {
+    "case_id": "S03",
+    "operator": "SelectiveScan",
+    "note": "N=32, prime D=129, odd L=3, B=3, bf16",
+    "purpose": "N=32 with prime D=129 and odd L=3 in bf16; checks non-16 state tiling and non-aligned D/L masking.",
+    "input_shape": [
+      [
+        3,
+        3,
+        129
+      ],
+      [
+        3,
+        3,
+        129
+      ],
+      [
+        129,
+        32
+      ],
+      [
+        3,
+        3,
+        32
+      ],
+      [
+        3,
+        3,
+        32
+      ],
+      [
+        129
+      ],
+      [
+        3,
+        3,
+        129
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "seed": 1983254571
+  },
+  {
+    "case_id": "S04",
+    "operator": "SelectiveScan",
+    "note": "N=64, D=1 edge, odd L=63, B=2, fp32",
+    "purpose": "D=1 (single feature channel) with N=64 and odd L=63; checks D=1 edge and state-dim projection over 64 states.",
+    "input_shape": [
+      [
+        2,
+        63,
+        1
+      ],
+      [
+        2,
+        63,
+        1
+      ],
+      [
+        1,
+        64
+      ],
+      [
+        2,
+        63,
+        64
+      ],
+      [
+        2,
+        63,
+        64
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        63,
+        1
+      ]
+    ],
+    "dtype": [
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "seed": 1033891599
+  },
+  {
+    "case_id": "S05",
+    "operator": "SelectiveScan",
+    "note": "N=256 max state, prime D=33, odd L=65, B=2, bf16",
+    "purpose": "Upper-bound state dimension N=256 (contract N<=256, hot N=16) with prime D=33 and odd L=65; catches hardcoded N<=64 or N=16 kernels.",
+    "input_shape": [
+      [
+        2,
+        65,
+        33
+      ],
+      [
+        2,
+        65,
+        33
+      ],
+      [
+        33,
+        256
+      ],
+      [
+        2,
+        65,
+        256
+      ],
+      [
+        2,
+        65,
+        256
+      ],
+      [
+        33
+      ],
+      [
+        2,
+        65,
+        33
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "seed": 396052154
+  },
+  {
+    "case_id": "S06",
+    "operator": "SelectiveScan",
+    "note": "B=32 max batch, L=16, D=64, N=16, fp16",
+    "purpose": "Upper-bound batch B=32 in a small shape (L=16, D=64, N=16); checks batch tiling and grid sizing at max B.",
+    "input_shape": [
+      [
+        32,
+        16,
+        64
+      ],
+      [
+        32,
+        16,
+        64
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        32,
+        16,
+        16
+      ],
+      [
+        32,
+        16,
+        16
+      ],
+      [
+        64
+      ],
+      [
+        32,
+        16,
+        64
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "seed": 1987274660
+  },
+  {
+    "case_id": "S07",
+    "operator": "SelectiveScan",
+    "note": "non-contiguous u/delta/z (D-padded strided view, offset=3), fp16, odd L=65, prime D=33, N=16",
+    "purpose": "u, delta and z supplied as D-padded strided views with storage offset 3 (base [B,L,D+8] sliced to [B,L,D]); checks stride-aware reads and that padding/offset storage is neither read nor written.",
+    "input_shape": [
+      [
+        2,
+        65,
+        33
+      ],
+      [
+        2,
+        65,
+        33
+      ],
+      [
+        33,
+        16
+      ],
+      [
+        2,
+        65,
+        16
+      ],
+      [
+        2,
+        65,
+        16
+      ],
+      [
+        33
+      ],
+      [
+        2,
+        65,
+        33
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "layout": {
+      "u": {
+        "kind": "strided_pad",
+        "dim": 2,
+        "pad": 5,
+        "offset": 3
+      },
+      "delta": {
+        "kind": "strided_pad",
+        "dim": 2,
+        "pad": 5,
+        "offset": 3
+      },
+      "z": {
+        "kind": "strided_pad",
+        "dim": 2,
+        "pad": 5,
+        "offset": 3
+      }
+    },
+    "seed": 405717692
+  },
+  {
+    "case_id": "S08",
+    "operator": "SelectiveScan",
+    "note": "non-contiguous A (N-padded, offset=2), B_mat/C_mat (N-padded, offset=1), D_skip (stride-2 interleaved, offset=1), fp32, odd L=63, prime D=129, N=16",
+    "purpose": "A, B_mat and C_mat supplied as N-padded strided views with non-zero storage offsets and D_skip as a stride-2 interleaved view with offset 1; checks strided reads of every parameter tensor (A/B/C/D_skip) and no padding writes.",
+    "input_shape": [
+      [
+        2,
+        63,
+        129
+      ],
+      [
+        2,
+        63,
+        129
+      ],
+      [
+        129,
+        16
+      ],
+      [
+        2,
+        63,
+        16
+      ],
+      [
+        2,
+        63,
+        16
+      ],
+      [
+        129
+      ],
+      [
+        2,
+        63,
+        129
+      ]
+    ],
+    "dtype": [
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "layout": {
+      "A": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 5,
+        "offset": 2
+      },
+      "B_mat": {
+        "kind": "strided_pad",
+        "dim": 2,
+        "pad": 5,
+        "offset": 1
+      },
+      "C_mat": {
+        "kind": "strided_pad",
+        "dim": 2,
+        "pad": 5,
+        "offset": 1
+      },
+      "D_skip": {
+        "kind": "interleaved",
+        "offset": 1
+      }
+    },
+    "seed": 1200756270
+  },
+  {
+    "case_id": "S09",
+    "operator": "SelectiveScan",
+    "note": "all 7 inputs non-contiguous (L-padded u/delta/z and B/C, N-padded A, interleaved D_skip, non-zero offsets), bf16, B=2, L=33, D=65, N=8",
+    "purpose": "All seven inputs non-contiguous with non-zero storage offsets: u/delta/z L-padded (offset=2*D), A N-padded (offset=1), B_mat/C_mat L-padded (offset=2*N), D_skip stride-2 interleaved (offset=1); checks the general fully-strided path end to end.",
+    "input_shape": [
+      [
+        2,
+        33,
+        65
+      ],
+      [
+        2,
+        33,
+        65
+      ],
+      [
+        65,
+        8
+      ],
+      [
+        2,
+        33,
+        8
+      ],
+      [
+        2,
+        33,
+        8
+      ],
+      [
+        65
+      ],
+      [
+        2,
+        33,
+        65
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "layout": {
+      "u": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 3,
+        "offset": 2
+      },
+      "delta": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 3,
+        "offset": 2
+      },
+      "z": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 3,
+        "offset": 2
+      },
+      "A": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 4,
+        "offset": 1
+      },
+      "B_mat": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 3,
+        "offset": 2
+      },
+      "C_mat": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 3,
+        "offset": 2
+      },
+      "D_skip": {
+        "kind": "interleaved",
+        "offset": 1
+      }
+    },
+    "seed": 653453906
+  },
+  {
+    "case_id": "S10",
+    "operator": "SelectiveScan",
+    "note": "asymmetric all-negative z in [-8,-0.5], fp16, odd L=129, D=65, N=32",
+    "purpose": "Asymmetric gate branch z in [-8,-0.5] (SiLU negative and shrinking toward 0 for large |z|, no positive half); checks stable SiLU for negative tails and signed gating in fp16, with odd L=129 and N=32.",
+    "input_shape": [
+      [
+        2,
+        129,
+        65
+      ],
+      [
+        2,
+        129,
+        65
+      ],
+      [
+        65,
+        32
+      ],
+      [
+        2,
+        129,
+        32
+      ],
+      [
+        2,
+        129,
+        32
+      ],
+      [
+        65
+      ],
+      [
+        2,
+        129,
+        65
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -8,
+        -0.5
+      ]
+    ],
+    "seed": 1229369398
+  },
+  {
+    "case_id": "S11",
+    "operator": "SelectiveScan",
+    "note": "robustness high magnitude: u/B/C/z in [-1e4,1e4], fp32, B=2, L=33, D=33, N=16",
+    "purpose": "Robustness high-magnitude inputs: u, B_mat, C_mat and z up to +/-1e4 with delta/A at the contract ranges; golden output stays finite in fp32 (~1e18 scale), catching overflow/approximation issues and exp2-approximation range bugs.",
+    "input_shape": [
+      [
+        2,
+        33,
+        33
+      ],
+      [
+        2,
+        33,
+        33
+      ],
+      [
+        33,
+        16
+      ],
+      [
+        2,
+        33,
+        16
+      ],
+      [
+        2,
+        33,
+        16
+      ],
+      [
+        33
+      ],
+      [
+        2,
+        33,
+        33
+      ]
+    ],
+    "dtype": [
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -10000.0,
+        10000.0
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -10000.0,
+        10000.0
+      ],
+      [
+        -10000.0,
+        10000.0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -10000.0,
+        10000.0
+      ]
+    ],
+    "seed": 1584036920
+  },
+  {
+    "case_id": "S12",
+    "operator": "SelectiveScan",
+    "note": "robustness low magnitude: u/B/C/z in [-1e-4,1e-4], fp32, B=2, L=33, D=33, N=16",
+    "purpose": "Robustness low-magnitude inputs: u, B_mat, C_mat and z down to +/-1e-4; golden output ~1e-15 in fp32 (small-value region), catching underflow/denormal and relative-error issues in the small-value fallback.",
+    "input_shape": [
+      [
+        2,
+        33,
+        33
+      ],
+      [
+        2,
+        33,
+        33
+      ],
+      [
+        33,
+        16
+      ],
+      [
+        2,
+        33,
+        16
+      ],
+      [
+        2,
+        33,
+        16
+      ],
+      [
+        33
+      ],
+      [
+        2,
+        33,
+        33
+      ]
+    ],
+    "dtype": [
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -0.0001,
+        0.0001
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -0.0001,
+        0.0001
+      ],
+      [
+        -0.0001,
+        0.0001
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -0.0001,
+        0.0001
+      ]
+    ],
+    "seed": 1747699939
+  },
+  {
+    "case_id": "S13",
+    "operator": "SelectiveScan",
+    "note": "delta/A near lower delta endpoint: delta in [0.001,0.0015], A in [-0.0105,-0.01] (dA~0.99999 long memory), fp16, odd L=65, D=33, N=16",
+    "purpose": "Discretization near the contract endpoints delta~0.001 and A~-0.01: dA=exp(delta*A)~0.99999, so the recursion has very long memory (h accumulates over all timesteps); checks exp accuracy near 1 and fp16 output rounding.",
+    "input_shape": [
+      [
+        2,
+        65,
+        33
+      ],
+      [
+        2,
+        65,
+        33
+      ],
+      [
+        33,
+        16
+      ],
+      [
+        2,
+        65,
+        16
+      ],
+      [
+        2,
+        65,
+        16
+      ],
+      [
+        33
+      ],
+      [
+        2,
+        65,
+        33
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16",
+      "float16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.0015
+      ],
+      [
+        -0.0105,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "seed": 264965124
+  },
+  {
+    "case_id": "S14",
+    "operator": "SelectiveScan",
+    "note": "delta/A near upper endpoints: delta in [0.099,0.1], A in [-1,-0.99] (dA~0.906 fast decay), bf16, odd L=65, D=33, N=16",
+    "purpose": "Discretization near the other contract endpoints delta~0.1 and A~-1: dA=exp(delta*A)~0.906, fast contraction of the recursion; checks exp/bf16 rounding at the fast-decay extreme.",
+    "input_shape": [
+      [
+        2,
+        65,
+        33
+      ],
+      [
+        2,
+        65,
+        33
+      ],
+      [
+        33,
+        16
+      ],
+      [
+        2,
+        65,
+        16
+      ],
+      [
+        2,
+        65,
+        16
+      ],
+      [
+        33
+      ],
+      [
+        2,
+        65,
+        33
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.099,
+        0.1
+      ],
+      [
+        -1,
+        -0.99
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "seed": 1771215105
+  },
+  {
+    "case_id": "S15",
+    "operator": "SelectiveScan",
+    "note": "cancellation-prone fp32: near-zero gate z in [-0.02,0.02] (SiLU~z^2/2<=2e-4) over signed N=16 state sums, B=4, L=512, D=768; distinguishes accurate fp32 exp from fast CUDA exp",
+    "purpose": "Cancellation-prone output: signed state-dim projection sums (C/B/u symmetric) are gated by z in [-0.02,0.02], so SiLU(z)~z^2/2<=2e-4 scales the output into the fp32 small-value/cancellation regions (|golden| < 2^-8) across a long L=512 recursion. Exercises the checker's small-value and cancellation fallbacks and fp32 internal accuracy; a fast CUDA exp (~1 ulp) produces ~4.3x native small-value errors and is rejected, while a CPU-expf-accurate candidate (fp64-exp-rounded or range-reduced polynomial) passes.",
+    "input_shape": [
+      [
+        4,
+        512,
+        768
+      ],
+      [
+        4,
+        512,
+        768
+      ],
+      [
+        768,
+        16
+      ],
+      [
+        4,
+        512,
+        16
+      ],
+      [
+        4,
+        512,
+        16
+      ],
+      [
+        768
+      ],
+      [
+        4,
+        512,
+        768
+      ]
+    ],
+    "dtype": [
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -0.05,
+        0.05
+      ],
+      [
+        -0.02,
+        0.02
+      ]
+    ],
+    "seed": 1335959163
+  },
+  {
+    "case_id": "S16",
+    "operator": "SelectiveScan",
+    "note": "asymmetric zero-crossing z in [-6,0.5] (SiLU stable near 0 and negative tail), bf16, odd L=63, D=33, N=32",
+    "purpose": "Asymmetric zero-crossing gate z in [-6,0.5]: includes z~0 where SiLU(z)~z^2/2 is tiny, negative tail z~-6 where SiLU(z)~-0.015, and positive z~0.5; checks stable SiLU across sign change in bf16 with odd L=63 and N=32.",
+    "input_shape": [
+      [
+        2,
+        63,
+        33
+      ],
+      [
+        2,
+        63,
+        33
+      ],
+      [
+        33,
+        32
+      ],
+      [
+        2,
+        63,
+        32
+      ],
+      [
+        2,
+        63,
+        32
+      ],
+      [
+        33
+      ],
+      [
+        2,
+        63,
+        33
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "bfloat16"
+    ],
+    "attrs": {},
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.001,
+        0.1
+      ],
+      [
+        -1,
+        -0.01
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -6,
+        0.5
+      ]
+    ],
+    "seed": 1756466688
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "operator": "selective_scan",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "Mamba 2.3.2.post1",
+  "reference_kind": "mamba_ssm_selective_scan",
+  "baseline_scope": "community SOTA mamba-ssm 2.3.2.post1 selective_scan_fn CUDA kernel on RTX 5090 (baseline.py full-call [B,L,D] adapter), locally built sm_120",
+  "speedup": 4.528841678468724,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": "mamba-ssm==2.3.2.post1 (sm_120 CUDA build)",
+  "origin": "runs-selective-scan/selective-scan-r4/formal-596d6c95d1ea",
+  "source_sha256": "596d6c95d1ea9359155c55c678ae7c3eb8dc2ed0a2cfcc767910e9b802b84865",
+  "files": {
+    "baseline.py": "cc8bf4aa9d88e92af65fb3dd80242af52b6dcde5e5780574d60fa82cd02652fa",
+    "cases.json": "1eea50c265a7c30e0ab8e5db20ede85586eff0d266e83120f93514399d5fc326",
+    "eval.py": "8556104543775adbcc288e98df25ef778a5a5436ee1dcee31f84e06ffc6b141c",
+    "optimized.py": "596d6c95d1ea9359155c55c678ae7c3eb8dc2ed0a2cfcc767910e9b802b84865",
+    "reference.py": "8a87bd09219115088f43bb23f639d1eb685a47c4889dfd57a55f78c853f3057d",
+    "result.json": "55a5565393a4a5cd9e6830e5950368234ffaffe140965396592dc80b9761cd40",
+    "supplementary_cases.json": "f3cb5714dd0c77dced21485c897a5c80c1e524d50c09a205e80694ce3e73a3c1"
+  }
+}

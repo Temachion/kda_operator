@@ -1,0 +1,4350 @@
+{
+  "schema": "hgkda.applyrotaryposemb-cases/v1",
+  "operator": "ApplyRotaryPosEmb",
+  "package_version": "2.1.1",
+  "source": "https://cannbench.com/benchmarks/official-tasks/ApplyRotaryPosEmb?package_version=2.1.1",
+  "note": "cases = 20 official CANNBench v2.1.1 cases. Every field is copied verbatim from the imported bundle except value_range for cases 13 and 14: the JSON importer serialised the official YAML special endpoints (-.inf/.inf/.nan) as null, so those two value_ranges were restored from the authoritative official repo cases.yaml/cases.csv as the strings \"-inf\"/\"inf\"/\"nan\" (case 15 all-zero was already identical). supplementary = local contract coverage (3D cos/sin, D=2/2048, N=1/S=1, odd shapes, NaN/Inf/zero/large values, non-contiguous/offset/transposed q/k/cos/sin views, both layouts/modes, all three dtypes); each has an explicit seed, purpose and deterministic per-tensor generator spec, and bypasses golden.get_input.",
+  "value_range_restoration": {
+    "cases": [
+      13,
+      14
+    ],
+    "official_yaml_sha256": "40603ff6b8c4929ebeca35cb61e839bb7f678d39ae209a646693a4b971530245",
+    "official_csv_sha256": "a6f0aa5fdc7861224311440195a822564b42bad48c3f5245b773c8c59aed668d",
+    "imported_bundle_cases_sha256": "25f8057d7c4a36006d79c639fb7e709f46f4b1a705d9972ae74ce01d3a9521b3"
+  },
+  "cases": [
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 1,
+      "input_shape": [
+        [
+          16,
+          512,
+          16,
+          128
+        ],
+        [
+          16,
+          512,
+          16,
+          128
+        ],
+        [
+          512,
+          64
+        ],
+        [
+          512,
+          64
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-float16-16M-对齐-layout=0-half-B,S,N,D | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 2,
+      "input_shape": [
+        [
+          7,
+          1021,
+          31,
+          64
+        ],
+        [
+          7,
+          1021,
+          31,
+          64
+        ],
+        [
+          1021,
+          32
+        ],
+        [
+          1021,
+          32
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "L-float32-14M-质数非对齐-layout=0-half-B,S,N,D | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 3,
+      "input_shape": [
+        [
+          31,
+          251,
+          7,
+          128
+        ],
+        [
+          31,
+          251,
+          7,
+          128
+        ],
+        [
+          251,
+          64
+        ],
+        [
+          251,
+          64
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          -3,
+          3
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-bfloat16-7M-质数非对齐-layout=0-half-B,S,N,D | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 4,
+      "input_shape": [
+        [
+          15,
+          16,
+          511,
+          128
+        ],
+        [
+          15,
+          16,
+          511,
+          128
+        ],
+        [
+          511,
+          64
+        ],
+        [
+          511,
+          64
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -10,
+          10
+        ],
+        [
+          -10,
+          10
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-float16-15M-质数非对齐-layout=1-half-B,N,S,D | baseline_kernels: ConcatD×2 + BroadcastTo×2 + Transpose×4 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 5,
+      "input_shape": [
+        [
+          8,
+          2048,
+          16,
+          128
+        ],
+        [
+          8,
+          2048,
+          16,
+          128
+        ],
+        [
+          2048,
+          64
+        ],
+        [
+          2048,
+          64
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "interleaved"
+      },
+      "value_range": [
+        [
+          -100,
+          100
+        ],
+        [
+          -100,
+          100
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "L-float32-33M-对齐-layout=0-interleaved-B,S,N,D | baseline_kernels: BroadcastTo×4 + RepeatInterleaveV2×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 6,
+      "input_shape": [
+        [
+          17,
+          15,
+          1021,
+          64
+        ],
+        [
+          17,
+          15,
+          1021,
+          64
+        ],
+        [
+          1021,
+          32
+        ],
+        [
+          1021,
+          32
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "value_range": [
+        [
+          -1000,
+          1000
+        ],
+        [
+          -1000,
+          1000
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-bfloat16-16M-质数非对齐-layout=1-interleaved-B,N,S,D | baseline_kernels: BroadcastTo×4 + RepeatInterleaveV2×2 + Transpose×4 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 7,
+      "input_shape": [
+        [
+          13,
+          511,
+          13,
+          128
+        ],
+        [
+          13,
+          511,
+          13,
+          128
+        ],
+        [
+          511,
+          64
+        ],
+        [
+          511,
+          64
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-float16-10M-非对齐-layout=0-half-微小值域 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 8,
+      "input_shape": [
+        [
+          7,
+          1009,
+          7,
+          128
+        ],
+        [
+          7,
+          1009,
+          7,
+          128
+        ],
+        [
+          1009,
+          64
+        ],
+        [
+          1009,
+          64
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-float32-7M-质数非对齐-layout=0-half-非对称 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 9,
+      "input_shape": [
+        [
+          257,
+          17,
+          17,
+          128
+        ],
+        [
+          257,
+          17,
+          17,
+          128
+        ],
+        [
+          17,
+          64
+        ],
+        [
+          17,
+          64
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -5,
+          10
+        ],
+        [
+          -5,
+          10
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-bfloat16-9M-非对齐-layout=1-half-非对称 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + Transpose×4 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 10,
+      "input_shape": [
+        [
+          11,
+          503,
+          11,
+          128
+        ],
+        [
+          11,
+          503,
+          11,
+          128
+        ],
+        [
+          503,
+          64
+        ],
+        [
+          503,
+          64
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "interleaved"
+      },
+      "value_range": [
+        [
+          -50,
+          100
+        ],
+        [
+          -50,
+          100
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-float16-8M-质数非对齐-layout=0-interleaved | baseline_kernels: BroadcastTo×4 + RepeatInterleaveV2×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 11,
+      "input_shape": [
+        [
+          19,
+          1023,
+          19,
+          64
+        ],
+        [
+          19,
+          1023,
+          19,
+          64
+        ],
+        [
+          1023,
+          32
+        ],
+        [
+          1023,
+          32
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -65504,
+          65504
+        ],
+        [
+          -65504,
+          65504
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "L-float32-24M-非对齐-float16边界值 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 12,
+      "input_shape": [
+        [
+          4001,
+          3,
+          3,
+          64
+        ],
+        [
+          4001,
+          3,
+          3,
+          64
+        ],
+        [
+          3,
+          32
+        ],
+        [
+          3,
+          32
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "value_range": [
+        [
+          -88,
+          88
+        ],
+        [
+          -88,
+          88
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "S-bfloat16-2M-质数非对齐-float32边界值 | baseline_kernels: BroadcastTo×4 + RepeatInterleave×2 + Transpose×4 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 13,
+      "input_shape": [
+        [
+          1,
+          500001,
+          1,
+          64
+        ],
+        [
+          1,
+          500001,
+          1,
+          64
+        ],
+        [
+          500001,
+          32
+        ],
+        [
+          500001,
+          32
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          "-inf",
+          "inf"
+        ],
+        [
+          "-inf",
+          "inf"
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-float16-32M-质数非对齐-inf特殊值 | baseline_kernels: ConcatD×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 14,
+      "input_shape": [
+        [
+          3,
+          13,
+          17,
+          128
+        ],
+        [
+          3,
+          13,
+          17,
+          128
+        ],
+        [
+          13,
+          64
+        ],
+        [
+          13,
+          64
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          "nan",
+          "nan"
+        ],
+        [
+          "nan",
+          "nan"
+        ],
+        [
+          "nan",
+          "nan"
+        ],
+        [
+          "nan",
+          "nan"
+        ]
+      ],
+      "note": "S-float32-85K-质数非对齐-nan特殊值 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 15,
+      "input_shape": [
+        [
+          509,
+          4,
+          4,
+          128
+        ],
+        [
+          509,
+          4,
+          4,
+          128
+        ],
+        [
+          4,
+          64
+        ],
+        [
+          4,
+          64
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "note": "S-bfloat16-360K-质数非对齐-零值测试 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + Transpose×4 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 16,
+      "input_shape": [
+        [
+          16,
+          61,
+          16,
+          128
+        ],
+        [
+          16,
+          61,
+          16,
+          128
+        ],
+        [
+          61,
+          64
+        ],
+        [
+          61,
+          64
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-float16-2M-混合质数非对齐-layout=0-half-微小值域 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 17,
+      "input_shape": [
+        [
+          1023,
+          31,
+          31,
+          64
+        ],
+        [
+          1023,
+          31,
+          31,
+          64
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          31,
+          32
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "value_range": [
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "L-float32-60M-非对齐-layout=1-interleaved-非对称 | baseline_kernels: BroadcastTo×4 + RepeatInterleaveV2×2 + Transpose×4 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 18,
+      "input_shape": [
+        [
+          8,
+          255,
+          8,
+          128
+        ],
+        [
+          8,
+          255,
+          8,
+          128
+        ],
+        [
+          255,
+          64
+        ],
+        [
+          255,
+          64
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -1000,
+          1000
+        ],
+        [
+          -1000,
+          1000
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "L-bfloat16-2M-非对齐-layout=0-half-大值域 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 19,
+      "input_shape": [
+        [
+          127,
+          4,
+          4,
+          128
+        ],
+        [
+          127,
+          4,
+          4,
+          128
+        ],
+        [
+          4,
+          64
+        ],
+        [
+          4,
+          64
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "value_range": [
+        [
+          -0.2,
+          0.2
+        ],
+        [
+          -0.2,
+          0.2
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "S-float16-260K-质数非对齐-layout=1-half-微小值域 | baseline_kernels: ConcatD×2 + BroadcastTo×2 + Transpose×4 + ApplyRotaryPosEmb×1"
+    },
+    {
+      "operator": "ApplyRotaryPosEmb",
+      "case_id": 20,
+      "input_shape": [
+        [
+          7,
+          2047,
+          7,
+          128
+        ],
+        [
+          7,
+          2047,
+          7,
+          128
+        ],
+        [
+          2047,
+          64
+        ],
+        [
+          2047,
+          64
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "interleaved"
+      },
+      "value_range": [
+        [
+          -3,
+          6
+        ],
+        [
+          -3,
+          6
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "M-float32-12M-质数非对齐-layout=0-interleaved-非对称中值域 | baseline_kernels: BroadcastTo×4 + RepeatInterleaveV2×2 + ApplyRotaryPosEmb×1"
+    }
+  ],
+  "supplementary": [
+    {
+      "case_id": "S_3d_cos_fp16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "3D cos/sin (B,S,D/2), layout=0 half, fp16",
+      "seed": 1001,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            16,
+            8,
+            64
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1001,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            16,
+            8,
+            64
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1002,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            2,
+            16,
+            32
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1003,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            2,
+            16,
+            32
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1003,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_3d_cos_bf16_layout1_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "3D cos/sin (B,S,D/2), layout=1 interleaved, bf16, odd shapes",
+      "seed": 1004,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            3,
+            5,
+            7,
+            34
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1004,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            3,
+            5,
+            7,
+            34
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1005,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            3,
+            7,
+            17
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1006,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            3,
+            7,
+            17
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1006,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_3d_cos_fp32_layout1_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "3D cos/sin (B,S,D/2), layout=1 half, fp32",
+      "seed": 1007,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            3,
+            11,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1007,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            3,
+            11,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1008,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            2,
+            11,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1009,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            2,
+            11,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1009,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_d2_half_fp16_layout0",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "D=2 (single rotary pair), layout=0 half, fp16",
+      "seed": 1010,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            5,
+            3,
+            2
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1010,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            5,
+            3,
+            2
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1011,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            5,
+            1
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1012,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            5,
+            1
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1012,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_d2_interleaved_fp32_layout1",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "D=2 (single interleaved pair), layout=1 interleaved, fp32",
+      "seed": 1013,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            3,
+            5,
+            2
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1013,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            3,
+            5,
+            2
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1014,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            5,
+            1
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1015,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            5,
+            1
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1015,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_d2048_half_bf16_layout0",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "D=2048 head_dim boundary, N=1, layout=0 half, bf16",
+      "seed": 1016,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            3,
+            1,
+            2048
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1016,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            3,
+            1,
+            2048
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1017,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            3,
+            1024
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1018,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            3,
+            1024
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1018,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_d2048_interleaved_fp16_layout1",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "D=2048 head_dim boundary, layout=1 interleaved, fp16",
+      "seed": 1019,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            1,
+            2,
+            2,
+            2048
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1019,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            1,
+            2,
+            2,
+            2048
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1020,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            2,
+            1024
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1021,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            2,
+            1024
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1021,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n1_s1_odd_fp32_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "N=1, S=1, odd D=6, layout=0 half, fp32",
+      "seed": 1022,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            1,
+            1,
+            1,
+            6
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1022,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            1,
+            1,
+            1,
+            6
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1023,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            1,
+            3
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1024,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            1,
+            3
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1024,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_s1_odd_bf16_layout1_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "S=1, odd D=10, layout=1 interleaved, bf16",
+      "seed": 1025,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            5,
+            7,
+            1,
+            10
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1025,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            5,
+            7,
+            1,
+            10
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1026,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            1,
+            5
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1027,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            1,
+            5
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1027,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_odd_shapes_fp16_layout0_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "odd non-aligned (3,7,5,10), layout=0 interleaved, fp16",
+      "seed": 1028,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            3,
+            7,
+            5,
+            10
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1028,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            3,
+            7,
+            5,
+            10
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1029,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            7,
+            5
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1030,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            7,
+            5
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1030,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_odd_shapes_fp32_layout1_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "odd non-aligned (3,5,7,14), layout=1 half, fp32",
+      "seed": 1031,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            3,
+            5,
+            7,
+            14
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1031,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            3,
+            5,
+            7,
+            14
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1032,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            7,
+            7
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1033,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            7,
+            7
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1033,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n1_s1_d2_bf16_layout1_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "N=1, S=1, D=2, layout=1 half, bf16",
+      "seed": 1034,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1034,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1035,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            1,
+            1
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1036,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            1,
+            1
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1036,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_s1_d2_bf16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "S=1, D=2, layout=0 half, bf16",
+      "seed": 1088,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            4,
+            1,
+            3,
+            2
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1088,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            4,
+            1,
+            3,
+            2
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1089,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            1,
+            1
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1090,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            1,
+            1
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1090,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_zeros_all_bf16_layout1_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "all four inputs zero, layout=1 half, bf16",
+      "seed": 1100,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            4,
+            2,
+            3,
+            16
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        },
+        "key": {
+          "shape": [
+            4,
+            2,
+            3,
+            16
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        },
+        "cos": {
+          "shape": [
+            3,
+            8
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        },
+        "sin": {
+          "shape": [
+            3,
+            8
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_zeros_qk_unit_circle_fp32_layout0_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k zero with unit-circle cos/sin, layout=0 interleaved, fp32",
+      "seed": 1037,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            4,
+            2,
+            8
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            4,
+            2,
+            8
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        },
+        "cos": {
+          "shape": [
+            4,
+            4
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1037,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            4,
+            4
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1037,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_nan_qk_fp32_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k ~50% NaN mix with unit-circle cos/sin, layout=0 half, fp32",
+      "seed": 1038,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            6,
+            3,
+            16
+          ],
+          "generator": {
+            "type": "nan_mix",
+            "seed": 1038
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            6,
+            3,
+            16
+          ],
+          "generator": {
+            "type": "nan_mix",
+            "seed": 1039
+          }
+        },
+        "cos": {
+          "shape": [
+            6,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1040,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            6,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1040,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_nan_cossin_fp16_layout1_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "cos/sin ~50% NaN mixes, layout=1 interleaved, fp16",
+      "seed": 1041,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            3,
+            6,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1041,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            3,
+            6,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1042,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            6,
+            8
+          ],
+          "generator": {
+            "type": "nan_mix",
+            "seed": 1043
+          }
+        },
+        "sin": {
+          "shape": [
+            6,
+            8
+          ],
+          "generator": {
+            "type": "nan_mix",
+            "seed": 1044
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_inf_qk_fp16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k [-inf,inf] special path (first/last 5% inf), unit-circle cos/sin, layout=0 half, fp16",
+      "seed": 1045,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            8,
+            2,
+            16
+          ],
+          "generator": {
+            "type": "inf_range",
+            "seed": 1045
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            8,
+            2,
+            16
+          ],
+          "generator": {
+            "type": "inf_range",
+            "seed": 1046
+          }
+        },
+        "cos": {
+          "shape": [
+            8,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1047,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            8,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1047,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_inf_cossin_bf16_layout1_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "cos/sin [-inf,inf] special path, layout=1 half, bf16",
+      "seed": 1048,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            2,
+            8,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1048,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            2,
+            8,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1049,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            8,
+            8
+          ],
+          "generator": {
+            "type": "inf_range",
+            "seed": 1050
+          }
+        },
+        "sin": {
+          "shape": [
+            8,
+            8
+          ],
+          "generator": {
+            "type": "inf_range",
+            "seed": 1051
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_large_fp16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "large fp16 q/k [-60000,60000] (saturation boundary), layout=0 half, fp16",
+      "seed": 1052,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            5,
+            3,
+            32
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1052,
+            "range": [
+              -60000.0,
+              60000.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            5,
+            3,
+            32
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1053,
+            "range": [
+              -60000.0,
+              60000.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            5,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1054,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            5,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1054,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_large_fp32_layout1_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "large fp32 q/k [-1e20,1e20], layout=1 interleaved, fp32",
+      "seed": 1055,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            3,
+            5,
+            32
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1055,
+            "range": [
+              -1e+20,
+              1e+20
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            3,
+            5,
+            32
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1056,
+            "range": [
+              -1e+20,
+              1e+20
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            5,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1057,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            5,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1057,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_large_bf16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "large bf16 q/k [-1e30,1e30], layout=0 half, bf16",
+      "seed": 1058,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            5,
+            3,
+            32
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1058,
+            "range": [
+              -1e+30,
+              1e+30
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            5,
+            3,
+            32
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1059,
+            "range": [
+              -1e+30,
+              1e+30
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            5,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1060,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            5,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1060,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_zeros_qk_inf_cossin_fp16_layout0_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k zero with +inf cos/sin (0*inf -> NaN propagation), layout=0 interleaved, fp16",
+      "seed": 1101,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            3,
+            2,
+            8
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            3,
+            2,
+            8
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        },
+        "cos": {
+          "shape": [
+            3,
+            4
+          ],
+          "generator": {
+            "type": "fill",
+            "value": "inf"
+          }
+        },
+        "sin": {
+          "shape": [
+            3,
+            4
+          ],
+          "generator": {
+            "type": "fill",
+            "value": "inf"
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_bnsd_transposed_fp16_layout1_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k BNSD-transposed non-contiguous view (base BSND -> transpose(1,2)), layout=1 half, fp16",
+      "seed": 1061,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            8,
+            16,
+            32
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              16,
+              8,
+              32
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1061,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "transpose",
+                "dim0": 1,
+                "dim1": 2
+              }
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            8,
+            16,
+            32
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              16,
+              8,
+              32
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1062,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "transpose",
+                "dim0": 1,
+                "dim1": 2
+              }
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            16,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1063,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            16,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1063,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_bsnd_transposed_fp32_layout0_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k BSND-transposed non-contiguous view (base BNSD -> transpose(1,2)), 3D cos/sin, layout=0 interleaved, fp32",
+      "seed": 1064,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            16,
+            8,
+            32
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              8,
+              16,
+              32
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1064,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "transpose",
+                "dim0": 1,
+                "dim1": 2
+              }
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            16,
+            8,
+            32
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              8,
+              16,
+              32
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1065,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "transpose",
+                "dim0": 1,
+                "dim1": 2
+              }
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            2,
+            16,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1066,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            2,
+            16,
+            16
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1066,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_qk_padded_view_bf16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k padded non-contiguous view (base last dim D+8, slice [:D]); backing padding must stay pristine, layout=0 half, bf16",
+      "seed": 1067,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            5,
+            3,
+            16
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              5,
+              3,
+              24
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1067,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  null,
+                  {
+                    "start": 0,
+                    "stop": 16,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            5,
+            3,
+            16
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              5,
+              3,
+              24
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1068,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  null,
+                  {
+                    "start": 0,
+                    "stop": 16,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            5,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1069,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            5,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1069,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_qk_permute_fp32_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k permuted non-contiguous view (base (B,N,S,D) -> permute(0,2,1,3)), layout=0 half, fp32",
+      "seed": 1097,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            4,
+            3,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              3,
+              4,
+              8
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1097,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "permute",
+                "dims": [
+                  0,
+                  2,
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            4,
+            3,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              3,
+              4,
+              8
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1098,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "permute",
+                "dims": [
+                  0,
+                  2,
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            4,
+            4
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1099,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            4,
+            4
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1099,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_bnsd_slice_fp32_layout1_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k sliced non-contiguous BNSD view (base (2,5,10,16), slice seq 1:9), layout=1 interleaved, fp32",
+      "seed": 1091,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            5,
+            8,
+            16
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              5,
+              10,
+              16
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1091,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 1,
+                    "stop": 9,
+                    "step": 1
+                  },
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            5,
+            8,
+            16
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              5,
+              10,
+              16
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1092,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 1,
+                    "stop": 9,
+                    "step": 1
+                  },
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            8,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1093,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            8,
+            8
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1093,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_offset_qk_fp16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "q/k storage-offset views (base 1D length+17, offset_slice 17, reshape), layout=0 half, fp16",
+      "seed": 1076,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            4,
+            2,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              145
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1076,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "offset_slice",
+                "offset": 17,
+                "length": 128
+              },
+              {
+                "op": "reshape",
+                "shape": [
+                  2,
+                  4,
+                  2,
+                  8
+                ]
+              }
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            4,
+            2,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              145
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 1077,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "offset_slice",
+                "offset": 17,
+                "length": 128
+              },
+              {
+                "op": "reshape",
+                "shape": [
+                  2,
+                  4,
+                  2,
+                  8
+                ]
+              }
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            4,
+            4
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "cos",
+            "seed": 1078,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            4,
+            4
+          ],
+          "generator": {
+            "type": "unit_circle",
+            "component": "sin",
+            "seed": 1078,
+            "theta_range": [
+              -3.141592653589793,
+              3.141592653589793
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_cossin_strided_fp16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "cos/sin strided non-contiguous views (base (S,D/2+8), slice columns 1:9), layout=0 half, fp16",
+      "seed": 1070,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            6,
+            4,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1070,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            6,
+            4,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1071,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            6,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              6,
+              16
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "cos",
+              "seed": 1072,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  {
+                    "start": 1,
+                    "stop": 9,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            6,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              6,
+              16
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "sin",
+              "seed": 1072,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  {
+                    "start": 1,
+                    "stop": 9,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_cossin_transposed_fp32_layout1_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "cos/sin transposed non-contiguous views (base (D/2,S) -> transpose(0,1)), layout=1 interleaved, fp32",
+      "seed": 1073,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            4,
+            6,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1073,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            4,
+            6,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1074,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            6,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              8,
+              6
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "cos",
+              "seed": 1075,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "transpose",
+                "dim0": 0,
+                "dim1": 1
+              }
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            6,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              8,
+              6
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "sin",
+              "seed": 1075,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "transpose",
+                "dim0": 0,
+                "dim1": 1
+              }
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_offset_cossin_bf16_layout1_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "cos/sin storage-offset views (base 1D length+11, offset_slice 11, reshape), layout=1 interleaved, bf16",
+      "seed": 1079,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            3,
+            5,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1079,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            3,
+            5,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1080,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            5,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              51
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "cos",
+              "seed": 1081,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "offset_slice",
+                "offset": 11,
+                "length": 40
+              },
+              {
+                "op": "reshape",
+                "shape": [
+                  5,
+                  8
+                ]
+              }
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            5,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              51
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "sin",
+              "seed": 1081,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "offset_slice",
+                "offset": 11,
+                "length": 40
+              },
+              {
+                "op": "reshape",
+                "shape": [
+                  5,
+                  8
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_strided_cossin_step2_fp16_layout0_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "cos/sin row-strided views (base (2S,D/2), slice rows [::2]), layout=0 half, fp16",
+      "seed": 1082,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            7,
+            2,
+            12
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1082,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            7,
+            2,
+            12
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1083,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            7,
+            6
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              14,
+              6
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "cos",
+              "seed": 1084,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  {
+                    "start": 0,
+                    "stop": 14,
+                    "step": 2
+                  },
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            7,
+            6
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              14,
+              6
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "sin",
+              "seed": 1084,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  {
+                    "start": 0,
+                    "stop": 14,
+                    "step": 2
+                  },
+                  null
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_3d_cos_fp32_layout1_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "3D cos/sin non-contiguous padded view (base (B,S,D), slice [:D/2]), layout=1 half, fp32",
+      "seed": 1085,
+      "dtype": "float32",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            3,
+            8,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1085,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            3,
+            8,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1086,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            2,
+            8,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              8,
+              16
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "cos",
+              "seed": 1087,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 0,
+                    "stop": 8,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            2,
+            8,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              8,
+              16
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "sin",
+              "seed": 1087,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 0,
+                    "stop": 8,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_3d_cos_offset_fp16_layout1_half",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "3D cos/sin storage-offset padded view (base (B,S,D), slice cols 1:9), layout=1 half, fp16",
+      "seed": 1094,
+      "dtype": "float16",
+      "attrs": {
+        "layout": 1,
+        "rotaryMode": "half"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            6,
+            4,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1094,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            6,
+            4,
+            16
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1095,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            2,
+            4,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              4,
+              16
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "cos",
+              "seed": 1096,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 1,
+                    "stop": 9,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            2,
+            4,
+            8
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              4,
+              16
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "sin",
+              "seed": 1096,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 1,
+                    "stop": 9,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_3d_cos_bf16_layout0_interleaved",
+      "operator": "ApplyRotaryPosEmb",
+      "suite": "supplementary",
+      "purpose": "3D cos/sin non-contiguous padded view (base (B,S,D), slice [:D/2]), layout=0 interleaved, bf16",
+      "seed": 1103,
+      "dtype": "bfloat16",
+      "attrs": {
+        "layout": 0,
+        "rotaryMode": "interleaved"
+      },
+      "inputs": {
+        "query": {
+          "shape": [
+            2,
+            9,
+            3,
+            12
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1103,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "key": {
+          "shape": [
+            2,
+            9,
+            3,
+            12
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 1104,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "cos": {
+          "shape": [
+            2,
+            9,
+            6
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              9,
+              12
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "cos",
+              "seed": 1105,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 0,
+                    "stop": 6,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "sin": {
+          "shape": [
+            2,
+            9,
+            6
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              9,
+              12
+            ],
+            "base_generator": {
+              "type": "unit_circle",
+              "component": "sin",
+              "seed": 1105,
+              "theta_range": [
+                -3.141592653589793,
+                3.141592653589793
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 0,
+                    "stop": 6,
+                    "step": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "note": ""
+    }
+  ]
+}

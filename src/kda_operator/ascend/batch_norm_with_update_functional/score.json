@@ -1,0 +1,8 @@
+{
+  "operator": "batch_norm_with_update_functional",
+  "cann_score": 1.7738854466758043,
+  "reference_kind": "CANN_FP32_state_compatibility_composition",
+  "formal_cases": 27,
+  "source_sha256": "ca3ff529fa06e3a4c799037311aad9c3f3edaf3179fba26a2646705a0fd1ccef",
+  "model_generated_cann_score": null
+}

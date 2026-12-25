@@ -1,0 +1,23 @@
+{
+  "operator": "mhc_post_grad",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "nvidia_cannbench_mhc_postgrad_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 MhcPostGrad golden PyTorch on local NVIDIA RTX 5090 (golden-faithful: reference.mhc_post_grad on CUDA, fp64 internal compute, grad_x/grad_h_out cast to input dtype, grad_h_res/grad_h_post fp32)",
+  "speedup": 48.60984880416151,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/mhcpostgrad-rtx5090-r1/formal-44e7ac4a928a",
+  "source_sha256": "44e7ac4a928ae7545431ee162212be6f8b6a20d9bdad6c562b4d1d459693c7f4",
+  "files": {
+    "baseline.py": "32530d7f51ccd057a005e84584c21fe50c231498fcfd441b36d3e4f0b342da8b",
+    "cases.json": "929f501b2f627d2be05fe8fe6d7fd9b292b46968ed5f2f3d1fbc5f970d32c7c8",
+    "eval.py": "4bc57f96642a3f42ed92798235e57e9ebd95d429dee6dd11a1b483d45d008090",
+    "optimized.py": "44e7ac4a928ae7545431ee162212be6f8b6a20d9bdad6c562b4d1d459693c7f4",
+    "reference.py": "95db1d0ae99738af3bb6569b0fa3a2dff1ba3cf838e6d6e017060e7e7b871dbc",
+    "result.json": "7dd8ebc06b9b0489f2a4268858910dbfe4550d75ada622c497621198c25f0030",
+    "supplementary_cases.json": "45a5a3f4de3c5c09498eb9844117bab3feb9880f4098f6751c5e0ba9c11a2cd3"
+  }
+}

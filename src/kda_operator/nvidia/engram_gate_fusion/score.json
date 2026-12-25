@@ -1,0 +1,23 @@
+{
+  "operator": "engram_gate_fusion",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "nvidia_cannbench_engram_gate_fusion_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 EngramGateFusion golden PyTorch on local NVIDIA RTX 5090 (golden-faithful: reference.engram_gate_fusion on CUDA, fp32 internal compute, output/conv_state_out cast to input dtype)",
+  "speedup": 30.797910823580334,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/engramgatefusion-rtx5090-r1/formal-381caf0490cd",
+  "source_sha256": "381caf0490cd2209bf55c495051b9b05a344248f53a3bf6b5b83df1c297e2824",
+  "files": {
+    "baseline.py": "cf1db4c0a538eab02f8f89ee0fce37d39ae4276cd4832b0308af8fa9feda77e2",
+    "cases.json": "f9e6e9cc849c229c6768c799c7ced0695aeaea939b3d42f1ea466b4c27543700",
+    "eval.py": "70d394373a241b5f30bc401711fbe4613ad4689283cebad30b3d6b3e44fd16b1",
+    "optimized.py": "381caf0490cd2209bf55c495051b9b05a344248f53a3bf6b5b83df1c297e2824",
+    "reference.py": "f9052793360d02f999d8ef63334cc3e6ff327ba6f54a3210abc313d82122d5f5",
+    "result.json": "f4108166197beb375dbdfa62acff72bf0469adf169c49e81b3861bb2cda26c3b",
+    "supplementary_cases.json": "a8b114b8a4e83d31705736a30e26e676c97e928b1e02e557c410d8f9a736c0e5"
+  }
+}

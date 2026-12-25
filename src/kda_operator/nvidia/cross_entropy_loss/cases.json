@@ -1,0 +1,1323 @@
+{
+  "schema": "hgkda.cross-entropy-loss-cases/v1",
+  "source": {
+    "bench": "CANNBench official-tasks v2.1.1",
+    "path": "level2/cross_entropy_loss/cases.yaml",
+    "cases_yaml_sha256": "d620115628d341be6e33c7a693b4f239472a0cdbbcf9f69ef6b5e00e78ae75e5",
+    "imported_cases_json_sha256": "b5c1437e85092d4650719ab75ff2a98178e69345beb7c76f73a8486ef0048ece",
+    "golden_sha256": "4210a5aff1cc7da2f747e6cbd59c730a77ce225a51741a95ccd25cb6bd842ede"
+  },
+  "eval_seed": 0,
+  "cases": [
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 1,
+      "input_shape": [
+        [
+          1024,
+          2048
+        ],
+        [
+          1024
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          2047
+        ]
+      ],
+      "note": "S-float16-int64_target-2M-对齐-对称小值域-mean | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Cast×4 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 2,
+      "input_shape": [
+        [
+          2048,
+          4096
+        ],
+        [
+          2048
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -2,
+          2
+        ],
+        [
+          0,
+          4095
+        ]
+      ],
+      "note": "M-float32-int64_target-8M-对齐-对称小值域-mean | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 3,
+      "input_shape": [
+        [
+          4096,
+          8192
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          0,
+          8191
+        ]
+      ],
+      "note": "M-bfloat16-int64_target-33M-对齐-对称小值域-mean | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 4,
+      "input_shape": [
+        [
+          8192,
+          16384
+        ],
+        [
+          8192
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "sum",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -10,
+          10
+        ],
+        [
+          0,
+          16383
+        ]
+      ],
+      "note": "L-float16-134M-对齐-对称中值域-sum | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Cast×4 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 5,
+      "input_shape": [
+        [
+          4096,
+          16384
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "none",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -100,
+          100
+        ],
+        [
+          0,
+          16383
+        ]
+      ],
+      "note": "L-float32-536M-对齐-对称大值域-none | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 6,
+      "input_shape": [
+        [
+          1023,
+          2047
+        ],
+        [
+          1023
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -1
+      },
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          0,
+          2046
+        ]
+      ],
+      "note": "S-bfloat16-2M-非对齐-对称值域-ignore_index=-1 [R:widened from ±0.1 near-miss] | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 7,
+      "input_shape": [
+        [
+          1009,
+          1021
+        ],
+        [
+          1009
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": 0
+      },
+      "value_range": [
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          1020
+        ]
+      ],
+      "note": "S-float16-1M-质数非对齐-ignore_index=0 | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Cast×4 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 8,
+      "input_shape": [
+        [
+          1537,
+          769
+        ],
+        [
+          1537
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": 100
+      },
+      "value_range": [
+        [
+          -5,
+          10
+        ],
+        [
+          0,
+          768
+        ]
+      ],
+      "note": "S-float32-1M-非对齐-ignore_index=100 | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 9,
+      "input_shape": [
+        [
+          363,
+          373,
+          367
+        ],
+        [
+          363,
+          367
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -50,
+          100
+        ],
+        [
+          0,
+          372
+        ]
+      ],
+      "note": "M-bfloat16-50M-质数非对齐-3D | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Transpose×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 10,
+      "input_shape": [
+        [
+          2049,
+          513
+        ],
+        [
+          2049
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -400,
+          400
+        ],
+        [
+          0,
+          512
+        ]
+      ],
+      "note": "S-float16-1M-非对齐-float16边界值 | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Cast×4 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 11,
+      "input_shape": [
+        [
+          3,
+          4001,
+          7,
+          13
+        ],
+        [
+          3,
+          7,
+          13
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -88,
+          88
+        ],
+        [
+          0,
+          4000
+        ]
+      ],
+      "note": "S-float32-1M-质数非对齐-float32边界值-4D | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Transpose×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 12,
+      "input_shape": [
+        [
+          1000003,
+          2
+        ],
+        [
+          1000003
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -1000,
+          1000
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "note": "M-bfloat16-2M-质数非对齐-大值域-二分类 | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 13,
+      "input_shape": [
+        [
+          11,
+          67,
+          13,
+          17,
+          67
+        ],
+        [
+          11,
+          13,
+          17,
+          67
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -10,
+          10
+        ],
+        [
+          0,
+          66
+        ]
+      ],
+      "note": "M-float16-10M-质数非对齐-常规值域-5D | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Cast×4 + Transpose×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 14,
+      "input_shape": [
+        [
+          3,
+          1013,
+          7,
+          11,
+          13
+        ],
+        [
+          3,
+          7,
+          11,
+          13
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -6,
+          6
+        ],
+        [
+          0,
+          1012
+        ]
+      ],
+      "note": "M-float32-3M-质数非对齐-典型logits值域-5D [R:replaced logits=0 memset-lnC degenerate] | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Transpose×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 15,
+      "input_shape": [
+        [
+          512,
+          2049
+        ],
+        [
+          512
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -4,
+          4
+        ],
+        [
+          0,
+          2048
+        ]
+      ],
+      "note": "S-bfloat16-1M-非对齐-对称典型值域 [R:widened from ±0.5 memset-lnC margin] | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 16,
+      "input_shape": [
+        [
+          255,
+          8193
+        ],
+        [
+          255
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "sum",
+        "ignore_index": 50
+      },
+      "value_range": [
+        [
+          -1,
+          3
+        ],
+        [
+          0,
+          8192
+        ]
+      ],
+      "note": "S-float16-2M-非对齐-ignore_index=50-sum | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Cast×4 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 17,
+      "input_shape": [
+        [
+          4097,
+          511
+        ],
+        [
+          4097
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "none",
+        "ignore_index": -1
+      },
+      "value_range": [
+        [
+          -1000,
+          1000
+        ],
+        [
+          0,
+          510
+        ]
+      ],
+      "note": "S-float32-2M-非对齐-对称大值域-none | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 18,
+      "input_shape": [
+        [
+          2,
+          2049,
+          511
+        ],
+        [
+          2,
+          511
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -2.5,
+          2.5
+        ],
+        [
+          0,
+          2048
+        ]
+      ],
+      "note": "S-bfloat16-2M-非对齐-对称值域-3D [R:widened from ±0.2 near-miss] | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Transpose×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 19,
+      "input_shape": [
+        [
+          4,
+          2049,
+          255
+        ],
+        [
+          4,
+          255
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": 10
+      },
+      "value_range": [
+        [
+          -3,
+          6
+        ],
+        [
+          0,
+          2048
+        ]
+      ],
+      "note": "S-float16-2M-非对齐-ignore_index=10 | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Cast×4 + Transpose×1 + MemSet×1 + NLLLoss×1"
+    },
+    {
+      "operator": "CrossEntropyLoss",
+      "case_id": 20,
+      "input_shape": [
+        [
+          2,
+          101,
+          3,
+          17,
+          1024
+        ],
+        [
+          2,
+          3,
+          17,
+          1024
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "value_range": [
+        [
+          -20,
+          40
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "note": "M-float32-10M-非对齐-非对称大值域-5D | baseline_kernels: LogSoftmaxV2×1 + OnesLike×1 + Transpose×1 + MemSet×1 + NLLLoss×1"
+    }
+  ],
+  "supplementary": [
+    {
+      "case_id": "supp_1",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "float32"
+      ],
+      "input_shape": [
+        [
+          64,
+          128
+        ],
+        [
+          64,
+          128
+        ]
+      ],
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -1
+      },
+      "note": "soft labels rank2 fp32 mean; ignore_index=-1 is ignored for soft targets",
+      "purpose": "soft labels rank2 fp32 mean; ignore_index=-1 is ignored for soft targets",
+      "seed": 898468792,
+      "generators": [
+        "uniform",
+        "softmax"
+      ]
+    },
+    {
+      "case_id": "supp_2",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "float32"
+      ],
+      "input_shape": [
+        [
+          8,
+          5,
+          7
+        ],
+        [
+          8,
+          5,
+          7
+        ]
+      ],
+      "value_range": [
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
+      ],
+      "attrs": {
+        "reduction": "none",
+        "ignore_index": -100
+      },
+      "note": "soft labels rank3 fp32 none; expected output shape (8, 7), class dim 1 removed from target shape",
+      "purpose": "soft labels rank3 fp32 none; expected output shape (8, 7), class dim 1 removed from target shape",
+      "seed": 1998221673,
+      "generators": [
+        "uniform",
+        "softmax"
+      ]
+    },
+    {
+      "case_id": "supp_3",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          4,
+          6,
+          5
+        ],
+        [
+          4,
+          6,
+          5
+        ]
+      ],
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "note": "soft labels rank3 bf16 mean; mean divides by all N*d1=20 positions",
+      "purpose": "soft labels rank3 bf16 mean; mean divides by all N*d1=20 positions",
+      "seed": 1220006901,
+      "generators": [
+        "uniform",
+        "softmax"
+      ]
+    },
+    {
+      "case_id": "supp_4",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "float32"
+      ],
+      "input_shape": [
+        [
+          16,
+          33
+        ],
+        [
+          16,
+          33
+        ]
+      ],
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "note": "unnormalized uniform-[0,1] soft target weights (sum(t) ~ 16.5); verifies no target normalization",
+      "purpose": "unnormalized uniform-[0,1] soft target weights (sum(t) ~ 16.5); verifies no target normalization",
+      "seed": 668345294
+    },
+    {
+      "case_id": "supp_5",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int32"
+      ],
+      "input_shape": [
+        [
+          129,
+          257
+        ],
+        [
+          129
+        ]
+      ],
+      "value_range": [
+        [
+          -4,
+          4
+        ],
+        [
+          0,
+          256
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "note": "int32 hard targets rank2 fp32 mean",
+      "purpose": "int32 hard targets rank2 fp32 mean",
+      "seed": 99010633
+    },
+    {
+      "case_id": "supp_6",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int32"
+      ],
+      "input_shape": [
+        [
+          5,
+          13,
+          11
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "value_range": [
+        [
+          -2,
+          5
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "attrs": {
+        "reduction": "none",
+        "ignore_index": 0
+      },
+      "note": "int32 hard targets rank3 fp32 none with ignore_index=0; output shape (5, 11)",
+      "purpose": "int32 hard targets rank3 fp32 none with ignore_index=0; output shape (5, 11)",
+      "seed": 155050003
+    },
+    {
+      "case_id": "supp_7",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          64,
+          37
+        ],
+        [
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "note": "ignored-heavy mean: rows 5..63 are ignore_index; mean denominator must be 5",
+      "purpose": "ignored-heavy mean: rows 5..63 are ignore_index; mean denominator must be 5",
+      "seed": 1180677399,
+      "generators": [
+        "uniform",
+        "ignore_heavy"
+      ],
+      "generator_params": {
+        "keep_rows": 5,
+        "ignore_index": -100
+      }
+    },
+    {
+      "case_id": "supp_8",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          8,
+          5
+        ],
+        [
+          8
+        ]
+      ],
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "note": "all-ignored mean: 0/0 -> NaN",
+      "purpose": "all-ignored mean: 0/0 -> NaN",
+      "seed": 393788420,
+      "generators": [
+        "uniform",
+        "all_ignored"
+      ],
+      "generator_params": {
+        "ignore_index": -100
+      }
+    },
+    {
+      "case_id": "supp_9",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          8,
+          5
+        ],
+        [
+          8
+        ]
+      ],
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "attrs": {
+        "reduction": "sum",
+        "ignore_index": 7
+      },
+      "note": "all-ignored sum with ignore_index=7 (outside [0,C)): sum must be 0.0",
+      "purpose": "all-ignored sum with ignore_index=7 (outside [0,C)): sum must be 0.0",
+      "seed": 2065913798,
+      "generators": [
+        "uniform",
+        "all_ignored"
+      ],
+      "generator_params": {
+        "ignore_index": 7
+      }
+    },
+    {
+      "case_id": "supp_10",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          16,
+          8
+        ],
+        [
+          16
+        ]
+      ],
+      "value_range": [
+        [
+          -2,
+          2
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "attrs": {
+        "reduction": "none",
+        "ignore_index": -100
+      },
+      "note": "special rows fp32 none: NaN/+Inf/-Inf logits, ignored rows with NaN/+Inf, target -Inf -> +Inf, all -Inf -> NaN",
+      "purpose": "special rows fp32 none: NaN/+Inf/-Inf logits, ignored rows with NaN/+Inf, target -Inf -> +Inf, all -Inf -> NaN",
+      "seed": 1188056386,
+      "generators": [
+        "special_rows",
+        "special_rows"
+      ],
+      "generator_params": {
+        "pattern": "mixed_v1"
+      }
+    },
+    {
+      "case_id": "supp_11",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          16,
+          8
+        ],
+        [
+          16
+        ]
+      ],
+      "value_range": [
+        [
+          -2,
+          2
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "note": "special rows fp32 mean: NaN rows make the mean NaN",
+      "purpose": "special rows fp32 mean: NaN rows make the mean NaN",
+      "seed": 47669118,
+      "generators": [
+        "special_rows",
+        "special_rows"
+      ],
+      "generator_params": {
+        "pattern": "mixed_v1"
+      }
+    },
+    {
+      "case_id": "supp_12",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          16,
+          8
+        ],
+        [
+          16
+        ]
+      ],
+      "value_range": [
+        [
+          -2,
+          2
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "attrs": {
+        "reduction": "none",
+        "ignore_index": -100
+      },
+      "note": "special rows fp16 none: special value propagation in float16",
+      "purpose": "special rows fp16 none: special value propagation in float16",
+      "seed": 1055660407,
+      "generators": [
+        "special_rows",
+        "special_rows"
+      ],
+      "generator_params": {
+        "pattern": "mixed_v1"
+      }
+    },
+    {
+      "case_id": "supp_13",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          64,
+          2
+        ],
+        [
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "note": "C=2 near-zero loss fp32: x[:,0]=10, x[:,1]=0, target=0 -> loss=log1p(exp(-10))~4.54e-5",
+      "purpose": "C=2 near-zero loss fp32: x[:,0]=10, x[:,1]=0, target=0 -> loss=log1p(exp(-10))~4.54e-5",
+      "seed": 1145031541,
+      "generators": [
+        "near_zero",
+        "near_zero"
+      ],
+      "generator_params": {
+        "high": 10.0,
+        "low": 0.0,
+        "target_col": 0
+      }
+    },
+    {
+      "case_id": "supp_14",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float16",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          128,
+          2
+        ],
+        [
+          128
+        ]
+      ],
+      "value_range": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "attrs": {
+        "reduction": "mean",
+        "ignore_index": -100
+      },
+      "note": "C=2 near-zero loss fp16: exercises small-value fallback (loss ~4.54e-5, fp16 subnormal)",
+      "purpose": "C=2 near-zero loss fp16: exercises small-value fallback (loss ~4.54e-5, fp16 subnormal)",
+      "seed": 911775673,
+      "generators": [
+        "near_zero",
+        "near_zero"
+      ],
+      "generator_params": {
+        "high": 10.0,
+        "low": 0.0,
+        "target_col": 0
+      }
+    },
+    {
+      "case_id": "supp_15",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          2,
+          3,
+          5,
+          4
+        ],
+        [
+          2,
+          5,
+          4
+        ]
+      ],
+      "value_range": [
+        [
+          -3,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "attrs": {
+        "reduction": "none",
+        "ignore_index": 0
+      },
+      "note": "rank4 hard labels fp32 none with ignore_index=0; output shape (2, 5, 4)",
+      "purpose": "rank4 hard labels fp32 none with ignore_index=0; output shape (2, 5, 4)",
+      "seed": 1400847877
+    },
+    {
+      "case_id": "supp_16",
+      "operator": "CrossEntropyLoss",
+      "dtype": [
+        "float32",
+        "int64"
+      ],
+      "input_shape": [
+        [
+          64,
+          2
+        ],
+        [
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          0,
+          100
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "attrs": {
+        "reduction": "none",
+        "ignore_index": -100
+      },
+      "note": "C=2 cancellation trap fp32 none: x[:,0]=100, x[:,1]=94.7, target=0 -> loss~4.98e-3 (just above fp32 cancel_boundary 2^-8); naive (m+logS)-x_t fails normal-region native ratio, stable logS+(m-x_t) passes",
+      "purpose": "C=2 cancellation trap fp32 none: x[:,0]=100, x[:,1]=94.7, target=0 -> loss~4.98e-3 (just above fp32 cancel_boundary 2^-8); naive (m+logS)-x_t fails normal-region native ratio, stable logS+(m-x_t) passes",
+      "seed": 432668370,
+      "generators": [
+        "near_zero",
+        "near_zero"
+      ],
+      "generator_params": {
+        "high": 100.0,
+        "low": 94.7,
+        "target_col": 0
+      }
+    }
+  ]
+}

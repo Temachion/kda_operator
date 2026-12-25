@@ -1,0 +1,23 @@
+{
+  "operator": "fused_causal_conv1d",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "dcu_cannbench_fusedcausalconv1d_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 FusedCausalConv1d golden PyTorch on Hygon BW1000 (golden-faithful: reference.fused_causal_conv1d called by keyword on cuda:0 with the same device inputs and effective attrs; in-place conv_states and x when inplace=True; original dtype; the bundle provides no baseline_perf_us for this operator)",
+  "speedup": 62.08792617764694,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/fusedcausalconv1d-bw1000-r1/formal-7043ff4271d9",
+  "origin_audit_sha256": "82e8dd67a10f923d0472f94c84614dc2e14eecbc9047e937a4fcdc5ef49e4740",
+  "source_sha256": "7043ff4271d97c8723fda4e4052baa07abb1d8e92c95e7135104c6d23a9cb75b",
+  "files": {
+    "baseline.py": "f0b7df7e7124469bc954dd2899f3aceea853fbe4472feff519d2166d7a41dd9e",
+    "cases.json": "bff6409d2b7e8fb4783eed2ce4ffdb92071b1366cbc27dfe95f647fa867de11e",
+    "eval.py": "3f4dfb40ce10b1d0ed64509195376f7db9edec7e3b46794d53570026a389d8bc",
+    "optimized.py": "7043ff4271d97c8723fda4e4052baa07abb1d8e92c95e7135104c6d23a9cb75b",
+    "reference.py": "10976cd0f19703c781ad3ca4a62e02e3c83109603468947c7010692e87ba8d51",
+    "result.json": "d6a96f56e3e5416613cb4c4591eac8414338e03ff6c778ab609d387e1b08dd93",
+    "supplementary_cases.json": "87847a3cddef86f97bec3b843ef077b711a8f3dc65d52ec5448d7b06b24df395"
+  }
+}

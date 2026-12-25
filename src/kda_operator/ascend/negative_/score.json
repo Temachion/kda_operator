@@ -1,0 +1,8 @@
+{
+  "operator": "negative_",
+  "cann_score": 0.8056990223175148,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "a3c2c0641053bd2da97f548b8124d5e550a0a418dae3fa3512e14cc18007a0ad",
+  "model_generated_cann_score": null
+}

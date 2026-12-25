@@ -1,0 +1,23 @@
+{
+  "operator": "gcd",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "FlagGems 5.4.0（HIP ffs shim）",
+  "reference_kind": "flag_gems_5.4.0_gcd",
+  "baseline_scope": "FlagGems 5.4.0 built-in Triton gcd (flag_gems.ops.gcd.gcd, full-call) on Hygon BW1000 with a task-local HIP libdevice ffs shim; FlagGems source sha256 ef34191e22eb; known INT_MIN sign-only deviations reported in baseline-notes.md",
+  "speedup": 4.991674790825579,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/Gcd-20261224-bw1000-r4/formal-8ee80b0adc00",
+  "origin_audit_sha256": "ce85a2290a0cff99f5d2c4dbcb6029cdf1de9e2fc57a11b12e2c4b86cc50af00",
+  "source_sha256": "8ee80b0adc00f3c7b5ef0a903c589c812ba108bd8d68582b9bba86ddb6485cdd",
+  "files": {
+    "baseline-notes.md": "fe7431545b2963de98a6dcd26c2e6f56ddd94fe65759049557f69f25b2492e03",
+    "baseline.py": "0a357e05ec01ed32ba98a8479666e2160e12c71a3f0d6b315e7a31c83dd9c0e4",
+    "cases.json": "d00658fbedfde352ce9cfde2ad77ac41447f642ba750191531d2010ecd7d0174",
+    "eval.py": "281a30944e3c744c94557325745560b02edcd8eabcb1b86e3a38f3418ca77c2f",
+    "optimized.py": "8ee80b0adc00f3c7b5ef0a903c589c812ba108bd8d68582b9bba86ddb6485cdd",
+    "reference.py": "d43eb59f0bf51861c2470b32da2133846afab4a60cfefa9539aaa985dbde3db0",
+    "result.json": "e7391aa71f1d873be6eb1aa4dd1c467a6b1ff5ecd2b33f96c34bb075aa7f9af4"
+  }
+}

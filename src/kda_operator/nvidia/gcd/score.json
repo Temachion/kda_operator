@@ -1,0 +1,23 @@
+{
+  "operator": "gcd",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "FlagGems（固定源码）",
+  "reference_kind": "flag_gems_gcd_r1",
+  "baseline_scope": "community SOTA FlagGems Triton gcd (FlagOS/FlagGems 2026-12-21 snapshot, Apache-2.0) full-call baseline on RTX 5090: broadcast_tensors + contiguous materialisation + gcd_kernel_i16/i32/i64 (binary GCD, libdevice.ffs); pinned as baseline_pinned.py",
+  "speedup": 2.319560524191469,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/gcd-rtx5090-r2/formal-aeee71bbd8b0",
+  "source_sha256": "aeee71bbd8b08d16a4f812c5dc203680e76be020f950f4a07dc852445d11f998",
+  "files": {
+    "baseline.py": "a9217682854bab65caef0ffd0397fec920d8a5f534de1b7bdedd3ac7e9a7f0d0",
+    "baseline_pinned.py": "ef34191e22eb74ce70e0ae32b20c030561b4b2e7b37a2fa0b634d15455b1aa88",
+    "cases.json": "d00658fbedfde352ce9cfde2ad77ac41447f642ba750191531d2010ecd7d0174",
+    "eval.py": "cc6f67837540024be2bc91f9bbeead4037ff96e772b235c615f733664bb6801d",
+    "optimized.py": "aeee71bbd8b08d16a4f812c5dc203680e76be020f950f4a07dc852445d11f998",
+    "reference.py": "d43eb59f0bf51861c2470b32da2133846afab4a60cfefa9539aaa985dbde3db0",
+    "result.json": "5c024aeb39ad6b32617578fb3a1e358be61fb642d7405477e15d3c2a8a0245cd"
+  }
+}

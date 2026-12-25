@@ -1,0 +1,8 @@
+{
+  "operator": "subtract_",
+  "cann_score": 1.6585932548729845,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "462e3f429976dea2cfa95582d0c3df3d153388dff1a25a285659992de5a835d1",
+  "model_generated_cann_score": null
+}

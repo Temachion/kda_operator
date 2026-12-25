@@ -1,0 +1,30 @@
+{
+  "operator": "rad2deg_",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "原生 PyTorch CUDA",
+  "reference_kind": "native_pytorch",
+  "baseline_scope": "Original native harness, references/pytorch/oracle.py; reference.run is the timed baseline.",
+  "speedup": 1.0502241980019356,
+  "timed_cases": 12,
+  "replay": "native",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/rad2deg-20261211T004649Z-5079d5/formal-cca3d2be2bd0",
+  "source_sha256": "cca3d2be2bd0713b090a65e4be52c95a94912c0442f0766e2c98edadd57e3166",
+  "files": {
+    "baseline.py": "9e686f88a8827c6969b68efd831e469ce0a3276e2e3ad1cfe417e68b242474c1",
+    "checks/check_semantics_cann.py": "e80eb5ee9c5d9bfe7f2f9c88f9b116d5eb958f47034c68f224d418e025068e91",
+    "checks/check_semantics_pytorch.py": "e80eb5ee9c5d9bfe7f2f9c88f9b116d5eb958f47034c68f224d418e025068e91",
+    "contracts/correctness.jsonl": "1a59054cdd20ce03ff309b54b8dbf9e9d4ebd5ca965250c284c3a98ae4fe905f",
+    "contracts/definition.json": "d1aefa44f7d885155b6496bd1eda706a9c325260dc3efc642b079e7f80f9141b",
+    "contracts/oracle.py": "9e9fe8e4c843cd5a2cff059c5f0a43159f383a83ed85b582c04f7aa5d67f7dcf",
+    "contracts/timing.jsonl": "235d7f366fa1c0dfce1379fe2c2ba1c015be8c77ed70e5f7501970290334e348",
+    "optimized.py": "cca3d2be2bd0713b090a65e4be52c95a94912c0442f0766e2c98edadd57e3166",
+    "references/pytorch/correctness.jsonl": "1a59054cdd20ce03ff309b54b8dbf9e9d4ebd5ca965250c284c3a98ae4fe905f",
+    "references/pytorch/definition.json": "d1aefa44f7d885155b6496bd1eda706a9c325260dc3efc642b079e7f80f9141b",
+    "references/pytorch/oracle.py": "6c8fc344af17aaca9912123db13bfa002ea3d290c4e4304a2961d9f90f3c28a4",
+    "references/pytorch/timing.jsonl": "235d7f366fa1c0dfce1379fe2c2ba1c015be8c77ed70e5f7501970290334e348",
+    "request.json": "d00e7bd68333070652c2cbd8b1bd3942c3034575ea335630bef9562f9cbdc27f",
+    "result.json": "fd0b986677c835bb0f9f122892d68abd645997828f79418df33b8e5e0cad2a2d"
+  }
+}

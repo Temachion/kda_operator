@@ -1,0 +1,24 @@
+{
+  "operator": "selective_scan",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "Mamba 2.3.2.post1 HIP",
+  "reference_kind": "dcu_mamba_ssm_selective_scan",
+  "baseline_scope": "community SOTA mamba-ssm 2.3.2.post1 selective_scan_fn HIP kernel on Hygon BW1000 (baseline.py full-call [B,L,D] adapter; locally built gfx936 with guarded load/store)",
+  "speedup": 12.916068323998179,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/selectivescan-bw1000-sota-r1/formal-9e6576c500a5",
+  "origin_audit_sha256": "fa2b8089d89564377f9ee6b83e230cd2f2702d439227cdaa86975efcdba8f869",
+  "source_sha256": "9e6576c500a5f15febe1e57766ff09a618fac30d1ad6d9f5413039d85f9ae40e",
+  "files": {
+    "baseline-notes.md": "6ca7a1b6a0b64551efa979785e84fe57371c58643d44e7bd05d6efc1a8c989ea",
+    "baseline.py": "26efc3076604d74285407d2d282e98c482e3d6d2bfefdfe1c4d6bebdfda79742",
+    "cases.json": "1eea50c265a7c30e0ab8e5db20ede85586eff0d266e83120f93514399d5fc326",
+    "eval.py": "c0778c63af872e3de2199328173ce05550e114f03e69a3f1cfbe0aeca414f4e0",
+    "optimized.py": "9e6576c500a5f15febe1e57766ff09a618fac30d1ad6d9f5413039d85f9ae40e",
+    "reference.py": "8a87bd09219115088f43bb23f639d1eb685a47c4889dfd57a55f78c853f3057d",
+    "result.json": "580b1fb1223491114c759c4521257024d31425922b1e3e191e20328877730d90",
+    "supplementary_cases.json": "9ef066920639edce1137a8bda33bb09978d9b4b4f9531aab547cb28740235a2e"
+  }
+}

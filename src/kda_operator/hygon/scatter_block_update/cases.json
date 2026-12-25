@@ -1,0 +1,1647 @@
+{
+  "cases": [
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 1,
+      "input_shape": [
+        [
+          2048,
+          128,
+          1
+        ],
+        [
+          2048,
+          2
+        ],
+        [
+          2048,
+          1
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          2047
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-bfloat16-int32-bfloat16-2048x128x1-2048x2-2048x1"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 2,
+      "input_shape": [
+        [
+          4096,
+          128,
+          1
+        ],
+        [
+          65536,
+          2
+        ],
+        [
+          65536,
+          1
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          4095
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-bfloat16-int32-bfloat16-4096x128x1-65536x2-65536x1"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 3,
+      "input_shape": [
+        [
+          10240,
+          128,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int32",
+        "float32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          10239
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-float32-int32-float32-10240x128x1-1x2-1x1"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 4,
+      "input_shape": [
+        [
+          8192,
+          128,
+          256
+        ],
+        [
+          240,
+          2
+        ],
+        [
+          240,
+          256
+        ]
+      ],
+      "dtype": [
+        "int8",
+        "int32",
+        "int8"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -128,
+          127
+        ],
+        [
+          0,
+          8191
+        ],
+        [
+          -128,
+          127
+        ]
+      ],
+      "note": "S-int8-int32-int8-8192x128x256-240x2-240x256"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 5,
+      "input_shape": [
+        [
+          4096,
+          256,
+          256
+        ],
+        [
+          262144,
+          2
+        ],
+        [
+          262144,
+          256
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          4095
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "L-bfloat16-int32-bfloat16-4096x256x256-262144x2-262144x256"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 6,
+      "input_shape": [
+        [
+          1024,
+          128,
+          128
+        ],
+        [
+          2048,
+          2
+        ],
+        [
+          2048,
+          128
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "M-bfloat16-int32-bfloat16-10240x512x256-16384x2-16384x256"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 7,
+      "input_shape": [
+        [
+          4096,
+          512,
+          1
+        ],
+        [
+          240,
+          2
+        ],
+        [
+          240,
+          1
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int32",
+        "float32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          4095
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "M-float32-int32-float32-4096x512x1-240x2-240x1"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 8,
+      "input_shape": [
+        [
+          2048,
+          512,
+          1
+        ],
+        [
+          262144,
+          2
+        ],
+        [
+          262144,
+          1
+        ]
+      ],
+      "dtype": [
+        "int8",
+        "int32",
+        "int8"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -128,
+          127
+        ],
+        [
+          0,
+          2047
+        ],
+        [
+          -128,
+          127
+        ]
+      ],
+      "note": "S-int8-int32-int8-2048x512x1-262144x2-262144x1"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 9,
+      "input_shape": [
+        [
+          10240,
+          512,
+          128
+        ],
+        [
+          65536,
+          2
+        ],
+        [
+          65536,
+          128
+        ]
+      ],
+      "dtype": [
+        "int8",
+        "int32",
+        "int8"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -128,
+          127
+        ],
+        [
+          0,
+          10239
+        ],
+        [
+          -128,
+          127
+        ]
+      ],
+      "note": "M-int8-int32-int8-10240x512x128-65536x2-65536x128"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 10,
+      "input_shape": [
+        [
+          2048,
+          128,
+          128
+        ],
+        [
+          16384,
+          2
+        ],
+        [
+          16384,
+          128
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          2047
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "M-bfloat16-int64-bfloat16-2048x128x128-16384x2-16384x128"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 11,
+      "input_shape": [
+        [
+          8192,
+          128,
+          128
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          128
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-bfloat16-int32-bfloat16-8192x128x128-1x2-1x128"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 12,
+      "input_shape": [
+        [
+          16384,
+          8,
+          64
+        ],
+        [
+          1024,
+          2
+        ],
+        [
+          1024,
+          64
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "M-bfloat16-int32-bfloat16-1048577x8x64-1024x2-1024x64"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 13,
+      "input_shape": [
+        [
+          64,
+          8,
+          256
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          256
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-bfloat16-int32-bfloat16-64x8x2048-8x2-8x2048"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 14,
+      "input_shape": [
+        [
+          3072,
+          512,
+          1
+        ],
+        [
+          262144,
+          2
+        ],
+        [
+          262144,
+          1
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          511
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "M-bfloat16-int32-bfloat16-3072x512x1-1048576x2-1048576x1"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 15,
+      "input_shape": [
+        [
+          3071,
+          160,
+          1
+        ],
+        [
+          1536,
+          2
+        ],
+        [
+          1536,
+          1
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int32",
+        "float16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          3070
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-float16-int32-3071x160x1-T1536-非对齐 | [dedup: was exact clone of c1]"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 16,
+      "input_shape": [
+        [
+          4096,
+          128,
+          128
+        ],
+        [
+          240,
+          2
+        ],
+        [
+          240,
+          128
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int32",
+        "float16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          4095
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-float16-int32-float16-4096x128x128-240x2-240x128"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 17,
+      "input_shape": [
+        [
+          4096,
+          128,
+          128
+        ],
+        [
+          16384,
+          2
+        ],
+        [
+          16384,
+          128
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int64",
+        "float16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          4095
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "M-float16-int64-float16-4096x128x128-16384x2-16384x128"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 18,
+      "input_shape": [
+        [
+          4096,
+          128,
+          128
+        ],
+        [
+          240,
+          2
+        ],
+        [
+          240,
+          128
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int64",
+        "float32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          4095
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-float32-int64-float32-4096x128x128-240x2-240x128"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 19,
+      "input_shape": [
+        [
+          4096,
+          128,
+          256
+        ],
+        [
+          240,
+          2
+        ],
+        [
+          240,
+          256
+        ]
+      ],
+      "dtype": [
+        "int8",
+        "int64",
+        "int8"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -128,
+          127
+        ],
+        [
+          0,
+          4095
+        ],
+        [
+          -128,
+          127
+        ]
+      ],
+      "note": "S-int8-int64-int8-4096x128x256-240x2-240x256"
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": 20,
+      "input_shape": [
+        [
+          8192,
+          128,
+          128
+        ],
+        [
+          256,
+          2
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "S-bfloat16-int32-bfloat16-8192x128x128-256x2-256x128"
+    }
+  ],
+  "supplementary": [
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_1",
+      "input_shape": [
+        [
+          1024,
+          64,
+          128
+        ],
+        [
+          512,
+          2
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          1023
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "noncontiguous input (pad dim1), bf16, structured int32",
+      "seed": 827454045,
+      "layout": "noncontiguous_input",
+      "pad": 37,
+      "index_mode": "structured",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_2",
+      "input_shape": [
+        [
+          256,
+          16,
+          64
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          100,
+          64
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int32",
+        "float16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "noncontiguous indices (transposed), fp16, random distinct int32",
+      "seed": 645888722,
+      "layout": "noncontiguous_indices",
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_3",
+      "input_shape": [
+        [
+          64,
+          8,
+          33
+        ],
+        [
+          40,
+          2
+        ],
+        [
+          40,
+          33
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int32",
+        "float32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "noncontiguous update (transposed), fp32, random distinct int32, D=33",
+      "seed": 1046113026,
+      "layout": "noncontiguous_update",
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_4",
+      "input_shape": [
+        [
+          128,
+          8,
+          100
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          50,
+          100
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "all noncontiguous, bf16, random distinct int32, D=100",
+      "seed": 1184178153,
+      "layout": "noncontiguous_all",
+      "pad": 19,
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_5",
+      "input_shape": [
+        [
+          512,
+          32,
+          128
+        ],
+        [
+          256,
+          2
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          511
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "int64 indices preserved, structured, bf16, T>1",
+      "seed": 181147386,
+      "layout": "contiguous",
+      "index_mode": "int64_structured",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_6",
+      "input_shape": [
+        [
+          64,
+          8,
+          17
+        ],
+        [
+          40,
+          2
+        ],
+        [
+          40,
+          17
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int32",
+        "float16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "negative indices int32, fp16, D=17",
+      "seed": 2099179478,
+      "layout": "contiguous",
+      "index_mode": "negative",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_7",
+      "input_shape": [
+        [
+          128,
+          4,
+          7
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          50,
+          7
+        ]
+      ],
+      "dtype": [
+        "int8",
+        "int64",
+        "int8"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -128,
+          127
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -128,
+          127
+        ]
+      ],
+      "note": "negative indices int64, int8, D=7",
+      "seed": 127224694,
+      "layout": "contiguous",
+      "index_mode": "negative",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_8",
+      "input_shape": [
+        [
+          1024,
+          64,
+          256
+        ],
+        [
+          300,
+          2
+        ],
+        [
+          300,
+          256
+        ]
+      ],
+      "dtype": [
+        "int8",
+        "int32",
+        "int8"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -128,
+          127
+        ],
+        [
+          0,
+          1023
+        ],
+        [
+          -128,
+          127
+        ]
+      ],
+      "note": "random distinct destinations, int8, D=256",
+      "seed": 65678490,
+      "layout": "contiguous",
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_9",
+      "input_shape": [
+        [
+          2048,
+          512,
+          1
+        ],
+        [
+          65536,
+          2
+        ],
+        [
+          65536,
+          1
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          2047
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "D=1 large T, bf16, structured int32",
+      "seed": 1074040980,
+      "layout": "contiguous",
+      "index_mode": "structured",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_10",
+      "input_shape": [
+        [
+          1024,
+          256,
+          1
+        ],
+        [
+          32768,
+          2
+        ],
+        [
+          32768,
+          1
+        ]
+      ],
+      "dtype": [
+        "int8",
+        "int64",
+        "int8"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -128,
+          127
+        ],
+        [
+          0,
+          1023
+        ],
+        [
+          -128,
+          127
+        ]
+      ],
+      "note": "D=1 large T, int8, int64 random distinct",
+      "seed": 90548737,
+      "layout": "contiguous",
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_11",
+      "input_shape": [
+        [
+          1,
+          256,
+          64
+        ],
+        [
+          64,
+          2
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int32",
+        "float32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "degenerate bn=1, fp32, structured int32",
+      "seed": 2055021704,
+      "layout": "contiguous",
+      "index_mode": "structured",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_12",
+      "input_shape": [
+        [
+          256,
+          1,
+          128
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          100,
+          128
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int32",
+        "float16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "degenerate bs=1, fp16, random distinct int32",
+      "seed": 412729168,
+      "layout": "contiguous",
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_13",
+      "input_shape": [
+        [
+          128,
+          16,
+          192
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          120,
+          192
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "int32",
+        "float16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "non-power-of-two D=192, fp16, random distinct",
+      "seed": 992228323,
+      "layout": "contiguous",
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_14",
+      "input_shape": [
+        [
+          128,
+          16,
+          64
+        ],
+        [
+          80,
+          2
+        ],
+        [
+          80,
+          64
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "special float values (nan/inf/-0.0), bf16, random distinct",
+      "seed": 1620549655,
+      "layout": "contiguous",
+      "index_mode": "random_distinct",
+      "special": true,
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_15",
+      "input_shape": [
+        [
+          64,
+          4,
+          2048
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          16,
+          2048
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "D=2048 max, bf16, random distinct, int64 indices",
+      "seed": 935253072,
+      "layout": "contiguous",
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_16",
+      "input_shape": [
+        [
+          512,
+          32,
+          128
+        ],
+        [
+          128,
+          2
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          511
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "noncontiguous input + negative int64 combined, bf16, D=128",
+      "seed": 893532424,
+      "layout": "noncontiguous_input",
+      "pad": 19,
+      "index_mode": "negative",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_17",
+      "input_shape": [
+        [
+          1024,
+          32,
+          3
+        ],
+        [
+          300,
+          2
+        ],
+        [
+          300,
+          3
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int32",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          1023
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "D=3, bf16, random distinct, int32",
+      "seed": 44961818,
+      "layout": "contiguous",
+      "index_mode": "random_distinct",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_18",
+      "input_shape": [
+        [
+          64,
+          8,
+          160
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          160
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "int64",
+        "bfloat16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "T=1, D=160, bf16, int64 negative indices",
+      "seed": 375078687,
+      "layout": "contiguous",
+      "index_mode": "negative",
+      "timed": false
+    },
+    {
+      "operator": "ScatterBlockUpdate",
+      "case_id": "supp_19",
+      "input_shape": [
+        [
+          8,
+          4,
+          33
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          33
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "int32",
+        "float32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          -5,
+          5
+        ]
+      ],
+      "note": "T=1, D=33, fp32, noncontiguous input, structured int32",
+      "seed": 38429217,
+      "layout": "noncontiguous_input",
+      "pad": 11,
+      "index_mode": "structured",
+      "timed": false
+    }
+  ]
+}

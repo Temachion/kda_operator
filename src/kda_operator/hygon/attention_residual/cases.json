@@ -1,0 +1,2649 @@
+{
+  "schema": "hgkda.attentionresidual-cases/v1",
+  "operator": "AttentionResidual",
+  "package_version": "2.1.1",
+  "source": "https://cannbench.com/benchmarks/official-tasks/AttentionResidual?package_version=2.1.1",
+  "note": "cases = 20 official CANNBench v2.1.1 AttentionResidual cases copied verbatim from the imported bundle official-tasks-2.1.1/AttentionResidual/cases.json and cross-checked field-for-field against the authoritative official repo /tmp/cann-bench/tasks/level4/attention_residual/{cases.yaml,cases.csv}. All official value ranges are finite and there is no get_input hook, so DataGenerator output is used directly. supplementary = local correctness-only coverage (N=2..64, D=256..8192, non-aligned/odd widths, T=1, alpha/epsilon bounds, low/high value-range ladder, degenerate all-zero v_stack, non-contiguous views and storage offsets); each has an explicit seed, purpose and deterministic per-tensor generator spec.",
+  "official_yaml_sha256": "d6d35f240ab979fce0f7e8ae35c27ab1fd6bb00213d0bcbd65e9ce28dcc16792",
+  "official_csv_sha256": "eddae5a97b9d08986f76899bbfe88dfdac501b5481ebff50bfd40fbaae5d5b8a",
+  "imported_bundle_cases_sha256": "5577261ca6401c0250b0f14937097a7743f4dc0467579dc4d01688fa73443aae",
+  "cases": [
+    {
+      "operator": "AttentionResidual",
+      "case_id": 1,
+      "input_shape": [
+        [
+          4,
+          1,
+          128,
+          2048
+        ],
+        [
+          1,
+          128,
+          2048
+        ],
+        [
+          2048
+        ],
+        [
+          2048
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[P:default-small] warm probe"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 2,
+      "input_shape": [
+        [
+          2,
+          1,
+          1,
+          4096
+        ],
+        [
+          1,
+          1,
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[B:T1-decode-Nmin] single-token decode, minimum stack"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 3,
+      "input_shape": [
+        [
+          6,
+          2,
+          256,
+          2048
+        ],
+        [
+          2,
+          256,
+          2048
+        ],
+        [
+          2048
+        ],
+        [
+          2048
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "alpha": 0.2,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[D:fp16-S] fp16 small"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 4,
+      "input_shape": [
+        [
+          3,
+          1,
+          333,
+          2047
+        ],
+        [
+          1,
+          333,
+          2047
+        ],
+        [
+          2047
+        ],
+        [
+          2047
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[B:non-aligned] N3/T333/D2047"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 5,
+      "input_shape": [
+        [
+          8,
+          1,
+          512,
+          1024
+        ],
+        [
+          1,
+          512,
+          1024
+        ],
+        [
+          1024
+        ],
+        [
+          1024
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.95,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[B:alpha-max] aggregation-dominated blend"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 6,
+      "input_shape": [
+        [
+          8,
+          2,
+          1024,
+          2048
+        ],
+        [
+          2,
+          1024,
+          2048
+        ],
+        [
+          2048
+        ],
+        [
+          2048
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.35,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[M:7B-block8] mid prefill"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 7,
+      "input_shape": [
+        [
+          4,
+          4,
+          512,
+          4096
+        ],
+        [
+          4,
+          512,
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[M:7B-batch4]"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 8,
+      "input_shape": [
+        [
+          16,
+          1,
+          512,
+          4096
+        ],
+        [
+          1,
+          512,
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[M:deep-stack16]"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 9,
+      "input_shape": [
+        [
+          4,
+          1,
+          4096,
+          2560
+        ],
+        [
+          1,
+          4096,
+          2560
+        ],
+        [
+          2560
+        ],
+        [
+          2560
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[D:fp16-M] long-seq fp16"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 10,
+      "input_shape": [
+        [
+          12,
+          2,
+          512,
+          3584
+        ],
+        [
+          2,
+          512,
+          3584
+        ],
+        [
+          3584
+        ],
+        [
+          3584
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.65,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[M:8B-block12]"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 11,
+      "input_shape": [
+        [
+          6,
+          1,
+          2048,
+          4096
+        ],
+        [
+          1,
+          2048,
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[M:7B-seq2k]"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 12,
+      "input_shape": [
+        [
+          8,
+          8,
+          256,
+          2048
+        ],
+        [
+          8,
+          256,
+          2048
+        ],
+        [
+          2048
+        ],
+        [
+          2048
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.05,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[B:alpha-min] residual-dominated blend"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 13,
+      "input_shape": [
+        [
+          4,
+          2,
+          1024,
+          5120
+        ],
+        [
+          2,
+          1024,
+          5120
+        ],
+        [
+          5120
+        ],
+        [
+          5120
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-08
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[B:eps-min]"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 14,
+      "input_shape": [
+        [
+          8,
+          1,
+          2048,
+          1000
+        ],
+        [
+          1,
+          2048,
+          1000
+        ],
+        [
+          1000
+        ],
+        [
+          1000
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 0.001
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[B:eps-max+non-aligned-D1000]"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 15,
+      "input_shape": [
+        [
+          24,
+          1,
+          256,
+          4096
+        ],
+        [
+          1,
+          256,
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[G:deep-stack24]"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 16,
+      "input_shape": [
+        [
+          8,
+          4,
+          2048,
+          4096
+        ],
+        [
+          4,
+          2048,
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[M:op-max] stack at 2^28 cap"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 17,
+      "input_shape": [
+        [
+          16,
+          1,
+          4096,
+          4096
+        ],
+        [
+          1,
+          4096,
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ]
+      ],
+      "dtype": [
+        "float16",
+        "float16",
+        "float16",
+        "float16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[D:fp16-op-max] deep variant at cap"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 18,
+      "input_shape": [
+        [
+          4,
+          8,
+          512,
+          7168
+        ],
+        [
+          8,
+          512,
+          7168
+        ],
+        [
+          7168
+        ],
+        [
+          7168
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.25,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[M:DSv3-width] D=7168"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 19,
+      "input_shape": [
+        [
+          8,
+          1,
+          8192,
+          2560
+        ],
+        [
+          1,
+          8192,
+          2560
+        ],
+        [
+          2560
+        ],
+        [
+          2560
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[M:long-seq-8k]"
+    },
+    {
+      "operator": "AttentionResidual",
+      "case_id": 20,
+      "input_shape": [
+        [
+          32,
+          1,
+          1024,
+          2048
+        ],
+        [
+          1,
+          1024,
+          2048
+        ],
+        [
+          2048
+        ],
+        [
+          2048
+        ]
+      ],
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          1.5
+        ]
+      ],
+      "note": "[G:deep-stack32]"
+    }
+  ],
+  "supplementary": [
+    {
+      "case_id": "S_n2_t1_d256_fp16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "T=1 single-token decode, N=2 minimum stack, D=256 minimum width, fp16",
+      "seed": 2000,
+      "dtype": "float16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            2,
+            1,
+            1,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2000,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            1,
+            1,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2001,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2002,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2003,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n64_alpha_min_eps_min_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "N=64 maximum stack, alpha=0.05 lower bound, epsilon=1e-8 lower bound, bf16",
+      "seed": 2010,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.05,
+        "epsilon": 1e-08
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            64,
+            1,
+            4,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2010,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            1,
+            4,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2011,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2012,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2013,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n2_d8192_alpha_max_eps_max_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "D=8192 maximum width, alpha=0.95 upper bound, epsilon=1e-3 upper bound, bf16",
+      "seed": 2020,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.95,
+        "epsilon": 0.001
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            2,
+            2,
+            4,
+            8192
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2020,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            4,
+            8192
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2021,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            8192
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2022,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            8192
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2023,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n3_t7_d2047_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "non-aligned N=3, T=7, D=2047 (prime), bf16",
+      "seed": 2030,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            3,
+            1,
+            7,
+            2047
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2030,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            1,
+            7,
+            2047
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2031,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            2047
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2032,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            2047
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2033,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n4_d1000_fp16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "non-aligned width D=1000, fp16, multi-batch",
+      "seed": 2040,
+      "dtype": "float16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            4,
+            2,
+            8,
+            1000
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2040,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            1000
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2041,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            1000
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2042,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            1000
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2043,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n5_b3_t5_d333_fp16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "small non-aligned D=333, B=3, T=5, N=5, fp16",
+      "seed": 2050,
+      "dtype": "float16",
+      "attrs": {
+        "alpha": 0.65,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            5,
+            3,
+            5,
+            333
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2050,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            3,
+            5,
+            333
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2051,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            333
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2052,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            333
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2053,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n8_d2560_fp16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "aligned hot width D=2560, N=8, fp16",
+      "seed": 2060,
+      "dtype": "float16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            8,
+            2,
+            16,
+            2560
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2060,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            16,
+            2560
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2061,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            2560
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2062,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            2560
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2063,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n32_d512_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "deep stack N=32, D=512, bf16, T=2",
+      "seed": 2070,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.35,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            32,
+            1,
+            2,
+            512
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2070,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            1,
+            2,
+            512
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2071,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            512
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2072,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            512
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2073,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n16_d3584_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "hot width D=3584, N=16, bf16",
+      "seed": 2080,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            16,
+            1,
+            8,
+            3584
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2080,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            1,
+            8,
+            3584
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2081,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            3584
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2082,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            3584
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2083,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n4_d5120_fp16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "hot width D=5120, N=4, fp16",
+      "seed": 2090,
+      "dtype": "float16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            4,
+            2,
+            8,
+            5120
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2090,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            5120
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2091,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            5120
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2092,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            5120
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2093,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n6_d7168_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "hot width D=7168 (DSv3), N=6, bf16",
+      "seed": 2100,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.25,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            6,
+            1,
+            8,
+            7168
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2100,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            1,
+            8,
+            7168
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2101,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            7168
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2102,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            7168
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2103,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n4_d257_odd_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "odd width D=257 (unaligned/odd), N=4, bf16",
+      "seed": 2110,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            4,
+            2,
+            8,
+            257
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2110,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            257
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2111,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            257
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2112,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            257
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2113,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n4_d256_dimin_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "low-amplitude robustness: v/x/w in [-1e-3,1e-3], gamma in [0.01,0.1], bf16",
+      "seed": 2120,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            4,
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2120,
+            "range": [
+              -0.001,
+              0.001
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2121,
+            "range": [
+              -0.001,
+              0.001
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2122,
+            "range": [
+              -0.001,
+              0.001
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2123,
+            "range": [
+              0.01,
+              0.1
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n8_d512_bigrange_fp16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "high-amplitude robustness: v in [-32,32], x in [-1e3,1e3], gamma in [4,12], fp16",
+      "seed": 2130,
+      "dtype": "float16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            8,
+            1,
+            8,
+            512
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2130,
+            "range": [
+              -32.0,
+              32.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            1,
+            8,
+            512
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2131,
+            "range": [
+              -1000.0,
+              1000.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            512
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2132,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            512
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2133,
+            "range": [
+              4.0,
+              12.0
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_n4_d256_bigrange_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "high-amplitude robustness: v in [-64,64], x in [-1e3,1e3], gamma in [4,12], bf16",
+      "seed": 2140,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            4,
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2140,
+            "range": [
+              -64.0,
+              64.0
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2141,
+            "range": [
+              -1000.0,
+              1000.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2142,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2143,
+            "range": [
+              4.0,
+              12.0
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_zeros_v_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "degenerate all-zero v_stack: rms=sqrt(eps), k=0, s=0, p=1/N, agg=0, y=(1-alpha)*x",
+      "seed": 2150,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            4,
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "fill",
+            "value": 0.0
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2151,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2152,
+            "range": [
+              -1.0,
+              1.0
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "uniform",
+            "seed": 2153,
+            "range": [
+              0.5,
+              1.5
+            ]
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "case_id": "S_noncontig_vslice_xslice_wstrided_bf16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "non-contiguous views: v_stack sliced from larger base, x sliced along T, w strided, gamma strided with storage offset",
+      "seed": 2200,
+      "dtype": "bfloat16",
+      "attrs": {
+        "alpha": 0.5,
+        "epsilon": 1e-06
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            4,
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              5,
+              3,
+              8,
+              256
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2200,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  {
+                    "start": 1,
+                    "stop": 5
+                  },
+                  {
+                    "start": 0,
+                    "stop": 2
+                  },
+                  null,
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              10,
+              256
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2201,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  {
+                    "start": 1,
+                    "stop": 9
+                  },
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              512
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2202,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  {
+                    "start": 0,
+                    "stop": 512,
+                    "step": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              523
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2203,
+              "range": [
+                0.5,
+                1.5
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  {
+                    "start": 11,
+                    "stop": 523,
+                    "step": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "note": "non-contiguous v_stack (dim0+dim1 slice => storage offset 3*8*256), x dim1 slice, w stride 2, gamma stride 2 offset 11"
+    },
+    {
+      "case_id": "S_noncontig_xtranspose_voffset_fp16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "non-contiguous views: x transposed from (T,B,D), v_stack storage-offset slice reshaped, w strided+offset, gamma offset; alpha=0.95 eps=1e-8; fp16",
+      "seed": 2210,
+      "dtype": "float16",
+      "attrs": {
+        "alpha": 0.95,
+        "epsilon": 1e-08
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            4,
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              16421
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2210,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "offset_slice",
+                "offset": 19,
+                "length": 16384
+              },
+              {
+                "op": "reshape",
+                "shape": [
+                  4,
+                  2,
+                  8,
+                  256
+                ]
+              }
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            256
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              8,
+              2,
+              256
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2211,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "transpose",
+                "dim0": 0,
+                "dim1": 1
+              }
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              545
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2212,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  {
+                    "start": 17,
+                    "stop": 529,
+                    "step": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            256
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              309
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2213,
+              "range": [
+                0.5,
+                1.5
+              ]
+            },
+            "ops": [
+              {
+                "op": "offset_slice",
+                "offset": 13,
+                "length": 256
+              }
+            ]
+          }
+        }
+      },
+      "note": "storage offsets: v_base 19, w_base 17, gamma_base 13"
+    },
+    {
+      "case_id": "S_noncontig_all_views_fp16",
+      "operator": "AttentionResidual",
+      "suite": "supplementary",
+      "purpose": "non-contiguous views: v_stack batch-sliced, x width-sliced from padded base, w gamma strided; odd D=333; alpha=0.2 eps=1e-3; fp16",
+      "seed": 2220,
+      "dtype": "float16",
+      "attrs": {
+        "alpha": 0.2,
+        "epsilon": 0.001
+      },
+      "inputs": {
+        "v_stack": {
+          "shape": [
+            6,
+            2,
+            8,
+            333
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              6,
+              3,
+              8,
+              333
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2220,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  {
+                    "start": 1,
+                    "stop": 3
+                  },
+                  null,
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "x": {
+          "shape": [
+            2,
+            8,
+            333
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              2,
+              8,
+              340
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2221,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  null,
+                  null,
+                  {
+                    "start": 0,
+                    "stop": 333
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "w": {
+          "shape": [
+            333
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              666
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2222,
+              "range": [
+                -1.0,
+                1.0
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  {
+                    "start": 0,
+                    "stop": 666,
+                    "step": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gamma": {
+          "shape": [
+            333
+          ],
+          "generator": {
+            "type": "view",
+            "base_shape": [
+              675
+            ],
+            "base_generator": {
+              "type": "uniform",
+              "seed": 2223,
+              "range": [
+                0.5,
+                1.5
+              ]
+            },
+            "ops": [
+              {
+                "op": "slice",
+                "slices": [
+                  {
+                    "start": 9,
+                    "stop": 675,
+                    "step": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "note": "non-contiguous v_stack (dim1 slice => storage offset 8*333), x dim2 slice, w/gamma strided; gamma offset 9"
+    }
+  ]
+}

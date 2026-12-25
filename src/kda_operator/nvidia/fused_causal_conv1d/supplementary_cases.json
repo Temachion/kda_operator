@@ -1,0 +1,2146 @@
+[
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s01_nonapc_1d_pad_zero_tail_nct0_k5_fp16",
+    "purpose": "K=5; conv_mode=1 nct==0 reset+partial write; non-APC 1D cache_indices with pad_slot rows; zero-length tail batches; fp16 dim=64; residual=1; inplace=False",
+    "note": "L=[3,1,0,0]; q=[0,3,4,4,4]; cache=[2,5,-1,-1]; nct=0; K=5 C=8 => P=7,5<C partial writes; pad/zero rows untouched",
+    "seed": 1101,
+    "input_shape": [
+      [
+        4,
+        64
+      ],
+      [
+        5,
+        64
+      ],
+      [
+        7,
+        8,
+        64
+      ],
+      [
+        5
+      ],
+      [
+        4
+      ],
+      null,
+      [
+        4
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "int32",
+      "int32",
+      null,
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 3,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        3,
+        4,
+        4,
+        4
+      ],
+      "cache_indices": [
+        2,
+        5,
+        -1,
+        -1
+      ],
+      "num_computed_tokens": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s02_nonapc_1d_inplace_silu_nct0_partial_k5_fp16",
+    "purpose": "K=5; conv_mode=0; inplace=True (y must be input x object, x mutated); activation=silu; residual=0; fp16 dim=80; batch 0 nct==0 => partial cache write; batch 1 default offset C-(K-1)",
+    "note": "L=[2,3]; q=[0,2,5]; cache=[1,0]; nct=[0,5]; K=5 C=7; P0=6<7 partial",
+    "seed": 1202,
+    "input_shape": [
+      [
+        5,
+        80
+      ],
+      [
+        5,
+        80
+      ],
+      [
+        3,
+        7,
+        80
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ],
+      null,
+      [
+        2
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "int32",
+      "int32",
+      null,
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "silu",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 3,
+      "residual_connection": 0,
+      "block_size": 64,
+      "conv_mode": 0,
+      "inplace": true
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        2,
+        5
+      ],
+      "cache_indices": [
+        1,
+        0
+      ],
+      "num_computed_tokens": [
+        0,
+        5
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s03_nonapc_1d_at_offset_k6_fp16",
+    "purpose": "K=6; accepted-token offsets (offset=at-1, cached_state prefix trimmed); non-APC 1D cache; fp16 dim=240; residual=1; conv_mode=1 with nct nonzero; inplace=False",
+    "note": "L=[4,4]; q=[0,4,8]; cache=[0,2]; at=[3,4]; nct=[100,100]; K=6 C=8 => offsets 2,3",
+    "seed": 1303,
+    "input_shape": [
+      [
+        8,
+        240
+      ],
+      [
+        6,
+        240
+      ],
+      [
+        4,
+        8,
+        240
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "int32",
+      "int32",
+      "int32",
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 4,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        4,
+        8
+      ],
+      "cache_indices": [
+        0,
+        2
+      ],
+      "num_accepted_tokens": [
+        3,
+        4
+      ],
+      "num_computed_tokens": [
+        100,
+        100
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s04_nonapc_1d_inplace_nct0_reset_k6_bf16",
+    "purpose": "K=6; nct==0 full reset on batch 0 (all-zero y, x overwritten with zeros) and nct=2 partial reset on batch 1; inplace=True; residual=0; bf16 dim=256",
+    "note": "L=[2,4]; q=[0,2,6]; cache=[0,1]; nct=[0,2]; K=6 C=7; reset=5-0->2, 5-2->3",
+    "seed": 1404,
+    "input_shape": [
+      [
+        6,
+        256
+      ],
+      [
+        6,
+        256
+      ],
+      [
+        4,
+        7,
+        256
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ],
+      null,
+      [
+        2
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "int32",
+      "int32",
+      null,
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 4,
+      "residual_connection": 0,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": true
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        2,
+        6
+      ],
+      "cache_indices": [
+        0,
+        1
+      ],
+      "num_computed_tokens": [
+        0,
+        2
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s05_3d_apc_pad_boundary_lt_km1_k5_fp16",
+    "purpose": "3D batch (query_start_loc=None) with APC 2D cache; pad row skipped; boundary_idx=2<K-1=4 prefix write (read slot == prefix target); K=5; fp16 dim=64; silu; residual=1; inplace=False",
+    "note": "S=5 B=4; nct=[0,9,6,0]; first=[0,1,0,0]; last=[0,1,1,0]; init=[0,1,0,0]; block_size=8; cache rows [[0,1,2],[3,4,5],[6,7,8],[-1,-1,-1]]; row3 pad y zeros",
+    "seed": 1505,
+    "input_shape": [
+      [
+        4,
+        5,
+        64
+      ],
+      [
+        5,
+        64
+      ],
+      [
+        12,
+        5,
+        64
+      ],
+      null,
+      [
+        4,
+        3
+      ],
+      null,
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      null,
+      "int32",
+      null,
+      "int32",
+      "int32",
+      "int32",
+      "int32"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "activation": "silu",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 5,
+      "residual_connection": 1,
+      "block_size": 8,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "cache_indices": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "num_computed_tokens": [
+        0,
+        9,
+        6,
+        0
+      ],
+      "block_idx_first_scheduled_token": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "block_idx_last_scheduled_token": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "initial_state_idx": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s06_3d_apc_multi_prefix_inplace_k5_bf16",
+    "purpose": "3D batch with APC and multi-block prefix writes: batch 0 boundaries [4,8] (4==K-1, 8>K-1), batch 1 boundaries [2,6,10] (2<K-1); read slot also prefix target; K=5; bf16 dim=80; inplace=True; residual=0",
+    "note": "S=12 B=2; block_size=4; nct=[0,6]; first=[0,1]; last=[2,4]; init=[0,1]; cache rows [[0,1,2,3,4],[5,6,7,8,9]]",
+    "seed": 1606,
+    "input_shape": [
+      [
+        2,
+        12,
+        80
+      ],
+      [
+        5,
+        80
+      ],
+      [
+        12,
+        8,
+        80
+      ],
+      null,
+      [
+        2,
+        5
+      ],
+      null,
+      [
+        2
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      null,
+      "int32",
+      null,
+      "int32",
+      "int32",
+      "int32",
+      "int32"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 12,
+      "residual_connection": 0,
+      "block_size": 4,
+      "conv_mode": 1,
+      "inplace": true
+    },
+    "overrides": {
+      "cache_indices": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "num_computed_tokens": [
+        0,
+        6
+      ],
+      "block_idx_first_scheduled_token": [
+        0,
+        1
+      ],
+      "block_idx_last_scheduled_token": [
+        2,
+        4
+      ],
+      "initial_state_idx": [
+        0,
+        1
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s07_implicit_slots_none_k4_nct0_at_partial_bf16",
+    "purpose": "cache_indices=None (implicit slots=batch index); K=4; nct==0 partial write on batch 0; accepted-token offset (at-1) on batches 1,2; bf16 dim=256; residual=0; conv_mode=1; inplace=False",
+    "note": "L=[1,2,3]; q=[0,1,3,6]; at=[1,2,3]; nct=[0,5,7]; K=4 C=6; P0=4<6 partial",
+    "seed": 1707,
+    "input_shape": [
+      [
+        6,
+        256
+      ],
+      [
+        4,
+        256
+      ],
+      [
+        3,
+        6,
+        256
+      ],
+      [
+        4
+      ],
+      null,
+      [
+        3
+      ],
+      [
+        3
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "int32",
+      null,
+      "int32",
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 3,
+      "residual_connection": 0,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "num_accepted_tokens": [
+        1,
+        2,
+        3
+      ],
+      "num_computed_tokens": [
+        0,
+        5,
+        7
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s08_3d_at_pad_nonapc_k5_bf16_silu",
+    "purpose": "3D batch with non-APC 1D cache_indices and pad row; accepted-token offsets; K=5; bf16 dim=240; silu; residual=1; inplace=False (pad row y must be zeros)",
+    "note": "S=2 B=3; cache=[1,-1,4]; at=[2,1,2]; nct=[10,10,10]; K=5 C=7",
+    "seed": 1808,
+    "input_shape": [
+      [
+        3,
+        2,
+        240
+      ],
+      [
+        5,
+        240
+      ],
+      [
+        6,
+        7,
+        240
+      ],
+      null,
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        3
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      null,
+      "int32",
+      "int32",
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "silu",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 2,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "cache_indices": [
+        1,
+        -1,
+        4
+      ],
+      "num_accepted_tokens": [
+        2,
+        1,
+        2
+      ],
+      "num_computed_tokens": [
+        10,
+        10,
+        10
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s09_3d_pad_inplace_nonapc_k6_fp16",
+    "purpose": "3D batch with non-APC 1D cache_indices and pad row; K=6; fp16 dim=80; inplace=True; residual=1; conv_mode=1 nct=3 => reset 2; pad row x must stay unchanged",
+    "note": "S=3 B=3; cache=[2,-1,0]; nct=[3,3,3]; K=6 C=8; offset=C-5=3",
+    "seed": 1909,
+    "input_shape": [
+      [
+        3,
+        3,
+        80
+      ],
+      [
+        6,
+        80
+      ],
+      [
+        4,
+        8,
+        80
+      ],
+      null,
+      [
+        3
+      ],
+      null,
+      [
+        3
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      null,
+      "int32",
+      null,
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 3,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": true
+    },
+    "overrides": {
+      "cache_indices": [
+        2,
+        -1,
+        0
+      ],
+      "num_computed_tokens": [
+        3,
+        3,
+        3
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s10_noncontig_x_weight_conv_k5_fp16",
+    "purpose": "Non-contiguous views: x row_pad(offset=1,pad=3), weight col_strided(offset=1,stride=2 => last-dim stride 2!), conv_states strided_pad(dim=1,offset=1,pad=2); K=5; fp16 dim=80; nct=[2,0]; residual=1; inplace=False",
+    "note": "L=[3,5]; q=[0,3,8]; cache=[1,0]; nct=[2,0]; K=5 C=6; padded backing sentinels must stay untouched",
+    "seed": 2010,
+    "input_shape": [
+      [
+        8,
+        80
+      ],
+      [
+        5,
+        80
+      ],
+      [
+        3,
+        6,
+        80
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ],
+      null,
+      [
+        2
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "int32",
+      "int32",
+      null,
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 5,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        3,
+        8
+      ],
+      "cache_indices": [
+        1,
+        0
+      ],
+      "num_computed_tokens": [
+        2,
+        0
+      ]
+    },
+    "layout": {
+      "x": {
+        "kind": "row_pad",
+        "pad": 3,
+        "offset": 1
+      },
+      "weight": {
+        "kind": "col_strided",
+        "stride": 2,
+        "offset": 1
+      },
+      "conv_states": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 2,
+        "offset": 1
+      }
+    }
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s11_noncontig_weight_conv_3d_k4_bf16_silu",
+    "purpose": "3D x dense-offset view (contiguous, storage_offset>0 so golden .view works), weight row_pad, conv_states strided_pad(dim=1); non-APC 1D cache with pad row; K=4; bf16 dim=80; silu; residual=0; inplace=False",
+    "note": "S=4 B=2; cache=[0,-1]; nct=[5,5]; K=4 C=5; offset=C-3=2; pad row y zeros",
+    "seed": 2111,
+    "input_shape": [
+      [
+        2,
+        4,
+        80
+      ],
+      [
+        4,
+        80
+      ],
+      [
+        5,
+        5,
+        80
+      ],
+      null,
+      [
+        2
+      ],
+      null,
+      [
+        2
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      null,
+      "int32",
+      null,
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "silu",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 4,
+      "residual_connection": 0,
+      "block_size": 128,
+      "conv_mode": 0,
+      "inplace": false
+    },
+    "overrides": {
+      "cache_indices": [
+        0,
+        -1
+      ],
+      "num_computed_tokens": [
+        5,
+        5
+      ]
+    },
+    "layout": {
+      "x": {
+        "kind": "strided_pad",
+        "dim": 0,
+        "pad": 0,
+        "offset": 1
+      },
+      "weight": {
+        "kind": "row_pad",
+        "pad": 2,
+        "offset": 1
+      },
+      "conv_states": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 2,
+        "offset": 1
+      }
+    }
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s12_apc_k6_boundary_gt_km1_block128_fp16",
+    "purpose": "APC K=6 with block_size=128, nct=0: single prefix block boundary=128 >> K-1=5; L=129; fp16 dim=64; nct==0 zero prefix + reset; residual=1; inplace=False",
+    "note": "L=[129]; q=[0,129]; cache 2D [[0,1]]; nct=[0]; first=[0]; last=[1]; init=[1]; at=[2]",
+    "seed": 2212,
+    "input_shape": [
+      [
+        129,
+        64
+      ],
+      [
+        6,
+        64
+      ],
+      [
+        6,
+        6,
+        64
+      ],
+      [
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "int32",
+      "int32",
+      "int32",
+      "int32",
+      "int32",
+      "int32",
+      "int32"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 129,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        129
+      ],
+      "cache_indices": [
+        [
+          0,
+          1
+        ]
+      ],
+      "num_accepted_tokens": [
+        2
+      ],
+      "num_computed_tokens": [
+        0
+      ],
+      "block_idx_first_scheduled_token": [
+        0
+      ],
+      "block_idx_last_scheduled_token": [
+        1
+      ],
+      "initial_state_idx": [
+        1
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s13_apc_k5_boundary_lt_km1_block128_inplace_silu_bf16",
+    "purpose": "APC K=5 with block_size=128, nct=126, L=4: boundary=2<K-1=4 prefix write; accepted-token offset at=3; inplace=True; silu; bf16 dim=80; residual=0",
+    "note": "L=[4]; q=[0,4]; cache 2D [[2,0]]; at=[3]; nct=[126]; first=[0]; last=[1]; init=[1]",
+    "seed": 2313,
+    "input_shape": [
+      [
+        4,
+        80
+      ],
+      [
+        5,
+        80
+      ],
+      [
+        3,
+        7,
+        80
+      ],
+      [
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "int32",
+      "int32",
+      "int32",
+      "int32",
+      "int32",
+      "int32",
+      "int32"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "activation": "silu",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 4,
+      "residual_connection": 0,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": true
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        4
+      ],
+      "cache_indices": [
+        [
+          2,
+          0
+        ]
+      ],
+      "num_accepted_tokens": [
+        3
+      ],
+      "num_computed_tokens": [
+        126
+      ],
+      "block_idx_first_scheduled_token": [
+        0
+      ],
+      "block_idx_last_scheduled_token": [
+        1
+      ],
+      "initial_state_idx": [
+        1
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s14_apc_zero_tail_k6_noncontig_conv_bf16",
+    "purpose": "APC K=6 with zero-length tail batch and pad row; non-contiguous weight row_pad and conv_states strided_pad(dim=1); boundary=4<K-1=5; bf16 dim=256; residual=0; inplace=False",
+    "note": "B=3 L=[5,4,0]; q=[0,5,9,9]; cache rows [[0,1,2],[3,4,5],[-1,-1,-1]]; nct=[4,2,0]; first=[0,0,0]; last=[1,0,0]; init=[1,0,0]; block_size=8; slots=10 (need >=9)",
+    "seed": 2414,
+    "input_shape": [
+      [
+        9,
+        256
+      ],
+      [
+        6,
+        256
+      ],
+      [
+        10,
+        8,
+        256
+      ],
+      [
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      null,
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        3
+      ],
+      [
+        3
+      ]
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "int32",
+      "int32",
+      null,
+      "int32",
+      "int32",
+      "int32",
+      "int32"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 5,
+      "residual_connection": 0,
+      "block_size": 8,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        5,
+        9,
+        9
+      ],
+      "cache_indices": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "num_computed_tokens": [
+        4,
+        2,
+        0
+      ],
+      "block_idx_first_scheduled_token": [
+        0,
+        0,
+        0
+      ],
+      "block_idx_last_scheduled_token": [
+        1,
+        0,
+        0
+      ],
+      "initial_state_idx": [
+        1,
+        0,
+        0
+      ]
+    },
+    "layout": {
+      "weight": {
+        "kind": "row_pad",
+        "pad": 2,
+        "offset": 1
+      },
+      "conv_states": {
+        "kind": "strided_pad",
+        "dim": 1,
+        "pad": 2,
+        "offset": 1
+      }
+    }
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s15_nonapc_at_partial_conv_rowpad_k5_fp16",
+    "purpose": "Non-APC 1D cache, accepted-token offsets at=[1,3]: batch 0 offset=0 => P=6<C=8 partial write, batch 1 offset=2; conv_states row_pad (last-dim stride 1, padded columns); K=5; fp16 dim=64; residual=1; inplace=False",
+    "note": "L=[2,3]; q=[0,2,5]; cache=[1,0]; at=[1,3]; nct=[5,5]; K=5 C=8; conv_states backing (3,8,67) view [:, :, 1:65]",
+    "seed": 2515,
+    "input_shape": [
+      [
+        5,
+        64
+      ],
+      [
+        5,
+        64
+      ],
+      [
+        3,
+        8,
+        64
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "int32",
+      "int32",
+      "int32",
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 3,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 0,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        2,
+        5
+      ],
+      "cache_indices": [
+        1,
+        0
+      ],
+      "num_accepted_tokens": [
+        1,
+        3
+      ],
+      "num_computed_tokens": [
+        5,
+        5
+      ]
+    },
+    "layout": {
+      "conv_states": {
+        "kind": "row_pad",
+        "pad": 2,
+        "offset": 1
+      }
+    }
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s16_apc_multi_prefix_k6_silu_fp16",
+    "purpose": "APC K=6 with block_size=128, nct=126, L=260: three prefix blocks with boundaries [2,130,258] (<K-1 and >>K-1), read slot (col1) also a prefix target; fp16 dim=80; silu; residual=1; inplace=False",
+    "note": "L=[260]; q=[0,260]; cache 2D [[0,1,2,3]]; nct=[126]; first=[0]; last=[3]; init=[1]",
+    "seed": 2616,
+    "input_shape": [
+      [
+        260,
+        80
+      ],
+      [
+        6,
+        80
+      ],
+      [
+        6,
+        8,
+        80
+      ],
+      [
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      null,
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "int32",
+      "int32",
+      null,
+      "int32",
+      "int32",
+      "int32",
+      "int32"
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "attrs": {
+      "activation": "silu",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 260,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        260
+      ],
+      "cache_indices": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "num_computed_tokens": [
+        126
+      ],
+      "block_idx_first_scheduled_token": [
+        0
+      ],
+      "block_idx_last_scheduled_token": [
+        3
+      ],
+      "initial_state_idx": [
+        1
+      ]
+    },
+    "layout": {}
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s17_3d_qsl_weight_transposed_k5_bf16",
+    "purpose": "3D x with query_start_loc provided (flattened split [0,3,8], non-uniform); weight transposed view (shape [K,D], last-dim stride D); non-APC 1D cache; K=5; bf16 dim=80; residual=1; inplace=False",
+    "note": "x 3D (2,4,80); q=[0,3,8]; cache=[1,0]; nct=[5,5]; K=5 C=5; weight backing (80,5).t() stride (1,80)",
+    "seed": 2717,
+    "input_shape": [
+      [
+        2,
+        4,
+        80
+      ],
+      [
+        5,
+        80
+      ],
+      [
+        3,
+        5,
+        80
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ],
+      null,
+      [
+        2
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "bfloat16",
+      "bfloat16",
+      "bfloat16",
+      "int32",
+      "int32",
+      null,
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": -1,
+      "run_mode": 0,
+      "max_query_len": 5,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        3,
+        8
+      ],
+      "cache_indices": [
+        1,
+        0
+      ],
+      "num_computed_tokens": [
+        5,
+        5
+      ]
+    },
+    "layout": {
+      "weight": {
+        "kind": "transposed"
+      }
+    }
+  },
+  {
+    "operator": "FusedCausalConv1d",
+    "case_id": "s18_pad_slot_id_positive_out_of_range_k5_fp16",
+    "purpose": "pad_slot_id=100 (positive, >= num_slots 5) marks invalid slot in 1D cache_indices; non-APC cache; K=5; fp16 dim=64; residual=1; inplace=False (pad row y zeros, slot untouched)",
+    "note": "L=[2,3,2]; q=[0,2,5,7]; cache=[0,100,2]; pad_slot_id=100; nct=[5,5,5]; K=5 C=6; conv_states 5 slots",
+    "seed": 2818,
+    "input_shape": [
+      [
+        7,
+        64
+      ],
+      [
+        5,
+        64
+      ],
+      [
+        5,
+        6,
+        64
+      ],
+      [
+        4
+      ],
+      [
+        3
+      ],
+      null,
+      [
+        3
+      ],
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      "float16",
+      "float16",
+      "float16",
+      "int32",
+      "int32",
+      null,
+      "int32",
+      null,
+      null,
+      null
+    ],
+    "value_range": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      null,
+      [
+        -1,
+        1
+      ],
+      null,
+      null,
+      null
+    ],
+    "attrs": {
+      "activation": "none",
+      "pad_slot_id": 100,
+      "run_mode": 0,
+      "max_query_len": 3,
+      "residual_connection": 1,
+      "block_size": 128,
+      "conv_mode": 1,
+      "inplace": false
+    },
+    "overrides": {
+      "query_start_loc": [
+        0,
+        2,
+        5,
+        7
+      ],
+      "cache_indices": [
+        0,
+        100,
+        2
+      ],
+      "num_computed_tokens": [
+        5,
+        5,
+        5
+      ]
+    },
+    "layout": {}
+  }
+]

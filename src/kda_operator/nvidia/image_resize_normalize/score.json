@@ -1,0 +1,23 @@
+{
+  "operator": "image_resize_normalize",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "CANNBench 等价 PyTorch",
+  "reference_kind": "pytorch",
+  "baseline_scope": "CANNBench v2.1.1 golden PyTorch reference on local RTX 5090 (golden-faithful: fp32 compute cast for fp16/bf16 input)",
+  "speedup": 4.964985463873614,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/imageresize-r1/formal-32ee97c23d36",
+  "source_sha256": "32ee97c23d369cc3cb86284a2f5234dadc592a507476389f0d4285c9598aaa12",
+  "files": {
+    "baseline.py": "f2a5a001a58ea4e397f57f933d404a9c64602ed6dd355d3cded808cb366d9159",
+    "cases.json": "ec1dd75285fc37951296816e99689f824997791163c9a6b2f93831e0ed5c3417",
+    "eval.py": "df0334187ef3f142ba3b2f5117bfccc8352312d08d47088d1b7f46d10ea7a584",
+    "optimized.py": "32ee97c23d369cc3cb86284a2f5234dadc592a507476389f0d4285c9598aaa12",
+    "reference.py": "a76677e173f43c4493943991c2c4d81d893e77500baa373973d569e81cc0aad0",
+    "result.json": "dcf46ff8e4eea05c0efd7311b3e1432455d64eede4e38d088b9dd29a95083751",
+    "supplementary_cases.json": "850e9911b23364cab0b70b8b85c0a172f4d0d927b41641d5bfe38896c582ee6a"
+  }
+}

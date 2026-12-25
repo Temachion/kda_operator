@@ -1,0 +1,32 @@
+{
+  "operator": "log10_",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "原生 PyTorch HIP",
+  "reference_kind": "dcu_native_pytorch",
+  "baseline_scope": "Native harness times references/pytorch/oracle.py::run on HIP.",
+  "speedup": 1.2789907564520409,
+  "timed_cases": 12,
+  "replay": "native",
+  "origin": "runs-bw1000/log10-20261214T011700Z-bw1000/formal-e9767d7d5803",
+  "origin_audit_sha256": "3d7728013782590e458d435b9d705deb767b67f4ef44aa76bdc5700314a3859f",
+  "source_sha256": "e9767d7d5803dddb27ab49051a513424b74a0a139df7954ed2a553608388fe51",
+  "files": {
+    "baseline.py": "931745986075eb049e4957d0a0a4f0c7c3a6220a5e9e96e588f3ffe4ca8029b6",
+    "checks/check_edges.py": "ecdccca304f178d930dc83575f8f05809091b1e19b0ddeaa9c10ea7487d962c1",
+    "checks/check_profiler_lifecycle.py": "2162b26107b3bc91fdd52a61d64fb26efd4248371fa6faa0c99ec4e5394a8bef",
+    "checks/check_semantics_cann.py": "e80eb5ee9c5d9bfe7f2f9c88f9b116d5eb958f47034c68f224d418e025068e91",
+    "checks/check_semantics_pytorch.py": "e80eb5ee9c5d9bfe7f2f9c88f9b116d5eb958f47034c68f224d418e025068e91",
+    "contracts/correctness.jsonl": "746e5ada76ca541bfa193f10ca10cb6cc0d4cb0548f7e90769247d833202a913",
+    "contracts/definition.json": "a0efd1c18604b4eb4a9dd48bf273c2016f7d4d616f8ec3c1e070c5f2fdd01544",
+    "contracts/oracle.py": "a2aa0fbb8145ac557238f7da3b61f1a4e7603d5bbf1bddb82120f3c9b57f43b0",
+    "contracts/timing.jsonl": "fc843cae44363ef80f853751720babd614361e734975c1f131fbae1825f49e5c",
+    "optimized.py": "e9767d7d5803dddb27ab49051a513424b74a0a139df7954ed2a553608388fe51",
+    "references/pytorch/correctness.jsonl": "746e5ada76ca541bfa193f10ca10cb6cc0d4cb0548f7e90769247d833202a913",
+    "references/pytorch/definition.json": "a0efd1c18604b4eb4a9dd48bf273c2016f7d4d616f8ec3c1e070c5f2fdd01544",
+    "references/pytorch/oracle.py": "5ecf8fcf484b0b3a4b9aab2770d184ca14604747ff867e434bcc68a064c8dbd6",
+    "references/pytorch/timing.jsonl": "fc843cae44363ef80f853751720babd614361e734975c1f131fbae1825f49e5c",
+    "request.json": "b60fda8e766baba6136dc0fab73a6b1473227ce6d5862f28f1d0f96adaf27fd3",
+    "result.json": "dfcb4fb440b8d667339150677458f85d38103d95067c6b6bffc6968a33427e7d"
+  }
+}

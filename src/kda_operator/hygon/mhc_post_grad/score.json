@@ -1,0 +1,23 @@
+{
+  "operator": "mhc_post_grad",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "dcu_cannbench_mhc_postgrad_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 MhcPostGrad golden PyTorch on Hygon BW1000 (golden-faithful: reference.mhc_post_grad on HCU, fp64 internal compute, grad_x/grad_h_out cast to input dtype, grad_h_res/grad_h_post fp32)",
+  "speedup": 14.707761382499019,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/mhcpostgrad-bw1000-r1/formal-f96cf0a5e8c5",
+  "origin_audit_sha256": "b6cf760379c82198258eb34c8e7b10b7b1adf0b67970544a02f01d45ff3a8802",
+  "source_sha256": "f96cf0a5e8c50ec042120883945ad489ed50c9cc007591582c989f417bb15551",
+  "files": {
+    "baseline.py": "d3cf57c686497c759f320a4d21267b5c3175d75da63e27fcada005333ba47334",
+    "cases.json": "929f501b2f627d2be05fe8fe6d7fd9b292b46968ed5f2f3d1fbc5f970d32c7c8",
+    "eval.py": "dcd197043216c67de84124ec8314aff26d99fb218530b2c1500659477dffff8a",
+    "optimized.py": "f96cf0a5e8c50ec042120883945ad489ed50c9cc007591582c989f417bb15551",
+    "reference.py": "95db1d0ae99738af3bb6569b0fa3a2dff1ba3cf838e6d6e017060e7e7b871dbc",
+    "result.json": "1099ea2b39c98bf7dbf3969bb8fb2731b01c06d6141c3c66574125626a2b87b8",
+    "supplementary_cases.json": "45a5a3f4de3c5c09498eb9844117bab3feb9880f4098f6751c5e0ba9c11a2cd3"
+  }
+}

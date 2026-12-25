@@ -1,0 +1,8 @@
+{
+  "operator": "rad2deg_",
+  "cann_score": 0.8343653412234063,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 36,
+  "source_sha256": "5e47796a38a467c41bf25f2e30c4354b82d08535cf43d02991c181a4a4a6f1ce",
+  "model_generated_cann_score": null
+}

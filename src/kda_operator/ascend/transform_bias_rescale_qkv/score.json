@@ -1,0 +1,8 @@
+{
+  "operator": "transform_bias_rescale_qkv",
+  "cann_score": 0.941332756642375,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 21,
+  "source_sha256": "e6510dd6b1aa67096ca1bcfdcc9650bfe49cbe9e187cc9f799e1917754b466af",
+  "model_generated_cann_score": null
+}

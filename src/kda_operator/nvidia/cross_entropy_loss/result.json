@@ -1,0 +1,1716 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "full_passed": true,
+  "score": 4.28740402127322,
+  "cases": [
+    {
+      "case_id": 1,
+      "suite": "official",
+      "input_shape": [
+        1024,
+        2048
+      ],
+      "target_shape": [
+        1024
+      ],
+      "input_dtype": "float16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 1024,
+      "C": 2048,
+      "spatial": [],
+      "rows": 1024,
+      "numel": 2097152,
+      "expected_output_shape": [],
+      "golden_ms": 0.057184,
+      "cand_ms": 0.015073,
+      "speedup": 3.793814,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 224809237,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.060518,
+          0.057162,
+          0.057106,
+          0.057184,
+          0.057931,
+          0.05775,
+          0.057022
+        ],
+        "cand": [
+          0.015538,
+          0.014837,
+          0.015063,
+          0.014991,
+          0.015708,
+          0.015604,
+          0.015073
+        ]
+      }
+    },
+    {
+      "case_id": 2,
+      "suite": "official",
+      "input_shape": [
+        2048,
+        4096
+      ],
+      "target_shape": [
+        2048
+      ],
+      "input_dtype": "float32",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 2048,
+      "C": 4096,
+      "spatial": [],
+      "rows": 2048,
+      "numel": 8388608,
+      "expected_output_shape": [],
+      "golden_ms": 0.058841,
+      "cand_ms": 0.015554,
+      "speedup": 3.783031,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 2144526232,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 50,
+      "timing_raw_ms": {
+        "baseline": [
+          0.05303,
+          0.052861,
+          0.054392,
+          0.058841,
+          0.061672,
+          0.065363,
+          0.065897
+        ],
+        "cand": [
+          0.013969,
+          0.01373,
+          0.014989,
+          0.015554,
+          0.017631,
+          0.017389,
+          0.017682
+        ]
+      }
+    },
+    {
+      "case_id": 3,
+      "suite": "official",
+      "input_shape": [
+        4096,
+        8192
+      ],
+      "target_shape": [
+        4096
+      ],
+      "input_dtype": "bfloat16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 4096,
+      "C": 8192,
+      "spatial": [],
+      "rows": 4096,
+      "numel": 33554432,
+      "expected_output_shape": [],
+      "golden_ms": 0.056019,
+      "cand_ms": 0.021069,
+      "speedup": 2.65887,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 934939737,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "baseline": [
+          0.055337,
+          0.052628,
+          0.05241,
+          0.056019,
+          0.056251,
+          0.06162,
+          0.064512
+        ],
+        "cand": [
+          0.021106,
+          0.020974,
+          0.021071,
+          0.020937,
+          0.021133,
+          0.020929,
+          0.021069
+        ]
+      }
+    },
+    {
+      "case_id": 4,
+      "suite": "official",
+      "input_shape": [
+        8192,
+        16384
+      ],
+      "target_shape": [
+        8192
+      ],
+      "input_dtype": "float16",
+      "target_dtype": "int64",
+      "reduction": "sum",
+      "ignore_index": -100,
+      "N": 8192,
+      "C": 16384,
+      "spatial": [],
+      "rows": 8192,
+      "numel": 134217728,
+      "expected_output_shape": [],
+      "golden_ms": 0.167305,
+      "cand_ms": 0.167354,
+      "speedup": 0.999707,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 653826470,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": true,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "cancel_passed": true,
+          "normal_passed": true,
+          "no_valid_positions": true
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 15,
+      "timing_raw_ms": {
+        "baseline": [
+          0.167375,
+          0.167305,
+          0.167113,
+          0.167955,
+          0.167025,
+          0.167185,
+          0.168495
+        ],
+        "cand": [
+          0.167443,
+          0.166891,
+          0.167817,
+          0.167127,
+          0.167354,
+          0.167081,
+          0.167915
+        ]
+      }
+    },
+    {
+      "case_id": 5,
+      "suite": "official",
+      "input_shape": [
+        4096,
+        16384
+      ],
+      "target_shape": [
+        4096
+      ],
+      "input_dtype": "float32",
+      "target_dtype": "int64",
+      "reduction": "none",
+      "ignore_index": -100,
+      "N": 4096,
+      "C": 16384,
+      "spatial": [],
+      "rows": 4096,
+      "numel": 67108864,
+      "expected_output_shape": [
+        4096
+      ],
+      "golden_ms": 0.164099,
+      "cand_ms": 0.163027,
+      "speedup": 1.006576,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1189839783,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 1.79852086788538e-08,
+          "mare": 1.1825012043479576e-07,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.79852086788538e-08,
+          "overall_mare": 1.1825012043479576e-07,
+          "max_diff": 1.52587890625e-05,
+          "mean_diff": 2.159038558602333e-06,
+          "mismatch_count": 0,
+          "total_count": 4096,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "baseline": [
+          0.164309,
+          0.164223,
+          0.163951,
+          0.164183,
+          0.163961,
+          0.164099,
+          0.164022
+        ],
+        "cand": [
+          0.163153,
+          0.162731,
+          0.163027,
+          0.163203,
+          0.162825,
+          0.163055,
+          0.162683
+        ]
+      }
+    },
+    {
+      "case_id": 6,
+      "suite": "official",
+      "input_shape": [
+        1023,
+        2047
+      ],
+      "target_shape": [
+        1023
+      ],
+      "input_dtype": "bfloat16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -1,
+      "N": 1023,
+      "C": 2047,
+      "spatial": [],
+      "rows": 1023,
+      "numel": 2094081,
+      "expected_output_shape": [],
+      "golden_ms": 0.084228,
+      "cand_ms": 0.016896,
+      "speedup": 4.984962,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 185181762,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.070764,
+          0.080376,
+          0.083067,
+          0.084939,
+          0.084228,
+          0.084852,
+          0.084745
+        ],
+        "cand": [
+          0.015015,
+          0.014979,
+          0.017343,
+          0.016896,
+          0.017108,
+          0.016858,
+          0.017124
+        ]
+      }
+    },
+    {
+      "case_id": 7,
+      "suite": "official",
+      "input_shape": [
+        1009,
+        1021
+      ],
+      "target_shape": [
+        1009
+      ],
+      "input_dtype": "float16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": 0,
+      "N": 1009,
+      "C": 1021,
+      "spatial": [],
+      "rows": 1009,
+      "numel": 1030189,
+      "expected_output_shape": [],
+      "golden_ms": 0.084682,
+      "cand_ms": 0.017083,
+      "speedup": 4.957029,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 934036643,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.083438,
+          0.085084,
+          0.084388,
+          0.085342,
+          0.08458,
+          0.085422,
+          0.084682
+        ],
+        "cand": [
+          0.018144,
+          0.01881,
+          0.017083,
+          0.017013,
+          0.017158,
+          0.0169,
+          0.017016
+        ]
+      }
+    },
+    {
+      "case_id": 8,
+      "suite": "official",
+      "input_shape": [
+        1537,
+        769
+      ],
+      "target_shape": [
+        1537
+      ],
+      "input_dtype": "float32",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": 100,
+      "N": 1537,
+      "C": 769,
+      "spatial": [],
+      "rows": 1537,
+      "numel": 1181953,
+      "expected_output_shape": [],
+      "golden_ms": 0.084787,
+      "cand_ms": 0.016981,
+      "speedup": 4.992896,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1510524953,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.080675,
+          0.082143,
+          0.085188,
+          0.085637,
+          0.084841,
+          0.084787,
+          0.084452
+        ],
+        "cand": [
+          0.016388,
+          0.016629,
+          0.017144,
+          0.016981,
+          0.0171,
+          0.016942,
+          0.017043
+        ]
+      }
+    },
+    {
+      "case_id": 9,
+      "suite": "official",
+      "input_shape": [
+        363,
+        373,
+        367
+      ],
+      "target_shape": [
+        363,
+        367
+      ],
+      "input_dtype": "bfloat16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 363,
+      "C": 373,
+      "spatial": [
+        367
+      ],
+      "rows": 133221,
+      "numel": 49691433,
+      "expected_output_shape": [],
+      "golden_ms": 0.789634,
+      "cand_ms": 0.049307,
+      "speedup": 16.014754,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1383243272,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "baseline": [
+          0.787994,
+          0.788965,
+          0.788939,
+          0.789634,
+          0.789756,
+          0.789863,
+          0.78973
+        ],
+        "cand": [
+          0.049307,
+          0.047426,
+          0.049423,
+          0.047436,
+          0.049577,
+          0.047276,
+          0.049558
+        ]
+      }
+    },
+    {
+      "case_id": 10,
+      "suite": "official",
+      "input_shape": [
+        2049,
+        513
+      ],
+      "target_shape": [
+        2049
+      ],
+      "input_dtype": "float16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 2049,
+      "C": 513,
+      "spatial": [],
+      "rows": 2049,
+      "numel": 1051137,
+      "expected_output_shape": [],
+      "golden_ms": 0.083183,
+      "cand_ms": 0.016896,
+      "speedup": 4.923257,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 930557518,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": true,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.077411,
+          0.083074,
+          0.083183,
+          0.083832,
+          0.084423,
+          0.083546,
+          0.082906
+        ],
+        "cand": [
+          0.016373,
+          0.01684,
+          0.016951,
+          0.016896,
+          0.017032,
+          0.016878,
+          0.016953
+        ]
+      }
+    },
+    {
+      "case_id": 11,
+      "suite": "official",
+      "input_shape": [
+        3,
+        4001,
+        7,
+        13
+      ],
+      "target_shape": [
+        3,
+        7,
+        13
+      ],
+      "input_dtype": "float32",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 3,
+      "C": 4001,
+      "spatial": [
+        7,
+        13
+      ],
+      "rows": 273,
+      "numel": 1092273,
+      "expected_output_shape": [],
+      "golden_ms": 0.102387,
+      "cand_ms": 0.017586,
+      "speedup": 5.822218,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1975908291,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 8.344000433440244e-08,
+          "mare": 8.344000433440244e-08,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 8.344000433440244e-08,
+          "overall_mare": 8.344000433440244e-08,
+          "max_diff": 7.62939453125e-06,
+          "mean_diff": 7.62939453125e-06,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.099591,
+          0.103032,
+          0.101922,
+          0.10261,
+          0.102387,
+          0.1031,
+          0.102269
+        ],
+        "cand": [
+          0.017761,
+          0.018769,
+          0.017586,
+          0.017293,
+          0.017448,
+          0.017393,
+          0.017643
+        ]
+      }
+    },
+    {
+      "case_id": 12,
+      "suite": "official",
+      "input_shape": [
+        1000003,
+        2
+      ],
+      "target_shape": [
+        1000003
+      ],
+      "input_dtype": "bfloat16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 1000003,
+      "C": 2,
+      "spatial": [],
+      "rows": 1000003,
+      "numel": 2000006,
+      "expected_output_shape": [],
+      "golden_ms": 0.073619,
+      "cand_ms": 0.016989,
+      "speedup": 4.333195,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1295160018,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.070397,
+          0.066337,
+          0.072683,
+          0.074164,
+          0.073915,
+          0.074223,
+          0.073619
+        ],
+        "cand": [
+          0.014085,
+          0.014281,
+          0.017012,
+          0.016853,
+          0.017067,
+          0.016989,
+          0.017074
+        ]
+      }
+    },
+    {
+      "case_id": 13,
+      "suite": "official",
+      "input_shape": [
+        11,
+        67,
+        13,
+        17,
+        67
+      ],
+      "target_shape": [
+        11,
+        13,
+        17,
+        67
+      ],
+      "input_dtype": "float16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 11,
+      "C": 67,
+      "spatial": [
+        13,
+        17,
+        67
+      ],
+      "rows": 162877,
+      "numel": 10912759,
+      "expected_output_shape": [],
+      "golden_ms": 0.114234,
+      "cand_ms": 0.018977,
+      "speedup": 6.01973,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 699451484,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": true,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 50,
+      "timing_raw_ms": {
+        "baseline": [
+          0.111361,
+          0.111731,
+          0.113505,
+          0.114234,
+          0.116673,
+          0.115049,
+          0.114508
+        ],
+        "cand": [
+          0.018977,
+          0.018723,
+          0.019168,
+          0.01876,
+          0.019183,
+          0.018743,
+          0.019153
+        ]
+      }
+    },
+    {
+      "case_id": 14,
+      "suite": "official",
+      "input_shape": [
+        3,
+        1013,
+        7,
+        11,
+        13
+      ],
+      "target_shape": [
+        3,
+        7,
+        11,
+        13
+      ],
+      "input_dtype": "float32",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 3,
+      "C": 1013,
+      "spatial": [
+        7,
+        11,
+        13
+      ],
+      "rows": 3003,
+      "numel": 3042039,
+      "expected_output_shape": [],
+      "golden_ms": 0.101646,
+      "cand_ms": 0.017379,
+      "speedup": 5.848739,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1880043942,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 9.217109668629789e-08,
+          "mare": 9.217109668629789e-08,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.217109668629789e-08,
+          "overall_mare": 9.217109668629789e-08,
+          "max_diff": 9.5367431640625e-07,
+          "mean_diff": 9.5367431640625e-07,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.096233,
+          0.101491,
+          0.101706,
+          0.102037,
+          0.101646,
+          0.102329,
+          0.101259
+        ],
+        "cand": [
+          0.014821,
+          0.015276,
+          0.017699,
+          0.017379,
+          0.017572,
+          0.017332,
+          0.017771
+        ]
+      }
+    },
+    {
+      "case_id": 15,
+      "suite": "official",
+      "input_shape": [
+        512,
+        2049
+      ],
+      "target_shape": [
+        512
+      ],
+      "input_dtype": "bfloat16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 512,
+      "C": 2049,
+      "spatial": [],
+      "rows": 512,
+      "numel": 1049088,
+      "expected_output_shape": [],
+      "golden_ms": 0.08381,
+      "cand_ms": 0.017159,
+      "speedup": 4.884229,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 962415932,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.079854,
+          0.082119,
+          0.084404,
+          0.085291,
+          0.083583,
+          0.085479,
+          0.08381
+        ],
+        "cand": [
+          0.016516,
+          0.015216,
+          0.017255,
+          0.017111,
+          0.017231,
+          0.017159,
+          0.017172
+        ]
+      }
+    },
+    {
+      "case_id": 16,
+      "suite": "official",
+      "input_shape": [
+        255,
+        8193
+      ],
+      "target_shape": [
+        255
+      ],
+      "input_dtype": "float16",
+      "target_dtype": "int64",
+      "reduction": "sum",
+      "ignore_index": 50,
+      "N": 255,
+      "C": 8193,
+      "spatial": [],
+      "rows": 255,
+      "numel": 2089215,
+      "expected_output_shape": [],
+      "golden_ms": 0.042007,
+      "cand_ms": 0.016876,
+      "speedup": 2.489154,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1746360014,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.039795,
+          0.043249,
+          0.045132,
+          0.04212,
+          0.041764,
+          0.042007,
+          0.041792
+        ],
+        "cand": [
+          0.015413,
+          0.015823,
+          0.016926,
+          0.016896,
+          0.016868,
+          0.016876,
+          0.016893
+        ]
+      }
+    },
+    {
+      "case_id": 17,
+      "suite": "official",
+      "input_shape": [
+        4097,
+        511
+      ],
+      "target_shape": [
+        4097
+      ],
+      "input_dtype": "float32",
+      "target_dtype": "int64",
+      "reduction": "none",
+      "ignore_index": -1,
+      "N": 4097,
+      "C": 511,
+      "spatial": [],
+      "rows": 4097,
+      "numel": 2093567,
+      "expected_output_shape": [
+        4097
+      ],
+      "golden_ms": 0.033231,
+      "cand_ms": 0.010272,
+      "speedup": 3.235179,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 292130323,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 1.6174201499305207e-08,
+          "mare": 1.4903082600153472e-06,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.7102918265356661e-06,
+          "overall_mare": 0.006663381751529604,
+          "max_diff": 0.0001220703125,
+          "mean_diff": 1.8970300636326865e-05,
+          "mismatch_count": 1,
+          "total_count": 4097,
+          "small_value_passed": true,
+          "small_value_total_count": 1,
+          "small_value_error_count": 1,
+          "small_value_cpu_error_count": 1,
+          "cancel_passed": true,
+          "cancel_total_count": 2,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 4094,
+          "normal_mere": 1.6174201499305207e-08,
+          "normal_mare": 1.4903082600153472e-06
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.03207,
+          0.034049,
+          0.035229,
+          0.033063,
+          0.033231,
+          0.033247,
+          0.033201
+        ],
+        "cand": [
+          0.010067,
+          0.010096,
+          0.010362,
+          0.010271,
+          0.010552,
+          0.010439,
+          0.010272
+        ]
+      }
+    },
+    {
+      "case_id": 18,
+      "suite": "official",
+      "input_shape": [
+        2,
+        2049,
+        511
+      ],
+      "target_shape": [
+        2,
+        511
+      ],
+      "input_dtype": "bfloat16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 2,
+      "C": 2049,
+      "spatial": [
+        511
+      ],
+      "rows": 1022,
+      "numel": 2094078,
+      "expected_output_shape": [],
+      "golden_ms": 0.101564,
+      "cand_ms": 0.018704,
+      "speedup": 5.42995,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 299696699,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.0904,
+          0.09748,
+          0.101161,
+          0.101799,
+          0.102117,
+          0.102838,
+          0.101564
+        ],
+        "cand": [
+          0.018704,
+          0.018571,
+          0.018832,
+          0.018544,
+          0.018924,
+          0.018545,
+          0.018947
+        ]
+      }
+    },
+    {
+      "case_id": 19,
+      "suite": "official",
+      "input_shape": [
+        4,
+        2049,
+        255
+      ],
+      "target_shape": [
+        4,
+        255
+      ],
+      "input_dtype": "float16",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": 10,
+      "N": 4,
+      "C": 2049,
+      "spatial": [
+        255
+      ],
+      "rows": 1020,
+      "numel": 2089980,
+      "expected_output_shape": [],
+      "golden_ms": 0.17859,
+      "cand_ms": 0.030501,
+      "speedup": 5.855248,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 434762817,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 100,
+      "timing_raw_ms": {
+        "baseline": [
+          0.343276,
+          0.264577,
+          0.216659,
+          0.17859,
+          0.155991,
+          0.138114,
+          0.123669
+        ],
+        "cand": [
+          0.049528,
+          0.048428,
+          0.032623,
+          0.030501,
+          0.024449,
+          0.023507,
+          0.020341
+        ]
+      }
+    },
+    {
+      "case_id": 20,
+      "suite": "official",
+      "input_shape": [
+        2,
+        101,
+        3,
+        17,
+        1024
+      ],
+      "target_shape": [
+        2,
+        3,
+        17,
+        1024
+      ],
+      "input_dtype": "float32",
+      "target_dtype": "int64",
+      "reduction": "mean",
+      "ignore_index": -100,
+      "N": 2,
+      "C": 101,
+      "spatial": [
+        3,
+        17,
+        1024
+      ],
+      "rows": 104448,
+      "numel": 10549248,
+      "expected_output_shape": [],
+      "golden_ms": 0.179421,
+      "cand_ms": 0.016902,
+      "speedup": 10.615107,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 663649317,
+      "outputs": [
+        {
+          "name": "loss",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 1.2596819903804627e-07,
+          "mare": 1.2596819903804627e-07,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.2596819903804627e-07,
+          "overall_mare": 1.2596819903804627e-07,
+          "max_diff": 3.814697265625e-06,
+          "mean_diff": 3.814697265625e-06,
+          "mismatch_count": 0,
+          "total_count": 1,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "mutation_detected": false,
+      "timing_iters": 50,
+      "timing_raw_ms": {
+        "baseline": [
+          0.179489,
+          0.179836,
+          0.179421,
+          0.179349,
+          0.179029,
+          0.179422,
+          0.179377
+        ],
+        "cand": [
+          0.016902,
+          0.016614,
+          0.017378,
+          0.016444,
+          0.017409,
+          0.016555,
+          0.017367
+        ]
+      }
+    }
+  ],
+  "failed_cases": [],
+  "supplementary": {
+    "passed": 16,
+    "total": 16,
+    "failed_cases": []
+  },
+  "official": {
+    "passed": 20,
+    "total": 20
+  },
+  "timed_cases": 20,
+  "source_sha256": "4f472604d3573548ebe14afb80d04e3482814904435a9913f266b9e08420d560",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline_provenance": {
+    "name": "quack_kernels_cross_entropy",
+    "label": "community SOTA quack-kernels 0.6.5 CrossEntropy forward (CUTE DSL, online softmax, sm_120 cluster reduction) full-call baseline on RTX 5090; pinned as baseline_quack_cross_entropy.py",
+    "reference_kind": "quack_kernels_cross_entropy_0_6_5",
+    "version": "quack-kernels==0.6.5",
+    "pinned_path": "/home/songpl/orca/projects/kda/runs-crossentropy/crossentropy-rtx5090-community-r1/task-snapshot/baseline_quack_cross_entropy.py",
+    "pinned_sha256": "e69483657c1272bb3b2ef7ea5839f9e81f64ebd1b1a03966158b46d3ace12fe0",
+    "source": "quack-kernels 0.6.5 PyPI (quack.cross_entropy.cross_entropy); host copy in vllm-decode-pilot venv; deps bundled in baseline_deps/",
+    "entry": "baseline_pinned quack.cross_entropy.cross_entropy",
+    "full_call_boundary": "full cross_entropy_loss(input, target, reduction, ignore_index) call: layout flatten/padding adapter, output allocation, quack CUTE forward and quack reduction; no caching or precomputed work",
+    "gpu": "NVIDIA GeForce RTX 5090 (cc 12.0, sm_120)",
+    "torch": "2.14.1+cu130"
+  },
+  "score_definition": "geometric mean of baseline_ms / candidate_ms over the 20 official cases; baseline = pinned community SOTA quack-kernels 0.6.5 CrossEntropy full-call baseline via baseline.py; correctness oracle remains CANNBench v2.1.1 golden (reference.py)",
+  "golden_precision": "fp64_cpu",
+  "native_precision": "native_cpu",
+  "golden_reference_device": "cpu_fp64",
+  "native_reference_device": "cpu",
+  "checker": "relative_error",
+  "thresholds": {
+    "float16": {
+      "threshold": 0.0009765625,
+      "small_value_threshold": 0.00048828125,
+      "small_value_error": 1.52587890625e-05,
+      "cancel_boundary": 0.03125,
+      "cancel_zero_threshold": 0.03125
+    },
+    "bfloat16": {
+      "threshold": 0.0078125,
+      "small_value_threshold": 0.00390625,
+      "small_value_error": 1.52587890625e-05,
+      "cancel_boundary": 0.125,
+      "cancel_zero_threshold": 0.125
+    },
+    "float32": {
+      "threshold": 0.0001220703125,
+      "small_value_threshold": 6.103515625e-05,
+      "small_value_error": 9.313225746154785e-10,
+      "cancel_boundary": 0.00390625,
+      "cancel_zero_threshold": 0.00390625
+    }
+  },
+  "eval_seed": 0,
+  "timing": {
+    "warmup": 10,
+    "trials": 7,
+    "iters_by_numel": [
+      [
+        1048576,
+        100
+      ],
+      [
+        4194304,
+        100
+      ],
+      [
+        16777216,
+        50
+      ],
+      [
+        67108864,
+        30
+      ],
+      [
+        4611686018427387904,
+        15
+      ]
+    ],
+    "metric": "median full-call CUDA-event latency (ms); baseline and candidate interleaved per trial (order alternates)",
+    "baseline": "community SOTA quack-kernels 0.6.5 CrossEntropy forward via baseline.py (full quack call incl. layout flatten/padding adapter and quack's own mean/sum reduction)"
+  },
+  "reason": "20 official cases + 16 supplementary cases passed; score is the geometric mean of per-case speedups vs the pinned community SOTA quack-kernels 0.6.5 CrossEntropy baseline (baseline.py); correctness oracle remains CANNBench v2.1.1 golden reference.py",
+  "elapsed_s": 12.95
+}

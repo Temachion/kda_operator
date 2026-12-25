@@ -1,0 +1,6252 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "full_passed": true,
+  "score": 12.916068323998179,
+  "raw_score": 12.916068323998179,
+  "score_definition": "geometric mean of baseline_ms / candidate_ms over the 20 official cases, where baseline is the pinned community SOTA mamba-ssm 2.3.2.post1 selective_scan HIP kernel (baseline.py full-call adapter); reported only when full_passed (all 20 official + all supplementary cases pass and all 20 official cases were timed). Correctness oracle is reference.py (CANNBench golden).",
+  "cases": [
+    {
+      "case_id": 1,
+      "suite": "official",
+      "note": "bfloat16-Mamba130M-B1L512-decode-warmup",
+      "case": "case 1",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        512,
+        768
+      ],
+      "input_shape": [
+        [
+          1,
+          512,
+          768
+        ],
+        [
+          1,
+          512,
+          768
+        ],
+        [
+          768,
+          16
+        ],
+        [
+          1,
+          512,
+          16
+        ],
+        [
+          1,
+          512,
+          16
+        ],
+        [
+          768
+        ],
+        [
+          1,
+          512,
+          768
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 512,
+      "D": 768,
+      "N": 16,
+      "input_numel": 1209088,
+      "output_numel": 393216,
+      "input_bytes": 2418176,
+      "expected_output_shape": [
+        1,
+        512,
+        768
+      ],
+      "elements": 393216,
+      "baseline_ms": 0.3381,
+      "cand_ms": 0.079173,
+      "reference_us": 338.1,
+      "candidate_us": 79.173,
+      "speedup": 4.270378,
+      "timing_iters": 8,
+      "timing_iters_cand": 444,
+      "timing_raw_ms": {
+        "baseline": [
+          0.3381,
+          0.3466,
+          0.3369,
+          0.34874,
+          0.33518,
+          0.34448,
+          0.33678
+        ],
+        "cand": [
+          0.078917,
+          0.079314,
+          0.079522,
+          0.078855,
+          0.079173,
+          0.079656,
+          0.079143
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 444,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.501118,
+        "cand_pilot_ms": 0.22512
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1167155195,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8192,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8192,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 5.409371039976398e-08,
+          "mare": 0.004524884781229857,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.1708784516339772e-06,
+          "overall_mare": 0.10609915954334398,
+          "max_diff": 0.0009765625,
+          "mean_diff": 8.57809808370765e-09,
+          "mismatch_count": 1,
+          "total_count": 393216,
+          "small_value_passed": true,
+          "small_value_total_count": 32176,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 277391,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 83649,
+          "normal_mere": 5.409371039976398e-08,
+          "normal_mare": 0.004524884781229857
+        }
+      ]
+    },
+    {
+      "case_id": 2,
+      "suite": "official",
+      "note": "bfloat16-Mamba130M-B4L1024-prefill",
+      "case": "case 2",
+      "dtype": "bfloat16",
+      "shape": [
+        4,
+        1024,
+        768
+      ],
+      "input_shape": [
+        [
+          4,
+          1024,
+          768
+        ],
+        [
+          4,
+          1024,
+          768
+        ],
+        [
+          768,
+          16
+        ],
+        [
+          4,
+          1024,
+          16
+        ],
+        [
+          4,
+          1024,
+          16
+        ],
+        [
+          768
+        ],
+        [
+          4,
+          1024,
+          768
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 4,
+      "L": 1024,
+      "D": 768,
+      "N": 16,
+      "input_numel": 9581312,
+      "output_numel": 3145728,
+      "input_bytes": 19162624,
+      "expected_output_shape": [
+        4,
+        1024,
+        768
+      ],
+      "elements": 3145728,
+      "baseline_ms": 3.919197,
+      "cand_ms": 0.237059,
+      "reference_us": 3919.197,
+      "candidate_us": 237.059,
+      "speedup": 16.532591,
+      "timing_iters": 8,
+      "timing_iters_cand": 210,
+      "timing_raw_ms": {
+        "baseline": [
+          3.904357,
+          3.920077,
+          3.919197,
+          3.933757,
+          3.903397,
+          4.125817,
+          3.904517
+        ],
+        "cand": [
+          0.236955,
+          0.236872,
+          0.237059,
+          0.237287,
+          0.23718,
+          0.236978,
+          0.237729
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 210,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 3.941915,
+        "cand_pilot_ms": 0.47568
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 296401673,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            786432,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            786432,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            786432,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 5.9589312381948674e-08,
+          "mare": 0.00598802303417132,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 7.620643435456988e-07,
+          "overall_mare": 0.08850680940709217,
+          "max_diff": 0.00390625,
+          "mean_diff": 9.62377317651845e-09,
+          "mismatch_count": 1,
+          "total_count": 3145728,
+          "small_value_passed": true,
+          "small_value_total_count": 247837,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 2195449,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 702442,
+          "normal_mere": 5.9589312381948674e-08,
+          "normal_mare": 0.00598802303417132
+        }
+      ]
+    },
+    {
+      "case_id": 3,
+      "suite": "official",
+      "note": "bfloat16-Mamba130M-B8L2048-large-batch",
+      "case": "case 3",
+      "dtype": "bfloat16",
+      "shape": [
+        8,
+        2048,
+        768
+      ],
+      "input_shape": [
+        [
+          8,
+          2048,
+          768
+        ],
+        [
+          8,
+          2048,
+          768
+        ],
+        [
+          768,
+          16
+        ],
+        [
+          8,
+          2048,
+          16
+        ],
+        [
+          8,
+          2048,
+          16
+        ],
+        [
+          768
+        ],
+        [
+          8,
+          2048,
+          768
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 8,
+      "L": 2048,
+      "D": 768,
+      "N": 16,
+      "input_numel": 38286080,
+      "output_numel": 12582912,
+      "input_bytes": 76572160,
+      "expected_output_shape": [
+        8,
+        2048,
+        768
+      ],
+      "elements": 12582912,
+      "baseline_ms": 10.252113,
+      "cand_ms": 0.660405,
+      "reference_us": 10252.113,
+      "candidate_us": 660.405,
+      "speedup": 15.523979,
+      "timing_iters": 8,
+      "timing_iters_cand": 118,
+      "timing_raw_ms": {
+        "baseline": [
+          10.252173,
+          10.249613,
+          10.255233,
+          10.250433,
+          10.253533,
+          10.252113,
+          10.236272
+        ],
+        "cand": [
+          0.661484,
+          0.660113,
+          0.660456,
+          0.659784,
+          0.660405,
+          0.661521,
+          0.659597
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 118,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 10.27263,
+        "cand_pilot_ms": 0.8456
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 982913299,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1572864,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1572864,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1572864,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.1487104285895665e-07,
+          "mare": 0.007633586294505275,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.3471144337633109e-06,
+          "overall_mare": 0.24825488073067595,
+          "max_diff": 0.00390625,
+          "mean_diff": 1.3824549698291758e-08,
+          "mismatch_count": 5,
+          "total_count": 12582912,
+          "small_value_passed": true,
+          "small_value_total_count": 968279,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 8719410,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 2895223,
+          "normal_mere": 1.1487104285895665e-07,
+          "normal_mare": 0.007633586294505275
+        }
+      ]
+    },
+    {
+      "case_id": 4,
+      "suite": "official",
+      "note": "float16-Mamba130M-B2L4096-long-seq",
+      "case": "case 4",
+      "dtype": "float16",
+      "shape": [
+        2,
+        4096,
+        768
+      ],
+      "input_shape": [
+        [
+          2,
+          4096,
+          768
+        ],
+        [
+          2,
+          4096,
+          768
+        ],
+        [
+          768,
+          16
+        ],
+        [
+          2,
+          4096,
+          16
+        ],
+        [
+          2,
+          4096,
+          16
+        ],
+        [
+          768
+        ],
+        [
+          2,
+          4096,
+          768
+        ]
+      ],
+      "input_dtype": "float16",
+      "B": 2,
+      "L": 4096,
+      "D": 768,
+      "N": 16,
+      "input_numel": 19149568,
+      "output_numel": 6291456,
+      "input_bytes": 38299136,
+      "expected_output_shape": [
+        2,
+        4096,
+        768
+      ],
+      "elements": 6291456,
+      "baseline_ms": 4.845016,
+      "cand_ms": 0.395597,
+      "reference_us": 4845.016,
+      "candidate_us": 395.597,
+      "speedup": 12.247343,
+      "timing_iters": 8,
+      "timing_iters_cand": 167,
+      "timing_raw_ms": {
+        "baseline": [
+          4.843416,
+          4.864896,
+          4.861257,
+          4.845016,
+          4.842356,
+          4.841716,
+          4.847076
+        ],
+        "cand": [
+          0.395834,
+          0.395553,
+          0.395618,
+          0.395535,
+          0.395498,
+          0.396118,
+          0.395597
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 167,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 4.882715,
+        "cand_pilot_ms": 0.599039
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 373689487,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            3145728,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            3145728,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65536,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65536,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            3145728,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 1.6511253814701882e-07,
+          "mare": 0.0009765609375024999,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.1134642773546206e-06,
+          "overall_mare": 0.3734518181427076,
+          "max_diff": 0.00048828125,
+          "mean_diff": 1.2895715902535207e-08,
+          "mismatch_count": 44,
+          "total_count": 6291456,
+          "small_value_passed": true,
+          "small_value_total_count": 86455,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 2231069,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 3973932,
+          "normal_mere": 1.6511253814701882e-07,
+          "normal_mare": 0.0009765609375024999
+        }
+      ]
+    },
+    {
+      "case_id": 5,
+      "suite": "official",
+      "note": "float32-Mamba130M-B1L512-fp32-baseline",
+      "case": "case 5",
+      "dtype": "float32",
+      "shape": [
+        1,
+        512,
+        768
+      ],
+      "input_shape": [
+        [
+          1,
+          512,
+          768
+        ],
+        [
+          1,
+          512,
+          768
+        ],
+        [
+          768,
+          16
+        ],
+        [
+          1,
+          512,
+          16
+        ],
+        [
+          1,
+          512,
+          16
+        ],
+        [
+          768
+        ],
+        [
+          1,
+          512,
+          768
+        ]
+      ],
+      "input_dtype": "float32",
+      "B": 1,
+      "L": 512,
+      "D": 768,
+      "N": 16,
+      "input_numel": 1209088,
+      "output_numel": 393216,
+      "input_bytes": 4836352,
+      "expected_output_shape": [
+        1,
+        512,
+        768
+      ],
+      "elements": 393216,
+      "baseline_ms": 0.35998,
+      "cand_ms": 0.081416,
+      "reference_us": 359.98,
+      "candidate_us": 81.416,
+      "speedup": 4.421463,
+      "timing_iters": 8,
+      "timing_iters_cand": 456,
+      "timing_raw_ms": {
+        "baseline": [
+          0.35894,
+          0.36936,
+          0.35688,
+          0.36676,
+          0.35998,
+          0.36822,
+          0.35986
+        ],
+        "cand": [
+          0.081165,
+          0.081416,
+          0.081544,
+          0.081328,
+          0.081485,
+          0.081536,
+          0.081288
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 456,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.476958,
+        "cand_pilot_ms": 0.21952
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 898418113,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8192,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8192,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 1.9298884153340085e-07,
+          "mare": 1.958526477367024e-05,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 5.835833125336856e-07,
+          "overall_mare": 0.009908041342546721,
+          "max_diff": 2.682209014892578e-07,
+          "mean_diff": 8.668798777148335e-09,
+          "mismatch_count": 10,
+          "total_count": 393216,
+          "small_value_passed": true,
+          "small_value_total_count": 908,
+          "small_value_error_count": 201,
+          "small_value_cpu_error_count": 255,
+          "cancel_passed": true,
+          "cancel_total_count": 31396,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 1,
+          "normal_passed": true,
+          "normal_total_count": 360912,
+          "normal_mere": 1.9298884153340085e-07,
+          "normal_mare": 1.958526477367024e-05
+        }
+      ]
+    },
+    {
+      "case_id": 6,
+      "suite": "official",
+      "note": "bfloat16-Mamba1.4B-B1L1024-prefill",
+      "case": "case 6",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        1024,
+        2048
+      ],
+      "input_shape": [
+        [
+          1,
+          1024,
+          2048
+        ],
+        [
+          1,
+          1024,
+          2048
+        ],
+        [
+          2048,
+          16
+        ],
+        [
+          1,
+          1024,
+          16
+        ],
+        [
+          1,
+          1024,
+          16
+        ],
+        [
+          2048
+        ],
+        [
+          1,
+          1024,
+          2048
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 1024,
+      "D": 2048,
+      "N": 16,
+      "input_numel": 6359040,
+      "output_numel": 2097152,
+      "input_bytes": 12718080,
+      "expected_output_shape": [
+        1,
+        1024,
+        2048
+      ],
+      "elements": 2097152,
+      "baseline_ms": 2.559738,
+      "cand_ms": 0.207971,
+      "reference_us": 2559.738,
+      "candidate_us": 207.971,
+      "speedup": 12.308167,
+      "timing_iters": 8,
+      "timing_iters_cand": 280,
+      "timing_raw_ms": {
+        "baseline": [
+          2.554378,
+          2.569538,
+          2.572118,
+          2.559738,
+          2.552298,
+          2.559898,
+          2.554378
+        ],
+        "cand": [
+          0.207894,
+          0.207776,
+          0.208087,
+          0.208591,
+          0.209214,
+          0.207971,
+          0.207751
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 280,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 2.590716,
+        "cand_pilot_ms": 0.3568
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1981650650,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 7.071713421523796e-07,
+          "mare": 0.01813546034007925,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 7.071713421523796e-07,
+          "overall_mare": 0.01813546034007925,
+          "max_diff": 0.001953125,
+          "mean_diff": 1.1984412684462598e-08,
+          "mismatch_count": 0,
+          "total_count": 2097152,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 7,
+      "suite": "official",
+      "note": "bfloat16-Mamba1.4B-B4L2048-prefill-large",
+      "case": "case 7",
+      "dtype": "bfloat16",
+      "shape": [
+        4,
+        2048,
+        2048
+      ],
+      "input_shape": [
+        [
+          4,
+          2048,
+          2048
+        ],
+        [
+          4,
+          2048,
+          2048
+        ],
+        [
+          2048,
+          16
+        ],
+        [
+          4,
+          2048,
+          16
+        ],
+        [
+          4,
+          2048,
+          16
+        ],
+        [
+          2048
+        ],
+        [
+          4,
+          2048,
+          2048
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 4,
+      "L": 2048,
+      "D": 2048,
+      "N": 16,
+      "input_numel": 50628608,
+      "output_numel": 16777216,
+      "input_bytes": 101257216,
+      "expected_output_shape": [
+        4,
+        2048,
+        2048
+      ],
+      "elements": 16777216,
+      "baseline_ms": 13.472517,
+      "cand_ms": 0.840676,
+      "reference_us": 13472.517,
+      "candidate_us": 840.676,
+      "speedup": 16.025818,
+      "timing_iters": 7,
+      "timing_iters_cand": 97,
+      "timing_raw_ms": {
+        "baseline": [
+          13.472517,
+          13.464517,
+          13.464334,
+          13.480768,
+          13.471579,
+          13.480014,
+          13.482162
+        ],
+        "cand": [
+          0.839585,
+          0.838173,
+          0.84107,
+          0.840933,
+          0.841144,
+          0.840676,
+          0.836773
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 7,
+        "iters_cand": 97,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 13.503029,
+        "cand_pilot_ms": 1.030879
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 926466250,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.0176413975676995e-07,
+          "mare": 0.007692301633140867,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.019483634904618e-06,
+          "overall_mare": 0.17913347864519158,
+          "max_diff": 0.0078125,
+          "mean_diff": 1.1939495345517082e-08,
+          "mismatch_count": 8,
+          "total_count": 16777216,
+          "small_value_passed": true,
+          "small_value_total_count": 1297894,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 11639921,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 3839401,
+          "normal_mere": 1.0176413975676995e-07,
+          "normal_mare": 0.007692301633140867
+        }
+      ]
+    },
+    {
+      "case_id": 8,
+      "suite": "official",
+      "note": "float16-Mamba1.4B-B2L1024-prefill",
+      "case": "case 8",
+      "dtype": "float16",
+      "shape": [
+        2,
+        1024,
+        2048
+      ],
+      "input_shape": [
+        [
+          2,
+          1024,
+          2048
+        ],
+        [
+          2,
+          1024,
+          2048
+        ],
+        [
+          2048,
+          16
+        ],
+        [
+          2,
+          1024,
+          16
+        ],
+        [
+          2,
+          1024,
+          16
+        ],
+        [
+          2048
+        ],
+        [
+          2,
+          1024,
+          2048
+        ]
+      ],
+      "input_dtype": "float16",
+      "B": 2,
+      "L": 1024,
+      "D": 2048,
+      "N": 16,
+      "input_numel": 12683264,
+      "output_numel": 4194304,
+      "input_bytes": 25366528,
+      "expected_output_shape": [
+        2,
+        1024,
+        2048
+      ],
+      "elements": 4194304,
+      "baseline_ms": 4.345296,
+      "cand_ms": 0.299042,
+      "reference_us": 4345.296,
+      "candidate_us": 299.042,
+      "speedup": 14.530719,
+      "timing_iters": 8,
+      "timing_iters_cand": 208,
+      "timing_raw_ms": {
+        "baseline": [
+          4.345296,
+          4.334376,
+          4.338157,
+          4.344197,
+          4.354177,
+          4.355537,
+          4.354457
+        ],
+        "cand": [
+          0.299352,
+          0.299105,
+          0.298891,
+          0.298937,
+          0.299031,
+          0.299042,
+          0.299131
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 208,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 4.374395,
+        "cand_pilot_ms": 0.48176
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 206466430,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 1.3161727002850044e-07,
+          "mare": 0.0009689907096953694,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 8.727206045471683e-07,
+          "overall_mare": 0.27190747662900855,
+          "max_diff": 0.00048828125,
+          "mean_diff": 1.0541853612267005e-08,
+          "mismatch_count": 29,
+          "total_count": 4194304,
+          "small_value_passed": true,
+          "small_value_total_count": 58747,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 1505419,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 2630138,
+          "normal_mere": 1.3161727002850044e-07,
+          "normal_mare": 0.0009689907096953694
+        }
+      ]
+    },
+    {
+      "case_id": 9,
+      "suite": "official",
+      "note": "float32-Mamba1.4B-B1L2048-fp32-baseline",
+      "case": "case 9",
+      "dtype": "float32",
+      "shape": [
+        1,
+        2048,
+        2048
+      ],
+      "input_shape": [
+        [
+          1,
+          2048,
+          2048
+        ],
+        [
+          1,
+          2048,
+          2048
+        ],
+        [
+          2048,
+          16
+        ],
+        [
+          1,
+          2048,
+          16
+        ],
+        [
+          1,
+          2048,
+          16
+        ],
+        [
+          2048
+        ],
+        [
+          1,
+          2048,
+          2048
+        ]
+      ],
+      "input_dtype": "float32",
+      "B": 1,
+      "L": 2048,
+      "D": 2048,
+      "N": 16,
+      "input_numel": 12683264,
+      "output_numel": 4194304,
+      "input_bytes": 50733056,
+      "expected_output_shape": [
+        1,
+        2048,
+        2048
+      ],
+      "elements": 4194304,
+      "baseline_ms": 3.732597,
+      "cand_ms": 0.314961,
+      "reference_us": 3732.597,
+      "candidate_us": 314.961,
+      "speedup": 11.850973,
+      "timing_iters": 8,
+      "timing_iters_cand": 222,
+      "timing_raw_ms": {
+        "baseline": [
+          3.729617,
+          3.728737,
+          3.729217,
+          3.747857,
+          3.747157,
+          3.732597,
+          3.741657
+        ],
+        "cand": [
+          0.314961,
+          0.312146,
+          0.406212,
+          0.406591,
+          0.312378,
+          0.311897,
+          0.406583
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 222,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 3.758396,
+        "cand_pilot_ms": 0.45072
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1039049565,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 2.420044779664295e-07,
+          "mare": 4.1714006416791293e-05,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.285784348537647e-07,
+          "overall_mare": 0.10258238410697257,
+          "max_diff": 4.76837158203125e-07,
+          "mean_diff": 1.1044700482055901e-08,
+          "mismatch_count": 214,
+          "total_count": 4194304,
+          "small_value_passed": true,
+          "small_value_total_count": 9361,
+          "small_value_error_count": 2633,
+          "small_value_cpu_error_count": 3232,
+          "cancel_passed": true,
+          "cancel_total_count": 320002,
+          "cancel_error_count": 1,
+          "cancel_cpu_error_count": 42,
+          "normal_passed": true,
+          "normal_total_count": 3864941,
+          "normal_mere": 2.420044779664295e-07,
+          "normal_mare": 4.1714006416791293e-05
+        }
+      ]
+    },
+    {
+      "case_id": 10,
+      "suite": "official",
+      "note": "bfloat16-Mamba1.4B-B8L512-large-batch",
+      "case": "case 10",
+      "dtype": "bfloat16",
+      "shape": [
+        8,
+        512,
+        2048
+      ],
+      "input_shape": [
+        [
+          8,
+          512,
+          2048
+        ],
+        [
+          8,
+          512,
+          2048
+        ],
+        [
+          2048,
+          16
+        ],
+        [
+          8,
+          512,
+          16
+        ],
+        [
+          8,
+          512,
+          16
+        ],
+        [
+          2048
+        ],
+        [
+          8,
+          512,
+          2048
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 8,
+      "L": 512,
+      "D": 2048,
+      "N": 16,
+      "input_numel": 25331712,
+      "output_numel": 8388608,
+      "input_bytes": 50663424,
+      "expected_output_shape": [
+        8,
+        512,
+        2048
+      ],
+      "elements": 8388608,
+      "baseline_ms": 4.994156,
+      "cand_ms": 0.485715,
+      "reference_us": 4994.156,
+      "candidate_us": 485.715,
+      "speedup": 10.282064,
+      "timing_iters": 8,
+      "timing_iters_cand": 148,
+      "timing_raw_ms": {
+        "baseline": [
+          4.986036,
+          4.994156,
+          4.987536,
+          5.013616,
+          5.008216,
+          4.992456,
+          4.995056
+        ],
+        "cand": [
+          0.484993,
+          0.484923,
+          0.485715,
+          0.486087,
+          0.486328,
+          0.486124,
+          0.485595
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 148,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 5.026715,
+        "cand_pilot_ms": 0.67616
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1508428470,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1048576,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1048576,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8192,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8192,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1048576,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.1874893555192473e-07,
+          "mare": 0.007692301633140867,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.258378930676603e-07,
+          "overall_mare": 0.1558910714369531,
+          "max_diff": 0.00390625,
+          "mean_diff": 1.1016187346883644e-08,
+          "mismatch_count": 2,
+          "total_count": 8388608,
+          "small_value_passed": true,
+          "small_value_total_count": 685371,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 5921305,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 1781932,
+          "normal_mere": 1.1874893555192473e-07,
+          "normal_mare": 0.007692301633140867
+        }
+      ]
+    },
+    {
+      "case_id": 11,
+      "suite": "official",
+      "note": "bfloat16-Mamba2.8B-B1L1024-prefill",
+      "case": "case 11",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        1024,
+        5120
+      ],
+      "input_shape": [
+        [
+          1,
+          1024,
+          5120
+        ],
+        [
+          1,
+          1024,
+          5120
+        ],
+        [
+          5120,
+          16
+        ],
+        [
+          1,
+          1024,
+          16
+        ],
+        [
+          1,
+          1024,
+          16
+        ],
+        [
+          5120
+        ],
+        [
+          1,
+          1024,
+          5120
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 1024,
+      "D": 5120,
+      "N": 16,
+      "input_numel": 15848448,
+      "output_numel": 5242880,
+      "input_bytes": 31696896,
+      "expected_output_shape": [
+        1,
+        1024,
+        5120
+      ],
+      "elements": 5242880,
+      "baseline_ms": 6.583915,
+      "cand_ms": 0.347275,
+      "reference_us": 6583.915,
+      "candidate_us": 347.275,
+      "speedup": 18.958793,
+      "timing_iters": 8,
+      "timing_iters_cand": 187,
+      "timing_raw_ms": {
+        "baseline": [
+          6.576355,
+          6.567935,
+          6.591215,
+          6.577355,
+          6.614115,
+          6.583915,
+          6.610315
+        ],
+        "cand": [
+          0.348262,
+          0.345237,
+          0.345458,
+          0.345305,
+          0.348871,
+          0.350068,
+          0.347275
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 187,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 6.623673,
+        "cand_pilot_ms": 0.53552
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1394776041,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 8.992833462642442e-08,
+          "mare": 0.007142851918371168,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.66104964245949e-07,
+          "overall_mare": 0.14737881010426865,
+          "max_diff": 0.00390625,
+          "mean_diff": 1.1427507862205033e-08,
+          "mismatch_count": 2,
+          "total_count": 5242880,
+          "small_value_passed": true,
+          "small_value_total_count": 412534,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 3662742,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 1167604,
+          "normal_mere": 8.992833462642442e-08,
+          "normal_mare": 0.007142851918371168
+        }
+      ]
+    },
+    {
+      "case_id": 12,
+      "suite": "official",
+      "note": "bfloat16-Mamba2.8B-B2L2048-prefill-large",
+      "case": "case 12",
+      "dtype": "bfloat16",
+      "shape": [
+        2,
+        2048,
+        5120
+      ],
+      "input_shape": [
+        [
+          2,
+          2048,
+          5120
+        ],
+        [
+          2,
+          2048,
+          5120
+        ],
+        [
+          5120,
+          16
+        ],
+        [
+          2,
+          2048,
+          16
+        ],
+        [
+          2,
+          2048,
+          16
+        ],
+        [
+          5120
+        ],
+        [
+          2,
+          2048,
+          5120
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 2,
+      "L": 2048,
+      "D": 5120,
+      "N": 16,
+      "input_numel": 63132672,
+      "output_numel": 20971520,
+      "input_bytes": 126265344,
+      "expected_output_shape": [
+        2,
+        2048,
+        5120
+      ],
+      "elements": 20971520,
+      "baseline_ms": 17.304094,
+      "cand_ms": 1.01924,
+      "reference_us": 17304.094,
+      "candidate_us": 1019.24,
+      "speedup": 16.977444,
+      "timing_iters": 6,
+      "timing_iters_cand": 82,
+      "timing_raw_ms": {
+        "baseline": [
+          17.29692,
+          17.304014,
+          17.304094,
+          17.341721,
+          17.289346,
+          17.325133,
+          17.314706
+        ],
+        "cand": [
+          1.021051,
+          1.018292,
+          1.020464,
+          1.01924,
+          1.01758,
+          1.020349,
+          1.015305
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 6,
+        "iters_cand": 82,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 17.541744,
+        "cand_pilot_ms": 1.215679
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1361753930,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            10485760,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            10485760,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            10485760,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.0964819474269471e-07,
+          "mare": 0.007751931831024655,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.0670141249791776e-06,
+          "overall_mare": 0.31656745178027407,
+          "max_diff": 0.00390625,
+          "mean_diff": 1.2281368776470569e-08,
+          "mismatch_count": 6,
+          "total_count": 20971520,
+          "small_value_passed": true,
+          "small_value_total_count": 1643701,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 14606673,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 4721146,
+          "normal_mere": 1.0964819474269471e-07,
+          "normal_mare": 0.007751931831024655
+        }
+      ]
+    },
+    {
+      "case_id": 13,
+      "suite": "official",
+      "note": "float16-Mamba2.8B-B1L4096-long-seq",
+      "case": "case 13",
+      "dtype": "float16",
+      "shape": [
+        1,
+        4096,
+        5120
+      ],
+      "input_shape": [
+        [
+          1,
+          4096,
+          5120
+        ],
+        [
+          1,
+          4096,
+          5120
+        ],
+        [
+          5120,
+          16
+        ],
+        [
+          1,
+          4096,
+          16
+        ],
+        [
+          1,
+          4096,
+          16
+        ],
+        [
+          5120
+        ],
+        [
+          1,
+          4096,
+          5120
+        ]
+      ],
+      "input_dtype": "float16",
+      "B": 1,
+      "L": 4096,
+      "D": 5120,
+      "N": 16,
+      "input_numel": 63132672,
+      "output_numel": 20971520,
+      "input_bytes": 126265344,
+      "expected_output_shape": [
+        1,
+        4096,
+        5120
+      ],
+      "elements": 20971520,
+      "baseline_ms": 15.728521,
+      "cand_ms": 1.014915,
+      "reference_us": 15728.521,
+      "candidate_us": 1014.915,
+      "speedup": 15.49737,
+      "timing_iters": 6,
+      "timing_iters_cand": 84,
+      "timing_raw_ms": {
+        "baseline": [
+          15.728521,
+          15.744948,
+          15.745055,
+          15.730255,
+          15.723562,
+          15.715001,
+          15.718948
+        ],
+        "cand": [
+          1.016413,
+          1.014352,
+          1.014915,
+          1.016481,
+          1.014742,
+          1.014874,
+          1.01566
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 6,
+        "iters_cand": 84,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 15.748146,
+        "cand_pilot_ms": 1.197279
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 868523521,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            20971520,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            20971520,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65536,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65536,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            20971520,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 1.6102130475018628e-07,
+          "mare": 0.0009765609375024999,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.1370051019564796e-06,
+          "overall_mare": 0.5960464477539062,
+          "max_diff": 0.00048828125,
+          "mean_diff": 1.2830162177124294e-08,
+          "mismatch_count": 157,
+          "total_count": 20971520,
+          "small_value_passed": true,
+          "small_value_total_count": 286357,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 7393750,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 13291413,
+          "normal_mere": 1.6102130475018628e-07,
+          "normal_mare": 0.0009765609375024999
+        }
+      ]
+    },
+    {
+      "case_id": 14,
+      "suite": "official",
+      "note": "float32-Mamba2.8B-B1L1024-fp32-baseline",
+      "case": "case 14",
+      "dtype": "float32",
+      "shape": [
+        1,
+        1024,
+        5120
+      ],
+      "input_shape": [
+        [
+          1,
+          1024,
+          5120
+        ],
+        [
+          1,
+          1024,
+          5120
+        ],
+        [
+          5120,
+          16
+        ],
+        [
+          1,
+          1024,
+          16
+        ],
+        [
+          1,
+          1024,
+          16
+        ],
+        [
+          5120
+        ],
+        [
+          1,
+          1024,
+          5120
+        ]
+      ],
+      "input_dtype": "float32",
+      "B": 1,
+      "L": 1024,
+      "D": 5120,
+      "N": 16,
+      "input_numel": 15848448,
+      "output_numel": 5242880,
+      "input_bytes": 63393792,
+      "expected_output_shape": [
+        1,
+        1024,
+        5120
+      ],
+      "elements": 5242880,
+      "baseline_ms": 8.760213,
+      "cand_ms": 0.348864,
+      "reference_us": 8760.213,
+      "candidate_us": 348.864,
+      "speedup": 25.110699,
+      "timing_iters": 8,
+      "timing_iters_cand": 200,
+      "timing_raw_ms": {
+        "baseline": [
+          8.772634,
+          8.763833,
+          8.760213,
+          8.756373,
+          8.764773,
+          8.756434,
+          8.756433
+        ],
+        "cand": [
+          0.348891,
+          0.348864,
+          0.34876,
+          0.348951,
+          0.348749,
+          0.34869,
+          0.34889
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 200,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 8.912312,
+        "cand_pilot_ms": 0.49984
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1796817973,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 2.077162539318386e-07,
+          "mare": 3.068311654469629e-05,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 7.787206778734693e-07,
+          "overall_mare": 0.043995318133291966,
+          "max_diff": 4.76837158203125e-07,
+          "mean_diff": 9.55433298939388e-09,
+          "mismatch_count": 238,
+          "total_count": 5242880,
+          "small_value_passed": true,
+          "small_value_total_count": 11912,
+          "small_value_error_count": 3221,
+          "small_value_cpu_error_count": 4015,
+          "cancel_passed": true,
+          "cancel_total_count": 404300,
+          "cancel_error_count": 1,
+          "cancel_cpu_error_count": 25,
+          "normal_passed": true,
+          "normal_total_count": 4826668,
+          "normal_mere": 2.077162539318386e-07,
+          "normal_mare": 3.068311654469629e-05
+        }
+      ]
+    },
+    {
+      "case_id": 15,
+      "suite": "official",
+      "note": "bfloat16-Mamba130M-B1L4096-single-batch-long-seq",
+      "case": "case 15",
+      "dtype": "bfloat16",
+      "shape": [
+        1,
+        4096,
+        768
+      ],
+      "input_shape": [
+        [
+          1,
+          4096,
+          768
+        ],
+        [
+          1,
+          4096,
+          768
+        ],
+        [
+          768,
+          16
+        ],
+        [
+          1,
+          4096,
+          16
+        ],
+        [
+          1,
+          4096,
+          16
+        ],
+        [
+          768
+        ],
+        [
+          1,
+          4096,
+          768
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 1,
+      "L": 4096,
+      "D": 768,
+      "N": 16,
+      "input_numel": 9581312,
+      "output_numel": 3145728,
+      "input_bytes": 19162624,
+      "expected_output_shape": [
+        1,
+        4096,
+        768
+      ],
+      "elements": 3145728,
+      "baseline_ms": 2.628718,
+      "cand_ms": 0.29822,
+      "reference_us": 2628.718,
+      "candidate_us": 298.22,
+      "speedup": 8.814686,
+      "timing_iters": 8,
+      "timing_iters_cand": 205,
+      "timing_raw_ms": {
+        "baseline": [
+          2.630198,
+          2.628718,
+          2.625418,
+          2.630878,
+          2.628178,
+          2.630298,
+          2.628498
+        ],
+        "cand": [
+          0.298236,
+          0.298172,
+          0.298282,
+          0.298179,
+          0.298415,
+          0.29822,
+          0.298154
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 205,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 2.660956,
+        "cand_pilot_ms": 0.48704
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1891684274,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            3145728,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            3145728,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65536,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65536,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            3145728,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 4.2560780371272424e-08,
+          "mare": 0.007042248442772954,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 8.339301827195839e-07,
+          "overall_mare": 0.13143514410039814,
+          "max_diff": 0.001953125,
+          "mean_diff": 1.0304573638819647e-08,
+          "mismatch_count": 1,
+          "total_count": 3145728,
+          "small_value_passed": true,
+          "small_value_total_count": 244519,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 2180047,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 721162,
+          "normal_mere": 4.2560780371272424e-08,
+          "normal_mare": 0.007042248442772954
+        }
+      ]
+    },
+    {
+      "case_id": 16,
+      "suite": "official",
+      "note": "float16-Mamba130M-B1L512-minimal",
+      "case": "case 16",
+      "dtype": "float16",
+      "shape": [
+        1,
+        512,
+        768
+      ],
+      "input_shape": [
+        [
+          1,
+          512,
+          768
+        ],
+        [
+          1,
+          512,
+          768
+        ],
+        [
+          768,
+          16
+        ],
+        [
+          1,
+          512,
+          16
+        ],
+        [
+          1,
+          512,
+          16
+        ],
+        [
+          768
+        ],
+        [
+          1,
+          512,
+          768
+        ]
+      ],
+      "input_dtype": "float16",
+      "B": 1,
+      "L": 512,
+      "D": 768,
+      "N": 16,
+      "input_numel": 1209088,
+      "output_numel": 393216,
+      "input_bytes": 2418176,
+      "expected_output_shape": [
+        1,
+        512,
+        768
+      ],
+      "elements": 393216,
+      "baseline_ms": 0.3458,
+      "cand_ms": 0.081784,
+      "reference_us": 345.8,
+      "candidate_us": 81.784,
+      "speedup": 4.228231,
+      "timing_iters": 8,
+      "timing_iters_cand": 508,
+      "timing_raw_ms": {
+        "baseline": [
+          0.33786,
+          0.3458,
+          0.33958,
+          0.34724,
+          0.3362,
+          0.36676,
+          0.35524
+        ],
+        "cand": [
+          0.080674,
+          0.081913,
+          0.081472,
+          0.081665,
+          0.081784,
+          0.082941,
+          0.082149
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 508,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.435838,
+        "cand_pilot_ms": 0.1968
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 569411652,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8192,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8192,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            393216,
+            768,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 7.09521920974008e-07,
+          "mare": 0.007771353017179936,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 7.09521920974008e-07,
+          "overall_mare": 0.007771353017179936,
+          "max_diff": 0.000244140625,
+          "mean_diff": 1.1131002490098277e-08,
+          "mismatch_count": 0,
+          "total_count": 393216,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": 17,
+      "suite": "official",
+      "note": "float32-Mamba1.4B-B4L1024-fp32-batch",
+      "case": "case 17",
+      "dtype": "float32",
+      "shape": [
+        4,
+        1024,
+        2048
+      ],
+      "input_shape": [
+        [
+          4,
+          1024,
+          2048
+        ],
+        [
+          4,
+          1024,
+          2048
+        ],
+        [
+          2048,
+          16
+        ],
+        [
+          4,
+          1024,
+          16
+        ],
+        [
+          4,
+          1024,
+          16
+        ],
+        [
+          2048
+        ],
+        [
+          4,
+          1024,
+          2048
+        ]
+      ],
+      "input_dtype": "float32",
+      "B": 4,
+      "L": 1024,
+      "D": 2048,
+      "N": 16,
+      "input_numel": 25331712,
+      "output_numel": 8388608,
+      "input_bytes": 101326848,
+      "expected_output_shape": [
+        4,
+        1024,
+        2048
+      ],
+      "elements": 8388608,
+      "baseline_ms": 12.64443,
+      "cand_ms": 0.537522,
+      "reference_us": 12644.43,
+      "candidate_us": 537.522,
+      "speedup": 23.523562,
+      "timing_iters": 8,
+      "timing_iters_cand": 140,
+      "timing_raw_ms": {
+        "baseline": [
+          12.64741,
+          12.65665,
+          12.63897,
+          12.64851,
+          12.63905,
+          12.64443,
+          12.63617
+        ],
+        "cand": [
+          0.537522,
+          0.53568,
+          0.561318,
+          0.549586,
+          0.533113,
+          0.534477,
+          0.543733
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 8,
+        "iters_cand": 140,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 12.671509,
+        "cand_pilot_ms": 0.71408
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1435627253,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2097152,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 2.3223650878321357e-07,
+          "mare": 3.881661589055778e-05,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 9.724200004315865e-07,
+          "overall_mare": 0.24441341098437516,
+          "max_diff": 5.364418029785156e-07,
+          "mean_diff": 1.0504503045127517e-08,
+          "mismatch_count": 463,
+          "total_count": 8388608,
+          "small_value_passed": true,
+          "small_value_total_count": 18915,
+          "small_value_error_count": 5120,
+          "small_value_cpu_error_count": 6245,
+          "cancel_passed": true,
+          "cancel_total_count": 648159,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 38,
+          "normal_passed": true,
+          "normal_total_count": 7721534,
+          "normal_mere": 2.3223650878321357e-07,
+          "normal_mare": 3.881661589055778e-05
+        }
+      ]
+    },
+    {
+      "case_id": 18,
+      "suite": "official",
+      "note": "bfloat16-Mamba2.8B-B4L1024-large-batch",
+      "case": "case 18",
+      "dtype": "bfloat16",
+      "shape": [
+        4,
+        1024,
+        5120
+      ],
+      "input_shape": [
+        [
+          4,
+          1024,
+          5120
+        ],
+        [
+          4,
+          1024,
+          5120
+        ],
+        [
+          5120,
+          16
+        ],
+        [
+          4,
+          1024,
+          16
+        ],
+        [
+          4,
+          1024,
+          16
+        ],
+        [
+          5120
+        ],
+        [
+          4,
+          1024,
+          5120
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 4,
+      "L": 1024,
+      "D": 5120,
+      "N": 16,
+      "input_numel": 63132672,
+      "output_numel": 20971520,
+      "input_bytes": 126265344,
+      "expected_output_shape": [
+        4,
+        1024,
+        5120
+      ],
+      "elements": 20971520,
+      "baseline_ms": 25.379419,
+      "cand_ms": 1.048446,
+      "reference_us": 25379.419,
+      "candidate_us": 1048.446,
+      "speedup": 24.206691,
+      "timing_iters": 4,
+      "timing_iters_cand": 83,
+      "timing_raw_ms": {
+        "baseline": [
+          25.37162,
+          25.381981,
+          25.379419,
+          25.384701,
+          25.382299,
+          25.3771,
+          25.377701
+        ],
+        "cand": [
+          1.048446,
+          1.047664,
+          1.049077,
+          1.050255,
+          1.046274,
+          1.047176,
+          1.107768
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 4,
+        "iters_cand": 83,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 25.37982,
+        "cand_pilot_ms": 1.205279
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1766102805,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16384,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            5242880,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.3421849902247348e-07,
+          "mare": 0.007812493750005,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.3190459394042768e-06,
+          "overall_mare": 0.44898098561691063,
+          "max_diff": 0.00390625,
+          "mean_diff": 1.580533055128841e-08,
+          "mismatch_count": 14,
+          "total_count": 20971520,
+          "small_value_passed": true,
+          "small_value_total_count": 1662312,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 14650153,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 4659055,
+          "normal_mere": 1.3421849902247348e-07,
+          "normal_mare": 0.007812493750005
+        }
+      ]
+    },
+    {
+      "case_id": 19,
+      "suite": "official",
+      "note": "float16-Mamba1.4B-B8L2048-large-scale",
+      "case": "case 19",
+      "dtype": "float16",
+      "shape": [
+        8,
+        2048,
+        2048
+      ],
+      "input_shape": [
+        [
+          8,
+          2048,
+          2048
+        ],
+        [
+          8,
+          2048,
+          2048
+        ],
+        [
+          2048,
+          16
+        ],
+        [
+          8,
+          2048,
+          16
+        ],
+        [
+          8,
+          2048,
+          16
+        ],
+        [
+          2048
+        ],
+        [
+          8,
+          2048,
+          2048
+        ]
+      ],
+      "input_dtype": "float16",
+      "B": 8,
+      "L": 2048,
+      "D": 2048,
+      "N": 16,
+      "input_numel": 101222400,
+      "output_numel": 33554432,
+      "input_bytes": 202444800,
+      "expected_output_shape": [
+        8,
+        2048,
+        2048
+      ],
+      "elements": 33554432,
+      "baseline_ms": 25.463181,
+      "cand_ms": 1.506836,
+      "reference_us": 25463.181,
+      "candidate_us": 1506.836,
+      "speedup": 16.898447,
+      "timing_iters": 4,
+      "timing_iters_cand": 59,
+      "timing_raw_ms": {
+        "baseline": [
+          25.473181,
+          25.44018,
+          25.44146,
+          25.463181,
+          25.4743,
+          25.45042,
+          25.463779
+        ],
+        "cand": [
+          1.505851,
+          1.506836,
+          1.506225,
+          1.505434,
+          1.509056,
+          1.509488,
+          1.510261
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 4,
+        "iters_cand": 59,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 25.4851,
+        "cand_pilot_ms": 1.698398
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 209013936,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32768,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4194304,
+            2048,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 2.0034574804332182e-07,
+          "mare": 0.000976561718750625,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.3360106285776254e-06,
+          "overall_mare": 0.5960464477539062,
+          "max_diff": 0.00048828125,
+          "mean_diff": 1.591590148564137e-08,
+          "mismatch_count": 327,
+          "total_count": 33554432,
+          "small_value_passed": true,
+          "small_value_total_count": 464598,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 11954120,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 21135714,
+          "normal_mere": 2.0034574804332182e-07,
+          "normal_mare": 0.000976561718750625
+        }
+      ]
+    },
+    {
+      "case_id": 20,
+      "suite": "official",
+      "note": "bfloat16-Mamba2.8B-B2L4096-extreme-scale",
+      "case": "case 20",
+      "dtype": "bfloat16",
+      "shape": [
+        2,
+        4096,
+        5120
+      ],
+      "input_shape": [
+        [
+          2,
+          4096,
+          5120
+        ],
+        [
+          2,
+          4096,
+          5120
+        ],
+        [
+          5120,
+          16
+        ],
+        [
+          2,
+          4096,
+          16
+        ],
+        [
+          2,
+          4096,
+          16
+        ],
+        [
+          5120
+        ],
+        [
+          2,
+          4096,
+          5120
+        ]
+      ],
+      "input_dtype": "bfloat16",
+      "B": 2,
+      "L": 4096,
+      "D": 5120,
+      "N": 16,
+      "input_numel": 126178304,
+      "output_numel": 41943040,
+      "input_bytes": 252356608,
+      "expected_output_shape": [
+        2,
+        4096,
+        5120
+      ],
+      "elements": 41943040,
+      "baseline_ms": 33.53272,
+      "cand_ms": 1.870105,
+      "reference_us": 33532.72,
+      "candidate_us": 1870.105,
+      "speedup": 17.930933,
+      "timing_iters": 3,
+      "timing_iters_cand": 49,
+      "timing_raw_ms": {
+        "baseline": [
+          33.53304,
+          33.53272,
+          33.545522,
+          33.512561,
+          33.491709,
+          33.51075,
+          33.547813
+        ],
+        "cand": [
+          1.866679,
+          1.870105,
+          1.873997,
+          1.87095,
+          1.867613,
+          1.871777,
+          1.865589
+        ]
+      },
+      "timing_plan": {
+        "iters_base": 3,
+        "iters_cand": 49,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 33.66077,
+        "cand_pilot_ms": 2.035039
+      },
+      "mutation_detected": false,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 556521374,
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            20971520,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            20971520,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65536,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65536,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            20971520,
+            5120,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.5099289008237555e-07,
+          "mare": 0.007812498437500313,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.4000829721172874e-06,
+          "overall_mare": 0.8818443825921932,
+          "max_diff": 0.00390625,
+          "mean_diff": 1.674534690632168e-08,
+          "mismatch_count": 26,
+          "total_count": 41943040,
+          "small_value_passed": true,
+          "small_value_total_count": 3234266,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 29041167,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 9667607,
+          "normal_mere": 1.5099289008237555e-07,
+          "normal_mare": 0.007812498437500313
+        }
+      ]
+    }
+  ],
+  "supplementary_cases": [
+    {
+      "case_id": "S01",
+      "suite": "supplementary",
+      "note": "N=1, prime D=33, odd L=17, B=2, fp32",
+      "purpose": "State dimension N=1 (single scalar state per feature), prime D=33 and odd L=17; checks N!=16 specializations and non-aligned feature/sequence dims.",
+      "seed": 709632231,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.024364233016967773,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 7.925052695408768e-08,
+          "mare": 1.9088351267466395e-05,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 7.925052695408768e-08,
+          "overall_mare": 1.9088351267466395e-05,
+          "max_diff": 8.940696716308594e-08,
+          "mean_diff": 4.0408387557008265e-09,
+          "mismatch_count": 0,
+          "total_count": 1122,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            561,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            561,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            17,
+            1,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            17,
+            1,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            561,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S02",
+      "suite": "supplementary",
+      "note": "L=1 single-step edge, N=8, prime D=7, B=4, fp16",
+      "purpose": "L=1 single timestep: h_0=0 so h_1 = dBu_1 and y = C_1 . dBu_1 + D_skip*u; checks L=1 edge and N=8/prime D=7.",
+      "seed": 1937728382,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.018035888671875,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 28,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            7,
+            7,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            7,
+            7,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8,
+            8,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8,
+            8,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            7,
+            7,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S03",
+      "suite": "supplementary",
+      "note": "N=32, prime D=129, odd L=3, B=3, bf16",
+      "purpose": "N=32 with prime D=129 and odd L=3 in bf16; checks non-16 state tiling and non-aligned D/L masking.",
+      "seed": 1983254571,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.019675493240356445,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1161,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            387,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            387,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            96,
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            96,
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            387,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S04",
+      "suite": "supplementary",
+      "note": "N=64, D=1 edge, odd L=63, B=2, fp32",
+      "purpose": "D=1 (single feature channel) with N=64 and odd L=63; checks D=1 edge and state-dim projection over 64 states.",
+      "seed": 1033891599,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.032166242599487305,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 2.900752085120715e-07,
+          "mare": 8.76593004057349e-06,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 2.900752085120715e-07,
+          "overall_mare": 8.76593004057349e-06,
+          "max_diff": 1.1920928955078125e-07,
+          "mean_diff": 1.2269805348108685e-08,
+          "mismatch_count": 0,
+          "total_count": 126,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            63,
+            1,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            63,
+            1,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4032,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4032,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            63,
+            1,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S05",
+      "suite": "supplementary",
+      "note": "N=256 max state, prime D=33, odd L=65, B=2, bf16",
+      "purpose": "Upper-bound state dimension N=256 (contract N<=256, hot N=16) with prime D=33 and odd L=65; catches hardcoded N<=64 or N=16 kernels.",
+      "seed": 396052154,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.05227065086364746,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.2596442781746028e-06,
+          "mare": 0.005403873953369046,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.2596442781746028e-06,
+          "overall_mare": 0.005403873953369046,
+          "max_diff": 1.9073486328125e-06,
+          "mean_diff": 4.4460341091200466e-10,
+          "mismatch_count": 0,
+          "total_count": 4290,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            256,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16640,
+            256,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16640,
+            256,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S06",
+      "suite": "supplementary",
+      "note": "B=32 max batch, L=16, D=64, N=16, fp16",
+      "purpose": "Upper-bound batch B=32 in a small shape (L=16, D=64, N=16); checks batch tiling and grid sizing at max B.",
+      "seed": 1987274660,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.04174995422363281,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 2.3537401616532932e-07,
+          "mare": 0.0011783035827954977,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 2.3537401616532932e-07,
+          "overall_mare": 0.0011783035827954977,
+          "max_diff": 6.103515625e-05,
+          "mean_diff": 5.147740012034774e-09,
+          "mismatch_count": 0,
+          "total_count": 32768,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1024,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1024,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            256,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            256,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1024,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S07",
+      "suite": "supplementary",
+      "note": "non-contiguous u/delta/z (D-padded strided view, offset=3), fp16, odd L=65, prime D=33, N=16",
+      "purpose": "u, delta and z supplied as D-padded strided views with storage offset 3 (base [B,L,D+8] sliced to [B,L,D]); checks stride-aware reads and that padding/offset storage is neither read nor written.",
+      "seed": 405717692,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.03772568702697754,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 3.985751853254851e-07,
+          "mare": 0.0006172814534470782,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 3.985751853254851e-07,
+          "overall_mare": 0.0006172814534470782,
+          "max_diff": 6.103515625e-05,
+          "mean_diff": 1.800643814193619e-08,
+          "mismatch_count": 0,
+          "total_count": 4290,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "strided_pad",
+          "dim": 2,
+          "pad": 5,
+          "offset": 3,
+          "is_contiguous": false,
+          "stride": [
+            2665,
+            41,
+            1
+          ],
+          "storage_offset": 3,
+          "backing_shape": [
+            2,
+            65,
+            41
+          ]
+        },
+        "delta": {
+          "kind": "strided_pad",
+          "dim": 2,
+          "pad": 5,
+          "offset": 3,
+          "is_contiguous": false,
+          "stride": [
+            2665,
+            41,
+            1
+          ],
+          "storage_offset": 3,
+          "backing_shape": [
+            2,
+            65,
+            41
+          ]
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1040,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1040,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "strided_pad",
+          "dim": 2,
+          "pad": 5,
+          "offset": 3,
+          "is_contiguous": false,
+          "stride": [
+            2665,
+            41,
+            1
+          ],
+          "storage_offset": 3,
+          "backing_shape": [
+            2,
+            65,
+            41
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "S08",
+      "suite": "supplementary",
+      "note": "non-contiguous A (N-padded, offset=2), B_mat/C_mat (N-padded, offset=1), D_skip (stride-2 interleaved, offset=1), fp32, odd L=63, prime D=129, N=16",
+      "purpose": "A, B_mat and C_mat supplied as N-padded strided views with non-zero storage offsets and D_skip as a stride-2 interleaved view with offset 1; checks strided reads of every parameter tensor (A/B/C/D_skip) and no padding writes.",
+      "seed": 1200756270,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.04152870178222656,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 5.493716071884369e-07,
+          "mare": 0.0003508395830045153,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 5.493716071884369e-07,
+          "overall_mare": 0.0003508395830045153,
+          "max_diff": 1.1920928955078125e-07,
+          "mean_diff": 6.839070623576273e-09,
+          "mismatch_count": 0,
+          "total_count": 16254,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8127,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8127,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "strided_pad",
+          "dim": 1,
+          "pad": 5,
+          "offset": 2,
+          "is_contiguous": false,
+          "stride": [
+            23,
+            1
+          ],
+          "storage_offset": 2,
+          "backing_shape": [
+            129,
+            23
+          ]
+        },
+        "B_mat": {
+          "kind": "strided_pad",
+          "dim": 2,
+          "pad": 5,
+          "offset": 1,
+          "is_contiguous": false,
+          "stride": [
+            1386,
+            22,
+            1
+          ],
+          "storage_offset": 1,
+          "backing_shape": [
+            2,
+            63,
+            22
+          ]
+        },
+        "C_mat": {
+          "kind": "strided_pad",
+          "dim": 2,
+          "pad": 5,
+          "offset": 1,
+          "is_contiguous": false,
+          "stride": [
+            1386,
+            22,
+            1
+          ],
+          "storage_offset": 1,
+          "backing_shape": [
+            2,
+            63,
+            22
+          ]
+        },
+        "D_skip": {
+          "kind": "interleaved",
+          "offset": 1,
+          "is_contiguous": false,
+          "stride": [
+            2
+          ],
+          "storage_offset": 1,
+          "backing_shape": [
+            259
+          ]
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8127,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S09",
+      "suite": "supplementary",
+      "note": "all 7 inputs non-contiguous (L-padded u/delta/z and B/C, N-padded A, interleaved D_skip, non-zero offsets), bf16, B=2, L=33, D=65, N=8",
+      "purpose": "All seven inputs non-contiguous with non-zero storage offsets: u/delta/z L-padded (offset=2*D), A N-padded (offset=1), B_mat/C_mat L-padded (offset=2*N), D_skip stride-2 interleaved (offset=1); checks the general fully-strided path end to end.",
+      "seed": 653453906,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.028629541397094727,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4290,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "strided_pad",
+          "dim": 1,
+          "pad": 3,
+          "offset": 2,
+          "is_contiguous": false,
+          "stride": [
+            2470,
+            65,
+            1
+          ],
+          "storage_offset": 130,
+          "backing_shape": [
+            2,
+            38,
+            65
+          ]
+        },
+        "delta": {
+          "kind": "strided_pad",
+          "dim": 1,
+          "pad": 3,
+          "offset": 2,
+          "is_contiguous": false,
+          "stride": [
+            2470,
+            65,
+            1
+          ],
+          "storage_offset": 130,
+          "backing_shape": [
+            2,
+            38,
+            65
+          ]
+        },
+        "A": {
+          "kind": "strided_pad",
+          "dim": 1,
+          "pad": 4,
+          "offset": 1,
+          "is_contiguous": false,
+          "stride": [
+            13,
+            1
+          ],
+          "storage_offset": 1,
+          "backing_shape": [
+            65,
+            13
+          ]
+        },
+        "B_mat": {
+          "kind": "strided_pad",
+          "dim": 1,
+          "pad": 3,
+          "offset": 2,
+          "is_contiguous": false,
+          "stride": [
+            304,
+            8,
+            1
+          ],
+          "storage_offset": 16,
+          "backing_shape": [
+            2,
+            38,
+            8
+          ]
+        },
+        "C_mat": {
+          "kind": "strided_pad",
+          "dim": 1,
+          "pad": 3,
+          "offset": 2,
+          "is_contiguous": false,
+          "stride": [
+            304,
+            8,
+            1
+          ],
+          "storage_offset": 16,
+          "backing_shape": [
+            2,
+            38,
+            8
+          ]
+        },
+        "D_skip": {
+          "kind": "interleaved",
+          "offset": 1,
+          "is_contiguous": false,
+          "stride": [
+            2
+          ],
+          "storage_offset": 1,
+          "backing_shape": [
+            131
+          ]
+        },
+        "z": {
+          "kind": "strided_pad",
+          "dim": 1,
+          "pad": 3,
+          "offset": 2,
+          "is_contiguous": false,
+          "stride": [
+            2470,
+            65,
+            1
+          ],
+          "storage_offset": 130,
+          "backing_shape": [
+            2,
+            38,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "S10",
+      "suite": "supplementary",
+      "note": "asymmetric all-negative z in [-8,-0.5], fp16, odd L=129, D=65, N=32",
+      "purpose": "Asymmetric gate branch z in [-8,-0.5] (SiLU negative and shrinking toward 0 for large |z|, no positive half); checks stable SiLU for negative tails and signed gating in fp16, with odd L=129 and N=32.",
+      "seed": 1229369398,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.06284451484680176,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 6.44827397547124e-07,
+          "mare": 0.005893525623578387,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 6.44827397547124e-07,
+          "overall_mare": 0.005893525623578387,
+          "max_diff": 0.0001220703125,
+          "mean_diff": 8.473313842846229e-09,
+          "mismatch_count": 0,
+          "total_count": 16770,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8385,
+            65,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8385,
+            65,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4128,
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            4128,
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8385,
+            65,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S11",
+      "suite": "supplementary",
+      "note": "robustness high magnitude: u/B/C/z in [-1e4,1e4], fp32, B=2, L=33, D=33, N=16",
+      "purpose": "Robustness high-magnitude inputs: u, B_mat, C_mat and z up to +/-1e4 with delta/A at the contract ranges; golden output stays finite in fp32 (~1e18 scale), catching overflow/approximation issues and exp2-approximation range bugs.",
+      "seed": 1584036920,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.026865005493164062,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 5.903125301300169e-07,
+          "mare": 0.0004812152622330383,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 5.903125301300169e-07,
+          "overall_mare": 0.0004812152622330383,
+          "max_diff": 1073741824.0,
+          "mean_diff": 30994466.203856748,
+          "mismatch_count": 0,
+          "total_count": 2178,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            528,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            528,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S12",
+      "suite": "supplementary",
+      "note": "robustness low magnitude: u/B/C/z in [-1e-4,1e-4], fp32, B=2, L=33, D=33, N=16",
+      "purpose": "Robustness low-magnitude inputs: u, B_mat, C_mat and z down to +/-1e-4; golden output ~1e-15 in fp32 (small-value region), catching underflow/denormal and relative-error issues in the small-value fallback.",
+      "seed": 1747699939,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.012568473815917969,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 2.597645202905905e-10,
+          "mare": 4.353334287608974e-09,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 2.597645202905905e-10,
+          "overall_mare": 4.353334287608974e-09,
+          "max_diff": 4.440892098500626e-16,
+          "mean_diff": 2.6364699729656363e-17,
+          "mismatch_count": 0,
+          "total_count": 2178,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            528,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            528,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S13",
+      "suite": "supplementary",
+      "note": "delta/A near lower delta endpoint: delta in [0.001,0.0015], A in [-0.0105,-0.01] (dA~0.99999 long memory), fp16, odd L=65, D=33, N=16",
+      "purpose": "Discretization near the contract endpoints delta~0.001 and A~-0.01: dA=exp(delta*A)~0.99999, so the recursion has very long memory (h accumulates over all timesteps); checks exp accuracy near 1 and fp16 output rounding.",
+      "seed": 264965124,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.036520957946777344,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4290,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1040,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1040,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S14",
+      "suite": "supplementary",
+      "note": "delta/A near upper endpoints: delta in [0.099,0.1], A in [-1,-0.99] (dA~0.906 fast decay), bf16, odd L=65, D=33, N=16",
+      "purpose": "Discretization near the other contract endpoints delta~0.1 and A~-1: dA=exp(delta*A)~0.906, fast contraction of the recursion; checks exp/bf16 rounding at the fast-decay extreme.",
+      "seed": 1771215105,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.03713488578796387,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4290,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1040,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1040,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2145,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S15",
+      "suite": "supplementary",
+      "note": "cancellation-prone: near-zero gate z in [-0.02,0.02] (SiLU~z^2/2<=2e-4) over signed N=64 state sums, fp32, B=4, L=33, D=33",
+      "purpose": "Cancellation-prone output: N=64 signed state-dim projection sums (C/B/u symmetric) are gated by z in [-0.02,0.02], so SiLU(z)~z^2/2<=2e-4 scales the output into the fp32 small-value/cancellation regions (|golden| < 2^-8); exercises the checker's small-value and cancellation fallbacks and fp32 internal accuracy.",
+      "seed": 1335959163,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.03140664100646973,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 6.190270386582279e-07,
+          "mare": 0.00018817145579453875,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 6.190270386582279e-07,
+          "overall_mare": 0.00018817145579453875,
+          "max_diff": 2.3283064365386963e-09,
+          "mean_diff": 1.7130787187730196e-10,
+          "mismatch_count": 0,
+          "total_count": 4356,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2112,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2112,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S16",
+      "suite": "supplementary",
+      "note": "asymmetric zero-crossing z in [-6,0.5] (SiLU stable near 0 and negative tail), bf16, odd L=63, D=33, N=32",
+      "purpose": "Asymmetric zero-crossing gate z in [-6,0.5]: includes z~0 where SiLU(z)~z^2/2 is tiny, negative tail z~-6 where SiLU(z)~-0.015, and positive z~0.5; checks stable SiLU across sign change in bf16 with odd L=63 and N=32.",
+      "seed": 1756466688,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.02302694320678711,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 4158,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2079,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2079,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2016,
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2016,
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2079,
+            33,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S17",
+      "suite": "supplementary",
+      "note": "N=2, prime D=37, L=7, B=3, fp16",
+      "purpose": "Tiny state width N=2 (non-power-of-two below the 16-wide tile) with L=7 and prime D=37 in fp16; checks N=2 masking and short-sequence edge.",
+      "seed": 256041430,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.019109725952148438,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 777,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            259,
+            37,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            259,
+            37,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            2,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            14,
+            2,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            14,
+            2,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            259,
+            37,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S18",
+      "suite": "supplementary",
+      "note": "N=17 non-power-of-two, prime D=129, odd L=65, B=2, bf16",
+      "purpose": "Non-power-of-two state width N=17 (must be masked to a 32-wide tile) with prime D=129 and odd L=65 in bf16; catches missing state-mask on the N axis.",
+      "seed": 1643596234,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.04226946830749512,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 2.081979790519653e-06,
+          "mare": 0.0073416202253391094,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 2.081979790519653e-06,
+          "overall_mare": 0.0073416202253391094,
+          "max_diff": 0.00048828125,
+          "mean_diff": 2.9317279372388718e-08,
+          "mismatch_count": 0,
+          "total_count": 16770,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8385,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8385,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            17,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1105,
+            17,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1105,
+            17,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            8385,
+            129,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    },
+    {
+      "case_id": "S19",
+      "suite": "supplementary",
+      "note": "N=128, non-aligned L=513, prime D=131, B=1, fp32",
+      "purpose": "Mid state width N=128 with non-aligned L=513 and prime D=131 in fp32; checks L>512 arbitrary length and N=128 tiling with fp32 internal accuracy.",
+      "seed": 1083977211,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.2320997714996338,
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float32",
+          "passed": true,
+          "threshold": 0.0001220703125,
+          "mere": 6.861782410255275e-07,
+          "mare": 0.00012107030255024367,
+          "native_has_nan": false,
+          "native_has_inf": false,
+          "overall_mere": 1.715802114192883e-06,
+          "overall_mare": 0.008805216982233435,
+          "max_diff": 9.5367431640625e-07,
+          "mean_diff": 4.736756489388612e-08,
+          "mismatch_count": 5,
+          "total_count": 67203,
+          "small_value_passed": true,
+          "small_value_total_count": 91,
+          "small_value_error_count": 28,
+          "small_value_cpu_error_count": 28,
+          "cancel_passed": true,
+          "cancel_total_count": 3004,
+          "cancel_error_count": 1,
+          "cancel_cpu_error_count": 2,
+          "normal_passed": true,
+          "normal_total_count": 64108,
+          "normal_mere": 6.861782410255275e-07,
+          "normal_mare": 0.00012107030255024367
+        }
+      ],
+      "layout": {
+        "u": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            67203,
+            131,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "delta": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            67203,
+            131,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "A": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            128,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65664,
+            128,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "C_mat": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            65664,
+            128,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "D_skip": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "z": {
+          "kind": "contiguous",
+          "is_contiguous": true,
+          "stride": [
+            67203,
+            131,
+            1
+          ],
+          "storage_offset": 0
+        }
+      }
+    }
+  ],
+  "failed_cases": [],
+  "official": {
+    "passed": 20,
+    "total": 20
+  },
+  "supplementary": {
+    "passed": 19,
+    "total": 19,
+    "failed_cases": []
+  },
+  "timed_cases": 20,
+  "source_sha256": "9e6576c500a5f15febe1e57766ff09a618fac30d1ad6d9f5413039d85f9ae40e",
+  "baseline_provenance": {
+    "kind": "community_sota_mamba_ssm",
+    "package": "mamba-ssm",
+    "version": "2.3.2.post1",
+    "sdist_url": "https://files.pythonhosted.org/packages/af/48/aa7bec0efc7453fa0512276c0069c854bf684219050294266534bfef34bb/mamba_ssm-2.3.2.post1.tar.gz",
+    "sdist_sha256": "104cc47e9101e5401a675fa2b784f2952b9b037f3b1dd83b5ac544394e95d028",
+    "entry": "mamba_ssm.ops.selective_scan_interface.selective_scan_fn",
+    "kernel_source": "csrc/selective_scan/selective_scan_fwd_kernel.cuh",
+    "upstream": "https://github.com/state-spaces/mamba (Tri Dao / Albert Gu)",
+    "site_dir": "/work/kda-ss/mamba-build/site-packages",
+    "extension": {
+      "path": "/work/kda-ss/mamba-build/site-packages/selective_scan_cuda.cpython-310-x86_64-linux-gnu.so",
+      "sha256": "52aeb09fb47f25c4963b697142ffdf16965f4fa1336795ef09567cf5f795f312",
+      "pinned_sha256": "52aeb09fb47f25c4963b697142ffdf16965f4fa1336795ef09567cf5f795f312"
+    },
+    "build": "mamba-ssm 2.3.2.post1 built locally on Hygon BW1000 (gfx936) with DTK 26.04 hipcc, torch 2.9.0/HIP 6.3.26045; setup.py ROCm-version fallback for DTK hipcc output; gflags/glog headers supplied for C10_USE_GFLAGS; forward kernel built with guarded load/store (kIsEvenLen=false) because the vectorized even-length path was non-deterministically wrong for L%2048==0 on this stack (see baseline-notes.md).",
+    "device": "Hygon BW1000 (gfx936, 80 CUs, 68.7 GB)",
+    "toolchain": {
+      "torch": "2.9.0",
+      "hip": "6.3.26045",
+      "dtk_hipcc": "dcc 25.10.0 (DTK 26.04)",
+      "triton": "3.6.0"
+    },
+    "adapter": "full-call [B,L,D] adapter: u/delta/z transpose(1,2).contiguous(); B/C transpose(1,2).contiguous() (3D [B,N,L], n_groups=1); A and D_skip float32 casts; delta_bias=None, delta_softplus=False; output transpose(1,2).contiguous() to [B,L,D] in u.dtype",
+    "full_call_boundary": "includes all layout transposes/casts + selective_scan_fn forward (+ SiLU z gate) + contiguous [B,L,D] output; no caching or precomputed work",
+    "torch_version_runtime": "2.9.0",
+    "hip_version_runtime": "6.3.26045"
+  },
+  "device": {
+    "device": "BW",
+    "device_index": 0,
+    "gcn_arch": "gfx936:sramecc+:xnack-",
+    "compute_capability": "9.3",
+    "hip": "6.3.26045",
+    "torch": "2.9.0",
+    "triton": "3.6.0",
+    "cpu_threads": 4
+  },
+  "golden_precision": "fp64_cpu",
+  "native_precision": "native_cpu",
+  "golden_reference_device": "cpu_fp64",
+  "native_reference_device": "cpu",
+  "checker": "relative_error",
+  "cases_sha256": "1eea50c265a7c30e0ab8e5db20ede85586eff0d266e83120f93514399d5fc326",
+  "reference_sha256": "8a87bd09219115088f43bb23f639d1eb685a47c4889dfd57a55f78c853f3057d",
+  "supplementary_sha256": "9ef066920639edce1137a8bda33bb09978d9b4b4f9531aab547cb28740235a2e",
+  "thresholds": {
+    "float16": {
+      "threshold": 0.0009765625,
+      "small_value_threshold": 0.00048828125,
+      "small_value_error": 1.52587890625e-05,
+      "cancel_boundary": 0.03125,
+      "cancel_zero_threshold": 0.03125
+    },
+    "bfloat16": {
+      "threshold": 0.0078125,
+      "small_value_threshold": 0.00390625,
+      "small_value_error": 1.52587890625e-05,
+      "cancel_boundary": 0.125,
+      "cancel_zero_threshold": 0.125
+    },
+    "float32": {
+      "threshold": 0.0001220703125,
+      "small_value_threshold": 6.103515625e-05,
+      "small_value_error": 9.313225746154785e-10,
+      "cancel_boundary": 0.00390625,
+      "cancel_zero_threshold": 0.00390625
+    }
+  },
+  "eval_seed": 0,
+  "timing": {
+    "trials": 7,
+    "target_batch_ms": 100.0,
+    "max_iters_base": 8,
+    "max_iters_cand": 1000,
+    "warmup_target_ms": 100.0,
+    "warmup_base_max": 3,
+    "warmup_cand_max": 10,
+    "iters_base_formula": "clamp(round(100 / baseline_pilot_ms), 1, 8)",
+    "iters_cand_formula": "clamp(round(100 / cand_pilot_ms), 1, 1000)",
+    "warmup_formula": "baseline: clamp(ceil(100 / baseline_pilot_ms), 1, 3); candidate: clamp(ceil(100 / cand_pilot_ms), 1, 10)",
+    "metric": "median full-call HIP/CUDA-event latency (ms); baseline and candidate interleaved per trial (order alternates); per-call ms = elapsed/iters; the two sides are batched independently to ~100 ms per trial",
+    "baseline": "community SOTA full-call performance baseline on the BW1000 HCU: baseline.py wraps mamba-ssm 2.3.2.post1 selective_scan_fn (selective_scan_cuda.fwd HIP build, pinned extension .so sha256) with the [B,L,D] adapter (transposes/casts + forward + SiLU z gate + contiguous output); correctness oracle stays reference.py",
+    "device": "Hygon BW1000 (gfx936), 80 CUs, torch 2.9.0 / HIP 6.3.26045"
+  },
+  "reason": "20 official cases + 19 supplementary cases passed; score is the geometric mean of per-case speedups vs the pinned community SOTA mamba-ssm 2.3.2.post1 selective_scan HIP baseline on Hygon BW1000 (baseline.py full-call adapter); correctness oracle is reference.py",
+  "elapsed_s": 77.12,
+  "checks": {
+    "task_evaluate": {
+      "status": "passed",
+      "official": "20/20",
+      "supplementary": "19/19",
+      "timed_cases": "20/20"
+    }
+  }
+}

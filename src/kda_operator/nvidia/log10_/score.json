@@ -1,0 +1,32 @@
+{
+  "operator": "log10_",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "原生 PyTorch CUDA",
+  "reference_kind": "native_pytorch",
+  "baseline_scope": "Original native harness, references/pytorch/oracle.py; reference.run is the timed baseline.",
+  "speedup": 1.0790130236322424,
+  "timed_cases": 12,
+  "replay": "native",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/log10-20261210T060412Z-58db50/formal-3d19db81b9e8",
+  "source_sha256": "3d19db81b9e8a24e6e6c2912b96b77f8251fd0d5b1fc007024bd6146494203c2",
+  "files": {
+    "baseline.py": "9e686f88a8827c6969b68efd831e469ce0a3276e2e3ad1cfe417e68b242474c1",
+    "checks/check_edges.py": "ecdccca304f178d930dc83575f8f05809091b1e19b0ddeaa9c10ea7487d962c1",
+    "checks/check_profiler_lifecycle.py": "2162b26107b3bc91fdd52a61d64fb26efd4248371fa6faa0c99ec4e5394a8bef",
+    "checks/check_semantics_cann.py": "e80eb5ee9c5d9bfe7f2f9c88f9b116d5eb958f47034c68f224d418e025068e91",
+    "checks/check_semantics_pytorch.py": "e80eb5ee9c5d9bfe7f2f9c88f9b116d5eb958f47034c68f224d418e025068e91",
+    "contracts/correctness.jsonl": "746e5ada76ca541bfa193f10ca10cb6cc0d4cb0548f7e90769247d833202a913",
+    "contracts/definition.json": "a0efd1c18604b4eb4a9dd48bf273c2016f7d4d616f8ec3c1e070c5f2fdd01544",
+    "contracts/oracle.py": "a2aa0fbb8145ac557238f7da3b61f1a4e7603d5bbf1bddb82120f3c9b57f43b0",
+    "contracts/timing.jsonl": "fc843cae44363ef80f853751720babd614361e734975c1f131fbae1825f49e5c",
+    "optimized.py": "3d19db81b9e8a24e6e6c2912b96b77f8251fd0d5b1fc007024bd6146494203c2",
+    "references/pytorch/correctness.jsonl": "746e5ada76ca541bfa193f10ca10cb6cc0d4cb0548f7e90769247d833202a913",
+    "references/pytorch/definition.json": "a0efd1c18604b4eb4a9dd48bf273c2016f7d4d616f8ec3c1e070c5f2fdd01544",
+    "references/pytorch/oracle.py": "5ecf8fcf484b0b3a4b9aab2770d184ca14604747ff867e434bcc68a064c8dbd6",
+    "references/pytorch/timing.jsonl": "fc843cae44363ef80f853751720babd614361e734975c1f131fbae1825f49e5c",
+    "request.json": "27e8c93f2b440f4eda0775642d878e9a9dd14c3efbea3f7af161e08228d8acbb",
+    "result.json": "5f9f7fc21b6237afff88d6fc96f5763df9c67b89f857b46d44f3e7887c4ffc2a"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "operator": "image_resize_normalize",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "CANNBench 等价 PyTorch",
+  "reference_kind": "dcu_cannbench_image_resize_normalize_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 ImageResizeNormalize golden PyTorch on Hygon BW1000 (golden-faithful: fp32 compute cast for fp16/bf16 input)",
+  "speedup": 6.67354824547671,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/imageresize-bw1000-r1/formal-6f72b98061de",
+  "origin_audit_sha256": "ecee2cc98396b4027583c7ebc66f2802554077ec518fc94f0fe29633968c29c2",
+  "source_sha256": "6f72b98061de07b13fba1514cfe2b712598823f53546fb793a6081fcb349698d",
+  "files": {
+    "baseline.py": "fc4288d303312e44e9f476f2b70a28ed24e428b882ef60570fd90706dd978b26",
+    "cases.json": "ec1dd75285fc37951296816e99689f824997791163c9a6b2f93831e0ed5c3417",
+    "eval.py": "df0334187ef3f142ba3b2f5117bfccc8352312d08d47088d1b7f46d10ea7a584",
+    "optimized.py": "6f72b98061de07b13fba1514cfe2b712598823f53546fb793a6081fcb349698d",
+    "reference.py": "a76677e173f43c4493943991c2c4d81d893e77500baa373973d569e81cc0aad0",
+    "result.json": "5f64122acea5045bf096def9ea49b2a67c427642291319ec6997cf2ad163ec33",
+    "supplementary_cases.json": "850e9911b23364cab0b70b8b85c0a172f4d0d927b41641d5bfe38896c582ee6a"
+  }
+}

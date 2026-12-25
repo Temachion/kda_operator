@@ -1,0 +1,22 @@
+{
+  "operator": "attention_residual",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "dcu_cannbench_attentionresidual_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 AttentionResidual golden PyTorch on Hygon BW1000 (golden-faithful: reference.attention_residual called on cuda:0 with the same device inputs in original dtype; full-call latency measured interleaved on the same device; the bundle provides no baseline_perf_us for this operator)",
+  "speedup": 25.11553953762324,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/AttentionResidual-20261223-bw1000-r1/formal-2cf8533232a8",
+  "origin_audit_sha256": "5f5597b4cee717b0e2d4ab2e576163afa04aae90ac1dd78a4376eb810c793ebb",
+  "source_sha256": "2cf8533232a8c8e60bf942198d8f64202940287d608578f609ba64670f78b98c",
+  "files": {
+    "baseline.py": "4faf47e40aea452c655f46e4e5409387aa54b4c93ba5d7314b54fca66169d9d6",
+    "cases.json": "1b183ea1b4ec7e48d2625c16d425d450d0ec5e97bb078e63f0b4a4b512df7a65",
+    "eval.py": "e7962f87f8578f8dd68b880bf829f842df72f73d9a246e6811961d81c8cf9f13",
+    "optimized.py": "2cf8533232a8c8e60bf942198d8f64202940287d608578f609ba64670f78b98c",
+    "reference.py": "cf90b8476c4fabbc5be348baf48b44c0ce63ff44798f5479100232762217795a",
+    "result.json": "717f1616f4b141a09fea70bc903bc2ab3cb1be4450a8e7c73c95d4e066acac1a"
+  }
+}

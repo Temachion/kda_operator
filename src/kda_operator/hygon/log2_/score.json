@@ -1,0 +1,30 @@
+{
+  "operator": "log2_",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "原生 PyTorch HIP",
+  "reference_kind": "dcu_native_pytorch",
+  "baseline_scope": "Native harness times references/pytorch/oracle.py::run on HIP.",
+  "speedup": 1.291348488836904,
+  "timed_cases": 12,
+  "replay": "native",
+  "origin": "runs-bw1000/log2-20261216T084256Z-269de0/formal-e50a64f8a4a7",
+  "origin_audit_sha256": "bc3c94583f49380808f3a210a5d93dac3f725a923f814bf3003e3c36e1f6159c",
+  "source_sha256": "e50a64f8a4a7ae3965d6f68af61903b2d2489224a6deb3c0e613f27c29f5ce2c",
+  "files": {
+    "baseline.py": "931745986075eb049e4957d0a0a4f0c7c3a6220a5e9e96e588f3ffe4ca8029b6",
+    "checks/check_semantics_cann.py": "e80eb5ee9c5d9bfe7f2f9c88f9b116d5eb958f47034c68f224d418e025068e91",
+    "checks/check_semantics_pytorch.py": "e80eb5ee9c5d9bfe7f2f9c88f9b116d5eb958f47034c68f224d418e025068e91",
+    "contracts/correctness.jsonl": "c82673a347d67a01fad3492e65c0088abb8911c17a691b6be9b7ae33f5ba2074",
+    "contracts/definition.json": "cb9ae529126dad3176292d7302d024ae77ee7b4e3d2f40ac2f903dbb5900e061",
+    "contracts/oracle.py": "14e7e47a7430df3bd2ce7c00705a6e41507ad448291ef220bd0684275e3cf7f6",
+    "contracts/timing.jsonl": "c69457839d9d658c0d330da64a13a4a6c681bb8fbb1c4364fbbc577dd081ef23",
+    "optimized.py": "e50a64f8a4a7ae3965d6f68af61903b2d2489224a6deb3c0e613f27c29f5ce2c",
+    "references/pytorch/correctness.jsonl": "c82673a347d67a01fad3492e65c0088abb8911c17a691b6be9b7ae33f5ba2074",
+    "references/pytorch/definition.json": "cb9ae529126dad3176292d7302d024ae77ee7b4e3d2f40ac2f903dbb5900e061",
+    "references/pytorch/oracle.py": "5d1a8d9cd496c7a28ee4dd947cd9636e1c6021ee542bd6ad16a5b7a1baf4f50e",
+    "references/pytorch/timing.jsonl": "c69457839d9d658c0d330da64a13a4a6c681bb8fbb1c4364fbbc577dd081ef23",
+    "request.json": "5a7ef67808e82b69bb4d7b18d9b719b406783043f01a768f717711edbdbc2a5c",
+    "result.json": "27b5797cc78d6ed809272883fd12ddc16052586d1946283097c8b3c808a06ff5"
+  }
+}

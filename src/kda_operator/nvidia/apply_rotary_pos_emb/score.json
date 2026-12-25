@@ -1,0 +1,22 @@
+{
+  "operator": "apply_rotary_pos_emb",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "nvidia_cannbench_applyrotaryposemb_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 ApplyRotaryPosEmb golden PyTorch on local NVIDIA RTX 5090 (sm_120, torch 2.14.1+cu130); golden-faithful: reference.apply_rotary_pos_emb called on cuda:0 with the same device inputs in original dtype; full-call latency measured interleaved on the same device; the bundle provides no baseline_perf_us for this operator, so baseline is the locally measured golden (score 1.0); scores comparable only within this reference_kind/device series",
+  "speedup": 9.093718765474383,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/apply-rotary-pos-emb-rtx5090-r1/formal-35f0db6bde52",
+  "source_sha256": "35f0db6bde520687ff2ab9754d042a926af1b35038a0db14c1f655eeb7dd5bed",
+  "files": {
+    "baseline.py": "aab67f3f2af90344400dd6a23592a9e1017e2c0a77b3863664e3d13251361246",
+    "cases.json": "f22a9fd12d438e18e756cfb28d2aa978f1367dd4d692ebb5540591f6924b15d1",
+    "eval.py": "65442e17a554118e698507ff598888752f63e3e9cd144b965e48e047ec702fe7",
+    "optimized.py": "35f0db6bde520687ff2ab9754d042a926af1b35038a0db14c1f655eeb7dd5bed",
+    "reference.py": "1ca6534ef87e89bdbee87844866188e3d1bbb1fcd338e8ada7c0cdc4d7162f7a",
+    "result.json": "b25227c9c0f0534dba1998ed876dffb085e685d9225727c8fafd6ef1673c09e5"
+  }
+}

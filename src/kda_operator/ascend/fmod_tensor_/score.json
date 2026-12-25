@@ -1,0 +1,8 @@
+{
+  "operator": "fmod_tensor_",
+  "cann_score": 0.840686089752437,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "0f7bf1e0427e099f7820bc3bf89c7988a2f263d0d21842d9bd5e11cdc8ba3b43",
+  "model_generated_cann_score": null
+}

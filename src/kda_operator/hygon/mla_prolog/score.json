@@ -1,0 +1,22 @@
+{
+  "operator": "mla_prolog",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "dcu_cannbench_mla_prolog_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 MlaProlog golden PyTorch fp32 on Hygon BW1000",
+  "speedup": 3.8844494372892013,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/MlaProlog-20261217T060738Z-dcaf9e/formal-fd6a4377fa4b",
+  "origin_audit_sha256": "47b015c00f5720ce1405e18eeac81e28535d007ebc0cafc036b2de3395262e20",
+  "source_sha256": "fd6a4377fa4b2c981221e305d9208f69b7b467aa17e6f10b35029061e4b94dd1",
+  "files": {
+    "baseline.py": "6733742fbbfe5798ab4853c8622e2f6acdf77f147f5f2fcbaec257603fa59ba7",
+    "cases.json": "4cd42df6caf5e9ae14a4ddcbddb34c79b391f2258a3f4a4affb1f09c3192e3b6",
+    "eval.py": "7229b7c53e10be84ec8154424f8fe60648bd4c5bab17e00fa82d571a82e15c33",
+    "optimized.py": "fd6a4377fa4b2c981221e305d9208f69b7b467aa17e6f10b35029061e4b94dd1",
+    "reference.py": "757494a710105fcde460626260be09c679f1cd91e0e25cbfbf70bbb0c3c1e5d3",
+    "result.json": "d353d2776f0343f252603b7ec145b026bbb855354868a90ecf462b26e9562597"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "operator": "cross_entropy_loss",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "QuACK 0.6.5",
+  "reference_kind": "quack_kernels_cross_entropy_0_6_5",
+  "baseline_scope": "community SOTA quack-kernels 0.6.5 CrossEntropy forward (CUTE DSL, online softmax, sm_120 cluster reduction) full-call baseline on RTX 5090; pinned as baseline_quack_cross_entropy.py, deps bundled in baseline_deps/",
+  "speedup": 4.28740402127322,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": "quack-kernels==0.6.5",
+  "origin": "runs-crossentropy/crossentropy-rtx5090-community-r1/formal-4f472604d357",
+  "source_sha256": "4f472604d3573548ebe14afb80d04e3482814904435a9913f266b9e08420d560",
+  "files": {
+    "baseline.py": "7cd1bbdb4e089cfeeffb31dc660bfb5641f2da938a80e359ab3123ded697fe05",
+    "baseline_flaggems_cross_entropy_loss.py": "31f62737ad03e7bf0f34a748fc7555a0a5f049d3d45528791380ff790c5beafc",
+    "baseline_quack_cross_entropy.py": "e69483657c1272bb3b2ef7ea5839f9e81f64ebd1b1a03966158b46d3ace12fe0",
+    "baseline_quack_linear_cross_entropy.py": "2f0fde76bc5f828f5a07f45312abb1bbea3f920557511ea73146e92eed2b8d97",
+    "cases.json": "9018de3d91927ae888b77c65f900baf1261f33576411df9865037a86b60876b5",
+    "eval.py": "43c7b2faf3d80c6639c730f8f74151fd5f6ec5a0b9678e4efdcfcf626a852dca",
+    "optimized.py": "4f472604d3573548ebe14afb80d04e3482814904435a9913f266b9e08420d560",
+    "reference.py": "4210a5aff1cc7da2f747e6cbd59c730a77ce225a51741a95ccd25cb6bd842ede",
+    "result.json": "633b783a93d99647d974201fb8500022db2c64ad589f4423485a4f416b7075e4"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "operator": "apply_rotary_pos_emb",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "FlashAttention 2.8.3 DTK / FlagGems 5.4.0",
+  "reference_kind": "dcu_cannbench_applyrotaryposemb_sota_flash_attn2.8.3_v2.1.1",
+  "baseline_scope": "flash_attn 2.8.3 apply_rotary (Triton) on Hygon BW1000 (full-call: layout/mode/rank mapping + output allocation; fallback to flag_gems 5.4.0 for D>256 or batch-varying 3D cos/sin; no golden fallback)",
+  "speedup": 3.841483783382425,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-bw1000/ApplyRotaryPosEmb-20261224-bw1000-sota-r1/formal-7c346180be50",
+  "origin_audit_sha256": "edde4080cd68bbc386aa18b3a9a1d9d572e6c476f242da13c3c16ac8e9369cdd",
+  "source_sha256": "7c346180be5084182894477482724137b81136770101c5d09e2cd500e49d5a22",
+  "files": {
+    "baseline-notes.md": "7760b64171576b7049ca58795ede3dee1b3526fe79b12b2da4b2ecdf7fabcad2",
+    "baseline.py": "bbf88c05ba13dde219cffe76cd210e9af793e02d041e7e0026a21913572227c7",
+    "cases.json": "f22a9fd12d438e18e756cfb28d2aa978f1367dd4d692ebb5540591f6924b15d1",
+    "eval.py": "fe59e8b0629f417ab722ce0400746dc06b2d205983742b2cb4aeddec85410e58",
+    "optimized.py": "7c346180be5084182894477482724137b81136770101c5d09e2cd500e49d5a22",
+    "reference.py": "1ca6534ef87e89bdbee87844866188e3d1bbb1fcd338e8ada7c0cdc4d7162f7a",
+    "result.json": "b63333651428b4c7de44aed59cb2642a29742c5dab5df1949d1b65527b166fb4"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "operator": "uniform",
+  "cann_score": 2.3985263267957606,
+  "reference_kind": "CANN_Uniform_Clamp_range_compatibility",
+  "formal_cases": 18,
+  "source_sha256": "506b8cb022e5ce03f16cbb2a95d01780c4522836f889af4f4de972909ceee10b",
+  "model_generated_cann_score": null
+}

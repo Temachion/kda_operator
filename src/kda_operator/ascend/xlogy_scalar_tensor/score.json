@@ -1,0 +1,8 @@
+{
+  "operator": "xlogy_scalar_tensor",
+  "cann_score": 1.5355652255472225,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "f4f49782fe8d32856da04d94771f15ff43242d35dce33b05b25bd67ef80f4b0e",
+  "model_generated_cann_score": null
+}

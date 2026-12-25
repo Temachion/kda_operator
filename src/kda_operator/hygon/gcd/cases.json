@@ -1,0 +1,1801 @@
+{
+  "schema": "hgkda.gcd-cases/v1",
+  "operator": "Gcd",
+  "package_version": "2.1.1",
+  "source": "https://cannbench.com/benchmarks/official-tasks/Gcd?package_version=2.1.1",
+  "note": "cases = 20 official CANNBench v2.1.1 cases copied verbatim from the imported bundle; supplementary = local contract cases (exactness boundaries, full-width ranges, broadcast, non-contiguous views, rank mismatch, 0-dim scalars, empty tensors, rank 8).",
+  "cases": [
+    {
+      "operator": "Gcd",
+      "case_id": 1,
+      "input_shape": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "dtype": [
+        "int16",
+        "int16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -1000,
+          1000
+        ],
+        [
+          -1000,
+          1000
+        ]
+      ],
+      "note": "S-int16-1M-对齐-对称小值域 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 2,
+      "input_shape": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "dtype": [
+        "int32",
+        "int32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -10000,
+          10000
+        ],
+        [
+          -10000,
+          10000
+        ]
+      ],
+      "note": "M-int32-4M-对齐-对称小值域 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 3,
+      "input_shape": [
+        [
+          4096,
+          4096
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "dtype": [
+        "int64",
+        "int64"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -100000,
+          100000
+        ],
+        [
+          -100000,
+          100000
+        ]
+      ],
+      "note": "L-int64-16M-对齐-对称小值域 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 4,
+      "input_shape": [
+        [
+          8192,
+          8192
+        ],
+        [
+          8192,
+          8192
+        ]
+      ],
+      "dtype": [
+        "int16",
+        "int16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -32768,
+          32767
+        ],
+        [
+          -32768,
+          32767
+        ]
+      ],
+      "note": "L-int16-67M-对齐-int16全范围 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 5,
+      "input_shape": [
+        [
+          4096,
+          8192
+        ],
+        [
+          4096,
+          8192
+        ]
+      ],
+      "dtype": [
+        "int32",
+        "int32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -2147483648,
+          2147483647
+        ],
+        [
+          -2147483648,
+          2147483647
+        ]
+      ],
+      "note": "L-int32-268M-对齐-int32全范围 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 6,
+      "input_shape": [
+        [
+          1023,
+          1023
+        ],
+        [
+          1023,
+          1023
+        ]
+      ],
+      "dtype": [
+        "int64",
+        "int64"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -100,
+          100
+        ],
+        [
+          -100,
+          100
+        ]
+      ],
+      "note": "M-int64-1M-非对齐-对称小值域 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 7,
+      "input_shape": [
+        [
+          1009,
+          1021
+        ],
+        [
+          1009,
+          1021
+        ]
+      ],
+      "dtype": [
+        "int32",
+        "int32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "note": "S-int32-1M-质数非对齐-单位值gcd=1 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 8,
+      "input_shape": [
+        [
+          1537,
+          769
+        ],
+        [
+          1537,
+          769
+        ]
+      ],
+      "dtype": [
+        "int16",
+        "int16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -50,
+          50
+        ],
+        [
+          -10,
+          10
+        ]
+      ],
+      "note": "S-int16-1M-非对齐-非对称小值域 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 9,
+      "input_shape": [
+        [
+          363,
+          367,
+          186
+        ],
+        [
+          363,
+          367,
+          186
+        ]
+      ],
+      "dtype": [
+        "int64",
+        "int64"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -10000,
+          10000
+        ],
+        [
+          -1000,
+          1000
+        ]
+      ],
+      "note": "L-int64-50M-质数非对齐-非对称大值域-3D | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 10,
+      "input_shape": [
+        [
+          2049,
+          513
+        ],
+        [
+          2049,
+          513
+        ]
+      ],
+      "dtype": [
+        "int32",
+        "int32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          1,
+          200
+        ],
+        [
+          1,
+          300
+        ]
+      ],
+      "note": "gcd nonconstant input; retains original shape, dtype and attrs | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 11,
+      "input_shape": [
+        [
+          1023,
+          1024
+        ],
+        [
+          1,
+          1024
+        ]
+      ],
+      "dtype": [
+        "int32",
+        "int32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -10000,
+          10000
+        ],
+        [
+          -100,
+          100
+        ]
+      ],
+      "note": "S-int32-1M-非对齐-尾轴Broadcast | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 12,
+      "input_shape": [
+        [
+          3,
+          127,
+          687,
+          37
+        ],
+        [
+          1,
+          1,
+          687,
+          1
+        ]
+      ],
+      "dtype": [
+        "int16",
+        "int16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -100,
+          100
+        ],
+        [
+          -10,
+          10
+        ]
+      ],
+      "note": "M-int16-31M-非对齐-多轴Broadcast-4D | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 13,
+      "input_shape": [
+        [
+          2,
+          3,
+          5,
+          1024,
+          256
+        ],
+        [
+          1,
+          1,
+          1,
+          1024,
+          1
+        ]
+      ],
+      "dtype": [
+        "int64",
+        "int64"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -10000,
+          10000
+        ],
+        [
+          -1000,
+          1000
+        ]
+      ],
+      "note": "M-int64-7M-非对齐-5D-多轴Broadcast | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 14,
+      "input_shape": [
+        [
+          1048583
+        ],
+        [
+          1048583
+        ]
+      ],
+      "dtype": [
+        "int32",
+        "int32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -31,
+          31
+        ],
+        [
+          -63,
+          63
+        ]
+      ],
+      "note": "gcd nonconstant input; retains original shape, dtype and attrs | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 15,
+      "input_shape": [
+        [
+          11,
+          13,
+          17,
+          67,
+          67
+        ],
+        [
+          11,
+          13,
+          17,
+          67,
+          67
+        ]
+      ],
+      "dtype": [
+        "int32",
+        "int32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          0,
+          127
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "note": "gcd nonconstant input; retains original shape, dtype and attrs | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 16,
+      "input_shape": [
+        [
+          3,
+          7,
+          11,
+          13,
+          1013
+        ],
+        [
+          1
+        ]
+      ],
+      "dtype": [
+        "int16",
+        "int16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -100,
+          100
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "note": "S-int16-3M-质数非对齐-标量Broadcast-5D | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 17,
+      "input_shape": [
+        [
+          512,
+          2049
+        ],
+        [
+          512,
+          2049
+        ]
+      ],
+      "dtype": [
+        "int64",
+        "int64"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -10000,
+          10000
+        ],
+        [
+          -1000,
+          1000
+        ]
+      ],
+      "note": "M-int64-1M-非对齐-对称中值域 | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 18,
+      "input_shape": [
+        [
+          255,
+          8193
+        ],
+        [
+          1,
+          8193
+        ]
+      ],
+      "dtype": [
+        "int32",
+        "int32"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -1000,
+          1000
+        ],
+        [
+          -100,
+          100
+        ]
+      ],
+      "note": "S-int32-2M-非对齐-Broadcast | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 19,
+      "input_shape": [
+        [
+          4097,
+          511
+        ],
+        [
+          4097,
+          1
+        ]
+      ],
+      "dtype": [
+        "int16",
+        "int16"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          2,
+          10000
+        ],
+        [
+          2,
+          10000
+        ]
+      ],
+      "note": "S-int16-2M-非对齐-正数范围-Broadcast | baseline_kernels: Gcd×1"
+    },
+    {
+      "operator": "Gcd",
+      "case_id": 20,
+      "input_shape": [
+        [
+          2,
+          3,
+          17,
+          1024,
+          101
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          101
+        ]
+      ],
+      "dtype": [
+        "int64",
+        "int64"
+      ],
+      "attrs": {},
+      "value_range": [
+        [
+          -100000,
+          100000
+        ],
+        [
+          -10000,
+          10000
+        ]
+      ],
+      "note": "M-int64-10M-非对齐-非对称大值域-5D-Broadcast | baseline_kernels: Gcd×1"
+    }
+  ],
+  "supplementary": [
+    {
+      "case_id": "S_int16_edges",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int16",
+      "kind": "values",
+      "shape": [
+        16
+      ],
+      "x1": [
+        -32768,
+        -32768,
+        -32768,
+        -32768,
+        0,
+        0,
+        5,
+        32767,
+        -1,
+        1,
+        16,
+        -16,
+        1024,
+        16384,
+        12,
+        -12
+      ],
+      "x2": [
+        0,
+        -32768,
+        5,
+        16384,
+        0,
+        7,
+        -32768,
+        32767,
+        32767,
+        1,
+        -16,
+        16,
+        1024,
+        16384,
+        18,
+        -18
+      ],
+      "note": "int16 exact boundaries: INT16_MIN wrap with 0/self/5/2^14, zeros, negatives, powers of two"
+    },
+    {
+      "case_id": "S_int32_edges",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "values",
+      "shape": [
+        17
+      ],
+      "x1": [
+        -2147483648,
+        -2147483648,
+        -2147483648,
+        -2147483648,
+        0,
+        0,
+        5,
+        1073741824,
+        2147483647,
+        -1,
+        1,
+        -2147483648,
+        -2147483648,
+        1073741824,
+        -1073741824,
+        123456789,
+        -123456789
+      ],
+      "x2": [
+        0,
+        -2147483648,
+        5,
+        1073741824,
+        0,
+        7,
+        -2147483648,
+        2,
+        2147483647,
+        2147483647,
+        1,
+        0,
+        536870912,
+        2,
+        536870912,
+        987654321,
+        -987654321
+      ],
+      "note": "int32 exact boundaries: INT32_MIN wrap with 0/self/5/2^30, zeros, negatives, powers of two"
+    },
+    {
+      "case_id": "S_int64_edges",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "values",
+      "shape": [
+        17
+      ],
+      "x1": [
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        -9223372036854775808,
+        0,
+        0,
+        5,
+        4611686018427387904,
+        9223372036854775807,
+        -1,
+        1,
+        -9223372036854775808,
+        -9223372036854775808,
+        4611686018427387904,
+        -4611686018427387904,
+        1234567890123456789,
+        -8876543210987654321
+      ],
+      "x2": [
+        0,
+        -9223372036854775808,
+        5,
+        4611686018427387904,
+        0,
+        7,
+        -9223372036854775808,
+        2,
+        9223372036854775807,
+        9223372036854775807,
+        1,
+        2305843009213693952,
+        2305843009213693952,
+        536870912,
+        2305843009213693952,
+        987654321098765432,
+        -123456789012345679
+      ],
+      "note": "int64 exact boundaries: INT64_MIN wrap with 0/self/5/2^62, zeros, negatives, full-width values"
+    },
+    {
+      "case_id": "S_int16_rand_full",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int16",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          4099
+        ],
+        "range": [
+          -32768,
+          32767
+        ],
+        "seed": 61001
+      },
+      "x2": {
+        "shape": [
+          4099
+        ],
+        "range": [
+          -32768,
+          32767
+        ],
+        "seed": 61002
+      },
+      "note": "int16 full range random, non-aligned length"
+    },
+    {
+      "case_id": "S_int32_rand_full",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          4097
+        ],
+        "range": [
+          -2147483648,
+          2147483647
+        ],
+        "seed": 62001
+      },
+      "x2": {
+        "shape": [
+          4097
+        ],
+        "range": [
+          -2147483648,
+          2147483647
+        ],
+        "seed": 62002
+      },
+      "note": "int32 full range random, non-aligned length"
+    },
+    {
+      "case_id": "S_int32_rand_small",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          1024,
+          37
+        ],
+        "range": [
+          -31,
+          31
+        ],
+        "seed": 62003
+      },
+      "x2": {
+        "shape": [
+          1024,
+          37
+        ],
+        "range": [
+          -63,
+          63
+        ],
+        "seed": 62004
+      },
+      "note": "int32 small-range random 2D"
+    },
+    {
+      "case_id": "S_int64_rand_wide",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          2049
+        ],
+        "range": [
+          -1099511627776,
+          1099511627776
+        ],
+        "seed": 63001
+      },
+      "x2": {
+        "shape": [
+          2049
+        ],
+        "range": [
+          -1099511627776,
+          1099511627776
+        ],
+        "seed": 63002
+      },
+      "note": "int64 values beyond 32 bits, non-aligned length"
+    },
+    {
+      "case_id": "S_int64_rand_huge",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          1027
+        ],
+        "range": [
+          -4611686018427387904,
+          4611686018427387904
+        ],
+        "seed": 63003
+      },
+      "x2": {
+        "shape": [
+          1027
+        ],
+        "range": [
+          -4611686018427387904,
+          4611686018427387904
+        ],
+        "seed": 63004
+      },
+      "note": "int64 values using the upper bit range"
+    },
+    {
+      "case_id": "S_int64_rand_small",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          512,
+          33
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 63005
+      },
+      "x2": {
+        "shape": [
+          512,
+          33
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 63006
+      },
+      "note": "int64 small values 2D"
+    },
+    {
+      "case_id": "S_bc_last_nonpow2",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int16",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          37,
+          129
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 64001
+      },
+      "x2": {
+        "shape": [
+          1,
+          129
+        ],
+        "range": [
+          -10,
+          10
+        ],
+        "seed": 64002
+      },
+      "note": "2D broadcast on last non-power-of-two axis"
+    },
+    {
+      "case_id": "S_bc_outer",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          257,
+          33
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 64003
+      },
+      "x2": {
+        "shape": [
+          257,
+          1
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 64004
+      },
+      "note": "2D broadcast on outer axis"
+    },
+    {
+      "case_id": "S_bc_mid_3d",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          2,
+          5,
+          7
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 64005
+      },
+      "x2": {
+        "shape": [
+          1,
+          5,
+          1
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 64006
+      },
+      "note": "3D broadcast varying only along the middle axis"
+    },
+    {
+      "case_id": "S_bc_4d",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int16",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "range": [
+          -300,
+          300
+        ],
+        "seed": 64007
+      },
+      "x2": {
+        "shape": [
+          2,
+          1,
+          4,
+          1
+        ],
+        "range": [
+          -30,
+          30
+        ],
+        "seed": 64008
+      },
+      "note": "4D broadcast varying on axes 0 and 2"
+    },
+    {
+      "case_id": "S_bc_5d",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          2,
+          2,
+          3,
+          2,
+          9
+        ],
+        "range": [
+          -10000,
+          10000
+        ],
+        "seed": 64009
+      },
+      "x2": {
+        "shape": [
+          1,
+          2,
+          1,
+          2,
+          1
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 64010
+      },
+      "note": "5D broadcast varying on axes 1 and 3"
+    },
+    {
+      "case_id": "S_bc_reverse_x1",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          1,
+          33
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 64011
+      },
+      "x2": {
+        "shape": [
+          17,
+          33
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 64012
+      },
+      "note": "x1 is the broadcast operand, x2 is full"
+    },
+    {
+      "case_id": "S_bc_both",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int16",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          5,
+          1,
+          7
+        ],
+        "range": [
+          -500,
+          500
+        ],
+        "seed": 64013
+      },
+      "x2": {
+        "shape": [
+          1,
+          3,
+          1
+        ],
+        "range": [
+          -50,
+          50
+        ],
+        "seed": 64014
+      },
+      "note": "both operands broadcast, output rank 3"
+    },
+    {
+      "case_id": "S_bc_rank_mismatch",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int16",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          7,
+          1,
+          5
+        ],
+        "range": [
+          -200,
+          200
+        ],
+        "seed": 64015
+      },
+      "x2": {
+        "shape": [
+          5
+        ],
+        "range": [
+          -20,
+          20
+        ],
+        "seed": 64016
+      },
+      "note": "rank 3 vs rank 1 broadcast"
+    },
+    {
+      "case_id": "S_bc_scalar_x1",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "random",
+      "x1": {
+        "shape": [],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 64017
+      },
+      "x2": {
+        "shape": [
+          4,
+          5
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 64018
+      },
+      "note": "0-dim scalar x1 broadcast over 2D x2"
+    },
+    {
+      "case_id": "S_bc_scalar_x2",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          4,
+          5
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 64020
+      },
+      "x2": {
+        "shape": [],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 64019
+      },
+      "note": "0-dim scalar x2 broadcast over 2D x1"
+    },
+    {
+      "case_id": "S_bc_expanded_x1",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          1,
+          17
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 65001,
+        "ops": [
+          {
+            "op": "expand",
+            "shape": [
+              23,
+              17
+            ]
+          }
+        ]
+      },
+      "x2": {
+        "base_shape": [
+          23,
+          17
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65002,
+        "ops": []
+      },
+      "note": "x1 is an expanded stride-0 view; x2 contiguous"
+    },
+    {
+      "case_id": "S_bc_expanded_x2",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          23,
+          17
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65003,
+        "ops": []
+      },
+      "x2": {
+        "base_shape": [
+          23,
+          1
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 65004,
+        "ops": [
+          {
+            "op": "expand",
+            "shape": [
+              23,
+              17
+            ]
+          }
+        ]
+      },
+      "note": "x2 is an expanded stride-0 view; x1 contiguous"
+    },
+    {
+      "case_id": "S_transpose_both",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          31,
+          19
+        ],
+        "range": [
+          -10000,
+          10000
+        ],
+        "seed": 65005,
+        "ops": [
+          {
+            "op": "transpose",
+            "dim0": 0,
+            "dim1": 1
+          }
+        ]
+      },
+      "x2": {
+        "base_shape": [
+          31,
+          19
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65006,
+        "ops": [
+          {
+            "op": "transpose",
+            "dim0": 0,
+            "dim1": 1
+          }
+        ]
+      },
+      "note": "both operands transposed and non-contiguous"
+    },
+    {
+      "case_id": "S_transpose_x1_bc",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int16",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          37,
+          23
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 65007,
+        "ops": [
+          {
+            "op": "transpose",
+            "dim0": 0,
+            "dim1": 1
+          }
+        ]
+      },
+      "x2": {
+        "base_shape": [
+          1,
+          37
+        ],
+        "range": [
+          -10,
+          10
+        ],
+        "seed": 65008,
+        "ops": []
+      },
+      "note": "non-contiguous transposed x1 with broadcast x2"
+    },
+    {
+      "case_id": "S_transpose_x1_full",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          37,
+          23
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65009,
+        "ops": [
+          {
+            "op": "transpose",
+            "dim0": 0,
+            "dim1": 1
+          }
+        ]
+      },
+      "x2": {
+        "base_shape": [
+          23,
+          37
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 65010,
+        "ops": []
+      },
+      "note": "non-contiguous transposed x1 with contiguous same-shape x2"
+    },
+    {
+      "case_id": "S_slice_step",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          17,
+          64
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65011,
+        "ops": [
+          {
+            "op": "slice",
+            "slices": [
+              null,
+              {
+                "start": 1,
+                "stop": 64,
+                "step": 3
+              }
+            ]
+          }
+        ]
+      },
+      "x2": {
+        "base_shape": [
+          17,
+          64
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 65012,
+        "ops": [
+          {
+            "op": "slice",
+            "slices": [
+              null,
+              {
+                "start": 2,
+                "stop": 64,
+                "step": 3
+              }
+            ]
+          }
+        ]
+      },
+      "note": "strided column slices with non-unit step"
+    },
+    {
+      "case_id": "S_offset_view",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          4106
+        ],
+        "range": [
+          -999,
+          999
+        ],
+        "seed": 65013,
+        "ops": [
+          {
+            "op": "offset_slice",
+            "offset": 7,
+            "length": 4096
+          }
+        ]
+      },
+      "x2": {
+        "base_shape": [
+          4106
+        ],
+        "range": [
+          -99,
+          99
+        ],
+        "seed": 65014,
+        "ops": [
+          {
+            "op": "offset_slice",
+            "offset": 7,
+            "length": 4096
+          }
+        ]
+      },
+      "note": "contiguous 1D views with storage_offset 7"
+    },
+    {
+      "case_id": "S_permute_3d",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          3,
+          5,
+          7
+        ],
+        "range": [
+          -10000,
+          10000
+        ],
+        "seed": 65015,
+        "ops": [
+          {
+            "op": "permute",
+            "dims": [
+              2,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "x2": {
+        "base_shape": [
+          3,
+          5,
+          7
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65016,
+        "ops": [
+          {
+            "op": "permute",
+            "dims": [
+              2,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "note": "both operands permuted 3D non-contiguous views"
+    },
+    {
+      "case_id": "S_rank8_bc",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          3
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65017,
+        "ops": []
+      },
+      "x2": {
+        "base_shape": [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          3
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65018,
+        "ops": []
+      },
+      "note": "rank-8 same-shape contiguous"
+    },
+    {
+      "case_id": "S_rank8_bc2",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          3
+        ],
+        "range": [
+          -1000,
+          1000
+        ],
+        "seed": 65019
+      },
+      "x2": {
+        "shape": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          3
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 65020
+      },
+      "note": "rank-8 cross broadcast"
+    },
+    {
+      "case_id": "S_empty",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "view",
+      "x1": {
+        "base_shape": [
+          0,
+          4
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 66001,
+        "ops": []
+      },
+      "x2": {
+        "base_shape": [
+          0,
+          4
+        ],
+        "range": [
+          -100,
+          100
+        ],
+        "seed": 66002,
+        "ops": []
+      },
+      "note": "empty output (0,4)"
+    },
+    {
+      "case_id": "S_empty_bc",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int16",
+      "kind": "random",
+      "x1": {
+        "shape": [
+          0
+        ],
+        "range": [
+          -10,
+          10
+        ],
+        "seed": 66003
+      },
+      "x2": {
+        "shape": [
+          1
+        ],
+        "range": [
+          -10,
+          10
+        ],
+        "seed": 66004
+      },
+      "note": "empty broadcast from 0 and 1 sized dims"
+    },
+    {
+      "case_id": "S_single",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int64",
+      "kind": "values",
+      "shape": [
+        1
+      ],
+      "x1": [
+        -12
+      ],
+      "x2": [
+        18
+      ],
+      "note": "single element"
+    },
+    {
+      "case_id": "S_values_2d",
+      "operator": "Gcd",
+      "suite": "supplementary",
+      "dtype": "int32",
+      "kind": "values",
+      "shape": [
+        2,
+        3
+      ],
+      "x1": [
+        -12,
+        18,
+        0,
+        -7,
+        -2147483648,
+        15
+      ],
+      "x2": [
+        18,
+        -12,
+        0,
+        49,
+        1073741824,
+        -25
+      ],
+      "note": "2D explicit values including INT32_MIN and zeros"
+    }
+  ]
+}

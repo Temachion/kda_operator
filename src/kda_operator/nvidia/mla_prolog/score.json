@@ -1,0 +1,23 @@
+{
+  "operator": "mla_prolog",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "此前最优 Triton（固定源码）",
+  "reference_kind": "community_best_mla_prolog_rtx5090_r1",
+  "baseline_scope": "community-best MlaProlog single-file Triton candidate (prior optimized campaign best, sha 8aa762e6, 3.8834x CANNBench golden, 145.0us geomean) on RTX 5090 via baseline.py full-call adapter",
+  "speedup": 1.0069750037061684,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "experiments/mla-prolog-r4/run/formal-730664ba8ada",
+  "source_sha256": "730664ba8ada7e8d57982485d55923654322331998a7ee6b9b8ed01e9aa5ea1e",
+  "files": {
+    "baseline.py": "b3a05901a31700313647969127ecbaca92cecd2f4a78d304c9a584e310d1440b",
+    "baseline_pinned.py": "8aa762e68aac342e36ed12fe8fcb675b68a62bc550a466610c6511e4d110afa4",
+    "cases.json": "4cd42df6caf5e9ae14a4ddcbddb34c79b391f2258a3f4a4affb1f09c3192e3b6",
+    "eval.py": "f0bb7df38e236978c4422c101c482ce98883d7ddc01146e31548b392586ac4c0",
+    "optimized.py": "730664ba8ada7e8d57982485d55923654322331998a7ee6b9b8ed01e9aa5ea1e",
+    "reference.py": "757494a710105fcde460626260be09c679f1cd91e0e25cbfbf70bbb0c3c1e5d3",
+    "result.json": "d0c7737bf19e94fd5afb8b3d233f170c260a28a39c2caac9f81ce4ec7cd47a92"
+  }
+}

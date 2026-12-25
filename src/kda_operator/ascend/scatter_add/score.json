@@ -1,0 +1,8 @@
+{
+  "operator": "scatter_add",
+  "cann_score": 1.8918747719680011,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 18,
+  "source_sha256": "72c4d40d831f72028f60e079ac9aae9cf921c33f32b515c2c042c43cc795d97e",
+  "model_generated_cann_score": null
+}

@@ -1,0 +1,8 @@
+{
+  "operator": "selu_",
+  "cann_score": 1.0392916039566351,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 36,
+  "source_sha256": "8764018cfb2cab9444a34caf7a171f7eac7395656631698ce491e676557462f0",
+  "model_generated_cann_score": 0.8870103232338551
+}

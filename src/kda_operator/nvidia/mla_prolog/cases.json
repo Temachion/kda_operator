@@ -1,0 +1,2810 @@
+{
+  "schema": "hgkda.mla-prolog-cases/v1",
+  "source": {
+    "bench": "CANNBench official-tasks v2.1.1",
+    "path": "level4/mla_prolog/cases.yaml",
+    "cases_sha256": "3c3617c7a02a04e821bf0ce20e0f3f778132b57c45abe275c34d212cdbde7538"
+  },
+  "eval_seed": 0,
+  "input_names": [
+    "token_x",
+    "w_dq",
+    "w_uq_qr",
+    "w_uk",
+    "w_dkv_kr",
+    "rmsnorm_gamma_cq",
+    "rmsnorm_gamma_ckv",
+    "rope_sin",
+    "rope_cos"
+  ],
+  "output_names": [
+    "query",
+    "query_rope",
+    "c_kv",
+    "k_rope"
+  ],
+  "cases": [
+    {
+      "case_id": 1,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          1,
+          1,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          1,
+          1,
+          64
+        ],
+        [
+          1,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-DSv3-B1S1-decode"
+    },
+    {
+      "case_id": 2,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          4,
+          1,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          4,
+          1,
+          64
+        ],
+        [
+          4,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-DSv3-B4S1-decode"
+    },
+    {
+      "case_id": 3,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          32,
+          1,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          32,
+          1,
+          64
+        ],
+        [
+          32,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-DSv3-B32S1-decode"
+    },
+    {
+      "case_id": 4,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          64,
+          1,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          12288
+        ],
+        [
+          64,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          64,
+          1,
+          64
+        ],
+        [
+          64,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 64,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-N64-B64S1-decode | [B:n_heads-enum-64]"
+    },
+    {
+      "case_id": 5,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          128,
+          1,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          128,
+          1,
+          64
+        ],
+        [
+          128,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-DSv3-B128S1-decode-large-batch"
+    },
+    {
+      "case_id": 6,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          1,
+          4,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          1,
+          4,
+          64
+        ],
+        [
+          1,
+          4,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-DSv3-B1S4-prefill"
+    },
+    {
+      "case_id": 7,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          1,
+          16,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          1,
+          16,
+          64
+        ],
+        [
+          1,
+          16,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-DSv3-B1S16-prefill"
+    },
+    {
+      "case_id": 8,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          8,
+          8,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          8,
+          8,
+          64
+        ],
+        [
+          8,
+          8,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-B8S8-prefill-even-S-asym-range | [R:S8-range01]"
+    },
+    {
+      "case_id": 9,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          4,
+          16,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          4,
+          16,
+          64
+        ],
+        [
+          4,
+          16,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-B4S16-prefill | baseline_kernels: MlaProlog\u00d71"
+    },
+    {
+      "case_id": 10,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          2,
+          16,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          2,
+          16,
+          64
+        ],
+        [
+          2,
+          16,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-B2S16-prefill | baseline_kernels: MlaProlog\u00d71"
+    },
+    {
+      "case_id": 11,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          1,
+          1,
+          6144
+        ],
+        [
+          6144,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          6144,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          1,
+          1,
+          64
+        ],
+        [
+          1,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-compact-B1S1-decode | baseline_kernels: MlaProlog\u00d71"
+    },
+    {
+      "case_id": 12,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          32,
+          1,
+          6144
+        ],
+        [
+          6144,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          6144,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          32,
+          1,
+          64
+        ],
+        [
+          32,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-compact-B32S1-decode | baseline_kernels: MlaProlog\u00d71"
+    },
+    {
+      "case_id": 13,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          128,
+          1,
+          6144
+        ],
+        [
+          6144,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          6144,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          128,
+          1,
+          64
+        ],
+        [
+          128,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-compact-B128S1-decode-large-batch | baseline_kernels: MlaProlog\u00d71"
+    },
+    {
+      "case_id": 14,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          1,
+          16,
+          6144
+        ],
+        [
+          6144,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          6144,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          1,
+          16,
+          64
+        ],
+        [
+          1,
+          16,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-compact-B1S16-prefill | baseline_kernels: MlaProlog\u00d71"
+    },
+    {
+      "case_id": 15,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          4,
+          16,
+          6144
+        ],
+        [
+          6144,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          6144,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          4,
+          16,
+          64
+        ],
+        [
+          4,
+          16,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-compact-B4S16-prefill | baseline_kernels: MlaProlog\u00d71"
+    },
+    {
+      "case_id": 16,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          60,
+          2,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          60,
+          2,
+          64
+        ],
+        [
+          60,
+          2,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-DSv3-B60S2-MTP-large-batch"
+    },
+    {
+      "case_id": 17,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          64,
+          4,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          64,
+          4,
+          64
+        ],
+        [
+          64,
+          4,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-B64S4-He7168-N128 | four-token speculative verification | [quality:token-product<=256]"
+    },
+    {
+      "case_id": 18,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          96,
+          2,
+          6144
+        ],
+        [
+          6144,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          6144,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          96,
+          2,
+          64
+        ],
+        [
+          96,
+          2,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-compact-B96S2-MTP-large-batch | baseline_kernels: MlaProlog\u00d71"
+    },
+    {
+      "case_id": 19,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          1,
+          1,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          1,
+          1,
+          64
+        ],
+        [
+          1,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-08,
+        "rmsnorm_epsilon_ckv": 0.001
+      },
+      "note": "bfloat16-DSv3-B1S1-eps-boundary | [B:eps-min-max]"
+    },
+    {
+      "case_id": 20,
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          32,
+          1,
+          7680
+        ],
+        [
+          7680,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7680,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          32,
+          1,
+          64
+        ],
+        [
+          32,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "bfloat16-He7680-B32S1-decode | [B:He-enum-7680]"
+    }
+  ],
+  "supplementary": [
+    {
+      "case_id": "supp_1",
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          2,
+          3,
+          6144
+        ],
+        [
+          6144,
+          1536
+        ],
+        [
+          1536,
+          1536
+        ],
+        [
+          8,
+          128,
+          512
+        ],
+        [
+          6144,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          2,
+          3,
+          64
+        ],
+        [
+          2,
+          3,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 8,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "supp-B2S3-He6144-N8-odd-S",
+      "seed": 921476603
+    },
+    {
+      "case_id": "supp_2",
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          1,
+          1,
+          7680
+        ],
+        [
+          7680,
+          1536
+        ],
+        [
+          1536,
+          192
+        ],
+        [
+          1,
+          128,
+          512
+        ],
+        [
+          7680,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          1,
+          1,
+          64
+        ],
+        [
+          1,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 1,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "supp-B1S1-He7680-N1-decode-min-heads",
+      "seed": 2021049838
+    },
+    {
+      "case_id": "supp_3",
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          4,
+          5,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          6144
+        ],
+        [
+          32,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          4,
+          5,
+          64
+        ],
+        [
+          4,
+          5,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 32,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "supp-B4S5-He7168-N32-odd-S-non-default-N",
+      "seed": 42121693
+    },
+    {
+      "case_id": "supp_4",
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          3,
+          7,
+          6144
+        ],
+        [
+          6144,
+          1536
+        ],
+        [
+          1536,
+          768
+        ],
+        [
+          4,
+          128,
+          512
+        ],
+        [
+          6144,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          3,
+          7,
+          64
+        ],
+        [
+          3,
+          7,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 4,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "supp-B3S7-He6144-N4-odd-BS-non-default-N",
+      "seed": 876968676
+    },
+    {
+      "case_id": "supp_5",
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          1,
+          16,
+          7680
+        ],
+        [
+          7680,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7680,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          1,
+          16,
+          64
+        ],
+        [
+          1,
+          16,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "supp-B1S16-He7680-N128-prefill",
+      "seed": 274713723
+    },
+    {
+      "case_id": "supp_6",
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          16,
+          2,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          12288
+        ],
+        [
+          64,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          16,
+          2,
+          64
+        ],
+        [
+          16,
+          2,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 64,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "supp-B16S2-He7168-N64-MTP-non-default-N",
+      "seed": 1588264451
+    },
+    {
+      "case_id": "supp_7",
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          2,
+          1,
+          7680
+        ],
+        [
+          7680,
+          1536
+        ],
+        [
+          1536,
+          384
+        ],
+        [
+          2,
+          128,
+          512
+        ],
+        [
+          7680,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          2,
+          1,
+          64
+        ],
+        [
+          2,
+          1,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 2,
+        "rmsnorm_epsilon_cq": 1e-08,
+        "rmsnorm_epsilon_ckv": 0.001
+      },
+      "note": "supp-B2S1-He7680-N2-eps-boundary",
+      "seed": 1362953252
+    },
+    {
+      "case_id": "supp_8",
+      "operator": "MlaProlog",
+      "dtype": [
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16",
+        "bfloat16"
+      ],
+      "input_shape": [
+        [
+          128,
+          2,
+          7168
+        ],
+        [
+          7168,
+          1536
+        ],
+        [
+          1536,
+          24576
+        ],
+        [
+          128,
+          128,
+          512
+        ],
+        [
+          7168,
+          576
+        ],
+        [
+          1536
+        ],
+        [
+          512
+        ],
+        [
+          128,
+          2,
+          64
+        ],
+        [
+          128,
+          2,
+          64
+        ]
+      ],
+      "value_range": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "attrs": {
+        "n_heads": 128,
+        "rmsnorm_epsilon_cq": 1e-05,
+        "rmsnorm_epsilon_ckv": 1e-05
+      },
+      "note": "supp-B128S2-He7168-N128-M256-large-batch",
+      "seed": 1141473820
+    }
+  ]
+}

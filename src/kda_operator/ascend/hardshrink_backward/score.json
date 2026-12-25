@@ -1,0 +1,8 @@
+{
+  "operator": "hardshrink_backward",
+  "cann_score": 0.9985862160552831,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "20432054a1f412574fbdf9f9522d955e26785d7cae14abd2c95a7fbbe20610dd",
+  "model_generated_cann_score": null
+}

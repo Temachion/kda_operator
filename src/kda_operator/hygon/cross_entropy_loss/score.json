@@ -1,0 +1,22 @@
+{
+  "operator": "cross_entropy_loss",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "dcu_cannbench_cross_entropy_loss_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 CrossEntropyLoss golden PyTorch on Hygon BW1000",
+  "speedup": 7.046632251116629,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-crossentropy/CrossEntropyLoss-20261218T032506Z-525f83/formal-1809bc52c008",
+  "origin_audit_sha256": "ba96c015b88e28c7cac627998b8d21307d94af17c02b638d2f269cdd338122ed",
+  "source_sha256": "1809bc52c008a420842aaa5873b00bd87693e46727e42340fa016560ed4c0107",
+  "files": {
+    "baseline.py": "432aeb546cdc221d3a753dc6e2f17680a790363f05de6cfe120469dd1ea9becf",
+    "cases.json": "55a9655e8f33348e6ded71c42beffba5005373cb5dc0367f0598f8deb15ab767",
+    "eval.py": "6f4e21106f2f1ef1af4948bbc18942ad799b7928939f3d45c7710ed0fa6eeaec",
+    "optimized.py": "1809bc52c008a420842aaa5873b00bd87693e46727e42340fa016560ed4c0107",
+    "reference.py": "4210a5aff1cc7da2f747e6cbd59c730a77ce225a51741a95ccd25cb6bd842ede",
+    "result.json": "41fef073e99708e4fac27750d6c9cfec21a33cf85ecede815a7b21ccd86193d4"
+  }
+}

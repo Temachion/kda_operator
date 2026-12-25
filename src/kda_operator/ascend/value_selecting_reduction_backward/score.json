@@ -1,0 +1,8 @@
+{
+  "operator": "value_selecting_reduction_backward",
+  "cann_score": 1.3492307218562967,
+  "reference_kind": "CANN_zeros_scatter_composition",
+  "formal_cases": 96,
+  "source_sha256": "aaf74e7b4c22ef3941480023b67c16a52ec81f9b5071151832cc492d985d532e",
+  "model_generated_cann_score": null
+}

@@ -1,0 +1,23 @@
+{
+  "operator": "conv3d_backprop_filter",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "CANNBench golden（PyTorch）",
+  "reference_kind": "nvidia_cannbench_conv3dbackpropfilter_golden_v2.1.1",
+  "baseline_scope": "CANNBench v2.1.1 Conv3DBackpropFilter golden PyTorch on local NVIDIA RTX 5090 (golden-faithful: reference.conv_3d_backprop_filter called by keyword on cuda:0 with the same device inputs and effective attrs; includes F.pad before F.grad.conv3d_weight; original dtype; the imported bundle has no evaluator and no RTX 5090 baseline_perf_us; the CANNBench 910b2 metadata is not comparable)",
+  "speedup": 1.650408641093837,
+  "timed_cases": 20,
+  "replay": "task",
+  "extra_runtime": null,
+  "origin": "runs-rtx5090/conv3dbackpropfilter-rtx5090-r1/formal-22b507b060ca",
+  "source_sha256": "22b507b060ca49e5134f544ad7cbd8f4619444222c554f1a1460c7786075f57d",
+  "files": {
+    "baseline.py": "c0f0c94c773620e76dc4629826fcef32ce92a19cc3e575c7f62f7011fe9d5298",
+    "cases.json": "49afb977becf1102506611a260f707eb59fc35a94d71648932734f167790cdf5",
+    "eval.py": "6317e2cbfffa16248395cac62e342d9e95703f9b20345ef74711ae60a8c14c32",
+    "optimized.py": "22b507b060ca49e5134f544ad7cbd8f4619444222c554f1a1460c7786075f57d",
+    "reference.py": "e0198ca577a8b86b0c896b65990329fe0d20c1c92f982460d73f1e7f6d0b1673",
+    "result.json": "58a9e34d20d0ceb1561e4c44f747d23d939549a0e6f40c3c9f939d03cdf8aad9",
+    "supplementary_cases.json": "21f9523cf0d3ce4c886112963f865043fa05f58744aa04bf451511de02fda2ca"
+  }
+}

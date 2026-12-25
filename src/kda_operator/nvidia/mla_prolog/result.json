@@ -1,0 +1,1274 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "full_passed": true,
+  "score": 1.0069750037061684,
+  "cases": [
+    {
+      "case_id": 1,
+      "B": 1,
+      "S": 1,
+      "M": 1,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.097534,
+      "cand_ms": 0.09755,
+      "speedup": 0.999836,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 1.9569787427451557e-07,
+          "mare": 0.0065359477123849265
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 50,
+      "timing_raw_ms": {
+        "golden": [
+          0.098957,
+          0.097534,
+          0.097538,
+          0.097595,
+          0.097443,
+          0.097407,
+          0.09728
+        ],
+        "cand": [
+          0.09811,
+          0.097951,
+          0.097666,
+          0.097439,
+          0.09748,
+          0.09755,
+          0.09745
+        ]
+      }
+    },
+    {
+      "case_id": 2,
+      "B": 4,
+      "S": 1,
+      "M": 4,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.097966,
+      "cand_ms": 0.098022,
+      "speedup": 0.999432,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 5.327455817746261e-07,
+          "mare": 0.006410256410224307
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 4.5430143606105663e-07,
+          "mare": 0.007692306177515092
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 50,
+      "timing_raw_ms": {
+        "golden": [
+          0.098287,
+          0.097966,
+          0.097896,
+          0.098133,
+          0.097867,
+          0.098235,
+          0.097885
+        ],
+        "cand": [
+          0.097896,
+          0.097909,
+          0.097829,
+          0.098022,
+          0.098757,
+          0.098161,
+          0.098207
+        ]
+      }
+    },
+    {
+      "case_id": 3,
+      "B": 32,
+      "S": 1,
+      "M": 32,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.12182,
+      "cand_ms": 0.12151,
+      "speedup": 1.002546,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 3.572871899666028e-07,
+          "mare": 0.007575757575712738
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 4.2059182690510874e-07,
+          "mare": 0.03488106283100733
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 8.500345105235055e-07,
+          "mare": 0.007172601387991325
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "golden": [
+          0.121375,
+          0.121346,
+          0.122164,
+          0.121841,
+          0.12182,
+          0.122128,
+          0.121314
+        ],
+        "cand": [
+          0.121514,
+          0.121493,
+          0.121795,
+          0.121739,
+          0.12151,
+          0.121429,
+          0.121504
+        ]
+      }
+    },
+    {
+      "case_id": 4,
+      "B": 64,
+      "S": 1,
+      "M": 64,
+      "N": 64,
+      "He": 7168,
+      "golden_ms": 0.113857,
+      "cand_ms": 0.113853,
+      "speedup": 1.000037,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 4.196058621735479e-07,
+          "mare": 0.007692307692261464
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 9.10786856279862e-07,
+          "mare": 0.07287686618081644
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 6.633675763884944e-07,
+          "mare": 0.006992846754124168
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 1.4361074828323538e-06,
+          "mare": 0.005882296249681321
+        }
+      ],
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "golden": [
+          0.113919,
+          0.113642,
+          0.113857,
+          0.113902,
+          0.114039,
+          0.113696,
+          0.11371
+        ],
+        "cand": [
+          0.113559,
+          0.114002,
+          0.11377,
+          0.113853,
+          0.113883,
+          0.113482,
+          0.113957
+        ]
+      }
+    },
+    {
+      "case_id": 5,
+      "B": 128,
+      "S": 1,
+      "M": 128,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.286949,
+      "cand_ms": 0.272408,
+      "speedup": 1.053379,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 5.3686016712888174e-06,
+          "mare": 0.007751937984449176
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 4.6539315036001024e-07,
+          "mare": 0.03191044407901455
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 4.3454122656780994e-07,
+          "mare": 0.006060575970764635
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 5.086262885199656e-07,
+          "mare": 0.0041666665555555584
+        }
+      ],
+      "timing_iters": 20,
+      "timing_raw_ms": {
+        "golden": [
+          0.286949,
+          0.28741,
+          0.287064,
+          0.287298,
+          0.28624,
+          0.286762,
+          0.286627
+        ],
+        "cand": [
+          0.272485,
+          0.272445,
+          0.271706,
+          0.27196,
+          0.272408,
+          0.27244,
+          0.272406
+        ]
+      }
+    },
+    {
+      "case_id": 6,
+      "B": 1,
+      "S": 4,
+      "M": 4,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.098365,
+      "cand_ms": 0.098036,
+      "speedup": 1.003355,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 3.633909641896127e-07,
+          "mare": 0.007692307692261464
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 50,
+      "timing_raw_ms": {
+        "golden": [
+          0.098365,
+          0.097915,
+          0.098389,
+          0.098396,
+          0.097898,
+          0.098787,
+          0.097923
+        ],
+        "cand": [
+          0.097839,
+          0.097782,
+          0.098298,
+          0.098328,
+          0.098036,
+          0.097858,
+          0.098141
+        ]
+      }
+    },
+    {
+      "case_id": 7,
+      "B": 1,
+      "S": 16,
+      "M": 16,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.103054,
+      "cand_ms": 0.103175,
+      "speedup": 0.998821,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 2.870955382086384e-07,
+          "mare": 0.007751937984308335
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 4.919054296438165e-07,
+          "mare": 0.007633586294505275
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 40,
+      "timing_raw_ms": {
+        "golden": [
+          0.103054,
+          0.103542,
+          0.103046,
+          0.103267,
+          0.102958,
+          0.103133,
+          0.102873
+        ],
+        "cand": [
+          0.103628,
+          0.103082,
+          0.103334,
+          0.103159,
+          0.10321,
+          0.102986,
+          0.103175
+        ]
+      }
+    },
+    {
+      "case_id": 8,
+      "B": 8,
+      "S": 8,
+      "M": 64,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.166791,
+      "cand_ms": 0.166625,
+      "speedup": 1.000999,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 7.067074799180826e-06,
+          "mare": 0.006451612903193288
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 2.7233703932416747e-07,
+          "mare": 0.007692307680473374
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 1.3196761322197634e-06,
+          "mare": 0.005405393437572151
+        }
+      ],
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "golden": [
+          0.167372,
+          0.166726,
+          0.166613,
+          0.166848,
+          0.166259,
+          0.166791,
+          0.166849
+        ],
+        "cand": [
+          0.166014,
+          0.166262,
+          0.166625,
+          0.166213,
+          0.166752,
+          0.166893,
+          0.167564
+        ]
+      }
+    },
+    {
+      "case_id": 9,
+      "B": 4,
+      "S": 16,
+      "M": 64,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.166432,
+      "cand_ms": 0.166064,
+      "speedup": 1.002216,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 5.184704468418309e-06,
+          "mare": 0.007751937984449176
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 5.186745084720918e-07,
+          "mare": 0.007692307690828403
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "golden": [
+          0.166432,
+          0.1669,
+          0.166402,
+          0.166853,
+          0.166246,
+          0.166323,
+          0.166512
+        ],
+        "cand": [
+          0.165791,
+          0.166098,
+          0.166064,
+          0.166269,
+          0.166049,
+          0.165952,
+          0.166544
+        ]
+      }
+    },
+    {
+      "case_id": 10,
+      "B": 2,
+      "S": 16,
+      "M": 32,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.121841,
+      "cand_ms": 0.12165,
+      "speedup": 1.00157,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 3.5937697446251727e-07,
+          "mare": 0.0076335877862140165
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 8.549820239819012e-08,
+          "mare": 0.005586592078898912
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 4.4761804015756376e-07,
+          "mare": 0.007333773969941525
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 3.17065733576489e-06,
+          "mare": 0.006493506223646495
+        }
+      ],
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "golden": [
+          0.121805,
+          0.121841,
+          0.121853,
+          0.121904,
+          0.121281,
+          0.121895,
+          0.121674
+        ],
+        "cand": [
+          0.12165,
+          0.121045,
+          0.121776,
+          0.121823,
+          0.121844,
+          0.12128,
+          0.121418
+        ]
+      }
+    },
+    {
+      "case_id": 11,
+      "B": 1,
+      "S": 1,
+      "M": 1,
+      "N": 128,
+      "He": 6144,
+      "golden_ms": 0.09556,
+      "cand_ms": 0.095501,
+      "speedup": 1.000617,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 1.5895003119594597e-07,
+          "mare": 0.005235602094219422
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 50,
+      "timing_raw_ms": {
+        "golden": [
+          0.095332,
+          0.095734,
+          0.095478,
+          0.095578,
+          0.09556,
+          0.095663,
+          0.095457
+        ],
+        "cand": [
+          0.095501,
+          0.095302,
+          0.09563,
+          0.095566,
+          0.095478,
+          0.095537,
+          0.095373
+        ]
+      }
+    },
+    {
+      "case_id": 12,
+      "B": 32,
+      "S": 1,
+      "M": 32,
+      "N": 128,
+      "He": 6144,
+      "golden_ms": 0.117617,
+      "cand_ms": 0.117677,
+      "speedup": 0.999492,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 3.271235751369223e-07,
+          "mare": 0.007692307692261464
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 4.187025803855504e-07,
+          "mare": 0.007812499975585937
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 6.068856245885964e-07,
+          "mare": 0.0051813464629923865
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "golden": [
+          0.117617,
+          0.117941,
+          0.117975,
+          0.117249,
+          0.117634,
+          0.117519,
+          0.117487
+        ],
+        "cand": [
+          0.117039,
+          0.117677,
+          0.117938,
+          0.117789,
+          0.117653,
+          0.117583,
+          0.118085
+        ]
+      }
+    },
+    {
+      "case_id": 13,
+      "B": 128,
+      "S": 1,
+      "M": 128,
+      "N": 128,
+      "He": 6144,
+      "golden_ms": 0.282706,
+      "cand_ms": 0.26913,
+      "speedup": 1.050444,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 5.168916440388415e-06,
+          "mare": 0.011695899428888296
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 7.257291125407135e-07,
+          "mare": 0.03332501337875508
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 5.440459565201583e-07,
+          "mare": 0.007194223404648154
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 7.443311156863519e-07,
+          "mare": 0.0060975604997025945
+        }
+      ],
+      "timing_iters": 20,
+      "timing_raw_ms": {
+        "golden": [
+          0.282728,
+          0.283122,
+          0.282357,
+          0.283453,
+          0.282163,
+          0.282466,
+          0.282706
+        ],
+        "cand": [
+          0.26968,
+          0.269115,
+          0.268942,
+          0.269309,
+          0.268901,
+          0.26943,
+          0.26913
+        ]
+      }
+    },
+    {
+      "case_id": 14,
+      "B": 1,
+      "S": 16,
+      "M": 16,
+      "N": 128,
+      "He": 6144,
+      "golden_ms": 0.098845,
+      "cand_ms": 0.099241,
+      "speedup": 0.99601,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 4.09078508753372e-07,
+          "mare": 0.0075757575756679
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 4.806971568000689e-07,
+          "mare": 0.006756754419284958
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 40,
+      "timing_raw_ms": {
+        "golden": [
+          0.099563,
+          0.098709,
+          0.098746,
+          0.099229,
+          0.098744,
+          0.098845,
+          0.099506
+        ],
+        "cand": [
+          0.099228,
+          0.098894,
+          0.099462,
+          0.098795,
+          0.099678,
+          0.099596,
+          0.099241
+        ]
+      }
+    },
+    {
+      "case_id": 15,
+      "B": 4,
+      "S": 16,
+      "M": 64,
+      "N": 128,
+      "He": 6144,
+      "golden_ms": 0.164032,
+      "cand_ms": 0.163931,
+      "speedup": 1.000618,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 4.978149679254048e-06,
+          "mare": 0.007751937984449176
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 8.619487163790016e-07,
+          "mare": 0.07585016996748807
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 8.111678120671006e-07,
+          "mare": 0.007384464674280597
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 1.7820482744152632e-06,
+          "mare": 0.007299269732004918
+        }
+      ],
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "golden": [
+          0.163394,
+          0.16426,
+          0.163868,
+          0.163829,
+          0.164089,
+          0.164645,
+          0.164032
+        ],
+        "cand": [
+          0.163625,
+          0.163646,
+          0.163931,
+          0.164132,
+          0.163454,
+          0.164084,
+          0.164028
+        ]
+      }
+    },
+    {
+      "case_id": 16,
+      "B": 60,
+      "S": 2,
+      "M": 120,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.267674,
+      "cand_ms": 0.267882,
+      "speedup": 0.999224,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 5.141568016657375e-06,
+          "mare": 0.0078124999023437515
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 6.59152234648547e-07,
+          "mare": 0.047003281355475365
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 2.3739818716333006e-07,
+          "mare": 0.005240022895797961
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 20,
+      "timing_raw_ms": {
+        "golden": [
+          0.268304,
+          0.268229,
+          0.267128,
+          0.269096,
+          0.26749,
+          0.267539,
+          0.267674
+        ],
+        "cand": [
+          0.267882,
+          0.267899,
+          0.267195,
+          0.270966,
+          0.26803,
+          0.267699,
+          0.267618
+        ]
+      }
+    },
+    {
+      "case_id": 17,
+      "B": 64,
+      "S": 4,
+      "M": 256,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.502556,
+      "cand_ms": 0.487789,
+      "speedup": 1.030273,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 2.2909038338723963e-06,
+          "mare": 0.007751937984449176
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 4.770982067499976e-07,
+          "mare": 0.036761162971211056
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 3.089691016362123e-07,
+          "mare": 0.007246375467339044
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 3.0517577880859377e-07,
+          "mare": 0.00499999996
+        }
+      ],
+      "timing_iters": 15,
+      "timing_raw_ms": {
+        "golden": [
+          0.50422,
+          0.501391,
+          0.502157,
+          0.502556,
+          0.502076,
+          0.504634,
+          0.504685
+        ],
+        "cand": [
+          0.488277,
+          0.487539,
+          0.487789,
+          0.4872,
+          0.488262,
+          0.486091,
+          0.501687
+        ]
+      }
+    },
+    {
+      "case_id": 18,
+      "B": 96,
+      "S": 2,
+      "M": 192,
+      "N": 128,
+      "He": 6144,
+      "golden_ms": 0.379236,
+      "cand_ms": 0.377555,
+      "speedup": 1.004452,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 5.325624601705309e-06,
+          "mare": 0.007751937984449176
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 5.742902824527918e-07,
+          "mare": 0.05849432559947878
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 5.322048534531395e-07,
+          "mare": 0.0067561584167594585
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 9.762777022855364e-07,
+          "mare": 0.0078124000012799845
+        }
+      ],
+      "timing_iters": 15,
+      "timing_raw_ms": {
+        "golden": [
+          0.378289,
+          0.37958,
+          0.379017,
+          0.37847,
+          0.379236,
+          0.379292,
+          0.379285
+        ],
+        "cand": [
+          0.377555,
+          0.376683,
+          0.377001,
+          0.376723,
+          0.377916,
+          0.378046,
+          0.378091
+        ]
+      }
+    },
+    {
+      "case_id": 19,
+      "B": 1,
+      "S": 1,
+      "M": 1,
+      "N": 128,
+      "He": 7168,
+      "golden_ms": 0.097718,
+      "cand_ms": 0.09761,
+      "speedup": 1.001115,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 1.6716704971417154e-07,
+          "mare": 0.005747126436755805
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 0.0,
+          "mare": 0.0
+        }
+      ],
+      "timing_iters": 50,
+      "timing_raw_ms": {
+        "golden": [
+          0.098137,
+          0.097635,
+          0.098002,
+          0.097704,
+          0.097727,
+          0.097644,
+          0.097718
+        ],
+        "cand": [
+          0.09751,
+          0.097478,
+          0.097985,
+          0.097813,
+          0.097506,
+          0.09761,
+          0.097747
+        ]
+      }
+    },
+    {
+      "case_id": 20,
+      "B": 32,
+      "S": 1,
+      "M": 32,
+      "N": 128,
+      "He": 7680,
+      "golden_ms": 0.121599,
+      "cand_ms": 0.121883,
+      "speedup": 0.997672,
+      "outputs_pass": true,
+      "correctness": "passed",
+      "outputs": [
+        {
+          "name": "query",
+          "passed": true,
+          "mere": 3.0632476559708155e-07,
+          "mare": 0.007751937984449176
+        },
+        {
+          "name": "query_rope",
+          "passed": true,
+          "mere": 1.77832386641982e-07,
+          "mare": 0.0062111800933605955
+        },
+        {
+          "name": "c_kv",
+          "passed": true,
+          "mere": 3.8456817698171464e-07,
+          "mare": 0.006300765011668413
+        },
+        {
+          "name": "k_rope",
+          "passed": true,
+          "mere": 2.405015783025899e-06,
+          "mare": 0.004925472323637041
+        }
+      ],
+      "timing_iters": 30,
+      "timing_raw_ms": {
+        "golden": [
+          0.121393,
+          0.121539,
+          0.121625,
+          0.121818,
+          0.121463,
+          0.121599,
+          0.121722
+        ],
+        "cand": [
+          0.121488,
+          0.121595,
+          0.121904,
+          0.121883,
+          0.122,
+          0.121625,
+          0.122107
+        ]
+      }
+    }
+  ],
+  "failed_cases": [],
+  "supplementary": {
+    "passed": 8,
+    "total": 8,
+    "failed_cases": []
+  },
+  "source_sha256": "730664ba8ada7e8d57982485d55923654322331998a7ee6b9b8ed01e9aa5ea1e",
+  "baseline_provenance": {
+    "name": "community_best_mla_prolog_rtx5090",
+    "label": "community-best MlaProlog single-file Triton candidate (prior optimized campaign best, sha 8aa762e6, 3.8834x golden, 145.0us geomean) on RTX 5090",
+    "reference_kind": "community_best_mla_prolog_rtx5090_r1",
+    "version": "mla_prolog_triton_8aa762e6",
+    "pinned_path": "/home/songpl/orca/projects/kda/experiments/mla-prolog-r4/run/task-snapshot/baseline_pinned.py",
+    "pinned_sha256": "8aa762e68aac342e36ed12fe8fcb675b68a62bc550a466610c6511e4d110afa4",
+    "source": "prior MlaProlog optimization campaign best (runs-mlaprolog/mla-prolog-r1 formal-8aa762e68aac, frozen & independently reviewed); no published single-call NVIDIA community op exists (see baseline.py docstring)",
+    "entry": "baseline_pinned.mla_prolog",
+    "full_call_boundary": "full mla_prolog(token_x, w_dq, w_uq_qr, w_uk, w_dkv_kr, gamma_cq, gamma_ckv, rope_sin, rope_cos, n_heads=..., eps...) call incl. all allocations/kernels; no caching or precomputed work",
+    "gpu": "NVIDIA GeForce RTX 5090 (cc 12.0, sm_120)",
+    "torch": "2.14.1+cu130"
+  },
+  "score_definition": "geometric mean of baseline_ms / candidate_ms over the 20 official cases; baseline = community-best MlaProlog full call (baseline.py); correctness oracle remains CANNBench v2.1.1 golden (reference.py)",
+  "device": "NVIDIA GeForce RTX 5090",
+  "golden_precision": "fp64_cpu",
+  "golden_reference_device": "cpu_fp64",
+  "native_reference_device": "cuda:0",
+  "checker": "relative_error",
+  "threshold": 0.0078125,
+  "eval_seed": 0,
+  "timing": {
+    "warmup": 10,
+    "trials": 7,
+    "iters_by_M": [
+      [
+        4,
+        50
+      ],
+      [
+        16,
+        40
+      ],
+      [
+        64,
+        30
+      ],
+      [
+        128,
+        20
+      ],
+      [
+        1073741824,
+        15
+      ]
+    ],
+    "metric": "median full-call CUDA-event latency (ms), baseline (community-best) and candidate interleaved per case; correctness oracle = CANNBench golden",
+    "torch_allow_tf32": false
+  },
+  "reason": "20 official cases, geometric mean speedup vs community-best MlaProlog baseline (baseline.py, prior optimized Triton 8aa762e6); correctness oracle = CANNBench v2.1.1 golden PyTorch",
+  "device_index": 0,
+  "compute_capability": "12.0",
+  "torch": "2.14.1+cu130",
+  "elapsed_s": 36.326,
+  "official": {
+    "passed": 20,
+    "total": 20
+  },
+  "timed_cases": 20
+}

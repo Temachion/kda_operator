@@ -1,0 +1,8 @@
+{
+  "operator": "hardswish",
+  "cann_score": 0.8492181060338365,
+  "reference_kind": "CANN_native_single_api",
+  "formal_cases": 30,
+  "source_sha256": "581ad44a1694f4311efaa907e84874a5b33e9df5e8a751cd2859513a72ac1101",
+  "model_generated_cann_score": null
+}

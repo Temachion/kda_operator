@@ -1,0 +1,22 @@
+{
+  "operator": "scatter_block_update",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "PyTorch 原地高级索引",
+  "reference_kind": "dcu_cannbench_scatter_block_update_inplace_pytorch_v2.1.1",
+  "baseline_scope": "in-place PyTorch advanced-indexing assignment on Hygon BW1000",
+  "speedup": 6.289116526005127,
+  "timed_cases": 20,
+  "replay": "task",
+  "origin": "runs-scatter-block-update/bw1000-r1/formal-64871a467bcb",
+  "origin_audit_sha256": "917294dc3d2ca2361fddf6c918860ecbbbdaff8c34f8476937ad12734d3f1def",
+  "source_sha256": "64871a467bcbfacd0fa3bc63e856866de1708fdfaf1efb4a78a0ae14c96fe5b0",
+  "files": {
+    "baseline.py": "521a39ec84da2c4903a60124bb143248208f3f8147e669435a150a548c2ffb76",
+    "cases.json": "8dfd5a4186075622d4e8e549ad4d853d289bcef6fab8b1f8b647a161d0f7ba68",
+    "eval.py": "2959b7110bd41037092409ae56aa2f55398ae51be1ac38fc9738e7f52c89245d",
+    "optimized.py": "64871a467bcbfacd0fa3bc63e856866de1708fdfaf1efb4a78a0ae14c96fe5b0",
+    "reference.py": "22eb14155201bd85fd2c146239e5e5a5702eb08ef25d81ac442bfc93206b0164",
+    "result.json": "89d0a25f65238a54a0acc714ce31294d8382cb56ad6bf6c6982cfcc1e242f101"
+  }
+}
