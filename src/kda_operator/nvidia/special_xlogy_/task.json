@@ -1,0 +1,50 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "special_xlogy_",
+  "source": "starter.py",
+  "backend": "nvidia",
+  "gate": "strict_triton",
+  "reference": {
+    "kind": "pytorch",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "min(native torch 2.14.1+cu130 A.xlogy_(B), torch.xlogy_(A,B), torch.xlogy(A,B,out=A), torch.special.xlogy(A,B,out=A) ATen CUDA kernel full-calls, FlagGems 28edd388 special_xlogy_ full-call) on RTX 5090 (cuDNN 9.24 has no xlogy pointwise primitive or PyTorch binding)",
+    "reference_kind": "rtx5090_best_of_native_xlogy_entries_and_flag_gems_special_xlogy_",
+    "path": "baseline.py"
+  },
+  "preflight": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "preflight",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "preflight.json",
+    "timeout_seconds": 1800
+  },
+  "evaluate": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "evaluate",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "result.json",
+    "formal_cases": 12,
+    "timeout_seconds": 3600
+  },
+  "snapshot": {
+    "exclude": [
+      "__pycache__"
+    ]
+  }
+}

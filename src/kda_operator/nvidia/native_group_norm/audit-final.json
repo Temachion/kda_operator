@@ -1,0 +1,68 @@
+{
+  "evidence_verified": true,
+  "backend": "nvidia",
+  "reference_kind": "rtx5090_native_group_norm__pytorch_v1",
+  "rows": [
+    {
+      "operator": "native_group_norm",
+      "source_sha256": "3730249253c71e23bf8651c10dc3adca0ed5a8f42e26743b1037424c24f18ac0",
+      "full_passed": true,
+      "formal_cases": 9,
+      "geo_mean": 1.7103,
+      "accepted": true,
+      "checks": {
+        "official": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "supplementary": {
+          "status": "passed",
+          "passed": 42,
+          "total": 42
+        },
+        "contract": {
+          "status": "passed",
+          "passed": 9,
+          "total": 9
+        },
+        "baseline_native": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "baseline_native_api": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "baseline_cudnn_class": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "baseline_flag_gems": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/native_group_norm_rtx5090/task.json"
+      }
+    }
+  ],
+  "command": [
+    "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+    "eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/ngn-20261229-stage2/formal-3730249253c7/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/ngn-20261229-stage2/formal-3730249253c7/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-rtx5090/ngn-20261229-stage2/formal-3730249253c7/evaluation/command.log"
+}

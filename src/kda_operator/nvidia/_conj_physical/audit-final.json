@@ -1,0 +1,37 @@
+{
+  "evidence_verified": true,
+  "backend": "nvidia",
+  "reference_kind": "pytorch",
+  "rows": [
+    {
+      "operator": "_conj_physical",
+      "source_sha256": "197cfc687067c1379454b850a5963a97dd5a6a43cc6bd3ad3cc1891812e07b5f",
+      "full_passed": true,
+      "formal_cases": 6,
+      "geo_mean": 1.09970188824641,
+      "accepted": true,
+      "checks": {
+        "task_evaluate": {
+          "status": "passed"
+        },
+        "supplementary": {
+          "passed": 16,
+          "total": 16
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/conj_physical_rtx5090/task.json"
+      }
+    }
+  ],
+  "command": [
+    "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+    "eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/conj-20261228-stage2/formal-197cfc687067/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/conj-20261228-stage2/formal-197cfc687067/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-rtx5090/conj-20261228-stage2/formal-197cfc687067/evaluation/command.log"
+}

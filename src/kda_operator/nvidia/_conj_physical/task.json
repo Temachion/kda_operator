@@ -1,0 +1,44 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "_conj_physical",
+  "source": "starter.py",
+  "backend": "nvidia",
+  "gate": "strict_triton",
+  "reference": {
+    "kind": "pytorch",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "min(native ATen CUDA _conj_physical full-call, FlagGems 28edd388 _conj_physical full-call) @ cuda:0 RTX 5090; cuDNN has no _conj_physical API",
+    "reference_kind": "rtx5090_best_of_native_aten_cuda_and_flag_gems_conj_physical"
+  },
+  "preflight": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "preflight",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "preflight.json",
+    "timeout_seconds": 900
+  },
+  "evaluate": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "evaluate",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "result.json",
+    "formal_cases": 6,
+    "timeout_seconds": 1800
+  }
+}

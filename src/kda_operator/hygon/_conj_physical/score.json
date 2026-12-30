@@ -1,0 +1,31 @@
+{
+  "operator": "_conj_physical",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "原生 PyTorch HIP / FlagGems 5.4.0（取最快）",
+  "reference_kind": "dcu_conj_physical_best_of_native_torch_flag_gems_5.4.0",
+  "baseline_scope": "min(native torch 2.9.0+das ATen _conj_physical HIP/CUDA kernel full-call, FlagGems 5.4.0 _conj_physical orchestration with flag_gems copy_ + conj_physical_kernel) on Hygon BW1000",
+  "speedup": 1.2963,
+  "timed_cases": 6,
+  "replay": "task",
+  "origin": "runs-bw1000/conj_physical-20261228-bw1000-r1/formal-0bfafb552f9a",
+  "origin_audit_sha256": "7d0ebbd4058c9fd96892f24f9c70d4b82fa044c25734cfb598787ccdb2b89175",
+  "source_sha256": "0bfafb552f9aef34f7ba62449ee0d8e6aeb720513b096b9d9e06cc074a85ddf3",
+  "files": {
+    "PROVENANCE.md": "a825af943b1e61f6cda413e861dd8d06fe1852a09704615881e1987d09bb8c4c",
+    "audit-final.json": "7d0ebbd4058c9fd96892f24f9c70d4b82fa044c25734cfb598787ccdb2b89175",
+    "baseline-notes.md": "36fc059bffa49457dccac164efe1937065fc3a6dfaa6e8e9fc4f397e754b818e",
+    "baseline.py": "683ea73076c0be0ecf8ec4b268496cc8cffd3e74fc71f628abe596a41a90f0ef",
+    "correctness.jsonl": "ed26dab39218dcd4f4648de954d1e1b5ea77351e7189d84fee1f8804a6ad07a4",
+    "definition.json": "62e782afd80bb63dccdf59e98eadec33b2de28a0df59228f8071f353ab006811",
+    "eval.py": "d917776e687a7b669df44b9e2c9016b642dd30e0c29bf9c6fa58b8cc2027ae70",
+    "optimized.py": "0bfafb552f9aef34f7ba62449ee0d8e6aeb720513b096b9d9e06cc074a85ddf3",
+    "reference.py": "1c0283ce6d2bb8c8eb5ad93ca3ec1e48b806fad31dfbe3cd82eef3940e45ad25",
+    "remote_eval.py": "bce7dce22d266d2dd7d0f4f2f785617f306ea561db73900c0de63adc62fb369f",
+    "result.json": "00df8530d44125cd1f3110b87a671dfaebc37cd654d949ced16bb97618ee6495",
+    "starter.py": "8f8f066f5aefedb5a9247f529db5dcf75bb540d2af5242c38fcd98fc970dc982",
+    "task-manifest.json": "9710345b9f7901c2a87db116a3354de58bf7ebffc72c702968a69a38bbdfbb95",
+    "task.json": "60c4c6bad83d100c98b02b09af06477e38b1def5df1482be09463574fdb68fe6",
+    "timing.jsonl": "da9dfd67469ef6cac80e6361b22f3c32e430b68b1efc31ef1bd27b6ad5e75a81"
+  }
+}

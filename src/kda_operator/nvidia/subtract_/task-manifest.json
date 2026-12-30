@@ -1,0 +1,160 @@
+{
+  "schema": "hgkda.task-manifest/v1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "5eb112cf822fd1faeac69854dabce68e58e780d06d3e722e7bdfae5121a4a694",
+      "bytes": 537
+    },
+    {
+      "path": "flag_gems_baseline.py",
+      "sha256": "890f8fadb681a7af7eefd61e87d8ce4874c477eced7a9bac35e3112055761345",
+      "bytes": 39995
+    },
+    {
+      "path": "baseline.py",
+      "sha256": "c9d5f7c7f9d4926323635c2e9cdc397317b7c9e3e4cb27302b5810e4ff265cf9",
+      "bytes": 7812
+    },
+    {
+      "path": "timing.jsonl",
+      "sha256": "86e1bf2349551f29a9c97b2d77f00dc064c98455685542f68b21f3cde42a3a1c",
+      "bytes": 2444
+    },
+    {
+      "path": "reference.py",
+      "sha256": "c57f4e1e8a817d70976133174598e6bf06b372ddaceb0c3f751b9a0b1c5d07c5",
+      "bytes": 2411
+    },
+    {
+      "path": "task.json",
+      "sha256": "d8ffb9dc3b4dfe6122b943239b7dcab496a531f71c91bbe91a87d9cc45c2418b",
+      "bytes": 1364
+    },
+    {
+      "path": "baseline-notes.md",
+      "sha256": "d00b62d1287d69b70a84da02518d3b9c9795584633127141fcf8e7e82be5a651",
+      "bytes": 13494
+    },
+    {
+      "path": "eval.py",
+      "sha256": "b3ee0612725886631165118097f044b85882e507eafb503679cf202107512146",
+      "bytes": 79018
+    },
+    {
+      "path": "starter.py",
+      "sha256": "315b3478a6fa69e24d4e2fab15654cf3f8666360d65ac3d3e69078d9ba6f0e1d",
+      "bytes": 8351
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "064fe6b2df622ab99b2cd2920c437ff5aff0f9678c54df8ca571b3c2028b77ae",
+      "bytes": 9171
+    },
+    {
+      "path": "correctness.jsonl",
+      "sha256": "32bfb2bf3c1e372a1c5a2c268ba4e2d6e0fd5886746e749f0b2ab76985f7035a",
+      "bytes": 4319
+    },
+    {
+      "path": "provenance/generated_sub_rank3_bptr_t512.upstream_unpatched.py",
+      "sha256": "79f3e03986e39cdc3604ad377ecbc5d2162e7045246641b1062a9c2c6c8dbb58",
+      "bytes": 8134
+    },
+    {
+      "path": "provenance/generated_sub_rank3_bptr_t512.patched.py",
+      "sha256": "fcacaae8d90a87b0b9348499b4163c1e64f42154cfe4e5a991c9da7f8652516f",
+      "bytes": 8132
+    },
+    {
+      "path": "provenance/generated_sub_rank2_bptr_t512.upstream_unpatched.py",
+      "sha256": "94d0f726dcbb009ac12b2fb923cf760aaf414c983559e09907a0441d748adca1",
+      "bytes": 6994
+    },
+    {
+      "path": "provenance/flag_gems_ops_sub.py",
+      "sha256": "22a5090a9639902eb3f692914b610c5f377610c65b92822ca31ae42b8741dc6e",
+      "bytes": 4048
+    },
+    {
+      "path": "provenance/generated_sub_rank1_bptr_t512.patched.py",
+      "sha256": "a8717fffd251031769f6105ceaa80c9cf273e7c0e3e58539b289173b822e6ae7",
+      "bytes": 5824
+    },
+    {
+      "path": "provenance/flag_gems_ops_subtract_.py",
+      "sha256": "a1f7cad4179e9ac58e6a53f3a8f3faf94380ac0f93acf2ba0c0c03c13c34cb56",
+      "bytes": 1111
+    },
+    {
+      "path": "provenance/upstream_compat.py",
+      "sha256": "f29a768198bebc7ef0af74b34da73aafcb28da7af65be3a0577eb4104df47af4",
+      "bytes": 4840
+    },
+    {
+      "path": "provenance/generated_sub_rank1_bptr_t512.upstream_unpatched.py",
+      "sha256": "5b83ea9dcf88b4af309df10bce4ea093377c4240aafefbeb9a3623dfccff49ff",
+      "bytes": 5826
+    },
+    {
+      "path": "provenance/generated_sub_rank2_bptr_t512.patched.py",
+      "sha256": "0d8add28aa9ec859ce2a390606c196398c791f790d7db312d628fe8a0872248a",
+      "bytes": 6992
+    },
+    {
+      "path": "provenance/cache_snapshot/code_cache/pointwise_dynamic_14d6166df582cc96a0b832e60cf1354933938e6d02779e6deff3b1aa9ec249dc_sub_func_kernel_rank_3_bptr_t512.py",
+      "sha256": "fcacaae8d90a87b0b9348499b4163c1e64f42154cfe4e5a991c9da7f8652516f",
+      "bytes": 8132
+    },
+    {
+      "path": "provenance/cache_snapshot/code_cache/pointwise_dynamic_14d6166df582cc96a0b832e60cf1354933938e6d02779e6deff3b1aa9ec249dc_sub_func_kernel_rank_1_bptr_t512.py",
+      "sha256": "a8717fffd251031769f6105ceaa80c9cf273e7c0e3e58539b289173b822e6ae7",
+      "bytes": 5824
+    },
+    {
+      "path": "provenance/cache_snapshot/code_cache/pointwise_dynamic_14d6166df582cc96a0b832e60cf1354933938e6d02779e6deff3b1aa9ec249dc_sub_func_kernel_rank_2_bptr_t512.py",
+      "sha256": "0d8add28aa9ec859ce2a390606c196398c791f790d7db312d628fe8a0872248a",
+      "bytes": 6992
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/tensor_wrapper.py",
+      "sha256": "ea4a0dbe2493ed9e52e062dc5da41cd94db043fc6ab4b53455626c6f446afdca",
+      "bytes": 4439
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/shape_utils.py",
+      "sha256": "57879cc3ac1b4cd2a448089b99a62e46130de318e44caaff7368f1776f203209",
+      "bytes": 12901
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/codegen_config_utils.py",
+      "sha256": "fd470569ef3d87a5ef6ba5044227be8443925316a4c0937a7eae5cd15a63adf1",
+      "bytes": 5621
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/libentry.py",
+      "sha256": "5ab5397d48d9c1a07f39f538644138348e8f61cee03e6feb9b8e0a7ae714e1b4",
+      "bytes": 67215
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/pointwise_dynamic.py",
+      "sha256": "d2781b6646453cfaa36050a1e7e274ac7cb050780e126e4f893b46b1fdf53f7a",
+      "bytes": 77210
+    },
+    {
+      "path": "provenance/flag_gems_src/ops/sub.py",
+      "sha256": "22a5090a9639902eb3f692914b610c5f377610c65b92822ca31ae42b8741dc6e",
+      "bytes": 4048
+    },
+    {
+      "path": "provenance/flag_gems_src/ops/subtract_.py",
+      "sha256": "a1f7cad4179e9ac58e6a53f3a8f3faf94380ac0f93acf2ba0c0c03c13c34cb56",
+      "bytes": 1111
+    },
+    {
+      "path": "provenance/flag_gems_src/runtime/backend_init.py",
+      "sha256": "46c68ebf66b4c58cfa526de10b6830843bcf410933147943c5dab1654ab28f29",
+      "bytes": 15296
+    }
+  ]
+}

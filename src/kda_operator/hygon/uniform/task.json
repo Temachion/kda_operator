@@ -1,0 +1,31 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "uniform",
+  "source": "starter.py",
+  "backend": "dcu",
+  "gate": "none",
+  "reference": {
+    "kind": "dcu_uniform_statistical_v1",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "FlagGems uniform (flag_gems/ops/uniform.py + _hygon heuristics, full-call inlining) on Hygon BW1000",
+    "reference_kind": "flag_gems_hygon_uniform"
+  },
+  "preflight": {
+    "command": ["python3", "remote_eval.py", "preflight", "--source", "{source}", "--output", "{output}"],
+    "result": "preflight.json",
+    "timeout_seconds": 3600
+  },
+  "evaluate": {
+    "command": ["python3", "remote_eval.py", "evaluate", "--source", "{source}", "--output", "{output}"],
+    "result": "result.json",
+    "formal_cases": 9,
+    "timeout_seconds": 7200
+  },
+  "snapshot": {
+    "exclude": ["provenance"]
+  }
+}

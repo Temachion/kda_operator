@@ -1,0 +1,506 @@
+{
+  "schema": "uniform.eval/v1",
+  "operator": "uniform",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "reference": "CUDA/PyTorch aten::uniform (reference.py == delivered operators/uniform/references/pytorch/oracle.py); random-operator contract: non-alias new tensor, [from_,to) range, statistics, generator state",
+  "baseline": "FlagGems uniform (pinned full-call adapter, see baseline-notes.md)",
+  "baseline_reference_kind": "flag_gems_uniform_rtx5090",
+  "source_sha256": "f3022aa133b109d9707eabcaaf2e467fa2fe5f585ddf4c5d362e2ed6bddb028c",
+  "contract_identity": {
+    "definition.json": "daffab2588aa2d7b2fdb03c5b9b00c7bdd289f3b2aa019fab53dcb1c16a07003",
+    "reference.py": "5197405ac805c77c29e6cbc67a49390a40bf1e5a60eb3fad15197b8d787da814",
+    "correctness.jsonl": "47f06b6b41b0d3787ffdad8819c291421cdb183caff81a3eddc81d244ce34bec",
+    "timing.jsonl": "1f6ca8b090bb7ccd7174b1788bffb117768433056c484aef23e0cf8dd6d7d711"
+  },
+  "status": "PASSED",
+  "score": 3.2951489150643485,
+  "geo_mean": 3.2951489150643485,
+  "min_speedup": 3.2031426448380165,
+  "worst_workload_uuid": "uniform-timing-1",
+  "correctness_passed": 47,
+  "correctness_total": 47,
+  "timing_passed": 9,
+  "timing_total": 9,
+  "full_passed": true,
+  "cases": [
+    {
+      "case": "uniform-correctness-0",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "uniform-correctness-1",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "uniform-correctness-2",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "uniform-correctness-3",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "uniform-correctness-4",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "uniform-correctness-5",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "uniform-correctness-6",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "uniform-correctness-7",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "uniform-correctness-8",
+      "passed": true,
+      "check": "frozen_contract"
+    },
+    {
+      "case": "supp-float16-empty",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float16-scalar",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float16-offset",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float16-transpose",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float16-slice2d",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float16-permuted3d",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float16-tail",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float16-range",
+      "passed": true,
+      "check": "range"
+    },
+    {
+      "case": "supp-float16-degenerate",
+      "passed": true,
+      "check": "degenerate"
+    },
+    {
+      "case": "supp-float16-strided1d",
+      "passed": true,
+      "check": "strided_storage_guard"
+    },
+    {
+      "case": "supp-bfloat16-empty",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-bfloat16-scalar",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-bfloat16-offset",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-bfloat16-transpose",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-bfloat16-slice2d",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-bfloat16-permuted3d",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-bfloat16-tail",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-bfloat16-range",
+      "passed": true,
+      "check": "range"
+    },
+    {
+      "case": "supp-bfloat16-degenerate",
+      "passed": true,
+      "check": "degenerate"
+    },
+    {
+      "case": "supp-bfloat16-strided1d",
+      "passed": true,
+      "check": "strided_storage_guard"
+    },
+    {
+      "case": "supp-float32-empty",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float32-scalar",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float32-offset",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float32-transpose",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float32-slice2d",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float32-permuted3d",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float32-tail",
+      "passed": true,
+      "check": "layout"
+    },
+    {
+      "case": "supp-float32-range",
+      "passed": true,
+      "check": "range"
+    },
+    {
+      "case": "supp-float32-degenerate",
+      "passed": true,
+      "check": "degenerate"
+    },
+    {
+      "case": "supp-float32-strided1d",
+      "passed": true,
+      "check": "strided_storage_guard"
+    },
+    {
+      "case": "supp-value-battery",
+      "passed": true,
+      "check": "magnitude_battery"
+    },
+    {
+      "case": "supp-generator-replay",
+      "passed": true,
+      "check": "generator_state"
+    },
+    {
+      "case": "supp-generator-highbits",
+      "passed": true,
+      "check": "generator_state"
+    },
+    {
+      "case": "supp-explicit-generator",
+      "passed": true,
+      "check": "generator_argument"
+    },
+    {
+      "case": "supp-inverted-range",
+      "passed": true,
+      "check": "argument_validation"
+    },
+    {
+      "case": "supp-empty",
+      "passed": true,
+      "check": "empty_tensor"
+    },
+    {
+      "case": "supp-fresh-stream",
+      "passed": true,
+      "check": "fresh_input_and_stream"
+    },
+    {
+      "case": "supp-timing-inputs",
+      "passed": true,
+      "check": "timing_contract_correctness"
+    }
+  ],
+  "per_workload": [
+    {
+      "uuid": "uniform-timing-0",
+      "phase": "timing",
+      "case": "uniform-timing-0",
+      "status": "PASSED",
+      "speedup": 3.2332744495573413,
+      "latency_ms": 0.007776246942926744,
+      "baseline_latency_ms": 0.025142740554013426,
+      "log": "",
+      "candidate_trials_ms": [
+        0.007774695786821591,
+        0.007776246942926744,
+        0.0077967566047677465,
+        0.00787596530040945,
+        0.007878223730437473,
+        0.007905071334495863
+      ],
+      "baseline_trials_ms": [
+        0.025036104108229297,
+        0.025142740554013426,
+        0.025176340377838568,
+        0.025232367505852414,
+        0.025276104588975144,
+        0.02535002745572287
+      ]
+    },
+    {
+      "uuid": "uniform-timing-1",
+      "phase": "timing",
+      "case": "uniform-timing-1",
+      "status": "PASSED",
+      "speedup": 3.2031426448380165,
+      "latency_ms": 0.007847002195090652,
+      "baseline_latency_ms": 0.025135067365232393,
+      "log": "",
+      "candidate_trials_ms": [
+        0.007793225676454592,
+        0.007837750986891377,
+        0.007847002195090652,
+        0.007862051283305258,
+        0.007865190164570593,
+        0.007874876628277534
+      ],
+      "baseline_trials_ms": [
+        0.02505945297754079,
+        0.025135067365232393,
+        0.025150771516860446,
+        0.02520373581629719,
+        0.025217430958148032,
+        0.025222119134384186
+      ]
+    },
+    {
+      "uuid": "uniform-timing-2",
+      "phase": "timing",
+      "case": "uniform-timing-2",
+      "status": "PASSED",
+      "speedup": 3.4019822535329896,
+      "latency_ms": 0.00746717654298518,
+      "baseline_latency_ms": 0.025403202083233403,
+      "log": "",
+      "candidate_trials_ms": [
+        0.007088128359058221,
+        0.00746717654298518,
+        0.007501883905446221,
+        0.007504413163871032,
+        0.007533990473358649,
+        0.007546911694036588
+      ],
+      "baseline_trials_ms": [
+        0.025321540038194555,
+        0.025403202083233403,
+        0.02542047329875819,
+        0.025426384622555354,
+        0.025526032237338875,
+        0.02556461274578033
+      ]
+    },
+    {
+      "uuid": "uniform-timing-3",
+      "phase": "timing",
+      "case": "uniform-timing-3",
+      "status": "PASSED",
+      "speedup": 3.2589120953029385,
+      "latency_ms": 0.0077666408350423434,
+      "baseline_latency_ms": 0.025310799757193206,
+      "log": "",
+      "candidate_trials_ms": [
+        0.007528368210950435,
+        0.0077666408350423434,
+        0.0077928673140650224,
+        0.00779647065588188,
+        0.007802813578358291,
+        0.007810076644235289
+      ],
+      "baseline_trials_ms": [
+        0.02502427506543364,
+        0.025291685820483033,
+        0.025310799757193206,
+        0.025339060011942676,
+        0.025349867817076464,
+        0.02535232372059312
+      ]
+    },
+    {
+      "uuid": "uniform-timing-4",
+      "phase": "timing",
+      "case": "uniform-timing-4",
+      "status": "PASSED",
+      "speedup": 3.2485485790377955,
+      "latency_ms": 0.007826901533329348,
+      "baseline_latency_ms": 0.025426069854365796,
+      "log": "",
+      "candidate_trials_ms": [
+        0.0076676721069510075,
+        0.007823673281346267,
+        0.007826901533329348,
+        0.00786022675701823,
+        0.00786438352308027,
+        0.007906240713836337
+      ],
+      "baseline_trials_ms": [
+        0.02539529179096715,
+        0.025426069854365796,
+        0.025542610518030636,
+        0.02554730704927457,
+        0.025568687772543588,
+        0.025690407622266726
+      ]
+    },
+    {
+      "uuid": "uniform-timing-5",
+      "phase": "timing",
+      "case": "uniform-timing-5",
+      "status": "PASSED",
+      "speedup": 3.4239262810815316,
+      "latency_ms": 0.007488603798873804,
+      "baseline_latency_ms": 0.025640427355571014,
+      "log": "",
+      "candidate_trials_ms": [
+        0.007479196685090628,
+        0.007488603798873804,
+        0.00749144166842597,
+        0.007492724521183398,
+        0.00750002391005083,
+        0.007574207793766251
+      ],
+      "baseline_trials_ms": [
+        0.02548960241862987,
+        0.02556428709230223,
+        0.025640427355571014,
+        0.0256669096244398,
+        0.025674667024034665,
+        0.025674995136137614
+      ]
+    },
+    {
+      "uuid": "uniform-timing-6",
+      "phase": "timing",
+      "case": "uniform-timing-6",
+      "status": "PASSED",
+      "speedup": 3.2709549272761658,
+      "latency_ms": 0.007770136578013945,
+      "baseline_latency_ms": 0.02541576652546348,
+      "log": "",
+      "candidate_trials_ms": [
+        0.00776644470613139,
+        0.007770136578013945,
+        0.007776829612980132,
+        0.007779289482617725,
+        0.007793553619928213,
+        0.007797798916973341
+      ],
+      "baseline_trials_ms": [
+        0.025399620765727084,
+        0.02541576652546348,
+        0.0254671030693397,
+        0.025475711177036578,
+        0.025549786633297634,
+        0.029841135100732233
+      ]
+    },
+    {
+      "uuid": "uniform-timing-7",
+      "phase": "timing",
+      "case": "uniform-timing-7",
+      "status": "PASSED",
+      "speedup": 3.236573081338348,
+      "latency_ms": 0.007843395204481537,
+      "baseline_latency_ms": 0.02538572178512323,
+      "log": "",
+      "candidate_trials_ms": [
+        0.007819322996115907,
+        0.007842859064254285,
+        0.007843395204481537,
+        0.007854854430763832,
+        0.00786014628102187,
+        0.00786546876891807
+      ],
+      "baseline_trials_ms": [
+        0.02532413595658717,
+        0.025327725966059138,
+        0.02538572178512323,
+        0.025385983996866788,
+        0.02543802344111413,
+        0.02545525160647401
+      ]
+    },
+    {
+      "uuid": "uniform-timing-8",
+      "phase": "timing",
+      "case": "uniform-timing-8",
+      "status": "PASSED",
+      "speedup": 3.3874908172456912,
+      "latency_ms": 0.007471930353838,
+      "baseline_latency_ms": 0.02531109546072557,
+      "log": "",
+      "candidate_trials_ms": [
+        0.007291283180996789,
+        0.007471930353838,
+        0.007473417734907373,
+        0.007484288246064373,
+        0.007511431590338761,
+        0.0075137880835706135
+      ],
+      "baseline_trials_ms": [
+        0.025247992728898667,
+        0.02531109546072557,
+        0.025334223087166912,
+        0.02535693681518023,
+        0.025418939998339246,
+        0.025436387725869054
+      ]
+    }
+  ],
+  "settings": {
+    "warmup_ms": 1000,
+    "benchmark_ms": 100,
+    "num_trials": 3
+  },
+  "recorded_at": "2026-12-25T08:22:48Z"
+}

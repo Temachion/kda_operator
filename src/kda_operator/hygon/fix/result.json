@@ -1,0 +1,2371 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "full_passed": true,
+  "score": 1.0401,
+  "raw_score": 1.040116,
+  "cases": [
+    {
+      "case_id": "fix-correctness-0",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-1",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-2",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-3",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-4",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-5",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-6",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-7",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-8",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": false
+    },
+    {
+      "case_id": "fix-correctness-9",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": false
+    },
+    {
+      "case_id": "fix-correctness-10",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": false
+    },
+    {
+      "case_id": "fix-correctness-11",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": false
+    },
+    {
+      "case_id": "fix-correctness-12",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-13",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-14",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-15",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-16",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "fix-correctness-17",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": true
+    }
+  ],
+  "official": {
+    "passed": 18,
+    "total": 18
+  },
+  "supplementary": {
+    "passed": 63,
+    "total": 63,
+    "official_mirror": 18,
+    "fresh_stream": 18,
+    "additional": 27
+  },
+  "contract_checks": {
+    "passed": 8,
+    "total": 8
+  },
+  "baseline": {
+    "kind": "dcu_fix__best_of_native_torch_flag_gems_5.4.0",
+    "label": "min(native torch 2.9.0+das torch.fix ATen HIP/CUDA trunc_kernel_cuda full-call, FlagGems 5.4.0 fix full-call) on Hygon BW1000",
+    "oracle_kind": "dcu_fix__pytorch_v1",
+    "native_label": "native torch.fix(self) full-call on Hygon BW1000 (torch 2.9.0+das.opt1.dtk2604, HIP 6.3.26045; ATen vectorized_elementwise_kernel trunc_kernel_cuda; CUDA/cuDNN-class vendor counterpart; cuDNN 9.24/hipDNN has no fix/trunc API)",
+    "flag_gems_label": "FlagGems 5.4.0 fix full-call on Hygon BW1000 (ops/fix.py: torch.empty_like(self) + _fix_trunc_kernel, fp32-staged tl.where(x >= 0, tl.floor(x), tl.ceil(x)), BLOCK_SIZE=1024, 4 warps; upstream asserts contiguous input)",
+    "cudnn_unavailable": true,
+    "native_aten_label": "control only (not in the baseline pool): torch.ops.aten.fix OpOverload entry on Hygon BW1000 (composite wrapper, slower than torch.fix)",
+    "native_trunc_label": "control only (not in the baseline pool): torch.trunc(self) direct ATen HIP entry on Hygon BW1000 (same trunc_kernel_cuda as torch.fix)",
+    "passed": 30,
+    "total": 30,
+    "native": {
+      "label": "native torch.fix(self) full-call on Hygon BW1000 (torch 2.9.0+das.opt1.dtk2604, HIP 6.3.26045; ATen vectorized_elementwise_kernel trunc_kernel_cuda; CUDA/cuDNN-class vendor counterpart; cuDNN 9.24/hipDNN has no fix/trunc API)",
+      "passed": 18,
+      "total": 18,
+      "unsupported": 0
+    },
+    "flag_gems": {
+      "label": "FlagGems 5.4.0 fix full-call on Hygon BW1000 (ops/fix.py: torch.empty_like(self) + _fix_trunc_kernel, fp32-staged tl.where(x >= 0, tl.floor(x), tl.ceil(x)), BLOCK_SIZE=1024, 4 warps; upstream asserts contiguous input)",
+      "passed": 12,
+      "total": 12,
+      "official_total": 18,
+      "unsupported": 6,
+      "unsupported_reason": "FlagGems 5.4.0 fix asserts contiguous input; the 6 multi-element strided official cases are documented as unsupported (all timing cases are contiguous)"
+    }
+  },
+  "timed_cases": 12,
+  "source_sha256": "a3d0e455bb0231c3958900607b3874980ae283ea909046a32807a63f505ce3a5",
+  "failed_cases": [],
+  "device": "BW",
+  "device_index": 0,
+  "device_count": 1,
+  "compute_capability": [
+    9,
+    3
+  ],
+  "torch": "2.9.0",
+  "cuda": null,
+  "cudnn": 2018000,
+  "hip": "6.3.26045",
+  "visible_env": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "HIP_VISIBLE_DEVICES": "3",
+    "DTK_VISIBLE_DEVICES": "3",
+    "ROCR_VISIBLE_DEVICES": null
+  },
+  "triton": "3.6.0",
+  "flag_gems": "5.4.0",
+  "supplementary_cases": [
+    {
+      "case_id": "fix-correctness-0",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-1",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-2",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-3",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-4",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-5",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-6",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-7",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-8",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-9",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-10",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-11",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-12",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-13",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-14",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-15",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-16",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-17",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_bits_match_native": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "fix-correctness-0-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-0",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-0-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-0",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-1-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-1",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-1-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-1",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-6-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-6",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-6-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-6",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-7-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-7",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-7-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-7",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-12-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-12",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-12-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-12",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-13-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-13",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-correctness-13-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-correctness-13",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-timing-11-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-timing-11",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-timing-11-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-timing-11",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-timing-7-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-timing-7",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-timing-7-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-timing-7",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-timing-3-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-timing-3",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "fix-timing-3-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "fix-timing-3",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float16-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float16-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float16-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float16-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float16-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float16-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float16-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.float16-signed-zero",
+      "suite": "supplementary",
+      "check": "signed_zero_and_extremes",
+      "passed": true,
+      "target_reference": "target PyTorch oracle (torch.fix)",
+      "candidate_zero_signbits": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "expected_zero_signbits": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "candidate_inf_signbits": [
+        false,
+        true
+      ],
+      "expected_inf_signbits": [
+        false,
+        true
+      ],
+      "nan_bits_match_native": true,
+      "nan_bit_exact_vs_native": true,
+      "nan_payload_excluded_from_contract": true
+    },
+    {
+      "case_id": "additional-torch.bfloat16-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.bfloat16-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.bfloat16-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.bfloat16-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.bfloat16-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.bfloat16-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.bfloat16-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.bfloat16-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.bfloat16-signed-zero",
+      "suite": "supplementary",
+      "check": "signed_zero_and_extremes",
+      "passed": true,
+      "target_reference": "target PyTorch oracle (torch.fix)",
+      "candidate_zero_signbits": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "expected_zero_signbits": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "candidate_inf_signbits": [
+        false,
+        true
+      ],
+      "expected_inf_signbits": [
+        false,
+        true
+      ],
+      "nan_bits_match_native": false,
+      "nan_bit_exact_vs_native": false,
+      "nan_payload_excluded_from_contract": true
+    },
+    {
+      "case_id": "additional-torch.float32-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float32-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float32-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float32-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float32-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float32-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float32-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_bits_match_native": true
+    },
+    {
+      "case_id": "additional-torch.float32-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.float32-signed-zero",
+      "suite": "supplementary",
+      "check": "signed_zero_and_extremes",
+      "passed": true,
+      "target_reference": "target PyTorch oracle (torch.fix)",
+      "candidate_zero_signbits": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "expected_zero_signbits": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "candidate_inf_signbits": [
+        false,
+        true
+      ],
+      "expected_inf_signbits": [
+        false,
+        true
+      ],
+      "nan_bits_match_native": true,
+      "nan_bit_exact_vs_native": true,
+      "nan_payload_excluded_from_contract": true
+    }
+  ],
+  "contract_rows": [
+    {
+      "case": "outplace_new_contiguous_and_input_unchanged",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": 4,
+      "note": "out is a new dense contiguous tensor; no alias; input logical elements and storage gaps bit-identical"
+    },
+    {
+      "case": "repeated_calls_no_cache",
+      "passed": true,
+      "error": null,
+      "calls_per_tensor": 2,
+      "distinct_tensors": 3
+    },
+    {
+      "case": "strided_gap_protection",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": 5,
+      "subcases": 15
+    },
+    {
+      "case": "special_values_and_signed_zero",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "nan_bits_match_native": {
+        "float16": true,
+        "bfloat16": false,
+        "float32": true
+      },
+      "note": "truncation of +-0, (+-0.5, +-0.75), +-1, +-1.5, +-2.5, +-3.25, +-inf and NaN positions; NaN payload/sign bits recorded but not required to match native"
+    },
+    {
+      "case": "empty_and_scalar",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "empty_shapes": [
+        [
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          7,
+          9
+        ]
+      ],
+      "scalar_views": true
+    },
+    {
+      "case": "storage_offset_and_alignment",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "offsets": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "offset_2d": true,
+      "unaligned_strided": true
+    },
+    {
+      "case": "non_default_stream",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "stream_id": 94151876134992
+    },
+    {
+      "case": "baseline_sanity",
+      "passed": true,
+      "error": null,
+      "native_passed": 18,
+      "native_total": 18,
+      "flag_gems_supported_passed": 12,
+      "flag_gems_supported_total": 12,
+      "flag_gems_unsupported_strided": 6,
+      "note": "FlagGems 5.4.0 fix asserts contiguous input; the 6 multi-element strided official cases are documented as unsupported (3 shape-[1] strided cases pass because PyTorch treats size-1 tensors as contiguous; all 12 timing cases are contiguous)"
+    }
+  ],
+  "timing": [
+    {
+      "name": "fix-timing-0",
+      "dtype": "float16",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "iters": 400,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.009908,
+      "candidate_ms": 0.009641,
+      "speedup": 1.0277,
+      "native_ms": 0.009908,
+      "native_speedup": 1.0277,
+      "flag_gems_ms": 0.064893,
+      "flag_gems_speedup": 6.7308,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009424,
+          0.009644,
+          0.009641,
+          0.009729,
+          0.009556,
+          0.009768,
+          0.009716,
+          0.009531,
+          0.00957,
+          0.009656,
+          0.009592
+        ],
+        "native_ms": [
+          0.009862,
+          0.009984,
+          0.009916,
+          0.009982,
+          0.009858,
+          0.009912,
+          0.009865,
+          0.009903,
+          0.009901,
+          0.009908,
+          0.009956
+        ],
+        "flag_gems_ms": [
+          0.068038,
+          0.067225,
+          0.065563,
+          0.064449,
+          0.06518,
+          0.064883,
+          0.06452,
+          0.06471,
+          0.064009,
+          0.064893,
+          0.06505
+        ],
+        "native_aten_ms": [
+          0.013546,
+          0.012872,
+          0.01351,
+          0.013014,
+          0.013421,
+          0.013064,
+          0.013441,
+          0.013222,
+          0.013391,
+          0.013163,
+          0.013351
+        ],
+        "native_trunc_ms": [
+          0.009935,
+          0.00982,
+          0.009796,
+          0.009958,
+          0.009704,
+          0.00969,
+          0.009841,
+          0.009841,
+          0.009763,
+          0.009803,
+          0.009854
+        ]
+      },
+      "native_aten_ms": 0.013351,
+      "native_aten_speedup": 1.3848,
+      "native_trunc_ms": 0.00982,
+      "native_trunc_speedup": 1.0185
+    },
+    {
+      "name": "fix-timing-1",
+      "dtype": "float16",
+      "shape": [
+        65536
+      ],
+      "numel": 65536,
+      "iters": 200,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.009747,
+      "candidate_ms": 0.00941,
+      "speedup": 1.0358,
+      "native_ms": 0.009747,
+      "native_speedup": 1.0358,
+      "flag_gems_ms": 0.064877,
+      "flag_gems_speedup": 6.8942,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.00953,
+          0.009346,
+          0.009227,
+          0.009446,
+          0.009422,
+          0.009416,
+          0.00945,
+          0.009274,
+          0.009286,
+          0.00941,
+          0.009283
+        ],
+        "native_ms": [
+          0.009887,
+          0.009796,
+          0.00973,
+          0.00981,
+          0.00969,
+          0.009805,
+          0.009687,
+          0.00982,
+          0.009671,
+          0.00967,
+          0.009747
+        ],
+        "flag_gems_ms": [
+          0.065484,
+          0.06435,
+          0.064506,
+          0.064877,
+          0.064566,
+          0.064826,
+          0.064614,
+          0.065177,
+          0.06489,
+          0.065266,
+          0.064948
+        ],
+        "native_aten_ms": [
+          0.013319,
+          0.013106,
+          0.013067,
+          0.013613,
+          0.013214,
+          0.013138,
+          0.01303,
+          0.013225,
+          0.01329,
+          0.013073,
+          0.013152
+        ],
+        "native_trunc_ms": [
+          0.00993,
+          0.01002,
+          0.009967,
+          0.010186,
+          0.010022,
+          0.009919,
+          0.009874,
+          0.009953,
+          0.009977,
+          0.010082,
+          0.009935
+        ]
+      },
+      "native_aten_ms": 0.013152,
+      "native_aten_speedup": 1.3976,
+      "native_trunc_ms": 0.009967,
+      "native_trunc_speedup": 1.0592
+    },
+    {
+      "name": "fix-timing-2",
+      "dtype": "float16",
+      "shape": [
+        1048576
+      ],
+      "numel": 1048576,
+      "iters": 60,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.010467,
+      "candidate_ms": 0.010051,
+      "speedup": 1.0414,
+      "native_ms": 0.010467,
+      "native_speedup": 1.0414,
+      "flag_gems_ms": 0.065685,
+      "flag_gems_speedup": 6.5354,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.010715,
+          0.010144,
+          0.009992,
+          0.010024,
+          0.009915,
+          0.010605,
+          0.010229,
+          0.010011,
+          0.010011,
+          0.010051,
+          0.010093
+        ],
+        "native_ms": [
+          0.010856,
+          0.010744,
+          0.010336,
+          0.010467,
+          0.010488,
+          0.010829,
+          0.010773,
+          0.010429,
+          0.010352,
+          0.010443,
+          0.010349
+        ],
+        "flag_gems_ms": [
+          0.066083,
+          0.065568,
+          0.065253,
+          0.065685,
+          0.065613,
+          0.066027,
+          0.065877,
+          0.066128,
+          0.06564,
+          0.06552,
+          0.065976
+        ],
+        "native_aten_ms": [
+          0.01384,
+          0.013443,
+          0.014013,
+          0.013565,
+          0.014208,
+          0.013885,
+          0.014424,
+          0.013947,
+          0.014051,
+          0.013549,
+          0.013885
+        ],
+        "native_trunc_ms": [
+          0.010208,
+          0.010104,
+          0.010296,
+          0.010392,
+          0.010608,
+          0.010536,
+          0.010304,
+          0.010264,
+          0.010205,
+          0.010144,
+          0.010187
+        ]
+      },
+      "native_aten_ms": 0.013885,
+      "native_aten_speedup": 1.3815,
+      "native_trunc_ms": 0.010264,
+      "native_trunc_speedup": 1.0212
+    },
+    {
+      "name": "fix-timing-3",
+      "dtype": "float16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "numel": 16777216,
+      "iters": 20,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.052576,
+      "candidate_ms": 0.052824,
+      "speedup": 0.9953,
+      "native_ms": 0.052576,
+      "native_speedup": 0.9953,
+      "flag_gems_ms": 0.069768,
+      "flag_gems_speedup": 1.3208,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.053112,
+          0.053008,
+          0.054976,
+          0.052808,
+          0.055128,
+          0.052824,
+          0.052528,
+          0.053008,
+          0.052504,
+          0.0528,
+          0.052592
+        ],
+        "native_ms": [
+          0.054936,
+          0.052664,
+          0.05232,
+          0.055,
+          0.052288,
+          0.052576,
+          0.05464,
+          0.052504,
+          0.052336,
+          0.052536,
+          0.054752
+        ],
+        "flag_gems_ms": [
+          0.07076,
+          0.069304,
+          0.070616,
+          0.069648,
+          0.069208,
+          0.069736,
+          0.07116,
+          0.069768,
+          0.071952,
+          0.069672,
+          0.07036
+        ],
+        "native_aten_ms": [
+          0.053136,
+          0.054912,
+          0.055464,
+          0.05268,
+          0.055392,
+          0.052584,
+          0.055352,
+          0.054912,
+          0.05304,
+          0.052552,
+          0.053016
+        ],
+        "native_trunc_ms": [
+          0.052208,
+          0.054472,
+          0.054528,
+          0.052128,
+          0.052184,
+          0.052112,
+          0.05212,
+          0.054416,
+          0.052128,
+          0.052128,
+          0.052152
+        ]
+      },
+      "native_aten_ms": 0.053136,
+      "native_aten_speedup": 1.0059,
+      "native_trunc_ms": 0.052152,
+      "native_trunc_speedup": 0.9873
+    },
+    {
+      "name": "fix-timing-4",
+      "dtype": "bfloat16",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "iters": 400,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.009948,
+      "candidate_ms": 0.009626,
+      "speedup": 1.0334,
+      "native_ms": 0.009948,
+      "native_speedup": 1.0334,
+      "flag_gems_ms": 0.064876,
+      "flag_gems_speedup": 6.7394,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009296,
+          0.00991,
+          0.009626,
+          0.009642,
+          0.009781,
+          0.009599,
+          0.009571,
+          0.009752,
+          0.009704,
+          0.00956,
+          0.009616
+        ],
+        "native_ms": [
+          0.009951,
+          0.010199,
+          0.009732,
+          0.009882,
+          0.009844,
+          0.01007,
+          0.009975,
+          0.010071,
+          0.009897,
+          0.009916,
+          0.009948
+        ],
+        "flag_gems_ms": [
+          0.064189,
+          0.064858,
+          0.064386,
+          0.064748,
+          0.064697,
+          0.065042,
+          0.064876,
+          0.065101,
+          0.064876,
+          0.065189,
+          0.065342
+        ],
+        "native_aten_ms": [
+          0.013508,
+          0.013222,
+          0.013284,
+          0.013296,
+          0.013242,
+          0.013326,
+          0.013445,
+          0.013106,
+          0.013248,
+          0.013154,
+          0.013354
+        ],
+        "native_trunc_ms": [
+          0.009823,
+          0.009879,
+          0.009889,
+          0.009859,
+          0.009838,
+          0.009814,
+          0.009834,
+          0.009782,
+          0.009913,
+          0.009965,
+          0.009881
+        ]
+      },
+      "native_aten_ms": 0.013284,
+      "native_aten_speedup": 1.3799,
+      "native_trunc_ms": 0.009859,
+      "native_trunc_speedup": 1.0241
+    },
+    {
+      "name": "fix-timing-5",
+      "dtype": "bfloat16",
+      "shape": [
+        65536
+      ],
+      "numel": 65536,
+      "iters": 200,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.009769,
+      "candidate_ms": 0.009409,
+      "speedup": 1.0383,
+      "native_ms": 0.009769,
+      "native_speedup": 1.0383,
+      "flag_gems_ms": 0.064798,
+      "flag_gems_speedup": 6.8869,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009859,
+          0.009464,
+          0.00928,
+          0.009432,
+          0.009362,
+          0.009407,
+          0.009473,
+          0.009409,
+          0.009434,
+          0.009394,
+          0.009284
+        ],
+        "native_ms": [
+          0.009858,
+          0.00982,
+          0.009748,
+          0.00988,
+          0.009635,
+          0.009925,
+          0.009655,
+          0.009769,
+          0.009596,
+          0.009656,
+          0.009826
+        ],
+        "flag_gems_ms": [
+          0.065526,
+          0.06509,
+          0.064254,
+          0.065396,
+          0.06465,
+          0.06537,
+          0.064699,
+          0.064733,
+          0.064858,
+          0.064798,
+          0.064733
+        ],
+        "native_aten_ms": [
+          0.013191,
+          0.012979,
+          0.013178,
+          0.013052,
+          0.013029,
+          0.012927,
+          0.012967,
+          0.012972,
+          0.012978,
+          0.012966,
+          0.013083
+        ],
+        "native_trunc_ms": [
+          0.009578,
+          0.009678,
+          0.009639,
+          0.009681,
+          0.009658,
+          0.009573,
+          0.009661,
+          0.009523,
+          0.009562,
+          0.009618,
+          0.009589
+        ]
+      },
+      "native_aten_ms": 0.012979,
+      "native_aten_speedup": 1.3795,
+      "native_trunc_ms": 0.009618,
+      "native_trunc_speedup": 1.0222
+    },
+    {
+      "name": "fix-timing-6",
+      "dtype": "bfloat16",
+      "shape": [
+        1048576
+      ],
+      "numel": 1048576,
+      "iters": 60,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.010453,
+      "candidate_ms": 0.009813,
+      "speedup": 1.0652,
+      "native_ms": 0.010453,
+      "native_speedup": 1.0652,
+      "flag_gems_ms": 0.066144,
+      "flag_gems_speedup": 6.7402,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.010072,
+          0.010043,
+          0.009813,
+          0.009779,
+          0.009731,
+          0.009816,
+          0.009669,
+          0.00984,
+          0.009723,
+          0.009952,
+          0.009803
+        ],
+        "native_ms": [
+          0.010688,
+          0.010365,
+          0.010352,
+          0.010429,
+          0.010453,
+          0.010515,
+          0.010573,
+          0.010696,
+          0.010269,
+          0.010456,
+          0.010363
+        ],
+        "flag_gems_ms": [
+          0.067261,
+          0.066384,
+          0.066053,
+          0.066173,
+          0.066029,
+          0.066144,
+          0.066019,
+          0.065587,
+          0.066328,
+          0.066547,
+          0.065824
+        ],
+        "native_aten_ms": [
+          0.014283,
+          0.013688,
+          0.013803,
+          0.014005,
+          0.013955,
+          0.013675,
+          0.013904,
+          0.013573,
+          0.013896,
+          0.013544,
+          0.013931
+        ],
+        "native_trunc_ms": [
+          0.010205,
+          0.010195,
+          0.010115,
+          0.010179,
+          0.010443,
+          0.010139,
+          0.010168,
+          0.01016,
+          0.010149,
+          0.010416,
+          0.010125
+        ]
+      },
+      "native_aten_ms": 0.013896,
+      "native_aten_speedup": 1.416,
+      "native_trunc_ms": 0.010168,
+      "native_trunc_speedup": 1.0361
+    },
+    {
+      "name": "fix-timing-7",
+      "dtype": "bfloat16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "numel": 16777216,
+      "iters": 20,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.05344,
+      "candidate_ms": 0.052768,
+      "speedup": 1.0127,
+      "native_ms": 0.05344,
+      "native_speedup": 1.0127,
+      "flag_gems_ms": 0.070288,
+      "flag_gems_speedup": 1.332,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.053096,
+          0.052992,
+          0.052688,
+          0.052768,
+          0.052576,
+          0.05272,
+          0.05264,
+          0.052768,
+          0.052584,
+          0.053664,
+          0.053408
+        ],
+        "native_ms": [
+          0.055096,
+          0.052704,
+          0.0526,
+          0.052776,
+          0.052384,
+          0.05516,
+          0.052416,
+          0.057408,
+          0.05476,
+          0.05344,
+          0.053504
+        ],
+        "flag_gems_ms": [
+          0.07088,
+          0.069744,
+          0.070464,
+          0.069216,
+          0.070208,
+          0.069352,
+          0.070288,
+          0.069504,
+          0.070472,
+          0.070448,
+          0.070704
+        ],
+        "native_aten_ms": [
+          0.053208,
+          0.0528,
+          0.055472,
+          0.057504,
+          0.05308,
+          0.052816,
+          0.05312,
+          0.052648,
+          0.053144,
+          0.05348,
+          0.054112
+        ],
+        "native_trunc_ms": [
+          0.0546,
+          0.054576,
+          0.052336,
+          0.052256,
+          0.052352,
+          0.052248,
+          0.056984,
+          0.0546,
+          0.057704,
+          0.0532,
+          0.053312
+        ]
+      },
+      "native_aten_ms": 0.053144,
+      "native_aten_speedup": 1.0071,
+      "native_trunc_ms": 0.053312,
+      "native_trunc_speedup": 1.0103
+    },
+    {
+      "name": "fix-timing-8",
+      "dtype": "float32",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "iters": 400,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.010108,
+      "candidate_ms": 0.009502,
+      "speedup": 1.0637,
+      "native_ms": 0.010108,
+      "native_speedup": 1.0637,
+      "flag_gems_ms": 0.064906,
+      "flag_gems_speedup": 6.8305,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009502,
+          0.009538,
+          0.009484,
+          0.009442,
+          0.009649,
+          0.009474,
+          0.00939,
+          0.009624,
+          0.009546,
+          0.0096,
+          0.009365
+        ],
+        "native_ms": [
+          0.010108,
+          0.010124,
+          0.010204,
+          0.010193,
+          0.010051,
+          0.010092,
+          0.01009,
+          0.010288,
+          0.01005,
+          0.010118,
+          0.010055
+        ],
+        "flag_gems_ms": [
+          0.064782,
+          0.064999,
+          0.064664,
+          0.064995,
+          0.06496,
+          0.064951,
+          0.064906,
+          0.065695,
+          0.064737,
+          0.064854,
+          0.064602
+        ],
+        "native_aten_ms": [
+          0.01353,
+          0.013035,
+          0.013457,
+          0.013007,
+          0.013247,
+          0.013236,
+          0.013248,
+          0.013187,
+          0.0134,
+          0.013234,
+          0.013418
+        ],
+        "native_trunc_ms": [
+          0.009972,
+          0.01002,
+          0.010085,
+          0.009961,
+          0.009957,
+          0.010008,
+          0.009894,
+          0.010015,
+          0.010094,
+          0.010074,
+          0.010006
+        ]
+      },
+      "native_aten_ms": 0.013247,
+      "native_aten_speedup": 1.394,
+      "native_trunc_ms": 0.010008,
+      "native_trunc_speedup": 1.0532
+    },
+    {
+      "name": "fix-timing-9",
+      "dtype": "float32",
+      "shape": [
+        65536
+      ],
+      "numel": 65536,
+      "iters": 200,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.010231,
+      "candidate_ms": 0.009584,
+      "speedup": 1.0675,
+      "native_ms": 0.010231,
+      "native_speedup": 1.0675,
+      "flag_gems_ms": 0.064844,
+      "flag_gems_speedup": 6.7659,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009623,
+          0.009891,
+          0.009675,
+          0.009607,
+          0.009542,
+          0.009483,
+          0.009493,
+          0.009584,
+          0.009514,
+          0.009858,
+          0.009423
+        ],
+        "native_ms": [
+          0.010347,
+          0.010464,
+          0.010169,
+          0.010221,
+          0.010231,
+          0.010232,
+          0.01017,
+          0.010209,
+          0.010247,
+          0.010245,
+          0.010226
+        ],
+        "flag_gems_ms": [
+          0.0647,
+          0.064892,
+          0.06469,
+          0.064453,
+          0.064754,
+          0.064948,
+          0.06475,
+          0.06536,
+          0.064844,
+          0.064856,
+          0.064912
+        ],
+        "native_aten_ms": [
+          0.013552,
+          0.013266,
+          0.013488,
+          0.013311,
+          0.013294,
+          0.013297,
+          0.013413,
+          0.013162,
+          0.01339,
+          0.013186,
+          0.013382
+        ],
+        "native_trunc_ms": [
+          0.010174,
+          0.010076,
+          0.010192,
+          0.01008,
+          0.010127,
+          0.010042,
+          0.010138,
+          0.010147,
+          0.010089,
+          0.010194,
+          0.010163
+        ]
+      },
+      "native_aten_ms": 0.013311,
+      "native_aten_speedup": 1.3889,
+      "native_trunc_ms": 0.010138,
+      "native_trunc_speedup": 1.0578
+    },
+    {
+      "name": "fix-timing-10",
+      "dtype": "float32",
+      "shape": [
+        1048576
+      ],
+      "numel": 1048576,
+      "iters": 60,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.010987,
+      "candidate_ms": 0.010211,
+      "speedup": 1.076,
+      "native_ms": 0.010987,
+      "native_speedup": 1.076,
+      "flag_gems_ms": 0.066264,
+      "flag_gems_speedup": 6.4897,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.010427,
+          0.010355,
+          0.010077,
+          0.010211,
+          0.010069,
+          0.010389,
+          0.010115,
+          0.010192,
+          0.010056,
+          0.010232,
+          0.010363
+        ],
+        "native_ms": [
+          0.011075,
+          0.011037,
+          0.010944,
+          0.010963,
+          0.010971,
+          0.011027,
+          0.011019,
+          0.010981,
+          0.010987,
+          0.011029,
+          0.010912
+        ],
+        "flag_gems_ms": [
+          0.066456,
+          0.067189,
+          0.066115,
+          0.066264,
+          0.066384,
+          0.066648,
+          0.065979,
+          0.066235,
+          0.066032,
+          0.066341,
+          0.065923
+        ],
+        "native_aten_ms": [
+          0.014656,
+          0.014016,
+          0.014275,
+          0.014131,
+          0.014509,
+          0.013939,
+          0.014237,
+          0.014165,
+          0.014592,
+          0.014029,
+          0.014472
+        ],
+        "native_trunc_ms": [
+          0.010928,
+          0.010755,
+          0.010549,
+          0.010573,
+          0.010669,
+          0.010704,
+          0.010792,
+          0.01064,
+          0.010731,
+          0.010789,
+          0.01072
+        ]
+      },
+      "native_aten_ms": 0.014237,
+      "native_aten_speedup": 1.3944,
+      "native_trunc_ms": 0.01072,
+      "native_trunc_speedup": 1.0499
+    },
+    {
+      "name": "fix-timing-11",
+      "dtype": "float32",
+      "shape": [
+        4096,
+        4096
+      ],
+      "numel": 16777216,
+      "iters": 20,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.104776,
+      "candidate_ms": 0.101984,
+      "speedup": 1.0274,
+      "native_ms": 0.104776,
+      "native_speedup": 1.0274,
+      "flag_gems_ms": 0.105944,
+      "flag_gems_speedup": 1.0388,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.101152,
+          0.106144,
+          0.100928,
+          0.103632,
+          0.104248,
+          0.10444,
+          0.10172,
+          0.101984,
+          0.104296,
+          0.10188,
+          0.101776
+        ],
+        "native_ms": [
+          0.101704,
+          0.101928,
+          0.10412,
+          0.106512,
+          0.102376,
+          0.105088,
+          0.104808,
+          0.105288,
+          0.10252,
+          0.107816,
+          0.104776
+        ],
+        "flag_gems_ms": [
+          0.105328,
+          0.105032,
+          0.105128,
+          0.105152,
+          0.108408,
+          0.108632,
+          0.108472,
+          0.111056,
+          0.105944,
+          0.108688,
+          0.10592
+        ],
+        "native_aten_ms": [
+          0.102232,
+          0.106632,
+          0.107032,
+          0.104216,
+          0.10332,
+          0.102928,
+          0.103152,
+          0.102704,
+          0.10316,
+          0.105288,
+          0.103184
+        ],
+        "native_trunc_ms": [
+          0.101288,
+          0.101536,
+          0.1012,
+          0.101312,
+          0.10224,
+          0.102176,
+          0.102016,
+          0.104656,
+          0.104752,
+          0.104648,
+          0.102048
+        ]
+      },
+      "native_aten_ms": 0.103184,
+      "native_aten_speedup": 1.0118,
+      "native_trunc_ms": 0.102048,
+      "native_trunc_speedup": 1.0006
+    }
+  ],
+  "native_geo_mean": 1.0401,
+  "flag_gems_geo_mean": 4.3954,
+  "native_aten_geo_mean": 1.2833,
+  "native_trunc_geo_mean": 1.0281,
+  "min_speedup": 0.9953,
+  "checks": {
+    "official": {
+      "status": "passed",
+      "passed": 18,
+      "total": 18
+    },
+    "supplementary": {
+      "status": "passed",
+      "passed": 63,
+      "total": 63
+    },
+    "contract": {
+      "status": "passed",
+      "passed": 8,
+      "total": 8
+    },
+    "baseline_native": {
+      "status": "passed",
+      "passed": 18,
+      "total": 18
+    },
+    "baseline_flag_gems": {
+      "status": "passed",
+      "passed": 12,
+      "total": 12,
+      "unsupported_strided": 6
+    },
+    "task_evaluate": {
+      "status": "passed"
+    }
+  }
+}

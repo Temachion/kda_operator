@@ -1,0 +1,105 @@
+{
+  "schema": "hgkda.task-manifest/v1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "0f70431707838658b5c1a9de4186316b7897e43e1828dc1afbee84d93c2af9c9",
+      "bytes": 708
+    },
+    {
+      "path": "flag_gems_baseline.py",
+      "sha256": "acf5fa45169ebd69a0a65542bf5c58751244e507bd56ba87794f4d6ec2f73e4e",
+      "bytes": 39819
+    },
+    {
+      "path": "baseline.py",
+      "sha256": "12ef4827c87a0a6883033b71e546bfd710f1ae5fab6a608d084f09c040c2ade8",
+      "bytes": 8195
+    },
+    {
+      "path": "timing.jsonl",
+      "sha256": "524c405b75deedd90d51e792f93a9474bd8e9fab4243cdd4e97ed8e089a6ec3d",
+      "bytes": 2468
+    },
+    {
+      "path": "reference.py",
+      "sha256": "822ebd2a3080177f9808b8199197367d81a283caa2954659c68657d710a8eb84",
+      "bytes": 2776
+    },
+    {
+      "path": "task.json",
+      "sha256": "b3ab6343c99412fb135faadd7f1ee9f59be3b6a5aca6f48ffb1a5b01d221a715",
+      "bytes": 1319
+    },
+    {
+      "path": "baseline-notes.md",
+      "sha256": "72921520aac514f859e748049c0159a15f80c75d23af4dc606c1013e07e37658",
+      "bytes": 10318
+    },
+    {
+      "path": "eval.py",
+      "sha256": "756811e544b08a1c88f9554f01dae313b9c2bd2d0b1b61e274f79b97ff8924c7",
+      "bytes": 77032
+    },
+    {
+      "path": "starter.py",
+      "sha256": "efe55e3be3e6d039f093f843294cba11cb4170ff5c4571be57b2e4c1ea776586",
+      "bytes": 6260
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "cf07fd64fa78e9a2628e25e3382390694ffdc1eebd67ce2b141c829ed30a5923",
+      "bytes": 7012
+    },
+    {
+      "path": "correctness.jsonl",
+      "sha256": "c9afbe9c437bde28b629a12861dbe625f534c6453248d94baff9c922323c0aaa",
+      "bytes": 4355
+    },
+    {
+      "path": "provenance/flag_gems_ops_nan_to_num.py",
+      "sha256": "3172f72fb0a68bcd095ae9309d63173570c783e7294e6c5012b860b8cda8a83c",
+      "bytes": 1582
+    },
+    {
+      "path": "provenance/flag_gems_ops_nan_to_num_.py",
+      "sha256": "7f1caadc9745c8404d01f6b7c445f66689f69304a7dbe9c5995e1072ce32bad8",
+      "bytes": 1027
+    },
+    {
+      "path": "provenance/flag_gems_src/utils_triton_lang_helper.py",
+      "sha256": "0618b8f858dc66f20af4f181750525f35d3e04fd394eeefa2cab6a3f64353e65",
+      "bytes": 44610
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/tensor_wrapper.py",
+      "sha256": "ea4a0dbe2493ed9e52e062dc5da41cd94db043fc6ab4b53455626c6f446afdca",
+      "bytes": 4439
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/shape_utils.py",
+      "sha256": "57879cc3ac1b4cd2a448089b99a62e46130de318e44caaff7368f1776f203209",
+      "bytes": 12901
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/codegen_config_utils.py",
+      "sha256": "fd470569ef3d87a5ef6ba5044227be8443925316a4c0937a7eae5cd15a63adf1",
+      "bytes": 5621
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/libentry.py",
+      "sha256": "5ab5397d48d9c1a07f39f538644138348e8f61cee03e6feb9b8e0a7ae714e1b4",
+      "bytes": 67215
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/pointwise_dynamic.py",
+      "sha256": "d2781b6646453cfaa36050a1e7e274ac7cb050780e126e4f893b46b1fdf53f7a",
+      "bytes": 77210
+    },
+    {
+      "path": "provenance/flag_gems_src/runtime/backend_init.py",
+      "sha256": "46c68ebf66b4c58cfa526de10b6830843bcf410933147943c5dab1654ab28f29",
+      "bytes": 15296
+    }
+  ]
+}

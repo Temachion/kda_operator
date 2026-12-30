@@ -1,0 +1,44 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "value_selecting_reduction_backward",
+  "source": "starter.py",
+  "backend": "nvidia",
+  "gate": "strict_triton",
+  "reference": {
+    "kind": "pytorch",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "FlagGems value_selecting_reduction_backward (full-call adapter) @ cuda:0 RTX 5090",
+    "reference_kind": "flag_gems_value_selecting_reduction_backward_rtx5090"
+  },
+  "preflight": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "preflight",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "preflight.json",
+    "timeout_seconds": 900
+  },
+  "evaluate": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "evaluate",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "result.json",
+    "formal_cases": 18,
+    "timeout_seconds": 1800
+  }
+}

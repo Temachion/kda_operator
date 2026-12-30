@@ -1,0 +1,29 @@
+{
+  "operator": "value_selecting_reduction_backward",
+  "backend": "nvidia",
+  "device": "NVIDIA GeForce RTX 5090",
+  "baseline": "FlagGems（固定源码）",
+  "reference_kind": "flag_gems_value_selecting_reduction_backward_rtx5090",
+  "baseline_scope": "FlagGems value_selecting_reduction_backward (pinned full-call adapter, see baseline-notes.md)",
+  "speedup": 1.4870656069114923,
+  "timed_cases": 18,
+  "replay": "task",
+  "origin": "runs-rtx5090/vsrb-20261228-stage2/formal-96ba351656b8",
+  "origin_audit_sha256": "6349abf377c99716f33df781aa8686ba1813989177decc2cce5120b47bc11dda",
+  "source_sha256": "96ba351656b87d276e576c07bcc1a2ec073e2a84af64985dadf235d4508ad60e",
+  "files": {
+    "audit-final.json": "6349abf377c99716f33df781aa8686ba1813989177decc2cce5120b47bc11dda",
+    "baseline-notes.md": "d0ff4f577897885a72fd7af4d6a7920bc23114603066bbe63bca5773763934e0",
+    "baseline.py": "1e145a19cdef411002812b526dc0545d3b4352b969bd6e6782d9a7e1387db640",
+    "correctness.jsonl": "0862940363c7ad39be164944f17af2d826c581110c24018c546a4619b85c8b1f",
+    "definition.json": "f2393af9205843de66e1e5bba24ef23597a3fdce99b4b93078f1aff5e45d2b69",
+    "eval.py": "f61641ded92af01e1fbf27c6d18c13d9179559830055ebaef75ff217c0875fba",
+    "optimized.py": "96ba351656b87d276e576c07bcc1a2ec073e2a84af64985dadf235d4508ad60e",
+    "reference.py": "b7eb80b36f6229f8cb97d467f3f3774074ba6f903a6da2dde00fd6b8fd17a2ca",
+    "result.json": "c233f945611288d5699667c60b4d57cd8f3b997dc15c6d283e1db71766873f10",
+    "starter.py": "591ae8a6a304c6ca2b5f5ef0ade425d82aa8a4c3dd0c35ee0184f02787584d16",
+    "task-manifest.json": "c34c4f142aa62fdb65e0d29bf06604d21da1f0e102a0971a7a9e8f0b4bae696a",
+    "task.json": "32667c15ea50478a28f62a56b073169d28745333004f20484799693dc6214fc7",
+    "timing.jsonl": "632bbdb46a9c27033cebb76b84a8679b34a89ee97248d1afbaeface6a12d9481"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "evidence_verified": true,
+  "backend": "nvidia",
+  "reference_kind": "native_pytorch",
+  "rows": [
+    {
+      "operator": "rad2deg_",
+      "source_sha256": "3784ffa5db66b4950b5c2da2962f4a61c6fa9fba21dfdfbe1672dbc18c823e61",
+      "full_passed": true,
+      "formal_cases": 12,
+      "total_cases": 36,
+      "geo_mean": 1.2635149455746308,
+      "accepted": true,
+      "checks": {
+        "native_verify": {
+          "status": "passed",
+          "passed": 84,
+          "total": 84,
+          "harness_version": "nvidia-native-harness/1",
+          "harness_sha256": "2769bb44a6284ef8b17490f3c041145369c01f79597e43d031847c4b42cf3a79",
+          "log": "/home/songpl/orca/projects/kda/runs-rtx5090/rad2deg-20261225-stage2/attempts/3784ffa5db66b4950b5c2da2962f4a61c6fa9fba21dfdfbe1672dbc18c823e61/verify.json"
+        }
+      },
+      "harness": {
+        "version": "nvidia-native-harness/1",
+        "sha256": "2769bb44a6284ef8b17490f3c041145369c01f79597e43d031847c4b42cf3a79"
+      },
+      "device": {
+        "name": "NVIDIA GeForce RTX 5090",
+        "compute_cap": "12.0",
+        "total_memory": 33633533952,
+        "backend": "nvidia"
+      }
+    }
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-rtx5090/rad2deg-20261225-stage2/formal-3784ffa5db66/evaluation.log",
+  "command": [
+    "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+    "/home/songpl/orca/projects/kda/nvidia-native-harness/harness.py",
+    "evaluate",
+    "--operator-dir",
+    "/home/songpl/orca/projects/kda/Ascend-Optimization/operators/rad2deg_",
+    "--request",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/rad2deg-20261225-stage2/formal-3784ffa5db66/request.json",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/rad2deg-20261225-stage2/formal-3784ffa5db66/evaluation"
+  ]
+}

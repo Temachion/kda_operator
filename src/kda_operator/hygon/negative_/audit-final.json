@@ -1,0 +1,58 @@
+{
+  "evidence_verified": true,
+  "backend": "dcu",
+  "reference_kind": "dcu_negative__pytorch_v1",
+  "rows": [
+    {
+      "operator": "negative_",
+      "source_sha256": "bff7f38d20088e7aa9454fba614b0d87756f7e50e72f32a6e6a4e40c5fd45218",
+      "full_passed": true,
+      "formal_cases": 12,
+      "geo_mean": 1.1764,
+      "accepted": true,
+      "checks": {
+        "official": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "supplementary": {
+          "status": "passed",
+          "passed": 63,
+          "total": 63
+        },
+        "contract": {
+          "status": "passed",
+          "passed": 8,
+          "total": 8
+        },
+        "baseline_native": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "baseline_flag_gems": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/negative__bw1000/task.json"
+      }
+    }
+  ],
+  "command": [
+    "python3",
+    "remote_eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-bw1000/negative_-20261228-bw1000-r1/formal-bff7f38d2008/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-bw1000/negative_-20261228-bw1000-r1/formal-bff7f38d2008/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-bw1000/negative_-20261228-bw1000-r1/formal-bff7f38d2008/evaluation/command.log"
+}

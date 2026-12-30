@@ -1,0 +1,49 @@
+{
+  "evidence_verified": true,
+  "backend": "nvidia",
+  "reference_kind": "pytorch",
+  "rows": [
+    {
+      "operator": "subtract_",
+      "source_sha256": "cb69ef4eca34db1acbdee1af065a7e35d4206bc3960694978fdc8e837b13c697",
+      "full_passed": true,
+      "formal_cases": 12,
+      "geo_mean": 1.0294933107575182,
+      "accepted": true,
+      "checks": {
+        "task_evaluate": {
+          "status": "passed"
+        },
+        "official": {
+          "passed": 18,
+          "total": 18
+        },
+        "supplementary": {
+          "passed": 66,
+          "total": 66
+        },
+        "contract": {
+          "passed": 8,
+          "total": 8
+        },
+        "baseline_sanity": {
+          "passed": 54,
+          "total": 54
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/subtract___rtx5090/task.json"
+      }
+    }
+  ],
+  "command": [
+    "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+    "eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/subtract-20261229-stage2/formal-cb69ef4eca34/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/subtract-20261229-stage2/formal-cb69ef4eca34/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-rtx5090/subtract-20261229-stage2/formal-cb69ef4eca34/evaluation/command.log"
+}

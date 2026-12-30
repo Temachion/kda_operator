@@ -1,0 +1,392 @@
+{
+  "schema": "conj_physical_rtx5090.eval/v1",
+  "operator": "_conj_physical",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "reference": "CUDA/PyTorch aten::_conj_physical (reference.py == delivered references/pytorch oracle semantics)",
+  "baseline": "min(native torch 2.14.1+cu130 ATen _conj_physical CUDA kernel full-call, FlagGems 28edd388 _conj_physical full-call [copy_ / conj_physical_kernel]) on RTX 5090 (cuDNN has no _conj_physical API)",
+  "baseline_reference_kind": "rtx5090_conj_physical_best_of_native_aten_cuda_and_flag_gems_28edd388",
+  "baseline_candidates": [
+    {
+      "name": "native_aten_cuda",
+      "label": "native torch.ops.aten._conj_physical full-call on RTX 5090 (torch 2.14.1+cu130, CUDA 13.0, ATen vectorized_elementwise_kernel; CUDA/cuDNN-class vendor kernel)",
+      "timed": true
+    },
+    {
+      "name": "flag_gems_28edd388",
+      "label": "FlagGems _conj_physical full-call on RTX 5090 (FlagGems 28edd388: _materialize copy_ for real; conj_physical_kernel pair kernel BLOCK_SIZE=2048 num_warps=8 for complex)",
+      "timed": true
+    },
+    {
+      "name": "cudnn",
+      "available": false,
+      "label": "cuDNN 9.24: no _conj_physical/conjugate primitive (unavailable)",
+      "reason": "cuDNN 9.24 (torch.backends.cudnn.version() == 92400) exposes no conjugate/conj_physical API; _conj_physical is a memory-bound elementwise ATen operation, so the CUDA/cuDNN-class vendor baseline is the native ATen CUDA kernel."
+    }
+  ],
+  "source_sha256": "197cfc687067c1379454b850a5963a97dd5a6a43cc6bd3ad3cc1891812e07b5f",
+  "contract_identity": {
+    "definition.json": "62e782afd80bb63dccdf59e98eadec33b2de28a0df59228f8071f353ab006811",
+    "reference.py": "cd37f49120658df6fbbe11ce0a5cfd51f6c37e2c16ff4ce11a470dd80b4b7699",
+    "correctness.jsonl": "ed26dab39218dcd4f4648de954d1e1b5ea77351e7189d84fee1f8804a6ad07a4",
+    "timing.jsonl": "da9dfd67469ef6cac80e6361b22f3c32e430b68b1efc31ef1bd27b6ad5e75a81"
+  },
+  "status": "PASSED",
+  "score": 1.09970188824641,
+  "geo_mean": 1.09970188824641,
+  "min_speedup": 1.0412088573975697,
+  "worst_workload_uuid": "_conj_physical-timing-1",
+  "correctness_passed": 16,
+  "correctness_total": 16,
+  "timing_passed": 6,
+  "timing_total": 6,
+  "full_passed": true,
+  "cases": [
+    {
+      "case": "_conj_physical-correctness-0",
+      "passed": true,
+      "check": "frozen_correctness"
+    },
+    {
+      "case": "_conj_physical-correctness-1",
+      "passed": true,
+      "check": "frozen_correctness"
+    },
+    {
+      "case": "_conj_physical-correctness-2",
+      "passed": true,
+      "check": "frozen_correctness"
+    },
+    {
+      "case": "_conj_physical-correctness-3",
+      "passed": true,
+      "check": "frozen_correctness"
+    },
+    {
+      "case": "_conj_physical-correctness-4",
+      "passed": true,
+      "check": "frozen_correctness"
+    },
+    {
+      "case": "_conj_physical-correctness-5",
+      "passed": true,
+      "check": "frozen_correctness"
+    },
+    {
+      "case": "_conj_physical-correctness-6",
+      "passed": true,
+      "check": "frozen_correctness"
+    },
+    {
+      "case": "_conj_physical-correctness-7",
+      "passed": true,
+      "check": "frozen_correctness"
+    },
+    {
+      "case": "supp-frozen-cases-fresh-seeds",
+      "passed": true,
+      "check": "independent_seed_correctness"
+    },
+    {
+      "case": "supp-layout-dtypes",
+      "passed": true,
+      "check": "layout_and_stride_parity"
+    },
+    {
+      "case": "supp-empty-scalar",
+      "passed": true,
+      "check": "empty_and_scalar_semantics"
+    },
+    {
+      "case": "supp-special-values",
+      "passed": true,
+      "check": "special_values_and_signed_zero"
+    },
+    {
+      "case": "supp-alignment-sequence",
+      "passed": true,
+      "check": "same_shape_pointer_alignment"
+    },
+    {
+      "case": "supp-fresh-stream",
+      "passed": true,
+      "check": "fresh_input_and_stream"
+    },
+    {
+      "case": "supp-conj-bit",
+      "passed": true,
+      "check": "lazy_conjugate_bit_semantics"
+    },
+    {
+      "case": "supp-non-aliasing",
+      "passed": true,
+      "check": "fresh_output_and_no_input_mutation"
+    }
+  ],
+  "per_workload": [
+    {
+      "uuid": "_conj_physical-timing-0",
+      "phase": "timing",
+      "case": "_conj_physical-timing-0",
+      "status": "PASSED",
+      "speedup": 1.1468625575559925,
+      "latency_ms": 0.007238756264779552,
+      "baseline_latency_ms": 0.008301858523349541,
+      "baseline_name": "native_aten_cuda",
+      "baseline_latencies_ms": {
+        "native_aten_cuda": 0.008301858523349541,
+        "flag_gems_28edd388": 0.015051563289698826
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006549102232743293,
+        0.006643360952174147,
+        0.007238756264779552,
+        0.00775756079422421,
+        0.007953129312587176,
+        0.008122673075393159
+      ],
+      "baseline_trials_ms": {
+        "native_aten_cuda": [
+          0.008069718274398993,
+          0.008090500942496366,
+          0.008301858523349541,
+          0.00831528094636292,
+          0.008315295230671775,
+          0.008376492850859172
+        ],
+        "flag_gems_28edd388": [
+          0.014696349284619378,
+          0.015051563289698826,
+          0.015231269556064918,
+          0.01543690099245498,
+          0.017413350487628147,
+          0.017440936557368763
+        ]
+      }
+    },
+    {
+      "uuid": "_conj_physical-timing-1",
+      "phase": "timing",
+      "case": "_conj_physical-timing-1",
+      "status": "PASSED",
+      "speedup": 1.0412088573975697,
+      "latency_ms": 0.0071445669698656416,
+      "baseline_latency_ms": 0.007438986411294222,
+      "baseline_name": "native_aten_cuda",
+      "baseline_latencies_ms": {
+        "native_aten_cuda": 0.007438986411294222,
+        "flag_gems_28edd388": 0.01471444556698374
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006556987859877548,
+        0.006600470046346245,
+        0.0071445669698656416,
+        0.007751189293706974,
+        0.007906395946611949,
+        0.008599317146070077
+      ],
+      "baseline_trials_ms": {
+        "native_aten_cuda": [
+          0.007252043264883536,
+          0.007438986411294222,
+          0.007477527852802161,
+          0.007683804826670746,
+          0.008471117912070556,
+          0.012837375581912744
+        ],
+        "flag_gems_28edd388": [
+          0.014568555434134925,
+          0.01471444556698374,
+          0.014778429555730057,
+          0.015326575660856106,
+          0.015759468380504488,
+          0.025439360921904505
+        ]
+      }
+    },
+    {
+      "uuid": "_conj_physical-timing-2",
+      "phase": "timing",
+      "case": "_conj_physical-timing-2",
+      "status": "PASSED",
+      "speedup": 1.0665124024698776,
+      "latency_ms": 0.006518808484600267,
+      "baseline_latency_ms": 0.006952390098152053,
+      "baseline_name": "native_aten_cuda",
+      "baseline_latencies_ms": {
+        "native_aten_cuda": 0.006952390098152053,
+        "flag_gems_28edd388": 0.014682871748541574
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006236550421008483,
+        0.006518808484600267,
+        0.006564826215551983,
+        0.0070181255986540925,
+        0.007534458133915501,
+        0.007661507499638448
+      ],
+      "baseline_trials_ms": {
+        "native_aten_cuda": [
+          0.006669818075353573,
+          0.006946802256671975,
+          0.006952390098152053,
+          0.006967144502124096,
+          0.0077166204664773285,
+          0.007876338755108708
+        ],
+        "flag_gems_28edd388": [
+          0.014671685826129523,
+          0.014682871748541574,
+          0.0147514313804597,
+          0.015188983106237697,
+          0.015914503328065748,
+          0.01603392586742195
+        ]
+      }
+    },
+    {
+      "uuid": "_conj_physical-timing-3",
+      "phase": "timing",
+      "case": "_conj_physical-timing-3",
+      "status": "PASSED",
+      "speedup": 1.1962448522344933,
+      "latency_ms": 0.0066679522985330685,
+      "baseline_latency_ms": 0.00797650361206534,
+      "baseline_name": "native_aten_cuda",
+      "baseline_latencies_ms": {
+        "native_aten_cuda": 0.00797650361206534,
+        "flag_gems_28edd388": 0.016881196964576895
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006629750296185749,
+        0.0066679522985330685,
+        0.007415212116496172,
+        0.007777874738750711,
+        0.007949358880731436,
+        0.008079379709981844
+      ],
+      "baseline_trials_ms": {
+        "native_aten_cuda": [
+          0.007280155241296742,
+          0.00797650361206534,
+          0.008128123439606727,
+          0.008232597849476877,
+          0.008237663791047489,
+          0.008454170552984037
+        ],
+        "flag_gems_28edd388": [
+          0.016824861947414633,
+          0.016881196964576895,
+          0.016973435388852473,
+          0.01706665990326519,
+          0.01737380593174239,
+          0.017748840047790867
+        ]
+      }
+    },
+    {
+      "uuid": "_conj_physical-timing-4",
+      "phase": "timing",
+      "case": "_conj_physical-timing-4",
+      "status": "PASSED",
+      "speedup": 1.055472269602024,
+      "latency_ms": 0.006663344507758018,
+      "baseline_latency_ms": 0.007032975350743536,
+      "baseline_name": "native_aten_cuda",
+      "baseline_latencies_ms": {
+        "native_aten_cuda": 0.007032975350743536,
+        "flag_gems_28edd388": 0.01896946986166082
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006564869063056344,
+        0.006663344507758018,
+        0.007350915660177212,
+        0.00770923850493405,
+        0.007730655604595881,
+        0.009051387445146466
+      ],
+      "baseline_trials_ms": {
+        "native_aten_cuda": [
+          0.00701932765569788,
+          0.007032975350743536,
+          0.007253681449131737,
+          0.007423014980841237,
+          0.008196341691766394,
+          0.008958626126327647
+        ],
+        "flag_gems_28edd388": [
+          0.018887281233169236,
+          0.01896946986166082,
+          0.019096788394875316,
+          0.019634153195439305,
+          0.019688141651642628,
+          0.019769322891114056
+        ]
+      }
+    },
+    {
+      "uuid": "_conj_physical-timing-5",
+      "phase": "timing",
+      "case": "_conj_physical-timing-5",
+      "status": "PASSED",
+      "speedup": 1.0999369125399563,
+      "latency_ms": 0.0064664880382345954,
+      "baseline_latency_ms": 0.00711272888775232,
+      "baseline_name": "native_aten_cuda",
+      "baseline_latencies_ms": {
+        "native_aten_cuda": 0.00711272888775232,
+        "flag_gems_28edd388": 0.016720046621620726
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006428321076648549,
+        0.0064664880382345954,
+        0.006476400018650257,
+        0.006650903056761958,
+        0.00668369308825567,
+        0.011826400511517786
+      ],
+      "baseline_trials_ms": {
+        "native_aten_cuda": [
+          0.006999997603240958,
+          0.0070808600092680226,
+          0.00711272888775232,
+          0.0071186732394599855,
+          0.013462583541344822,
+          0.013550267545718711
+        ],
+        "flag_gems_28edd388": [
+          0.016679747858722293,
+          0.016720046621620726,
+          0.016788357679347537,
+          0.01756529269336739,
+          0.021347584777605136,
+          0.03456666176241768
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "warmup_ms": 1000,
+    "benchmark_ms": 100,
+    "num_trials": 3
+  },
+  "checks": {
+    "task_evaluate": {
+      "status": "passed"
+    },
+    "supplementary": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "reason": "All frozen correctness and supplementary checks passed and every timing case was measured against the per-case minimum of the native-ATen and FlagGems baselines.",
+  "recorded_at": "2026-12-29T02:14:20Z"
+}

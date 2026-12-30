@@ -1,0 +1,31 @@
+{
+  "operator": "special_xlogy_",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "原生 PyTorch HIP / FlagGems 5.4.0（取最快）",
+  "reference_kind": "dcu_special_xlogy__best_of_native_torch_flag_gems_5.4.0",
+  "baseline_scope": "min(native torch 2.9.0+das Tensor.xlogy_() ATen HIP/CUDA kernel full-call, FlagGems 5.4.0 special_xlogy_ full-call) on Hygon BW1000",
+  "speedup": 1.2234,
+  "timed_cases": 12,
+  "replay": "task",
+  "origin": "runs-bw1000/special_xlogy_-20261230-bw1000-r1/formal-491fb14bf897",
+  "origin_audit_sha256": "e857fc46b5e0d7ab89adeffe5bbc2326292fe579074cac5ba065811c531da011",
+  "source_sha256": "491fb14bf8970ca073529fda50d0edd72187bbc1b4fac8c8031018df12d2397d",
+  "files": {
+    "PROVENANCE.md": "7345c7d6abe3a7ff76f2c252566d04f303d7c07b8faa3e22e14d456f4c337f59",
+    "audit-final.json": "e857fc46b5e0d7ab89adeffe5bbc2326292fe579074cac5ba065811c531da011",
+    "baseline-notes.md": "279c450ed941dc91661ce34543a746cb7a7f2c7139910b3e3df934681f6dae34",
+    "baseline.py": "a6904fa9dfffa6f70dd79b228cbf4f5b10d251f7f6244b6130748237ad5ce38e",
+    "correctness.jsonl": "5bd319a9bee13d804cd504550c4d6c5afd8ba4afd22e4f105bf26c5ce782ddf2",
+    "definition.json": "44161f6c5c9d6ea3106d092a35564e26e324eff07de003758809af46b2984be9",
+    "eval.py": "6fa3685a317fe7ce801230a8e37d507a19135d63a53d3c8d177dd4e29bba062d",
+    "optimized.py": "491fb14bf8970ca073529fda50d0edd72187bbc1b4fac8c8031018df12d2397d",
+    "reference.py": "e9caf8d86aa9943fb6675035c149dc9707b5b29ced15f0b5700b3b30412cf896",
+    "remote_eval.py": "4e8ac0437fb92845a2b4026501b1af30fe5e62bc53cdae4f6ad9df6df7cc196b",
+    "result.json": "5d5514324b15def80e2ad49d671431fa90470ebe6b4594f16a5ccb7f3ecaeed6",
+    "starter.py": "367de0d1ec9185621120645860049302c3745dabb9dbff47c02a9704e4af1019",
+    "task-manifest.json": "51bfc98f3e47caffebde2774e33578c125b99f6f2c7b7267bf7efdafa037dab7",
+    "task.json": "d66d4eaa0317fa558cf2b2637bfa7c1abd3fb2fffbad21f54db4174c5c83b153",
+    "timing.jsonl": "a1e6ba7e53090b6ded9d5fdb157f84126e5604cb654284a5153b1b2f3e48ea47"
+  }
+}

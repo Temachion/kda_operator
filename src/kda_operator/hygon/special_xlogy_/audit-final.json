@@ -1,0 +1,62 @@
+{
+  "evidence_verified": true,
+  "backend": "dcu",
+  "reference_kind": "dcu_special_xlogy__pytorch_v1",
+  "rows": [
+    {
+      "operator": "special_xlogy_",
+      "source_sha256": "491fb14bf8970ca073529fda50d0edd72187bbc1b4fac8c8031018df12d2397d",
+      "full_passed": true,
+      "formal_cases": 12,
+      "geo_mean": 1.2234,
+      "accepted": true,
+      "checks": {
+        "official": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "supplementary": {
+          "status": "passed",
+          "passed": 63,
+          "total": 63
+        },
+        "contract": {
+          "status": "passed",
+          "passed": 8,
+          "total": 8
+        },
+        "baseline_native": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "baseline_flag_gems": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18,
+          "official_total": 18,
+          "unsupported": 0,
+          "unsupported_cases": [],
+          "unsupported_reason": "FlagGems 5.4.0 special_xlogy_ supports all 18 official cases (contiguous and base[..., 0] strided A, contiguous strictly-positive B)."
+        },
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/special_xlogy__bw1000/task.json"
+      }
+    }
+  ],
+  "command": [
+    "python3",
+    "remote_eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-bw1000/special_xlogy_-20261230-bw1000-r1/formal-491fb14bf897/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-bw1000/special_xlogy_-20261230-bw1000-r1/formal-491fb14bf897/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-bw1000/special_xlogy_-20261230-bw1000-r1/formal-491fb14bf897/evaluation/command.log"
+}

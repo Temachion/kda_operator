@@ -1,0 +1,31 @@
+{
+  "operator": "fix",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "原生 PyTorch HIP / FlagGems 5.4.0（取最快）",
+  "reference_kind": "dcu_fix__best_of_native_torch_flag_gems_5.4.0",
+  "baseline_scope": "min(native torch 2.9.0+das torch.fix ATen HIP/CUDA trunc_kernel_cuda full-call, FlagGems 5.4.0 fix full-call) on Hygon BW1000",
+  "speedup": 1.0401,
+  "timed_cases": 12,
+  "replay": "task",
+  "origin": "runs-bw1000/fix-20261230-bw1000-r1/formal-a3d0e455bb02",
+  "origin_audit_sha256": "4acfb54e66d98c3085e886213038be84fc7bc51484e256cb00b76965bf015b70",
+  "source_sha256": "a3d0e455bb0231c3958900607b3874980ae283ea909046a32807a63f505ce3a5",
+  "files": {
+    "PROVENANCE.md": "b7c4b3321efe330d16a4cfafd62df740dd8c128046e668487876b81ae8519fe6",
+    "audit-final.json": "4acfb54e66d98c3085e886213038be84fc7bc51484e256cb00b76965bf015b70",
+    "baseline-notes.md": "a7529a2714387da78db9f14e854718aef23d0de29125dce61728cec9102c1405",
+    "baseline.py": "f143286433881048ec0224c821b6d10413aa216bc304df516c91f6f8c08f5cd8",
+    "correctness.jsonl": "ff47b935eab3f23f07f7dcd7a78013b6e435f73764b8126ef2e9cf1ed5333c60",
+    "definition.json": "f6c9bfcbe261eac623e47e84daf07ba5e16c3469d02a93c81415407d18d1aab1",
+    "eval.py": "55ec7b7fbd62ceea6fd438693cee633593221849451e5a6e7eb78da6019fc864",
+    "optimized.py": "a3d0e455bb0231c3958900607b3874980ae283ea909046a32807a63f505ce3a5",
+    "reference.py": "4b2c7a1a73462040b473b3f084fd316b3b6d9ab9604ca409832e7c6d0535d0b5",
+    "remote_eval.py": "62ef860cd4a7bbd67b0c85fc1306571718a48c1de4d33e61ba3b73cb0603857a",
+    "result.json": "06ef48d7682f0efc0724fd3d76f500c25437ed1acbfe7331d1130e2d3644116f",
+    "starter.py": "9f77798f3685ff87a56ec14f1308f6eeffb74767e48ece8b3fdb5ca536574cfe",
+    "task-manifest.json": "a5f2c82be32f81cd2a2ff8c164fd085e25bebc1803905f7573e7bc0741fb4bdd",
+    "task.json": "e0057a72615199f6fb40a4e69e858854cd5adc6ee10b42e799b5ce2e13639fda",
+    "timing.jsonl": "68f848b0ae2e76df0ac50487b80dbda68b3395ce626d1ff212e3939d49bdb6f9"
+  }
+}

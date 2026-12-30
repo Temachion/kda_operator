@@ -1,0 +1,31 @@
+{
+  "operator": "uniform",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "FlagGems 5.4.0（Hygon 启发式）",
+  "reference_kind": "flag_gems_hygon_uniform",
+  "baseline_scope": "FlagGems uniform (flag_gems/ops/uniform.py with _hygon heuristics, full-call inlining) on Hygon BW1000",
+  "speedup": 8.5905,
+  "timed_cases": 9,
+  "replay": "task",
+  "origin": "runs-bw1000/uniform-20261225-bw1000-r1/formal-b65372f0bcb6",
+  "origin_audit_sha256": "85088df3f144b9d56141e3683cf063a876c5d4984077b6e4d0746852de17b85f",
+  "source_sha256": "b65372f0bcb6da27ed5dbe0fb71098ddb38d45ef4979f55de133cd2d260c597b",
+  "files": {
+    "PROVENANCE.md": "99c023e3d6544618b07017416fdd2f6fcb4f764280d5a73f1465f2fa6dd59616",
+    "audit-final.json": "85088df3f144b9d56141e3683cf063a876c5d4984077b6e4d0746852de17b85f",
+    "baseline-notes.md": "ebcbae64d9710053cada1ca2ffc662ab5992c2b348e768ba121c35239b5c610c",
+    "baseline.py": "060d46ae4241c299392b0101776d70009cf2a8560ac84e0eaa9e54c20292a10e",
+    "correctness.jsonl": "47f06b6b41b0d3787ffdad8819c291421cdb183caff81a3eddc81d244ce34bec",
+    "definition.json": "daffab2588aa2d7b2fdb03c5b9b00c7bdd289f3b2aa019fab53dcb1c16a07003",
+    "eval.py": "b5c49663606c230822549ead56333b120c01ea6150152aa32dda5f863e7b0b80",
+    "optimized.py": "b65372f0bcb6da27ed5dbe0fb71098ddb38d45ef4979f55de133cd2d260c597b",
+    "reference.py": "5197405ac805c77c29e6cbc67a49390a40bf1e5a60eb3fad15197b8d787da814",
+    "remote_eval.py": "7a6b813fc8970d566e8fea9b041c13ad06e21de5eb74e0aaa9e790e2a03c0629",
+    "result.json": "2b04da457da742e2a2d28530b41a199bcc831685399b57af4fb42a43ae37ca03",
+    "starter.py": "d6a9ecf0267e029833ef7f9422018451203e30a10755e711246ec744a4bb61c9",
+    "task-manifest.json": "aadef5761701e63d6a1f236ecca9cd557f9a5bc95c0dfc81e08c9d4da5f51062",
+    "task.json": "b7197a3493b3e2f8ede2ce802b40c4a779fb353fb72b44dbde7f16fae4d9a913",
+    "timing.jsonl": "1f6ca8b090bb7ccd7174b1788bffb117768433056c484aef23e0cf8dd6d7d711"
+  }
+}

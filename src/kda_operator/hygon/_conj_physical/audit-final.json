@@ -1,0 +1,58 @@
+{
+  "evidence_verified": true,
+  "backend": "dcu",
+  "reference_kind": "dcu_conj_physical_pytorch_v1",
+  "rows": [
+    {
+      "operator": "_conj_physical",
+      "source_sha256": "0bfafb552f9aef34f7ba62449ee0d8e6aeb720513b096b9d9e06cc074a85ddf3",
+      "full_passed": true,
+      "formal_cases": 6,
+      "geo_mean": 1.2963,
+      "accepted": true,
+      "checks": {
+        "official": {
+          "status": "passed",
+          "passed": 8,
+          "total": 8
+        },
+        "supplementary": {
+          "status": "passed",
+          "passed": 48,
+          "total": 48
+        },
+        "contract": {
+          "status": "passed",
+          "passed": 8,
+          "total": 8
+        },
+        "baseline_native": {
+          "status": "passed",
+          "passed": 8,
+          "total": 8
+        },
+        "baseline_flag_gems": {
+          "status": "passed",
+          "passed": 8,
+          "total": 8
+        },
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/conj_physical_bw1000/task.json"
+      }
+    }
+  ],
+  "command": [
+    "python3",
+    "remote_eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-bw1000/conj_physical-20261228-bw1000-r1/formal-0bfafb552f9a/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-bw1000/conj_physical-20261228-bw1000-r1/formal-0bfafb552f9a/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-bw1000/conj_physical-20261228-bw1000-r1/formal-0bfafb552f9a/evaluation/command.log"
+}

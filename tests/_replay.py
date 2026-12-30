@@ -29,14 +29,24 @@ def checked_score(meta, result):
         assert sum(row["phase"] == "timing" for row in result["per_workload"]) == meta["timed_cases"]
         score = result["geo_mean"]
     else:
-        assert result["status"] == "passed" and result["full_passed"]
-        assert result["timed_cases"] == meta["timed_cases"]
+        assert result["full_passed"]
+        if "timing_total" in result:
+            assert result["status"] == "PASSED"
+            assert result["timing_passed"] == result["timing_total"] == meta["timed_cases"]
+        else:
+            assert result["status"] == "passed"
+            assert result["timed_cases"] == meta["timed_cases"]
         baseline = result.get("baseline", {})
-        reported_kind = (result.get("reference_kind") or baseline.get("reference_kind")
-                         or baseline.get("identity", {}).get("kind")
-                         or result.get("baseline_provenance", {}).get("reference_kind"))
+        reported_kind = result.get("baseline_reference_kind")
+        if isinstance(baseline, dict):
+            reported_kind = (reported_kind or baseline.get("reference_kind")
+                             or baseline.get("identity", {}).get("kind") or baseline.get("kind"))
+        reported_kind = (reported_kind or result.get("baseline_provenance", {}).get("reference_kind")
+                         or result.get("reference_kind"))
         if reported_kind is not None:
             assert reported_kind == meta["reference_kind"]
+        for name, digest in result.get("contract_identity", {}).items():
+            assert meta["files"][name] == digest
         score = result["score"]
     assert math.isfinite(score) and score > 0
     return score
@@ -49,6 +59,18 @@ def verify_snapshot(directory):
     assert sha256(directory / "optimized.py") == meta["source_sha256"]
     result = read_json(directory / "result.json")
     assert checked_score(meta, result) == meta["speedup"]
+    if "audit-final.json" in meta["files"]:
+        audit = read_json(directory / "audit-final.json")
+        row, = audit["rows"]
+        assert audit["evidence_verified"] and row["accepted"] and row["full_passed"]
+        assert audit["backend"] == {"nvidia": "nvidia", "hygon": "dcu"}[meta["backend"]]
+        assert row["operator"] == meta["operator"] == directory.name
+        assert row["source_sha256"] == meta["source_sha256"]
+        assert row["formal_cases"] == meta["timed_cases"] and row["geo_mean"] == meta["speedup"]
+    if "task-manifest.json" in meta["files"]:
+        manifest = read_json(directory / "task-manifest.json")
+        for entry in manifest["files"]:
+            assert meta["files"][entry["path"]] == entry["sha256"]
     if meta["replay"] == "native":
         request = read_json(directory / "request.json")
         source, = request["implementation"]["sources"]

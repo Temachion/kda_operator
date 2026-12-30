@@ -1,0 +1,80 @@
+{
+  "schema": "hgkda.task-manifest/v1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "e6e918dc701a4e13d2673435dbb39b3b57be2d997a9518d76b0bfb1e003cd643",
+      "bytes": 1028
+    },
+    {
+      "path": "flag_gems_baseline.py",
+      "sha256": "5250b08f7fe80cfe21977833d27b96c7af86394ff6fcc462a2bf5faa390501ed",
+      "bytes": 4488
+    },
+    {
+      "path": "baseline.py",
+      "sha256": "736e6666925e9ba8cfde58b61ae2ffcc7937469033a9abf489bffdc67aa65cdc",
+      "bytes": 8248
+    },
+    {
+      "path": "timing.jsonl",
+      "sha256": "2b627bdd37f9bf01cea23522410d6b8b65a72703f57c9106cc5a221e08066761",
+      "bytes": 2229
+    },
+    {
+      "path": "reference.py",
+      "sha256": "25e647fce38d34c6e10a1da1c8adaec4447f20c43f80832c130c0ef04ccd2387",
+      "bytes": 5129
+    },
+    {
+      "path": "task.json",
+      "sha256": "e622b350f80c14e6a6644aa0f1612eb8611c62162c65abf07fb48bb364b2d602",
+      "bytes": 1468
+    },
+    {
+      "path": "baseline-notes.md",
+      "sha256": "2edf15e7cce858e93017efd040e33daad6f9bedb1a9a57dbb00f554b603f75d6",
+      "bytes": 6825
+    },
+    {
+      "path": "eval.py",
+      "sha256": "e02453a612808747aaa6eb121ebfecbc32a750cc1e2e74e38a8b559ae165f26f",
+      "bytes": 62717
+    },
+    {
+      "path": "starter.py",
+      "sha256": "f450d480f372e85d95b70c56a40f20962712cdbbba25e95d806eba90df04007f",
+      "bytes": 11800
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "532797cfef4a8414d78502bc2e241304137244669fdfbb37515c0e8bf08bb397",
+      "bytes": 1499
+    },
+    {
+      "path": "correctness.jsonl",
+      "sha256": "01bc85017ecdb00cebd752702040853aa986dd27f1cb13b37f4aa38be8d7ef84",
+      "bytes": 4511
+    },
+    {
+      "path": "provenance/flag_gems_commit.txt",
+      "sha256": "2896256b4c0bd5446e816d799dcf659ddc8506ef82e38aa3b3ac9873bc4e20d4",
+      "bytes": 108
+    },
+    {
+      "path": "provenance/flag_gems_ops_native_group_norm.py",
+      "sha256": "fcf0ca2922f751b38ea46ba9387717e4e171aac524aab699569e7f259809f2ef",
+      "bytes": 1013
+    },
+    {
+      "path": "provenance/flag_gems_ops_groupnorm.py",
+      "sha256": "7829d1ea5726facf02ee589d26337b7c22663421f174deaa716f77226d250eb4",
+      "bytes": 8175
+    },
+    {
+      "path": "provenance/delivered_cann_strict_kernel.py",
+      "sha256": "d3fe5725c97805090f88b1c81705d1c3545c3d98017f3de780f95f0660545fa7",
+      "bytes": 14247
+    }
+  ]
+}

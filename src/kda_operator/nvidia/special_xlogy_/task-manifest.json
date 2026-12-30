@@ -1,0 +1,175 @@
+{
+  "schema": "hgkda.task-manifest/v1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "44161f6c5c9d6ea3106d092a35564e26e324eff07de003758809af46b2984be9",
+      "bytes": 426
+    },
+    {
+      "path": "flag_gems_baseline.py",
+      "sha256": "cd301d64575275f6aaa7964d6add225b4e5d3b60ee9992b7376ae472bad4d040",
+      "bytes": 42074
+    },
+    {
+      "path": "baseline.py",
+      "sha256": "fede5fb9c8420f76f3069d8a67887c8c1557a797e2d51e94d7c44709a060757f",
+      "bytes": 10233
+    },
+    {
+      "path": "timing.jsonl",
+      "sha256": "a1e6ba7e53090b6ded9d5fdb157f84126e5604cb654284a5153b1b2f3e48ea47",
+      "bytes": 2504
+    },
+    {
+      "path": "reference.py",
+      "sha256": "4eaca0c294b965bada26a7e032f37ec6d4b5d2184e167cfa26ef243978db188d",
+      "bytes": 3180
+    },
+    {
+      "path": "task.json",
+      "sha256": "87a89dae354879f6abee343cc9ebba1f70922c018a02be841e2f9f91261a7ca2",
+      "bytes": 1382
+    },
+    {
+      "path": "baseline-notes.md",
+      "sha256": "050913d3cd9f7cdb0cb28b57899a4cfb6b38c2dcc26826f1b98a785c74e26700",
+      "bytes": 21793
+    },
+    {
+      "path": "eval.py",
+      "sha256": "f5493fa8d53fafa063de36f906599e46eb37319ac70939dadc194809db9e2c4c",
+      "bytes": 89568
+    },
+    {
+      "path": "starter.py",
+      "sha256": "68ae2ca718f8bbeb78950c0dc949f4e177276814df0a506e42475502bcc5f431",
+      "bytes": 9243
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "6980cec72902ec289e60ccfaf93660065fa65c766b7a9c90605f2b9db73acf55",
+      "bytes": 18724
+    },
+    {
+      "path": "correctness.jsonl",
+      "sha256": "5bd319a9bee13d804cd504550c4d6c5afd8ba4afd22e4f105bf26c5ce782ddf2",
+      "bytes": 4409
+    },
+    {
+      "path": "provenance/flag_gems_ops_special_xlogy.py",
+      "sha256": "205a06cd51e9f7580c203365d573d0332a39bb35892851ace5db07ee735e3fb7",
+      "bytes": 1833
+    },
+    {
+      "path": "provenance/flag_gems_commit.txt",
+      "sha256": "a2caedfe0a96b5c52ecdef957eea154206bfb711a10336877faa35a7d7e20484",
+      "bytes": 830
+    },
+    {
+      "path": "provenance/generated_special_xlogy_rank1_bptr_t512.patched.py",
+      "sha256": "57df70b8e279f295c2be4a44ab9d5275107fb7147e0acf67b87487e9fe2c7c41",
+      "bytes": 6484
+    },
+    {
+      "path": "provenance/generated_special_xlogy_rank1_bptr_t512.upstream_unpatched.py",
+      "sha256": "19f379016994ed25a46208ade3581099711d123c4fac08bd6a3adeca6b90d9c5",
+      "bytes": 6486
+    },
+    {
+      "path": "provenance/generated_special_xlogy_rank3_bptr_t512.upstream_unpatched.py",
+      "sha256": "c98b86b0de326629b00c396ef03ea7bd1033f6d3d4ddc36d4a2879aba0b5d57f",
+      "bytes": 8794
+    },
+    {
+      "path": "provenance/cudnn-ncu-analysis.md",
+      "sha256": "68f4e2456cfbaff2deee3a2b68b6d3deeda3f6adfead70014fc1b7112e930f4f",
+      "bytes": 28025
+    },
+    {
+      "path": "provenance/generated_special_xlogy_rank3_bptr_t512.patched.py",
+      "sha256": "bf18bfbbee92dac9b7690d82088cc61599eeaa96e90e1205cc57bcf442b8cdad",
+      "bytes": 8792
+    },
+    {
+      "path": "provenance/upstream_compat.py",
+      "sha256": "f5bb15dae3d5ba36fffc1a5f9354cd62695d6a23392beaa7c70208f3f1391847",
+      "bytes": 5131
+    },
+    {
+      "path": "provenance/generated_special_xlogy_rank2_bptr_t512.upstream_unpatched.py",
+      "sha256": "3ea8df2b7ef7fd56f7e67df97132e896eff82f2c9e719e62a5223698bb749265",
+      "bytes": 7654
+    },
+    {
+      "path": "provenance/flag_gems_baseline_smoke.json",
+      "sha256": "6ea271f7213a8cafa8a9d7c5376ffdc4b02b13ae00ea8d5839cba7571b53215f",
+      "bytes": 85555
+    },
+    {
+      "path": "provenance/generated_special_xlogy_rank2_bptr_t512.patched.py",
+      "sha256": "05ecfe075ee98583e49cab1f38810eb1d8e26d12f6c2d24d699e7a1ff1c62df5",
+      "bytes": 7652
+    },
+    {
+      "path": "provenance/cache_snapshot/code_cache/pointwise_dynamic_314e74f1abc74b773214ce0f9b65d54d8a0ad34a3f1464620071e1b4376692e0_special_xlogy_func_kernel_rank_1_bptr_t512.py",
+      "sha256": "57df70b8e279f295c2be4a44ab9d5275107fb7147e0acf67b87487e9fe2c7c41",
+      "bytes": 6484
+    },
+    {
+      "path": "provenance/cache_snapshot/code_cache/pointwise_dynamic_314e74f1abc74b773214ce0f9b65d54d8a0ad34a3f1464620071e1b4376692e0_special_xlogy_func_kernel_rank_3_bptr_t512.py",
+      "sha256": "bf18bfbbee92dac9b7690d82088cc61599eeaa96e90e1205cc57bcf442b8cdad",
+      "bytes": 8792
+    },
+    {
+      "path": "provenance/cache_snapshot/code_cache/pointwise_dynamic_314e74f1abc74b773214ce0f9b65d54d8a0ad34a3f1464620071e1b4376692e0_special_xlogy_func_kernel_rank_2_bptr_t512.py",
+      "sha256": "05ecfe075ee98583e49cab1f38810eb1d8e26d12f6c2d24d699e7a1ff1c62df5",
+      "bytes": 7652
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/tensor_wrapper.py",
+      "sha256": "ea4a0dbe2493ed9e52e062dc5da41cd94db043fc6ab4b53455626c6f446afdca",
+      "bytes": 4439
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/shape_utils.py",
+      "sha256": "57879cc3ac1b4cd2a448089b99a62e46130de318e44caaff7368f1776f203209",
+      "bytes": 12901
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/codegen_config_utils.py",
+      "sha256": "fd470569ef3d87a5ef6ba5044227be8443925316a4c0937a7eae5cd15a63adf1",
+      "bytes": 5621
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/libentry.py",
+      "sha256": "5ab5397d48d9c1a07f39f538644138348e8f61cee03e6feb9b8e0a7ae714e1b4",
+      "bytes": 67215
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/triton_lang_helper.py",
+      "sha256": "0618b8f858dc66f20af4f181750525f35d3e04fd394eeefa2cab6a3f64353e65",
+      "bytes": 44610
+    },
+    {
+      "path": "provenance/flag_gems_src/utils/pointwise_dynamic.py",
+      "sha256": "d2781b6646453cfaa36050a1e7e274ac7cb050780e126e4f893b46b1fdf53f7a",
+      "bytes": 77210
+    },
+    {
+      "path": "provenance/flag_gems_src/ops/special_xlogy.py",
+      "sha256": "205a06cd51e9f7580c203365d573d0332a39bb35892851ace5db07ee735e3fb7",
+      "bytes": 1833
+    },
+    {
+      "path": "provenance/flag_gems_src/runtime/backend/__init__.py",
+      "sha256": "46c68ebf66b4c58cfa526de10b6830843bcf410933147943c5dab1654ab28f29",
+      "bytes": 15296
+    },
+    {
+      "path": "provenance/flag_gems_src/runtime/backend/_nvidia/__init__.py",
+      "sha256": "171a3d4138305ce1a14295000994460c8a6c6114577da8483765ac643d144c73",
+      "bytes": 1153
+    }
+  ]
+}

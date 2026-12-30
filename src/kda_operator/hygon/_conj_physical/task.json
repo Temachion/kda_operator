@@ -1,0 +1,32 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "_conj_physical",
+  "source": "starter.py",
+  "backend": "dcu",
+  "gate": "none",
+  "reference": {
+    "kind": "dcu_conj_physical_pytorch_v1",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "min(native torch 2.9.0+das ATen _conj_physical HIP/CUDA kernel full-call, FlagGems 5.4.0 _conj_physical orchestration with flag_gems copy_ + conj_physical_kernel) on Hygon BW1000",
+    "reference_kind": "dcu_conj_physical_best_of_native_torch_flag_gems_5.4.0",
+    "path": "baseline.py"
+  },
+  "preflight": {
+    "command": ["python3", "remote_eval.py", "preflight", "--source", "{source}", "--output", "{output}"],
+    "result": "preflight.json",
+    "timeout_seconds": 3600
+  },
+  "evaluate": {
+    "command": ["python3", "remote_eval.py", "evaluate", "--source", "{source}", "--output", "{output}"],
+    "result": "result.json",
+    "formal_cases": 6,
+    "timeout_seconds": 7200
+  },
+  "snapshot": {
+    "exclude": ["provenance"]
+  }
+}

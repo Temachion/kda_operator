@@ -1,0 +1,31 @@
+{
+  "operator": "upsample_bilinear2d",
+  "backend": "hygon",
+  "device": "Hygon BW1000 (gfx936)",
+  "baseline": "FlagGems 5.4.0（固定调参表）",
+  "reference_kind": "flag_gems_hygon_upsample_bilinear2d",
+  "baseline_scope": "FlagGems 5.4.0 upsample_bilinear2d (flag_gems/ops/upsample_bilinear2d.py, NVIDIA default autotune table) full-call on Hygon BW1000",
+  "speedup": 5.1039,
+  "timed_cases": 6,
+  "replay": "task",
+  "origin": "runs-bw1000/upsample_bilinear2d-20261228-bw1000-r1/formal-698838a4dbbb",
+  "origin_audit_sha256": "d300aea643e4204d8f082597541ad5b55097abc81b10ec02d156bfa543b193ce",
+  "source_sha256": "698838a4dbbb29644c4fb627c89b7aad850d8f448f930183a9943db391d4076e",
+  "files": {
+    "PROVENANCE.md": "ca9163045027535a60c18816100f84927831aa0efb6ffccf83b382db00ecf151",
+    "audit-final.json": "d300aea643e4204d8f082597541ad5b55097abc81b10ec02d156bfa543b193ce",
+    "baseline-notes.md": "5097b9eeb79cb3ebe061c124c48cd5dd782f5bece42e876e12a68d0c75d9b4bb",
+    "baseline.py": "521ad8c3d0adff5a5b52ab76f00d2b93f84433ea7fd43a130933e82e8853a098",
+    "correctness.jsonl": "180f6fdcaf5e23566f034c2bd840f521869b3bd68bf7c325288d8759ce873192",
+    "definition.json": "cfe160027db38aad218e28f8190bfdc9825c65ce27ee633910975c537bab25c5",
+    "eval.py": "da03e92d5dde75fbd29673fafd2e1437a256965a68d391f390f2edeff814c06b",
+    "optimized.py": "698838a4dbbb29644c4fb627c89b7aad850d8f448f930183a9943db391d4076e",
+    "reference.py": "371d191aee801ad849b2fc19287a1349144b7cd27edbc65770ebe2ca3ef28b43",
+    "remote_eval.py": "b3ce3d3146cdde2dda0191b4941b7c1058994e9a5fa5a63fcde0b830a96db6cc",
+    "result.json": "1a3aad07ff679a3aef2f06ab94a5aabd9ff2fd80e8cdaeacaacfdbb51e369435",
+    "starter.py": "5d809ffac55a9c23e0e8563286b874087e38810f49c839b2fad1fe99c387b700",
+    "task-manifest.json": "8adefafee333f4d1f0f9f35389f3d115aa977ff3c5a1a9d83a925cff127e280e",
+    "task.json": "a029402f4edafa908f923b17d643d77a545ea200419d076c0bbdf8d1f92d9232",
+    "timing.jsonl": "1ebcbb289169782258c34db1d86f7e88979c77eea35ec7a4e2ed1392073a3796"
+  }
+}

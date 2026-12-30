@@ -1,0 +1,70 @@
+{
+  "schema": "hgkda.task-manifest/v1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "62e782afd80bb63dccdf59e98eadec33b2de28a0df59228f8071f353ab006811",
+      "bytes": 272
+    },
+    {
+      "path": "baseline.py",
+      "sha256": "acee02d1dd9e2d7c5e0265c0e588db3152814e84f98b170e980775b8296dabe0",
+      "bytes": 6988
+    },
+    {
+      "path": "timing.jsonl",
+      "sha256": "da9dfd67469ef6cac80e6361b22f3c32e430b68b1efc31ef1bd27b6ad5e75a81",
+      "bytes": 1130
+    },
+    {
+      "path": "reference.py",
+      "sha256": "cd37f49120658df6fbbe11ce0a5cfd51f6c37e2c16ff4ce11a470dd80b4b7699",
+      "bytes": 1617
+    },
+    {
+      "path": "task.json",
+      "sha256": "7d4cf8a1a1d86c3bbb1f50a1bedc3824787b686a170fb66292e52b25913e6990",
+      "bytes": 1159
+    },
+    {
+      "path": "baseline-notes.md",
+      "sha256": "4eac1115dd6577c3469fec06e0d770d2ea7013a2e2c55c3a27980c4f8307d642",
+      "bytes": 4863
+    },
+    {
+      "path": "eval.py",
+      "sha256": "a4cfa1c79b20aecebebe7f201900aed2ef96bdcdae3e2a0b2aa2749402e2f151",
+      "bytes": 35009
+    },
+    {
+      "path": "starter.py",
+      "sha256": "af7759ef83ac636b4d9d6212c9b9eca599b9779420f1298dfbda1d5df2640cd7",
+      "bytes": 7341
+    },
+    {
+      "path": "correctness.jsonl",
+      "sha256": "ed26dab39218dcd4f4648de954d1e1b5ea77351e7189d84fee1f8804a6ad07a4",
+      "bytes": 1808
+    },
+    {
+      "path": "provenance/flag_gems_ops__conj_physical.py",
+      "sha256": "a41b5544c92c90618e9e1a8dae3249e68f3eb6fcdf5e826b84295d88bcd76d0d",
+      "bytes": 5303
+    },
+    {
+      "path": "provenance/flag_gems_ops_conj_physical.py",
+      "sha256": "99f6aafed1d9e8b43db01f90befeb7313c47f377c54b09f5167308f8427228b0",
+      "bytes": 2616
+    },
+    {
+      "path": "provenance/flag_gems_ops_copy.py",
+      "sha256": "7bffb1675c120a6293e3e057325520db911494cfd7aeb1abcf25ff0cde3ce5a2",
+      "bytes": 4819
+    },
+    {
+      "path": "provenance/flag_gems_nvidia_tune_configs.yaml",
+      "sha256": "90d37d936bdac0b8f94e7ce0a33f45ad37150e5f09a0de9e9f782e9775863bef",
+      "bytes": 60962
+    }
+  ]
+}

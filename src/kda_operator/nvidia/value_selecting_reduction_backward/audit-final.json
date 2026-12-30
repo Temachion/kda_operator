@@ -1,0 +1,33 @@
+{
+  "evidence_verified": true,
+  "backend": "nvidia",
+  "reference_kind": "pytorch",
+  "rows": [
+    {
+      "operator": "value_selecting_reduction_backward",
+      "source_sha256": "96ba351656b87d276e576c07bcc1a2ec073e2a84af64985dadf235d4508ad60e",
+      "full_passed": true,
+      "formal_cases": 18,
+      "geo_mean": 1.4870656069114923,
+      "accepted": true,
+      "checks": {
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/value_selecting_reduction_backward_rtx5090/task.json"
+      }
+    }
+  ],
+  "command": [
+    "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+    "eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/vsrb-20261228-stage2/formal-96ba351656b8/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/vsrb-20261228-stage2/formal-96ba351656b8/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-rtx5090/vsrb-20261228-stage2/formal-96ba351656b8/evaluation/command.log"
+}

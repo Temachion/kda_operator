@@ -1,0 +1,50 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "nan_to_num_",
+  "source": "starter.py",
+  "backend": "nvidia",
+  "gate": "strict_triton",
+  "reference": {
+    "kind": "pytorch",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "min(native torch 2.14.1+cu130 A.nan_to_num_() and torch.nan_to_num_(A) ATen CUDA kernel full-calls, FlagGems 28edd388 nan_to_num_ full-call) on RTX 5090 (cuDNN 9.24 has no callable/PyTorch nan_to_num_ API)",
+    "reference_kind": "rtx5090_best_of_native_tensor_nan_to_num_and_flag_gems_nan_to_num_",
+    "path": "baseline.py"
+  },
+  "preflight": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "preflight",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "preflight.json",
+    "timeout_seconds": 1800
+  },
+  "evaluate": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "evaluate",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "result.json",
+    "formal_cases": 12,
+    "timeout_seconds": 3600
+  },
+  "snapshot": {
+    "exclude": [
+      "__pycache__"
+    ]
+  }
+}

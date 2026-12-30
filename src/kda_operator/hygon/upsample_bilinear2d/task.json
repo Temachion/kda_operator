@@ -1,0 +1,31 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "upsample_bilinear2d",
+  "source": "starter.py",
+  "backend": "dcu",
+  "gate": "none",
+  "reference": {
+    "kind": "dcu_upsample_bilinear2d_pytorch_v1",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "FlagGems 5.4.0 upsample_bilinear2d (flag_gems/ops/upsample_bilinear2d.py, NVIDIA default autotune table) full-call on Hygon BW1000",
+    "reference_kind": "flag_gems_hygon_upsample_bilinear2d"
+  },
+  "preflight": {
+    "command": ["python3", "remote_eval.py", "preflight", "--source", "{source}", "--output", "{output}"],
+    "result": "preflight.json",
+    "timeout_seconds": 3600
+  },
+  "evaluate": {
+    "command": ["python3", "remote_eval.py", "evaluate", "--source", "{source}", "--output", "{output}"],
+    "result": "result.json",
+    "formal_cases": 6,
+    "timeout_seconds": 7200
+  },
+  "snapshot": {
+    "exclude": ["provenance"]
+  }
+}

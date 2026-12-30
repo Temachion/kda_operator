@@ -1,0 +1,33 @@
+{
+  "evidence_verified": true,
+  "backend": "nvidia",
+  "reference_kind": "pytorch",
+  "rows": [
+    {
+      "operator": "uniform",
+      "source_sha256": "f3022aa133b109d9707eabcaaf2e467fa2fe5f585ddf4c5d362e2ed6bddb028c",
+      "full_passed": true,
+      "formal_cases": 9,
+      "geo_mean": 3.2951489150643485,
+      "accepted": true,
+      "checks": {
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/uniform_rtx5090/task.json"
+      }
+    }
+  ],
+  "command": [
+    "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+    "eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/uniform-20261225T074910Z-3c52c0/formal-f3022aa133b1/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/uniform-20261225T074910Z-3c52c0/formal-f3022aa133b1/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-rtx5090/uniform-20261225T074910Z-3c52c0/formal-f3022aa133b1/evaluation/command.log"
+}

@@ -1,0 +1,33 @@
+{
+  "evidence_verified": true,
+  "backend": "dcu",
+  "reference_kind": "dcu_upsample_bilinear2d_pytorch_v1",
+  "rows": [
+    {
+      "operator": "upsample_bilinear2d",
+      "source_sha256": "698838a4dbbb29644c4fb627c89b7aad850d8f448f930183a9943db391d4076e",
+      "full_passed": true,
+      "formal_cases": 6,
+      "geo_mean": 5.1039,
+      "accepted": true,
+      "checks": {
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/upsample_bw1000/task.json"
+      }
+    }
+  ],
+  "command": [
+    "python3",
+    "remote_eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-bw1000/upsample_bilinear2d-20261228-bw1000-r1/formal-698838a4dbbb/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-bw1000/upsample_bilinear2d-20261228-bw1000-r1/formal-698838a4dbbb/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-bw1000/upsample_bilinear2d-20261228-bw1000-r1/formal-698838a4dbbb/evaluation/command.log"
+}

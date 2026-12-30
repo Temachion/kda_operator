@@ -1,0 +1,10 @@
+FlagGems commit: 28edd388faff9e982e7fbb3a196e54a2eda30e59
+Commit date:     2026-12-25 15:15:23 +0800
+Commit subject:  support profiling with other kernel
+Repository:      /home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems
+Upstream mirror: /home/songpl/result/hgkda-nvidia/FlagGems (src/flag_gems/ops/special_xlogy.py byte-identical, sha256 205a06cd51e9f7580c203365d573d0332a39bb35892851ace5db07ee735e3fb7)
+Pinned op file:  src/flag_gems/ops/special_xlogy.py
+  sha256 205a06cd51e9f7580c203365d573d0332a39bb35892851ace5db07ee735e3fb7
+NVIDIA extra:    src/flag_gems/runtime/backend/__init__.py set_tl_extra_backend_module:
+                 vendor_info = _nvidia (device_name="cuda", triton_extra_name=None)
+                 -> extra_name = "cuda" -> triton.language.extra.cuda.libdevice

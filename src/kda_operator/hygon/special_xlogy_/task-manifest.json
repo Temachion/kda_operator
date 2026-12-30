@@ -1,0 +1,60 @@
+{
+  "schema": "hgkda.task-manifest/v1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "44161f6c5c9d6ea3106d092a35564e26e324eff07de003758809af46b2984be9",
+      "bytes": 426
+    },
+    {
+      "path": "baseline.py",
+      "sha256": "a6904fa9dfffa6f70dd79b228cbf4f5b10d251f7f6244b6130748237ad5ce38e",
+      "bytes": 4593
+    },
+    {
+      "path": "timing.jsonl",
+      "sha256": "a1e6ba7e53090b6ded9d5fdb157f84126e5604cb654284a5153b1b2f3e48ea47",
+      "bytes": 2504
+    },
+    {
+      "path": "reference.py",
+      "sha256": "e9caf8d86aa9943fb6675035c149dc9707b5b29ced15f0b5700b3b30412cf896",
+      "bytes": 2517
+    },
+    {
+      "path": "task.json",
+      "sha256": "d66d4eaa0317fa558cf2b2637bfa7c1abd3fb2fffbad21f54db4174c5c83b153",
+      "bytes": 1122
+    },
+    {
+      "path": "baseline-notes.md",
+      "sha256": "279c450ed941dc91661ce34543a746cb7a7f2c7139910b3e3df934681f6dae34",
+      "bytes": 10652
+    },
+    {
+      "path": "remote_eval.py",
+      "sha256": "4e8ac0437fb92845a2b4026501b1af30fe5e62bc53cdae4f6ad9df6df7cc196b",
+      "bytes": 8753
+    },
+    {
+      "path": "eval.py",
+      "sha256": "6fa3685a317fe7ce801230a8e37d507a19135d63a53d3c8d177dd4e29bba062d",
+      "bytes": 84086
+    },
+    {
+      "path": "starter.py",
+      "sha256": "367de0d1ec9185621120645860049302c3745dabb9dbff47c02a9704e4af1019",
+      "bytes": 4984
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "7345c7d6abe3a7ff76f2c252566d04f303d7c07b8faa3e22e14d456f4c337f59",
+      "bytes": 10286
+    },
+    {
+      "path": "correctness.jsonl",
+      "sha256": "5bd319a9bee13d804cd504550c4d6c5afd8ba4afd22e4f105bf26c5ce782ddf2",
+      "bytes": 4409
+    }
+  ]
+}

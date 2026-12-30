@@ -1,0 +1,2189 @@
+{
+  "schema": "log2__rtx5090.eval/v1",
+  "operator": "log2_",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "reference": "CUDA/PyTorch in-place Tensor.log2_() (reference.py == delivered references/pytorch oracle semantics)",
+  "baseline": "min(native torch 2.14.1+cu130 A.log2_() and torch.log2_(A) ATen CUDA kernel full-calls, FlagGems 28edd388 log2_ full-call) on RTX 5090 (cuDNN 9.24 has no callable/PyTorch log2_ API)",
+  "baseline_reference_kind": "rtx5090_best_of_native_tensor_log2_torch_log2_and_flag_gems_log2_",
+  "baseline_candidates": [
+    {
+      "name": "native_tensor",
+      "label": "native torch Tensor.log2_() full-call on RTX 5090 (torch 2.14.1+cu130, CUDA 13.0; ATen in-place CUDA kernel; CUDA/cuDNN-class vendor counterpart)",
+      "timed": true
+    },
+    {
+      "name": "native_torch",
+      "label": "native torch.log2_(A) full-call on RTX 5090 (torch 2.14.1+cu130, CUDA 13.0; same ATen in-place CUDA kernel as Tensor.log2_(), Python entry variant)",
+      "timed": true
+    },
+    {
+      "name": "flag_gems",
+      "label": "FlagGems 28edd388 log2_ full-call on RTX 5090 (log2_ -> log2_func pointwise_dynamic in-place, tl.log2(x.to(fp32)), tile 512, 4 warps; self-contained transcription with Triton-3.8 compatibility fixes)",
+      "timed": true
+    },
+    {
+      "name": "cudnn",
+      "available": false,
+      "label": "cuDNN 9.24: no callable/PyTorch-exposed log2_/log2 API; only C/C++ graph pointwise mode enums (unavailable)",
+      "reason": "cuDNN 9.24 (torch.backends.cudnn.version() == 92400) exposes no callable/PyTorch log2_/log2 API: no cudnnLog2 entry or PyTorch binding exists, and aten::log2_ never dispatches to cuDNN.  log2_ is a memory-bound elementwise ATen in-place operation, so the CUDA/cuDNN-class vendor baseline is the native ATen CUDA kernel."
+    }
+  ],
+  "controls": [
+    {
+      "name": "native_aten_control",
+      "label": "control only (not in the baseline pool): torch.ops.aten.log2_ OpOverload entry on RTX 5090, slower than the Tensor/torch entries on small/medium shapes",
+      "timed": true,
+      "in_baseline_pool": false
+    }
+  ],
+  "source_sha256": "6adbec4cbbd51e1adb0360f7aa86c60762da0b8e40a1a6032bc44c4b5fde298c",
+  "contract_identity": {
+    "definition.json": "cb9ae529126dad3176292d7302d024ae77ee7b4e3d2f40ac2f903dbb5900e061",
+    "reference.py": "2caf457a73bba99a50cd71225f32ca04a7e450097b285e6fa06f5f9912bce2a5",
+    "correctness.jsonl": "c82673a347d67a01fad3492e65c0088abb8911c17a691b6be9b7ae33f5ba2074",
+    "timing.jsonl": "c69457839d9d658c0d330da64a13a4a6c681bb8fbb1c4364fbbc577dd081ef23",
+    "baseline.py": "eb1ac487ee25b108631c4328793dd5fa6bfc5fffd360b2478b9a452ec0299a1f",
+    "flag_gems_baseline.py": "12ee2dd16dc2513dbddc0cb6eb53729fc72762252682fb76478bf5f5d3df0541",
+    "eval.py": "56f818aa73e32c8d86da82455ab7a1b54c630a93eed720565ff9eb78028b7272",
+    "task.json": "74862b6029861fb281d8413be0d20c3404c1683f70f6fa7cf97ce057b831083e",
+    "starter.py": "da41bc0f58a3b2ae3e740d22b2b487c3905b433d4a13719ff8a7873a680e1ac4",
+    "baseline-notes.md": "8d2cbe01ba8bca6764f0c4b2c4eee2740a610cef9ddbe31f2338c8508fbbf81e",
+    "PROVENANCE.md": "041f6083ab236b94374b6454b2c85f84da4c002a94a91687d0c3ed6a8a0f66e4",
+    "provenance/upstream_compat.py": "f29a768198bebc7ef0af74b34da73aafcb28da7af65be3a0577eb4104df47af4",
+    "provenance/generated_log2_rank1_bptr_t512.patched.py": "4794f97cfbd56929b39e4cc47bf0bf77771c44b30863d487cd1a6e1da8f2cdf7",
+    "provenance/generated_log2_rank2_bptr_t512.patched.py": "4ea8b5a245aa911f8d5133df750cfe7eb52bae35d74c010cf5fef3fce8021b65",
+    "provenance/generated_log2_rank3_bptr_t512.patched.py": "92bbd0e5ebe49c4175772312fecf3cbe5149ad8cffe9c7e4eb08aa0e1bdc3288"
+  },
+  "status": "PASSED",
+  "score": 1.0358952750464332,
+  "geo_mean": 1.0358952750464332,
+  "min_speedup": 0.9947267086231921,
+  "worst_workload_uuid": "log2_-timing-3",
+  "correctness_passed": 89,
+  "correctness_total": 89,
+  "official_passed": 18,
+  "official_total": 18,
+  "supplementary_passed": 63,
+  "supplementary_total": 63,
+  "contract_passed": 8,
+  "contract_total": 8,
+  "baseline_sanity": {
+    "passed": 54,
+    "total": 54,
+    "by_baseline": {
+      "native_tensor": {
+        "passed": 18,
+        "total": 18
+      },
+      "native_torch": {
+        "passed": 18,
+        "total": 18
+      },
+      "flag_gems": {
+        "passed": 18,
+        "total": 18
+      }
+    }
+  },
+  "timing_passed": 12,
+  "timing_total": 12,
+  "full_passed": true,
+  "cases": [
+    {
+      "case_id": "log2_-correctness-0",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-1",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-2",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-3",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-4",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-5",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-6",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-7",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-8",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-9",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-10",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-11",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-12",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-13",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-14",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-15",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-16",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true
+    },
+    {
+      "case_id": "log2_-correctness-17",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true
+    }
+  ],
+  "supplementary_cases": [
+    {
+      "case_id": "log2_-correctness-0",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-1",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-2",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-3",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-4",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-5",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-6",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-7",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-8",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-9",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-10",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-11",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-12",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-13",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-14",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-15",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-16",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-17",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "returned_identity": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "log2_-correctness-0-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-0",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-0-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-0",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-1-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-1",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-1-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-1",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-6-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-6",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-6-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-6",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-7-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-7",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-7-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-7",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-12-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-12",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-12-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-12",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-13-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-13",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-correctness-13-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-correctness-13",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-timing-11-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-timing-11",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-timing-11-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-timing-11",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-timing-7-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-timing-7",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-timing-7-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-timing-7",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-timing-3-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-timing-3",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "log2_-timing-3-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "log2_-timing-3",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float16-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float16-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        15,
+        16,
+        31,
+        32
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.float16-special-log2",
+      "suite": "supplementary",
+      "check": "special_log2_values",
+      "passed": true,
+      "values": [
+        "0.0",
+        "-0.0",
+        "nan",
+        "inf",
+        "-inf",
+        "-1.0",
+        "1.0",
+        "0.5",
+        "2.0",
+        "4.0",
+        "6.103515625e-05",
+        "65504.0",
+        "-65504.0",
+        "0.0009765625",
+        "-2.5",
+        "3.0"
+      ],
+      "special_checks": "zero->-inf, +inf->+inf, negative/-inf/nan->nan, 1->+0, 0.5/2/4->-1/1/2"
+    },
+    {
+      "case_id": "additional-torch.bfloat16-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.bfloat16-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.bfloat16-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        15,
+        16,
+        31,
+        32
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.bfloat16-special-log2",
+      "suite": "supplementary",
+      "check": "special_log2_values",
+      "passed": true,
+      "values": [
+        "0.0",
+        "-0.0",
+        "nan",
+        "inf",
+        "-inf",
+        "-1.0",
+        "1.0",
+        "0.5",
+        "2.0",
+        "4.0",
+        "1.1754943508222875e-38",
+        "3.3895313892515355e+38",
+        "-3.3895313892515355e+38",
+        "0.0078125",
+        "-2.5",
+        "3.0"
+      ],
+      "special_checks": "zero->-inf, +inf->+inf, negative/-inf/nan->nan, 1->+0, 0.5/2/4->-1/1/2"
+    },
+    {
+      "case_id": "additional-torch.float32-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float32-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float32-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float32-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float32-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float32-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float32-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float32-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        15,
+        16,
+        31,
+        32
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.float32-special-log2",
+      "suite": "supplementary",
+      "check": "special_log2_values",
+      "passed": true,
+      "values": [
+        "0.0",
+        "-0.0",
+        "nan",
+        "inf",
+        "-inf",
+        "-1.0",
+        "1.0",
+        "0.5",
+        "2.0",
+        "4.0",
+        "1.1754943508222875e-38",
+        "3.4028234663852886e+38",
+        "-3.4028234663852886e+38",
+        "1.1920928955078125e-07",
+        "-2.5",
+        "3.0"
+      ],
+      "special_checks": "zero->-inf, +inf->+inf, negative/-inf/nan->nan, 1->+0, 0.5/2/4->-1/1/2"
+    }
+  ],
+  "contract_rows": [
+    {
+      "case": "inplace_alias_and_input_mutation",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": 3,
+      "note": "returns an alias of A; metadata and gaps unchanged"
+    },
+    {
+      "case": "repeated_calls_no_cache",
+      "passed": true,
+      "error": null,
+      "calls_per_tensor": 2,
+      "distinct_tensors": 3,
+      "dtype_switch": true,
+      "refill_checked": true,
+      "pointer_reuse_observed": true,
+      "pointer_reuse_attempts": 1,
+      "cross_dtype_pointer_reuse_observed": true
+    },
+    {
+      "case": "strided_gap_protection",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": 5,
+      "subcases": 15
+    },
+    {
+      "case": "special_values_and_signbits",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "note": "log2(+0/-0)=-inf, log2(+inf)=+inf, log2(-inf/-1/NaN)=NaN, log2(1)=+0; signed inf and NaN masks checked"
+    },
+    {
+      "case": "empty_and_scalar",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "empty_shapes": [
+        [
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scalar_views": true
+    },
+    {
+      "case": "storage_offset_and_alignment",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        15,
+        16,
+        31,
+        32
+      ],
+      "offset_2d": true,
+      "unaligned_strided": true
+    },
+    {
+      "case": "non_default_stream",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "stream_ids": [
+        94021103087616,
+        94021102858208
+      ],
+      "stream_checks": 19,
+      "fresh_stream_per_call": true
+    },
+    {
+      "case": "baseline_sanity",
+      "passed": true,
+      "error": null,
+      "passed_by_baseline": {
+        "native_tensor": 18,
+        "native_torch": 18,
+        "flag_gems": 18
+      },
+      "total": 18
+    }
+  ],
+  "per_workload": [
+    {
+      "uuid": "log2_-timing-0",
+      "phase": "timing",
+      "case": "log2_-timing-0",
+      "status": "PASSED",
+      "speedup": 1.0506189882595447,
+      "latency_ms": 0.004549759864807129,
+      "baseline_latency_ms": 0.004780064105987549,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.004780064105987549,
+        "native_torch": 0.0048436479568481445,
+        "flag_gems": 0.039677886962890624
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.005664639949798584
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.0045223040580749515,
+        0.004533023834228516,
+        0.004548223972320556,
+        0.004549632072448731,
+        0.004549759864807129,
+        0.004571135997772217,
+        0.004574143886566162,
+        0.004576191902160644,
+        0.004607744216918945
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004767327785491943,
+          0.004776927947998047,
+          0.0047788162231445315,
+          0.004779039859771728,
+          0.004780064105987549,
+          0.004796031951904297,
+          0.004796864032745362,
+          0.004812384128570556,
+          0.004837728023529052
+        ],
+        "native_torch": [
+          0.0048009600639343265,
+          0.00483081579208374,
+          0.0048312959671020506,
+          0.004838111877441406,
+          0.0048436479568481445,
+          0.00485641622543335,
+          0.004872032165527344,
+          0.004872767925262451,
+          0.004877471923828125
+        ],
+        "flag_gems": [
+          0.0394686393737793,
+          0.03958591842651367,
+          0.039617694854736325,
+          0.03962047958374024,
+          0.039677886962890624,
+          0.03968767929077149,
+          0.039890209197998044,
+          0.03990252685546875,
+          0.04003299331665039
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.005633312225341797,
+          0.005644415855407715,
+          0.005644991874694825,
+          0.0056592001914978025,
+          0.005664639949798584,
+          0.005665855884552002,
+          0.00567248010635376,
+          0.005675936222076416,
+          0.005696864128112793
+        ]
+      },
+      "iters": 1000,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-1",
+      "phase": "timing",
+      "case": "log2_-timing-1",
+      "status": "PASSED",
+      "speedup": 1.0554007269365338,
+      "latency_ms": 0.004546944141387939,
+      "baseline_latency_ms": 0.004798848152160645,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.004798848152160645,
+        "native_torch": 0.004824704170227051,
+        "flag_gems": 0.039264385223388674
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.005681151866912842
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.004485119819641113,
+        0.004517759799957275,
+        0.00452672004699707,
+        0.004546432018280029,
+        0.004546944141387939,
+        0.004559936046600342,
+        0.0045734400749206545,
+        0.004583104133605957,
+        0.0046373758316040035
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004726655960083008,
+          0.004765567779541016,
+          0.004786752223968506,
+          0.004791488170623779,
+          0.004798848152160645,
+          0.004798912048339844,
+          0.004804480075836182,
+          0.004809535980224609,
+          0.004829887866973877
+        ],
+        "native_torch": [
+          0.004740416049957275,
+          0.00479699182510376,
+          0.004798783779144287,
+          0.004799615859985351,
+          0.004824704170227051,
+          0.0048406400680542,
+          0.004864768028259277,
+          0.004883135795593262,
+          0.0048893442153930666
+        ],
+        "flag_gems": [
+          0.039000896453857424,
+          0.039029056549072266,
+          0.03907635116577148,
+          0.039112640380859376,
+          0.039264385223388674,
+          0.039378814697265625,
+          0.039560001373291014,
+          0.03956243133544922,
+          0.040248062133789064
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.005591296195983887,
+          0.005634687900543213,
+          0.005654911994934082,
+          0.0056796159744262695,
+          0.005681151866912842,
+          0.00568620777130127,
+          0.005718143939971923,
+          0.0057338237762451175,
+          0.0057504639625549315
+        ]
+      },
+      "iters": 500,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-2",
+      "phase": "timing",
+      "case": "log2_-timing-2",
+      "status": "PASSED",
+      "speedup": 1.044044334050185,
+      "latency_ms": 0.004620800018310547,
+      "baseline_latency_ms": 0.004824320077896118,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.004824320077896118,
+        "native_torch": 0.004887039959430695,
+        "flag_gems": 0.03988960027694702
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.005748159885406494
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.004593920111656189,
+        0.004602560102939606,
+        0.004609600007534027,
+        0.004613760113716126,
+        0.004620800018310547,
+        0.004624319970607757,
+        0.004636479914188385,
+        0.004639999866485596,
+        0.004857600033283234
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004746240079402924,
+          0.004798719882965088,
+          0.004808000028133392,
+          0.004818559885025025,
+          0.004824320077896118,
+          0.004833599925041199,
+          0.004855360090732575,
+          0.004872319996356964,
+          0.00497184008359909
+        ],
+        "native_torch": [
+          0.004824000000953674,
+          0.004861760139465332,
+          0.004865599870681763,
+          0.004866879880428315,
+          0.004887039959430695,
+          0.0048988801240921025,
+          0.004902719855308533,
+          0.004911360144615173,
+          0.004933440089225769
+        ],
+        "flag_gems": [
+          0.03949664115905762,
+          0.0396563196182251,
+          0.03975264072418213,
+          0.03985919952392578,
+          0.03988960027694702,
+          0.03993567943572998,
+          0.039978239536285404,
+          0.03998176097869873,
+          0.041329598426818846
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.0056726402044296265,
+          0.005709440112113952,
+          0.005729280114173889,
+          0.005743039846420288,
+          0.005748159885406494,
+          0.005761920213699341,
+          0.005762879848480225,
+          0.00577567994594574,
+          0.0058230400085449215
+        ]
+      },
+      "iters": 100,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-3",
+      "phase": "timing",
+      "case": "log2_-timing-3",
+      "status": "PASSED",
+      "speedup": 0.9947267086231921,
+      "latency_ms": 0.014968533317248027,
+      "baseline_latency_ms": 0.014889599879582723,
+      "baseline_name": "native_torch",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.014890666802724202,
+        "native_torch": 0.014889599879582723,
+        "flag_gems": 0.040793601671854654
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.014999467134475707
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.014915200074513753,
+        0.014949333667755128,
+        0.014952533443768819,
+        0.014961066842079162,
+        0.014968533317248027,
+        0.014980266491572062,
+        0.014983466267585755,
+        0.014987732966740925,
+        0.01543786625067393
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.014876799782117207,
+          0.014884266257286071,
+          0.014890666802724202,
+          0.014890666802724202,
+          0.014890666802724202,
+          0.014912000298500061,
+          0.014923733472824097,
+          0.014946132898330688,
+          0.0150410662094752
+        ],
+        "native_torch": [
+          0.014843733112017313,
+          0.014875732858975728,
+          0.014878933628400167,
+          0.014888532956441243,
+          0.014889599879582723,
+          0.014912000298500061,
+          0.014924800395965577,
+          0.01492586632569631,
+          0.014955733219782512
+        ],
+        "flag_gems": [
+          0.040150400002797446,
+          0.04032426675160726,
+          0.04046719868977865,
+          0.04065066576004028,
+          0.040793601671854654,
+          0.04080319801966349,
+          0.040830934047698976,
+          0.04112319946289063,
+          0.04366506735483806
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.014962133765220643,
+          0.01497493286927541,
+          0.014982400337855022,
+          0.014997333288192749,
+          0.014999467134475707,
+          0.01500053306420644,
+          0.015001599987347921,
+          0.015015467007954916,
+          0.015153066317240397
+        ]
+      },
+      "iters": 30,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-4",
+      "phase": "timing",
+      "case": "log2_-timing-4",
+      "status": "PASSED",
+      "speedup": 1.052958907627402,
+      "latency_ms": 0.004526976108551025,
+      "baseline_latency_ms": 0.004766719818115234,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.004766719818115234,
+        "native_torch": 0.00480950403213501,
+        "flag_gems": 0.03992671966552734
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.005661695957183838
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.004495391845703125,
+        0.0045066561698913574,
+        0.00450764799118042,
+        0.004515552043914795,
+        0.004526976108551025,
+        0.004530111789703369,
+        0.004530367851257325,
+        0.004531519889831543,
+        0.00453718376159668
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004666912078857422,
+          0.004721759796142578,
+          0.004744224071502686,
+          0.004766367912292481,
+          0.004766719818115234,
+          0.004785952091217041,
+          0.004796735763549805,
+          0.00480291223526001,
+          0.004805247783660888
+        ],
+        "native_torch": [
+          0.004766016006469726,
+          0.004771423816680908,
+          0.004800032138824463,
+          0.004803264141082763,
+          0.00480950403213501,
+          0.004825471878051758,
+          0.004828671932220459,
+          0.004865824222564697,
+          0.004868095874786377
+        ],
+        "flag_gems": [
+          0.0396146240234375,
+          0.03984201431274414,
+          0.03987043380737305,
+          0.03989868927001953,
+          0.03992671966552734,
+          0.040308254241943356,
+          0.04032697677612305,
+          0.040373825073242185,
+          0.04038579177856445
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.0055792322158813475,
+          0.00564467191696167,
+          0.005653120040893554,
+          0.005655072212219238,
+          0.005661695957183838,
+          0.005671616077423096,
+          0.0056754879951477055,
+          0.005687295913696289,
+          0.005689407825469971
+        ]
+      },
+      "iters": 1000,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-5",
+      "phase": "timing",
+      "case": "log2_-timing-5",
+      "status": "PASSED",
+      "speedup": 1.053561669306536,
+      "latency_ms": 0.004559679985046387,
+      "baseline_latency_ms": 0.004803904056549072,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.004803904056549072,
+        "native_torch": 0.00483135986328125,
+        "flag_gems": 0.039638145446777344
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.005675263881683349
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.004535359859466553,
+        0.0045435519218444825,
+        0.004551231861114502,
+        0.004554240226745605,
+        0.004559679985046387,
+        0.004560832023620605,
+        0.004565887928009034,
+        0.004567999839782715,
+        0.004887936115264893
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004759615898132325,
+          0.00477561616897583,
+          0.0047788162231445315,
+          0.00479417610168457,
+          0.004803904056549072,
+          0.004811327934265136,
+          0.004813632011413574,
+          0.004815231800079345,
+          0.004822783946990967
+        ],
+        "native_torch": [
+          0.004807936191558838,
+          0.0048137598037719725,
+          0.004818624019622803,
+          0.004823423862457275,
+          0.00483135986328125,
+          0.004831679821014404,
+          0.004845759868621826,
+          0.004860799789428711,
+          0.0048787841796875
+        ],
+        "flag_gems": [
+          0.03931404876708984,
+          0.039338241577148436,
+          0.039359935760498045,
+          0.03940665435791016,
+          0.039638145446777344,
+          0.03967071914672852,
+          0.03979276657104492,
+          0.04008153533935547,
+          0.04030374526977539
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.00561740779876709,
+          0.005625088214874268,
+          0.005647744178771973,
+          0.005672639846801758,
+          0.005675263881683349,
+          0.005677055835723877,
+          0.00569209623336792,
+          0.005693439960479736,
+          0.005704576015472412
+        ]
+      },
+      "iters": 500,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-6",
+      "phase": "timing",
+      "case": "log2_-timing-6",
+      "status": "PASSED",
+      "speedup": 1.0547159185915107,
+      "latency_ms": 0.0045734399557113645,
+      "baseline_latency_ms": 0.00482367992401123,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.00482367992401123,
+        "native_torch": 0.004844160079956055,
+        "flag_gems": 0.03935647964477539
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.0056761598587036135
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.004462080001831055,
+        0.0045519998669624325,
+        0.0045600000023841855,
+        0.004563519954681397,
+        0.0045734399557113645,
+        0.004610880017280578,
+        0.004613760113716126,
+        0.004886400103569031,
+        0.005072960257530212
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004709759950637818,
+          0.004711680114269257,
+          0.004734399914741516,
+          0.004744639992713929,
+          0.00482367992401123,
+          0.0048352000117301945,
+          0.004836159944534302,
+          0.004838719964027405,
+          0.004899199903011322
+        ],
+        "native_torch": [
+          0.004668799936771393,
+          0.004700160026550293,
+          0.0047257599234580994,
+          0.0048284798860549925,
+          0.004844160079956055,
+          0.004882560074329376,
+          0.0048908799886703495,
+          0.004901120066642761,
+          0.005027199983596802
+        ],
+        "flag_gems": [
+          0.039261438846588136,
+          0.039316160678863524,
+          0.03931839942932129,
+          0.0393286395072937,
+          0.03935647964477539,
+          0.039434239864349366,
+          0.03954463958740234,
+          0.03954783916473389,
+          0.040797758102416995
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.005550720095634461,
+          0.0055955201387405396,
+          0.005618559718132019,
+          0.005626239776611328,
+          0.0056761598587036135,
+          0.005757759809494018,
+          0.00576416015625,
+          0.00578719973564148,
+          0.005862720012664795
+        ]
+      },
+      "iters": 100,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-7",
+      "phase": "timing",
+      "case": "log2_-timing-7",
+      "status": "PASSED",
+      "speedup": 0.9952252460634331,
+      "latency_ms": 0.014967466394106546,
+      "baseline_latency_ms": 0.014896000425020853,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.014896000425020853,
+        "native_torch": 0.014901333053906759,
+        "flag_gems": 0.03977706829706828
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.01497813363869985
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.01488746702671051,
+        0.014922666549682616,
+        0.014929067095120747,
+        0.014967466394106546,
+        0.014967466394106546,
+        0.014967466394106546,
+        0.014987732966740925,
+        0.014989866813023885,
+        0.01591253379980723
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.014870400230089823,
+          0.01488106648127238,
+          0.01488746702671051,
+          0.014892799655596416,
+          0.014896000425020853,
+          0.014904533823331198,
+          0.014910933375358582,
+          0.014914133151372274,
+          0.015031466881434122
+        ],
+        "native_torch": [
+          0.014859732985496522,
+          0.014890666802724202,
+          0.014897066354751586,
+          0.014900267124176025,
+          0.014901333053906759,
+          0.014902399977048238,
+          0.014903466900189717,
+          0.01490666667620341,
+          0.014994133512179058
+        ],
+        "flag_gems": [
+          0.03965333302815755,
+          0.03969706694285075,
+          0.0397216002146403,
+          0.03976106643676758,
+          0.03977706829706828,
+          0.03998719851175944,
+          0.04031466643015544,
+          0.04034026861190796,
+          0.044737064838409425
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.014912000298500061,
+          0.014949333667755128,
+          0.01495786706606547,
+          0.01497813363869985,
+          0.01497813363869985,
+          0.014981333414713542,
+          0.015005866686503092,
+          0.015011200308799743,
+          0.015072000026702882
+        ]
+      },
+      "iters": 30,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-8",
+      "phase": "timing",
+      "case": "log2_-timing-8",
+      "status": "PASSED",
+      "speedup": 1.0451098108121348,
+      "latency_ms": 0.00439958381652832,
+      "baseline_latency_ms": 0.004598048210144043,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.004598048210144043,
+        "native_torch": 0.0046620798110961915,
+        "flag_gems": 0.038622718811035156
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.005503839969635009
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.004355999946594238,
+        0.004388415813446045,
+        0.004397280216217041,
+        0.004398464202880859,
+        0.00439958381652832,
+        0.004403327941894531,
+        0.004412479877471924,
+        0.004414656162261963,
+        0.004437088012695312
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004582464218139648,
+          0.004582848072052002,
+          0.00459113597869873,
+          0.004591584205627441,
+          0.004598048210144043,
+          0.004598559856414795,
+          0.004623392105102539,
+          0.00462604808807373,
+          0.004653567790985107
+        ],
+        "native_torch": [
+          0.004620672225952149,
+          0.004643008232116699,
+          0.00464569616317749,
+          0.004660704135894775,
+          0.0046620798110961915,
+          0.004664127826690674,
+          0.004679967880249023,
+          0.004684512138366699,
+          0.004699615955352783
+        ],
+        "flag_gems": [
+          0.03848563385009766,
+          0.03858156967163086,
+          0.038607776641845705,
+          0.038610721588134764,
+          0.038622718811035156,
+          0.03864387130737305,
+          0.038649791717529296,
+          0.03872041702270508,
+          0.038757984161376956
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.0054624958038330075,
+          0.005486112117767334,
+          0.005490816116333007,
+          0.005499135971069336,
+          0.005503839969635009,
+          0.005505248069763184,
+          0.00552953577041626,
+          0.005530816078186035,
+          0.0055424637794494625
+        ]
+      },
+      "iters": 1000,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-9",
+      "phase": "timing",
+      "case": "log2_-timing-9",
+      "status": "PASSED",
+      "speedup": 1.0442961437211693,
+      "latency_ms": 0.0044225921630859375,
+      "baseline_latency_ms": 0.004618495941162109,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.004618495941162109,
+        "native_torch": 0.0046741762161254885,
+        "flag_gems": 0.038828865051269534
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.0055281281471252445
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.004370495796203613,
+        0.004403520107269287,
+        0.00440723180770874,
+        0.004422143936157226,
+        0.0044225921630859375,
+        0.004435135841369629,
+        0.0044455680847167965,
+        0.004448192119598389,
+        0.0044501757621765135
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004552063941955567,
+          0.004570240020751953,
+          0.004606207847595215,
+          0.004613440036773681,
+          0.004618495941162109,
+          0.0046341118812561035,
+          0.004645567893981933,
+          0.004646848201751709,
+          0.004654208183288574
+        ],
+        "native_torch": [
+          0.00464134407043457,
+          0.0046629118919372554,
+          0.004668863773345947,
+          0.004672768115997314,
+          0.0046741762161254885,
+          0.004683775901794434,
+          0.004684480190277099,
+          0.004706431865692138,
+          0.004727168083190918
+        ],
+        "flag_gems": [
+          0.03869696044921875,
+          0.038698558807373044,
+          0.038739646911621094,
+          0.038798080444335935,
+          0.038828865051269534,
+          0.03907494354248047,
+          0.039129470825195314,
+          0.03914688110351563,
+          0.03923187255859375
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.005456960201263428,
+          0.00550380802154541,
+          0.0055038719177246094,
+          0.005515391826629639,
+          0.0055281281471252445,
+          0.005531263828277588,
+          0.005540544033050537,
+          0.005647039890289306,
+          0.005736767768859863
+        ]
+      },
+      "iters": 500,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-10",
+      "phase": "timing",
+      "case": "log2_-timing-10",
+      "status": "PASSED",
+      "speedup": 1.0402617136931112,
+      "latency_ms": 0.004498560130596161,
+      "baseline_latency_ms": 0.004679679870605469,
+      "baseline_name": "native_tensor",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.004679679870605469,
+        "native_torch": 0.00471455991268158,
+        "flag_gems": 0.03845312118530273
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.005597119927406311
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.004426240026950836,
+        0.004477120041847229,
+        0.0044800001382827755,
+        0.004489920139312744,
+        0.004498560130596161,
+        0.004499199986457825,
+        0.0045526400208473206,
+        0.004584960043430329,
+        0.00472896009683609
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.004578239917755127,
+          0.0045868799090385435,
+          0.004647040069103241,
+          0.004653440117835999,
+          0.004679679870605469,
+          0.0046988800168037415,
+          0.004707840085029602,
+          0.004710400104522705,
+          0.004715520143508911
+        ],
+        "native_torch": [
+          0.004667200148105621,
+          0.004674879908561707,
+          0.0046835198998451235,
+          0.004688960015773774,
+          0.00471455991268158,
+          0.00471455991268158,
+          0.004751040041446686,
+          0.004760960042476654,
+          0.004795840084552765
+        ],
+        "flag_gems": [
+          0.03825504064559936,
+          0.038295040130615236,
+          0.03832511901855469,
+          0.038337280750274656,
+          0.03845312118530273,
+          0.038509759902954105,
+          0.03851840019226074,
+          0.03861151933670044,
+          0.03901599884033203
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.005532799959182739,
+          0.005546560287475586,
+          0.005569279789924621,
+          0.005589439868927002,
+          0.005597119927406311,
+          0.0056217598915100095,
+          0.005661439895629883,
+          0.005662720203399658,
+          0.005673279762268066
+        ]
+      },
+      "iters": 100,
+      "rounds": 9
+    },
+    {
+      "uuid": "log2_-timing-11",
+      "phase": "timing",
+      "case": "log2_-timing-11",
+      "status": "PASSED",
+      "speedup": 1.0028786548456803,
+      "latency_ms": 0.025196800629297893,
+      "baseline_latency_ms": 0.025269333521525064,
+      "baseline_name": "native_torch",
+      "baseline_latencies_ms": {
+        "native_tensor": 0.025306665897369386,
+        "native_torch": 0.025269333521525064,
+        "flag_gems": 0.03947306474049886
+      },
+      "control_latencies_ms": {
+        "native_aten_control": 0.02522453268369039
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.02498026688893636,
+        0.02504213253657023,
+        0.025051732858022053,
+        0.025165865818659466,
+        0.025196800629297893,
+        0.02522773345311483,
+        0.025324799617131553,
+        0.025334399938583375,
+        0.025562665859858193
+      ],
+      "baseline_trials_ms": {
+        "native_tensor": [
+          0.0252618670463562,
+          0.02526400089263916,
+          0.025283199548721314,
+          0.025286400318145753,
+          0.025306665897369386,
+          0.025350399812062583,
+          0.02566186587015788,
+          0.0260970671971639,
+          0.026534400383631387
+        ],
+        "native_torch": [
+          0.0250709335009257,
+          0.025130667289098105,
+          0.025215999285380045,
+          0.025241599480311076,
+          0.025269333521525064,
+          0.02530346711476644,
+          0.0254314661026001,
+          0.02544426719347636,
+          0.02593280076980591
+        ],
+        "flag_gems": [
+          0.03930986722310384,
+          0.039331201712290445,
+          0.039435732364654544,
+          0.0394538680712382,
+          0.03947306474049886,
+          0.03951359987258911,
+          0.03956480026245117,
+          0.03965333302815755,
+          0.04118826786677043
+        ]
+      },
+      "control_trials_ms": {
+        "native_aten_control": [
+          0.0249781330426534,
+          0.025040000677108765,
+          0.025115732351938883,
+          0.02522346576054891,
+          0.02522453268369039,
+          0.02528853416442871,
+          0.02535146673520406,
+          0.025512532393137614,
+          0.025668267409006754
+        ]
+      },
+      "iters": 30,
+      "rounds": 9
+    }
+  ],
+  "settings": {
+    "warmup_ms": 500,
+    "rounds": 9,
+    "iters_by_numel": {
+      "<=1024": 1000,
+      "<=65536": 500,
+      "<=1048576": 100,
+      "otherwise": 30
+    },
+    "timing_scope": "full Python call; batched CUDA-event span per call; median of 9 order-rotated rounds; equal 500 ms warmup per implementation",
+    "baseline_pool": "per-case min(native A.log2_(), native torch.log2_(A), flag_gems log2_)",
+    "control": "torch.ops.aten.log2_ (timed, excluded from baseline_ms)"
+  },
+  "checks": {
+    "task_evaluate": {
+      "status": "passed"
+    },
+    "official": {
+      "passed": 18,
+      "total": 18
+    },
+    "supplementary": {
+      "passed": 63,
+      "total": 63
+    },
+    "contract": {
+      "passed": 8,
+      "total": 8
+    },
+    "baseline_sanity": {
+      "passed": 54,
+      "total": 54
+    }
+  },
+  "reason": "All frozen correctness, supplementary and contract checks passed and every timing case was measured against the per-case minimum of the native-ATen and FlagGems baselines.",
+  "recorded_at": "2026-12-30T00:30:37Z"
+}

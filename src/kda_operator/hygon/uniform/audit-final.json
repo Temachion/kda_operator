@@ -1,0 +1,33 @@
+{
+  "evidence_verified": true,
+  "backend": "dcu",
+  "reference_kind": "dcu_uniform_statistical_v1",
+  "rows": [
+    {
+      "operator": "uniform",
+      "source_sha256": "b65372f0bcb6da27ed5dbe0fb71098ddb38d45ef4979f55de133cd2d260c597b",
+      "full_passed": true,
+      "formal_cases": 9,
+      "geo_mean": 8.5905,
+      "accepted": true,
+      "checks": {
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/uniform_bw1000/task.json"
+      }
+    }
+  ],
+  "command": [
+    "python3",
+    "remote_eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-bw1000/uniform-20261225-bw1000-r1/formal-b65372f0bcb6/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-bw1000/uniform-20261225-bw1000-r1/formal-b65372f0bcb6/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-bw1000/uniform-20261225-bw1000-r1/formal-b65372f0bcb6/evaluation/command.log"
+}

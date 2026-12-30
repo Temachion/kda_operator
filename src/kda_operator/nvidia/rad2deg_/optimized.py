@@ -14,19 +14,25 @@
 
 """Strict Triton in-place radians-to-degrees (CUDA).
 
-Device side: the count and tile size are compile-time constants, so full tiles
-carry no mask; a partial final tile is a separate specialization. One program
-covers one tile, and the tile is sized so a program moves a few KiB (larger
-tiles measurably slow this Blackwell path).
+Port of the Ascend strict-Triton delivery (source sha256 5e47796a38a4...) to the
+NVIDIA backend: the Ascend stream getter, tile constants and warmup/launcher
+cache protocol are replaced by their CUDA equivalents.
 
-Host side (method: selu-compiled-launch-path type transfer): Triton 3.8's
-ordinary dispatch spends ~10 us of CPU per call on binder, options, key
-formatting and metadata. This module classifies the call itself (pointer type,
-alignment class, constexpr values), finds the immutable launch plan in a
-bounded direct-mapped cache, and calls the generated launcher directly with the
-stream queried on every call. A cold call compiles through the ordinary JIT
-(warmup only compiles) and executes exactly once. Nothing device-side outside
-Triton is used: no torch fallback, no copies.
+Device side: one program covers one flat tile over contiguous storage. The
+tile size is dtype-dependent (1024 fp32/fp64 elements, 2048 fp16/bf16) so a
+program moves a few KiB; the count and tile are compile-time constants so full
+tiles carry no mask, and a partial final tile is a separate specialization.
+Non-contiguous views use a bounded-rank (<=8) generic strided kernel whose
+strides/shape are passed as scalars; leading axes above rank 8 are peeled with
+zero-copy views.
+
+Host side: the ordinary Triton 3.8 dispatch rebuilds options and the JIT key on
+every call (~10 us CPU). This module classifies the call itself (pointer type,
+16-byte alignment class, constexpr values, device), looks the immutable launch
+plan up in a bounded direct-mapped cache, and calls the generated launcher
+directly with the current stream queried on every call. A cold call compiles
+through the ordinary JIT (warmup only compiles) and executes exactly once.
+No device work outside Triton: no torch fallback, no copies.
 """
 
 import torch
@@ -116,6 +122,14 @@ for _name in ('float16', 'bfloat16', 'float32', 'float64', 'int8', 'uint8',
         _DTYPE_TAG[getattr(torch, _name)] = '*' + _name
     except AttributeError:  # pragma: no cover
         pass
+
+# Fast-path table: dtype -> (elements per program, Triton type tag).  A single
+# lookup replaces the separate _tile_for call and _DTYPE_TAG lookup in run().
+_FLAT_CFG = {}
+for _dtype in (torch.float16, torch.bfloat16):
+    _FLAT_CFG[_dtype] = (2048, '*' + str(_dtype).split('.')[-1])
+for _dtype in (torch.float32, torch.float64):
+    _FLAT_CFG[_dtype] = (1024, '*' + str(_dtype).split('.')[-1])
 
 # FLAT kernel: (tuple, tag, align, n, block, full, device, dirty) ->
 #              (launch, function, packed, annotations, signature, coop, pdl,
@@ -280,12 +294,85 @@ def _strided_args(a, n, shape, strides, block):
             rank, block)
 
 
+# ---------------------------------------------------------------------------
+# Single-entry hot path for the host-dispatch regime
+# ---------------------------------------------------------------------------
+# On this device the flat kernel moves a few KiB in 1.6-2.0 us, while the full
+# call is ~5.5 us: the ordinary Python helper chain (_run_flat -> _plan ->
+# _launch) and repeated attribute lookups are the limiter for 9 of the 12
+# contract cases.  The 32-way plan table below already bypasses the Triton
+# driver; this last layer removes the remaining helper-call chain from the hot
+# call: one tuple compare against the previous specialization, then the
+# generated launcher directly.
+#
+# The hot key is (n, block, align_class, dtype_tag, device, dirty_generation)
+# -- dtype tag and device are part of it (an earlier draft omitted the tag and
+# cross-dtype reuse was caught by the alignment-sequence check).  _DIRTY is
+# bumped by every ordinary-dispatch fallback, so a stale plan is never launched
+# against a differently compiled artifact.  The current stream is still queried
+# on every call and the current pointer passed each call: no tensor, pointer or
+# stream is cached.
+_HOT = [None]  # (key, launch, function, packed, annotations, signature, coop, pdl)
+
+
+def _hot_refresh(a, n, block, full, tag, align, device):
+    """Rebuild the single-entry hot cache from the 32-way plan table."""
+    dirty = _DIRTY[0]
+    key = (_rad2deg_flat_kernel, tag, align, n, block, full, device, dirty)
+    idx = ((hash(tag) + (align == 'D') + 2 * (n.bit_length() % 3)
+            + 3 * device + dirty) & 31)
+    plan = _FLAT_PLANS[idx]
+    if plan is not None and plan[0] == key:
+        s = plan[1]
+        _HOT[0] = ((n, block, align, tag, device, dirty),
+                   s[0], s[1], s[2], s[3], s[4], s[5], s[6])
+    else:
+        # No plan for this specialization (e.g. ordinary-dispatch fallback):
+        # drop any stale entry so the next call re-enters the full path.
+        _HOT[0] = None
+
+
+# Module-local aliases: the hot path is the measured limiter on 9 of the 12
+# contract cases (device work 1.6-2.0 us vs 4.5 us full call), so the globals
+# it touches are bound once here instead of resolved through the module dict
+# on every call.
+_run_flat_hot = _run_flat
+_run_view_hot = _run_view
+_hot_refresh_hot = _hot_refresh
+_cfg_get = _FLAT_CFG.get
+if _current_raw_stream is not None:
+    _raw_stream = _current_raw_stream
+else:  # pragma: no cover
+    def _raw_stream(device):
+        return triton.runtime.driver.active.get_current_stream(device)
+_hot_cell = _HOT
+_dirty_cell = _DIRTY
+
+
 def run(A):
     n = A.numel()
     if not n:
         return A
     if A.is_contiguous():
-        _run_flat(A, n)
-    else:
-        _run_view(A)
+        cfg = _cfg_get(A.dtype)
+        if cfg is None:  # exotic dtype: ordinary dispatch path
+            _run_flat_hot(A, n)
+            return A
+        block = cfg[0]
+        align = 'D' if A.data_ptr() % 16 == 0 else ''
+        device = A.get_device()
+        hot = _hot_cell[0]
+        if (hot is not None
+                and hot[0] == (n, block, align, cfg[1], device, _dirty_cell[0])):
+            nprog = (n + block - 1) // block
+            _, launch, function, packed, annotations, signature, coop, pdl = hot
+            launch(nprog, 1, 1, _raw_stream(device),
+                   function, coop, pdl, packed, None, None, None, None, None,
+                   annotations, signature, [A, n, block, nprog * block == n])
+            return A
+        nprog = (n + block - 1) // block
+        _run_flat_hot(A, n)
+        _hot_refresh_hot(A, n, block, nprog * block == n, cfg[1], align, device)
+        return A
+    _run_view_hot(A)
     return A
