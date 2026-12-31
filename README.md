@@ -26,111 +26,137 @@ uv run --group test pytest -q -k frozen_snapshot
 
 `src/kda_operator/ascend/<operator>/` 保存昇腾源码与历史 CANN 正式分数。`src/kda_operator/nvidia/<operator>/` 和 `src/kda_operator/hygon/<operator>/` 分别保存 NVIDIA RTX 5090 和海光 BW1000 的优化源码、原计时基线、用例和历史结果。
 
-| 算子 | FlagGems baseline | 优化源码 | KDA CANN score | FlagGems A/B pytest |
-| --- | --- | --- | ---: | --- |
-| `selu_` | `selu_.py` | `optimized.py` + `model_generated.py` | 1.0393× | 是 |
-| `rad2deg_` | `rad2deg.py` | `optimized.py` | 0.8344× | 否 |
-| `log10_` | `log10.py` 中的 `log10_` | `optimized.py` + `model_generated.py` | 0.9409× | 是 |
-| `uniform` | `uniform.py` | `optimized.py` | 2.3985× | 否 |
-| `value_selecting_reduction_backward` | 同名模块 | `optimized.py` | 1.3492× | 否 |
-| `scatter_add` | `scatter_add.py` | `optimized.py` | 1.8919× | 否 |
-| `upsample_bilinear2d` | 同名模块 | `optimized.py` | 1.1423× | 否 |
-| `_conj_physical` | `_conj_physical.py` | `optimized.py` | 1.2344× | 否 |
-| `negative_` | `negative_.py` | `optimized.py` | 0.8057× | 否 |
-| `xlogy_scalar_tensor` | 无同名模块 | `optimized.py` | 1.5356× | 否 |
-| `nan_to_num_` | `nan_to_num_.py` | `optimized.py` | 0.8632× | 否 |
-| `cross_out` | 无同名模块 | `optimized.py` | 3.8684× | 否 |
-| `hardshrink_backward` | 同名模块 | `optimized.py` | 0.9986× | 否 |
-| `subtract_` | `subtract_.py` | `optimized.py` | 1.6586× | 否 |
-| `native_group_norm` | `native_group_norm.py` | `optimized.py` | 1.0038× | 否 |
-| `log2_` | `log2.py` | `optimized.py` | 0.8797× | 否 |
-| `transform_bias_rescale_qkv` | 无同名模块 | `optimized.py` | 0.9413× | 否 |
-| `fix` | `fix.py` | `optimized.py` | 0.9694× | 否 |
-| `round_out` | 无同名模块 | `optimized.py` | 0.9165× | 否 |
-| `hardswish_out` | 无同名模块 | `optimized.py` | 0.8668× | 否 |
-| `fake_quantize_per_tensor_affine_cachemask_out` | 无同名模块 | `optimized.py` | 8.1549× | 否 |
-| `special_round_out` | 无同名模块 | `optimized.py` | 0.9997× | 否 |
-| `special_xlogy_` | `special_xlogy.py` | `optimized.py` | 1.0710× | 否 |
-| `hardswish` | `hardswish.py` | `optimized.py` | 0.8492× | 否 |
-| `fmod_tensor_` | 无同名模块 | `optimized.py` | 0.8407× | 否 |
-| `batch_norm_with_update_functional` | 无同名模块 | `optimized.py` | 1.7739× | 否 |
+| 算子 | FlagGems 基线源码 | 优化源码 | FlagGems A/B pytest |
+| --- | --- | --- | --- |
+| `selu_` | `selu_.py` | `optimized.py` + `model_generated.py` | 是 |
+| `rad2deg_` | `rad2deg.py` | `optimized.py` | 否 |
+| `log10_` | `log10.py` 中的 `log10_` | `optimized.py` + `model_generated.py` | 是 |
+| `uniform` | `uniform.py` | `optimized.py` | 否 |
+| `value_selecting_reduction_backward` | 同名模块 | `optimized.py` | 否 |
+| `scatter_add` | `scatter_add.py` | `optimized.py` | 否 |
+| `upsample_bilinear2d` | 同名模块 | `optimized.py` | 否 |
+| `_conj_physical` | `_conj_physical.py` | `optimized.py` | 否 |
+| `negative_` | `negative_.py` | `optimized.py` | 否 |
+| `xlogy_scalar_tensor` | 无同名模块 | `optimized.py` | 否 |
+| `nan_to_num_` | `nan_to_num_.py` | `optimized.py` | 否 |
+| `cross_out` | 无同名模块 | `optimized.py` | 否 |
+| `hardshrink_backward` | 同名模块 | `optimized.py` | 否 |
+| `subtract_` | `subtract_.py` | `optimized.py` | 否 |
+| `native_group_norm` | `native_group_norm.py` | `optimized.py` | 否 |
+| `log2_` | `log2.py` | `optimized.py` | 否 |
+| `transform_bias_rescale_qkv` | 无同名模块 | `optimized.py` | 否 |
+| `fix` | `fix.py` | `optimized.py` | 否 |
+| `round_out` | 无同名模块 | `optimized.py` | 否 |
+| `hardswish_out` | 无同名模块 | `optimized.py` | 否 |
+| `fake_quantize_per_tensor_affine_cachemask_out` | 无同名模块 | `optimized.py` | 否 |
+| `special_round_out` | 无同名模块 | `optimized.py` | 否 |
+| `special_xlogy_` | `special_xlogy.py` | `optimized.py` | 否 |
+| `hardswish` | `hardswish.py` | `optimized.py` | 否 |
+| `fmod_tensor_` | 无同名模块 | `optimized.py` | 否 |
+| `batch_norm_with_update_functional` | 无同名模块 | `optimized.py` | 否 |
 
-Baseline files use vendored FlagGems revision `dfa256a13be7d029bc5adf87dcedaca9234897e6`.
+昇腾 FlagGems 基线源码固定在 `dfa256a13be7d029bc5adf87dcedaca9234897e6`。
 
 NVIDIA 已归档 **23 个**算子，Hygon 已归档 **25 个**算子，见下方分设备列表。`baseline.py` 是冻结基线本身或其原计时入口，`score.json` 记录来源及文件 SHA-256，`result.json` 保存原始评测结果。新增任务快照同时保留原始审核记录和用例清单。未通过正式验收、或缺少可绑定源码和评测快照的结果不纳入下表。
 
-## 2. 相对 baseline 的加速比
+## 2. 我们的实现相对各基线的加速比
 
-目标设备上 pytest 输出 `median(baseline_ms) / median(optimized_ms)`。目前没有同设备 A/B 结果，所以不预填 FlagGems speedup。这里保留的 model-generated candidate 的 KDA 分数也不能当作 FlagGems A/B：
+每列独立计算：逐用例取 `基线耗时 / 我们的实现耗时`，再取几何平均。`—` 表示没有该基线的完整独立计时记录；「待复测」表示已有 pytest 入口但未归档实测值。混合基线的总分保留在 `score.json`，不填入任何单一基线列。
 
-| 算子 | Model-generated candidate / CANN | 最终交付 / CANN | FlagGems A/B |
-| --- | ---: | ---: | --- |
-| `selu_` | 0.8870× | 1.0393× | 运行 pytest 实测 |
-| `log10_` | 0.8468× | 0.9409× | 运行 pytest 实测 |
+### 华为昇腾 910B
 
-两个生成候选与最终保留源码不同；这些数值都相对 CANN。
+「vs CANN 实现」采用最终交付源码对应的正式分数，包括原评测采用的 CANN 单 API 或组合实现。`selu_`、`log10_` 的 FlagGems pytest 是独立微基准，不能用 CANN 正式分数替代。
 
-### NVIDIA：相对各算子的原计时基线
+| 算子 | CANN 用例数 | vs CANN 实现 | vs FlagGems 实现 |
+| --- | ---: | ---: | ---: |
+| `_conj_physical` | 14 | 1.2344× | — |
+| `batch_norm_with_update_functional` | 27 | 1.7739× | — |
+| `cross_out` | 21 | 3.8684× | — |
+| `fake_quantize_per_tensor_affine_cachemask_out` | 30 | 8.1549× | — |
+| `fix` | 30 | 0.9694× | — |
+| `fmod_tensor_` | 30 | 0.8407× | — |
+| `hardshrink_backward` | 30 | 0.9986× | — |
+| `hardswish` | 30 | 0.8492× | — |
+| `hardswish_out` | 30 | 0.8668× | — |
+| `log10_` | 36 | 0.9409× | 待复测 |
+| `log2_` | 30 | 0.8797× | — |
+| `nan_to_num_` | 30 | 0.8632× | — |
+| `native_group_norm` | 27 | 1.0038× | — |
+| `negative_` | 30 | 0.8057× | — |
+| `rad2deg_` | 36 | 0.8344× | — |
+| `round_out` | 30 | 0.9165× | — |
+| `scatter_add` | 18 | 1.8919× | — |
+| `selu_` | 36 | 1.0393× | 待复测 |
+| `special_round_out` | 30 | 0.9997× | — |
+| `special_xlogy_` | 30 | 1.0710× | — |
+| `subtract_` | 30 | 1.6586× | — |
+| `transform_bias_rescale_qkv` | 21 | 0.9413× | — |
+| `uniform` | 18 | 2.3985× | — |
+| `upsample_bilinear2d` | 24 | 1.1423× | — |
+| `value_selecting_reduction_backward` | 96 | 1.3492× | — |
+| `xlogy_scalar_tensor` | 30 | 1.5356× | — |
 
-下表为 RTX 5090 历史正式结果，按原计时用例的加速比取几何平均。混合基线逐用例取原评测器纳入的最快完整调用；单独对照 FlagGems 的结果另标。不同基线不合并成整体平均。`mhc_post_grad` 采用 golden 对照，未将依赖原主机专用 TileLang 环境和旧候选代理的混合基线作为可移植结果。
+### NVIDIA RTX 5090
 
-| 算子 | 计时基线 | 计时用例 | 加速比 |
-| --- | --- | ---: | ---: |
-| `_conj_physical` | 原生 PyTorch CUDA / FlagGems（取最快） | 6 | 1.0997× |
-| `apply_rotary_pos_emb` | CANNBench golden（PyTorch） | 20 | 9.0937× |
-| `conv3d_backprop_filter` | CANNBench golden（PyTorch） | 20 | 1.6504× |
-| `cross_entropy_loss` | QuACK 0.6.5 | 20 | 4.2874× |
-| `engram_gate_fusion` | CANNBench golden（PyTorch） | 20 | 30.7979× |
-| `fused_causal_conv1d` | CANNBench golden（PyTorch） | 20 | 135.5748× |
-| `gcd` | FlagGems（固定源码） | 20 | 2.3196× |
-| `image_resize_normalize` | CANNBench 等价 PyTorch | 20 | 4.9650× |
-| `log10_` | 原生 PyTorch CUDA | 12 | 1.0790× |
-| `log2_` | 原生 PyTorch CUDA / FlagGems（取最快） | 12 | 1.0359× |
-| `mhc_post_grad` | CANNBench golden（PyTorch） | 20 | 48.6098× |
-| `mla_prolog` | 此前最优 Triton（固定源码） | 20 | 1.0070× |
-| `nan_to_num_` | 原生 PyTorch CUDA / FlagGems（取最快） | 12 | 1.0898× |
-| `native_group_norm` | 原生 PyTorch / ATen CUDA / FlagGems（取最快） | 9 | 1.7103× |
-| `negative_` | 原生 PyTorch CUDA / FlagGems（取最快） | 12 | 1.0465× |
-| `rad2deg_` | 原生 PyTorch CUDA | 12 | 1.2635× |
-| `scatter_block_update` | PyTorch 原地高级索引 | 20 | 3.4772× |
-| `selective_scan` | Mamba 2.3.2.post1 | 20 | 4.5288× |
-| `selu_` | 原生 PyTorch CUDA | 12 | 1.1702× |
-| `special_xlogy_` | 原生 PyTorch CUDA / FlagGems（取最快） | 12 | 1.1144× |
-| `subtract_` | 原生 PyTorch CUDA / FlagGems（取最快） | 12 | 1.0295× |
-| `uniform` | FlagGems（固定源码） | 9 | 3.2951× |
-| `value_selecting_reduction_backward` | FlagGems（固定源码） | 18 | 1.4871× |
+「vs CUDA 实现」指归档的原生 PyTorch / ATen CUDA 路径，不代表调用了 cuDNN。同一算子有多种 CUDA 入口时，采用原生张量方法或对应的原生算子入口，不逐用例挑最快。CANNBench golden、QuACK、Mamba 和此前的 Triton 实现另列，不算作此处的 CUDA 或 FlagGems 对照。
 
-### Hygon：相对各算子的原计时基线
+| 算子 | 计时用例 | vs CUDA 实现 | vs FlagGems 实现 | 其他历史对照 |
+| --- | ---: | ---: | ---: | --- |
+| `_conj_physical` | 6 | 1.0997× | 2.3756× | — |
+| `apply_rotary_pos_emb` | 20 | — | — | CANNBench golden：9.0937× |
+| `conv3d_backprop_filter` | 20 | — | — | CANNBench golden：1.6504× |
+| `cross_entropy_loss` | 20 | — | — | QuACK 0.6.5：4.2874× |
+| `engram_gate_fusion` | 20 | — | — | CANNBench golden：30.7979× |
+| `fused_causal_conv1d` | 20 | — | — | CANNBench golden：135.5748× |
+| `gcd` | 20 | — | 2.3196× | — |
+| `image_resize_normalize` | 20 | — | — | CANNBench 等价 PyTorch：4.9650× |
+| `log10_` | 12 | 1.0790× | — | — |
+| `log2_` | 12 | 1.0360× | 6.1968× | — |
+| `mhc_post_grad` | 20 | — | — | CANNBench golden：48.6098× |
+| `mla_prolog` | 20 | — | — | 此前最优 Triton：1.0070× |
+| `nan_to_num_` | 12 | 1.0935× | 6.5084× | — |
+| `native_group_norm` | 9 | 1.7118× | 1.9831× | — |
+| `negative_` | 12 | 1.0467× | 6.1808× | — |
+| `rad2deg_` | 12 | 1.2635× | — | — |
+| `scatter_block_update` | 20 | 3.4772× | — | — |
+| `selective_scan` | 20 | — | — | Mamba 2.3.2.post1：4.5288× |
+| `selu_` | 12 | 1.1702× | — | — |
+| `special_xlogy_` | 12 | 1.1192× | 6.3550× | — |
+| `subtract_` | 12 | 1.0296× | 5.7705× | — |
+| `uniform` | 9 | — | 3.2951× | — |
+| `value_selecting_reduction_backward` | 18 | 1.5431× | 1.4871× | — |
 
-下表为 BW1000（`gfx936`）历史正式结果。混合基线逐用例取原评测器纳入的最快完整调用；`native_group_norm` 的厂商路径是 ATen HIP，不是实际 cuDNN 调用。RoPE 的 20 个计时用例使用 FlashAttention，FlagGems 仅用于部分补充用例。CANNBench golden 是由 PyTorch 执行的算子定义，不是 CANN 或 FlagGems 性能基线。不同基线的成绩不合并。
+### 海光 BW1000（`gfx936`）
 
-| 算子 | 计时基线 | 计时用例 | 加速比 |
-| --- | --- | ---: | ---: |
-| `_conj_physical` | 原生 PyTorch HIP / FlagGems 5.4.0（取最快） | 6 | 1.2963× |
-| `apply_rotary_pos_emb` | FlashAttention 2.8.3 DTK / FlagGems 5.4.0 | 20 | 3.8415× |
-| `attention_residual` | CANNBench golden（PyTorch） | 20 | 25.1155× |
-| `conv3d_backprop_filter` | CANNBench golden（PyTorch） | 20 | 1.6858× |
-| `cross_entropy_loss` | CANNBench golden（PyTorch） | 20 | 7.0466× |
-| `engram_gate_fusion` | CANNBench golden（PyTorch） | 20 | 24.8893× |
-| `fix` | 原生 PyTorch HIP / FlagGems 5.4.0（取最快） | 12 | 1.0401× |
-| `fused_causal_conv1d` | CANNBench golden（PyTorch） | 20 | 62.0879× |
-| `gcd` | FlagGems 5.4.0（HIP ffs shim） | 20 | 4.9917× |
-| `hardshrink_backward` | 原生 PyTorch HIP / FlagGems `28edd388`（取最快） | 12 | 1.1836× |
-| `image_resize_normalize` | CANNBench 等价 PyTorch | 20 | 6.6735× |
-| `log10_` | 原生 PyTorch HIP | 12 | 1.2790× |
-| `log2_` | 原生 PyTorch HIP | 12 | 1.2913× |
-| `mhc_post_grad` | CANNBench golden（PyTorch） | 20 | 14.7078× |
-| `mla_prolog` | CANNBench golden（PyTorch） | 20 | 3.8844× |
-| `nan_to_num_` | 原生 PyTorch HIP / FlagGems 5.4.0（取最快） | 12 | 1.1892× |
-| `native_group_norm` | 原生 PyTorch / ATen HIP / FlagGems 5.4.0（取最快） | 9 | 1.6328× |
-| `negative_` | 原生 PyTorch HIP / FlagGems 5.4.0（取最快） | 12 | 1.1764× |
-| `rad2deg_` | 原生 PyTorch HIP | 12 | 1.4837× |
-| `scatter_block_update` | PyTorch 原地高级索引 | 20 | 6.2891× |
-| `selective_scan` | Mamba 2.3.2.post1 HIP | 20 | 12.9161× |
-| `special_xlogy_` | 原生 PyTorch HIP / FlagGems 5.4.0（取最快） | 12 | 1.2234× |
-| `subtract_` | 原生 PyTorch HIP / FlagGems 5.4.0（取最快） | 12 | 1.0807× |
-| `uniform` | FlagGems 5.4.0（Hygon 启发式） | 9 | 8.5905× |
-| `upsample_bilinear2d` | FlagGems 5.4.0（固定调参表） | 6 | 5.1039× |
+现有快照没有可确认由海光官方高性能库执行的独立计时。原生 PyTorch / ATen HIP 单列为其他对照；`native_group_norm` 的 `cudnn_class` 路径也是 ATen HIP，不是海光官方库调用。RoPE 的 20 个计时用例使用 FlashAttention DTK，FlagGems 只用于部分补充用例，不填入 FlagGems 列。
+
+| 算子 | 计时用例 | vs 海光官方高性能实现 | vs FlagGems 实现 | 其他历史对照 |
+| --- | ---: | ---: | ---: | --- |
+| `_conj_physical` | 6 | — | 9.6110× | 原生 PyTorch HIP：1.2963× |
+| `apply_rotary_pos_emb` | 20 | — | — | FlashAttention 2.8.3 DTK：3.8415× |
+| `attention_residual` | 20 | — | — | CANNBench golden：25.1155× |
+| `conv3d_backprop_filter` | 20 | — | — | CANNBench golden：1.6858× |
+| `cross_entropy_loss` | 20 | — | — | CANNBench golden：7.0466× |
+| `engram_gate_fusion` | 20 | — | — | CANNBench golden：24.8893× |
+| `fix` | 12 | — | 4.3954× | 原生 PyTorch HIP：1.0401× |
+| `fused_causal_conv1d` | 20 | — | — | CANNBench golden：62.0879× |
+| `gcd` | 20 | — | 4.9917× | — |
+| `hardshrink_backward` | 12 | — | 5.2224× | 原生 PyTorch HIP：1.1836× |
+| `image_resize_normalize` | 20 | — | — | CANNBench 等价 PyTorch：6.6735× |
+| `log10_` | 12 | — | — | 原生 PyTorch HIP：1.2790× |
+| `log2_` | 12 | — | — | 原生 PyTorch HIP：1.2913× |
+| `mhc_post_grad` | 20 | — | — | CANNBench golden：14.7078× |
+| `mla_prolog` | 20 | — | — | CANNBench golden：3.8844× |
+| `nan_to_num_` | 12 | — | 15.5322× | 原生 PyTorch HIP：1.1892× |
+| `native_group_norm` | 9 | — | 5.4592× | 原生 PyTorch HIP：1.6328× |
+| `negative_` | 12 | — | 13.7644× | 原生 PyTorch HIP：1.1764× |
+| `rad2deg_` | 12 | — | — | 原生 PyTorch HIP：1.4837× |
+| `scatter_block_update` | 20 | — | — | PyTorch 原地高级索引：6.2891× |
+| `selective_scan` | 20 | — | — | Mamba 2.3.2.post1 HIP：12.9161× |
+| `special_xlogy_` | 12 | — | 11.5301× | 原生 PyTorch HIP：1.2234× |
+| `subtract_` | 12 | — | 11.3055× | 原生 PyTorch HIP：1.0807× |
+| `uniform` | 9 | — | 8.5905× | — |
+| `upsample_bilinear2d` | 6 | — | 5.1039× | — |
 
 ## 3. 测试方法
 
