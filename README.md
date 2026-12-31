@@ -128,33 +128,33 @@ NVIDIA 已归档 **23 个**算子，Hygon 已归档 **25 个**算子，见下方
 
 ### 海光 BW1000（`gfx936`）
 
-现有快照没有可确认由海光官方高性能库执行的独立计时。原生 PyTorch / ATen HIP 单列为其他对照；`native_group_norm` 的 `cudnn_class` 路径也是 ATen HIP，不是海光官方库调用。RoPE 的 20 个计时用例使用 FlashAttention DTK，FlagGems 只用于部分补充用例，不填入 FlagGems 列。
+「vs PyTorch HIP 实现」指归档的原生 PyTorch / ATen HIP 路径；CANNBench golden 和第三方实现仍列为其他对照。RoPE 的 20 个计时用例使用 FlashAttention DTK，FlagGems 只用于部分补充用例，不填入 FlagGems 列。
 
-| 算子 | 计时用例 | vs 海光官方高性能实现 | vs FlagGems 实现 | 其他历史对照 |
+| 算子 | 计时用例 | vs PyTorch HIP 实现 | vs FlagGems 实现 | 其他历史对照 |
 | --- | ---: | ---: | ---: | --- |
-| `_conj_physical` | 6 | — | 9.6110× | 原生 PyTorch HIP：1.2963× |
+| `_conj_physical` | 6 | 1.2963× | 9.6110× | — |
 | `apply_rotary_pos_emb` | 20 | — | — | FlashAttention 2.8.3 DTK：3.8415× |
 | `attention_residual` | 20 | — | — | CANNBench golden：25.1155× |
 | `conv3d_backprop_filter` | 20 | — | — | CANNBench golden：1.6858× |
 | `cross_entropy_loss` | 20 | — | — | CANNBench golden：7.0466× |
 | `engram_gate_fusion` | 20 | — | — | CANNBench golden：24.8893× |
-| `fix` | 12 | — | 4.3954× | 原生 PyTorch HIP：1.0401× |
+| `fix` | 12 | 1.0401× | 4.3954× | — |
 | `fused_causal_conv1d` | 20 | — | — | CANNBench golden：62.0879× |
 | `gcd` | 20 | — | 4.9917× | — |
-| `hardshrink_backward` | 12 | — | 5.2224× | 原生 PyTorch HIP：1.1836× |
+| `hardshrink_backward` | 12 | 1.1836× | 5.2224× | — |
 | `image_resize_normalize` | 20 | — | — | CANNBench 等价 PyTorch：6.6735× |
-| `log10_` | 12 | — | — | 原生 PyTorch HIP：1.2790× |
-| `log2_` | 12 | — | — | 原生 PyTorch HIP：1.2913× |
+| `log10_` | 12 | 1.2790× | — | — |
+| `log2_` | 12 | 1.2913× | — | — |
 | `mhc_post_grad` | 20 | — | — | CANNBench golden：14.7078× |
 | `mla_prolog` | 20 | — | — | CANNBench golden：3.8844× |
-| `nan_to_num_` | 12 | — | 15.5322× | 原生 PyTorch HIP：1.1892× |
-| `native_group_norm` | 9 | — | 5.4592× | 原生 PyTorch HIP：1.6328× |
-| `negative_` | 12 | — | 13.7644× | 原生 PyTorch HIP：1.1764× |
-| `rad2deg_` | 12 | — | — | 原生 PyTorch HIP：1.4837× |
-| `scatter_block_update` | 20 | — | — | PyTorch 原地高级索引：6.2891× |
+| `nan_to_num_` | 12 | 1.1892× | 15.5322× | — |
+| `native_group_norm` | 9 | 1.6328× | 5.4592× | — |
+| `negative_` | 12 | 1.1764× | 13.7644× | — |
+| `rad2deg_` | 12 | 1.4837× | — | — |
+| `scatter_block_update` | 20 | 6.2891×（原地高级索引） | — | — |
 | `selective_scan` | 20 | — | — | Mamba 2.3.2.post1 HIP：12.9161× |
-| `special_xlogy_` | 12 | — | 11.5301× | 原生 PyTorch HIP：1.2234× |
-| `subtract_` | 12 | — | 11.3055× | 原生 PyTorch HIP：1.0807× |
+| `special_xlogy_` | 12 | 1.2234× | 11.5301× | — |
+| `subtract_` | 12 | 1.0807× | 11.3055× | — |
 | `uniform` | 9 | — | 8.5905× | — |
 | `upsample_bilinear2d` | 6 | — | 5.1039× | — |
 
