@@ -1,0 +1,1070 @@
+{
+  "operator": "cross_entropy_loss",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "triton": "3.6.0",
+  "files": {
+    "optimized.py": "4f472604d3573548ebe14afb80d04e3482814904435a9913f266b9e08420d560",
+    "eval.py": "43c7b2faf3d80c6639c730f8f74151fd5f6ec5a0b9678e4efdcfcf626a852dca",
+    "reference.py": "4210a5aff1cc7da2f747e6cbd59c730a77ce225a51741a95ccd25cb6bd842ede",
+    "cases.json": "9018de3d91927ae888b77c65f900baf1261f33576411df9865037a86b60876b5"
+  },
+  "benchmark_sha256": "dfbd33238a35026ce51db667988173357e4a8d87d853960721d820601eb1a20b",
+  "native_harness_sha256": null,
+  "flaggems": {
+    "revision": "dabc11d5a2ee8a74808501292990d499f1ca9daf",
+    "tree": "ce762befa3225fba9c579411bda89f3d764e41db",
+    "entry": "flag_gems.fused.cross_entropy_loss.cross_entropy_loss",
+    "codegen": null,
+    "file": "src/flag_gems/fused/cross_entropy_loss.py",
+    "sha256": "31f62737ad03e7bf0f34a748fc7555a0a5f049d3d45528791380ff790c5beafc"
+  },
+  "timing_boundary": "interleaved CUDA-event full calls including all adapters",
+  "full_passed": false,
+  "timed_cases": 19,
+  "timing_total": 20,
+  "speedup": 0.693110640888038,
+  "correctness": [
+    {
+      "suite": "official",
+      "case_id": 1,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 2,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 3,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 4,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 5,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 6,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 7,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 8,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 9,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 10,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 11,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 12,
+      "flaggems": {
+        "passed": false,
+        "error": "candidate \u6267\u884c\u5931\u8d25: RuntimeError: Triton Error [CUDA]: invalid argument"
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 13,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 14,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 15,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 16,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 17,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 18,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 19,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 20,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_1",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_2",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_3",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_4",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_5",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_6",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_7",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_8",
+      "flaggems": {
+        "passed": false,
+        "error": "candidate \u6267\u884c\u5931\u8d25: AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuCtxSynchronize_v2\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_9",
+      "flaggems": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_10",
+      "flaggems": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_11",
+      "flaggems": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_12",
+      "flaggems": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_13",
+      "flaggems": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_14",
+      "flaggems": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_15",
+      "flaggems": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "supp_16",
+      "flaggems": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      },
+      "candidate": {
+        "passed": false,
+        "error": "CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamIsCapturing\n\n"
+      }
+    }
+  ],
+  "contract": {},
+  "timing": [
+    {
+      "case_id": 1,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.06079616069793701,
+      "candidate_ms": 0.06944447994232178,
+      "speedup": 0.8754642665397196,
+      "samples_ms": {
+        "flaggems": [
+          0.06006144046783447,
+          0.06136000156402588,
+          0.06085055828094482,
+          0.06079616069793701,
+          0.060463361740112305,
+          0.06080448150634766,
+          0.059892158508300784
+        ],
+        "candidate": [
+          0.06826176166534424,
+          0.0691155195236206,
+          0.06976895809173583,
+          0.0692246389389038,
+          0.07025983810424805,
+          0.06944447994232178,
+          0.06954400062561035
+        ]
+      }
+    },
+    {
+      "case_id": 2,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.06140672206878662,
+      "candidate_ms": 0.06900800228118896,
+      "speedup": 0.8898492933989137,
+      "samples_ms": {
+        "flaggems": [
+          0.061040639877319336,
+          0.06140672206878662,
+          0.06050496101379395,
+          0.06147200107574463,
+          0.06080448150634766,
+          0.06143104076385498,
+          0.06170815944671631
+        ],
+        "candidate": [
+          0.06603328227996826,
+          0.06633088111877442,
+          0.0698195219039917,
+          0.0687174415588379,
+          0.0695359992980957,
+          0.06900800228118896,
+          0.07083903789520264
+        ]
+      }
+    },
+    {
+      "case_id": 3,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.06116480032602946,
+      "candidate_ms": 0.06893333594004313,
+      "speedup": 0.887303646224657,
+      "samples_ms": {
+        "flaggems": [
+          0.06514346599578857,
+          0.06116480032602946,
+          0.05964266856511434,
+          0.06305493513743082,
+          0.06106026570002238,
+          0.06183786789576213,
+          0.06096426645914713
+        ],
+        "candidate": [
+          0.06707200209299723,
+          0.0660917321840922,
+          0.06893333594004313,
+          0.06837013562520346,
+          0.0716970682144165,
+          0.06958613395690919,
+          0.07076053619384766
+        ]
+      }
+    },
+    {
+      "case_id": 4,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.1729728062947591,
+      "candidate_ms": 0.3358378728230794,
+      "speedup": 0.5150485406566454,
+      "samples_ms": {
+        "flaggems": [
+          0.1729728062947591,
+          0.17376426060994465,
+          0.17272960344950358,
+          0.1732586701711019,
+          0.17243733406066894,
+          0.17307519912719727,
+          0.17198079427083332
+        ],
+        "candidate": [
+          0.3358378728230794,
+          0.33503573735555015,
+          0.3367936134338379,
+          0.33568426767985027,
+          0.33627306620279945,
+          0.33511892954508465,
+          0.33623466491699217
+        ]
+      }
+    },
+    {
+      "case_id": 5,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.16631253560384116,
+      "candidate_ms": 0.33707946141560874,
+      "speedup": 0.49339267039703394,
+      "samples_ms": {
+        "flaggems": [
+          0.1664405345916748,
+          0.166811736424764,
+          0.1660576025644938,
+          0.16631253560384116,
+          0.16606186230977377,
+          0.1664074738820394,
+          0.16610347429911296
+        ],
+        "candidate": [
+          0.33727359771728516,
+          0.3368522644042969,
+          0.33729279836018883,
+          0.33679040273030597,
+          0.33707946141560874,
+          0.33686720530192055,
+          0.33721065521240234
+        ]
+      }
+    },
+    {
+      "case_id": 6,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.07181375980377197,
+      "candidate_ms": 0.08306719779968262,
+      "speedup": 0.8645260909962507,
+      "samples_ms": {
+        "flaggems": [
+          0.1225823974609375,
+          0.09573151588439942,
+          0.087042875289917,
+          0.07181375980377197,
+          0.0678873586654663,
+          0.06209856033325195,
+          0.06146624088287354
+        ],
+        "candidate": [
+          0.12164608001708985,
+          0.1122390365600586,
+          0.08971808433532714,
+          0.08306719779968262,
+          0.07247007846832275,
+          0.06896639823913574,
+          0.06933472156524659
+        ]
+      }
+    },
+    {
+      "case_id": 7,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.0811622428894043,
+      "candidate_ms": 0.09974752426147461,
+      "speedup": 0.8136767653164853,
+      "samples_ms": {
+        "flaggems": [
+          0.16728416442871094,
+          0.11805536270141602,
+          0.10651519775390625,
+          0.0811622428894043,
+          0.07732223987579345,
+          0.06526495933532715,
+          0.06147456169128418
+        ],
+        "candidate": [
+          0.15922911643981932,
+          0.13965855598449706,
+          0.10880512237548828,
+          0.09974752426147461,
+          0.0819264030456543,
+          0.07675456047058106,
+          0.06926655769348145
+        ]
+      }
+    },
+    {
+      "case_id": 8,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.060991039276123045,
+      "candidate_ms": 0.06806367874145508,
+      "speedup": 0.8960879047957725,
+      "samples_ms": {
+        "flaggems": [
+          0.058903679847717286,
+          0.061363201141357425,
+          0.060991039276123045,
+          0.06107071876525879,
+          0.06039231777191162,
+          0.06138432025909424,
+          0.060373120307922364
+        ],
+        "candidate": [
+          0.0668617582321167,
+          0.06774367809295655,
+          0.06817376136779785,
+          0.06766240119934082,
+          0.06873119831085205,
+          0.06806367874145508,
+          0.06872064113616944
+        ]
+      }
+    },
+    {
+      "case_id": 9,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.11219200293223063,
+      "candidate_ms": 0.46158294677734374,
+      "speedup": 0.2430592458311708,
+      "samples_ms": {
+        "flaggems": [
+          0.11236053307851156,
+          0.11219200293223063,
+          0.11184319655100504,
+          0.1126698652903239,
+          0.11184746424357096,
+          0.11232746442159017,
+          0.11159146626790364
+        ],
+        "candidate": [
+          0.46163625717163087,
+          0.46068159739176434,
+          0.46234347025553385,
+          0.46151892344156903,
+          0.4623039881388346,
+          0.46127360661824546,
+          0.46158294677734374
+        ]
+      }
+    },
+    {
+      "case_id": 10,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.061008639335632324,
+      "candidate_ms": 0.06912992000579835,
+      "speedup": 0.8825214802869027,
+      "samples_ms": {
+        "flaggems": [
+          0.061008639335632324,
+          0.061530561447143556,
+          0.0604534387588501,
+          0.061298880577087406,
+          0.06070623874664307,
+          0.061429438591003416,
+          0.06064864158630371
+        ],
+        "candidate": [
+          0.06807519912719727,
+          0.06912992000579835,
+          0.06969376087188721,
+          0.06949471950531005,
+          0.06930751800537109,
+          0.06892352104187012,
+          0.0690831995010376
+        ]
+      }
+    },
+    {
+      "case_id": 11,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.06088511943817139,
+      "candidate_ms": 0.07368959903717041,
+      "speedup": 0.8262376269337521,
+      "samples_ms": {
+        "flaggems": [
+          0.0871395206451416,
+          0.07142271995544433,
+          0.06674592018127441,
+          0.06088511943817139,
+          0.05989183902740478,
+          0.06007199764251709,
+          0.059581761360168455
+        ],
+        "candidate": [
+          0.0980140781402588,
+          0.09075167655944824,
+          0.07797056198120117,
+          0.07368959903717041,
+          0.07294112205505371,
+          0.07230688095092773,
+          0.07236512184143067
+        ]
+      }
+    },
+    {
+      "case_id": 12,
+      "correctness": {
+        "flaggems": {
+          "passed": false,
+          "error": "candidate \u6267\u884c\u5931\u8d25: RuntimeError: Triton Error [CUDA]: invalid argument"
+        },
+        "candidate": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "case_id": 13,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.10331968307495117,
+      "candidate_ms": 0.22987071990966798,
+      "speedup": 0.44946865401366726,
+      "samples_ms": {
+        "flaggems": [
+          0.10315263748168946,
+          0.10389311790466309,
+          0.10331071853637695,
+          0.10384703636169433,
+          0.10317376136779785,
+          0.10370431900024414,
+          0.10331968307495117
+        ],
+        "candidate": [
+          0.2299795150756836,
+          0.2296601676940918,
+          0.23004928588867188,
+          0.22958463668823242,
+          0.23008447647094726,
+          0.22984256744384765,
+          0.22987071990966798
+        ]
+      }
+    },
+    {
+      "case_id": 14,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.06085599899291992,
+      "candidate_ms": 0.07670976161956787,
+      "speedup": 0.793327963848035,
+      "samples_ms": {
+        "flaggems": [
+          0.059705920219421386,
+          0.0614412784576416,
+          0.06085599899291992,
+          0.06127391815185547,
+          0.06051040172576904,
+          0.061259517669677736,
+          0.06056608200073242
+        ],
+        "candidate": [
+          0.07548736095428467,
+          0.07618336200714111,
+          0.07685376167297363,
+          0.07596543788909912,
+          0.07724095821380615,
+          0.07670976161956787,
+          0.07709280014038086
+        ]
+      }
+    },
+    {
+      "case_id": 15,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.0611187219619751,
+      "candidate_ms": 0.06913951873779296,
+      "speedup": 0.8839911396225333,
+      "samples_ms": {
+        "flaggems": [
+          0.06166079998016358,
+          0.061435518264770506,
+          0.0611187219619751,
+          0.061573119163513185,
+          0.060824317932128905,
+          0.06105504035949707,
+          0.060550718307495116
+        ],
+        "candidate": [
+          0.06701375961303711,
+          0.06901023864746093,
+          0.06966368198394775,
+          0.06906496047973633,
+          0.06939295768737792,
+          0.06913951873779296,
+          0.06937952041625976
+        ]
+      }
+    },
+    {
+      "case_id": 16,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.058963198661804196,
+      "candidate_ms": 0.0690886402130127,
+      "speedup": 0.8534427436986755,
+      "samples_ms": {
+        "flaggems": [
+          0.0715337610244751,
+          0.06118368148803711,
+          0.05817984104156494,
+          0.058963198661804196,
+          0.058317761421203616,
+          0.05939519882202148,
+          0.058761281967163084
+        ],
+        "candidate": [
+          0.07857376098632812,
+          0.0740281581878662,
+          0.06884255886077881,
+          0.0687279987335205,
+          0.0690886402130127,
+          0.06878047943115234,
+          0.06966495990753174
+        ]
+      }
+    },
+    {
+      "case_id": 17,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.03570463895797729,
+      "candidate_ms": 0.042069439888000486,
+      "speedup": 0.848707257644316,
+      "samples_ms": {
+        "flaggems": [
+          0.03548543930053711,
+          0.035792319774627684,
+          0.03583935976028443,
+          0.035673599243164066,
+          0.03570463895797729,
+          0.03583487987518311,
+          0.035521280765533444
+        ],
+        "candidate": [
+          0.04090400218963623,
+          0.040767998695373536,
+          0.04261856079101563,
+          0.04229343891143799,
+          0.042382397651672364,
+          0.042069439888000486,
+          0.04191135883331299
+        ]
+      }
+    },
+    {
+      "case_id": 18,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.06200895786285401,
+      "candidate_ms": 0.07662144184112549,
+      "speedup": 0.8092898850876435,
+      "samples_ms": {
+        "flaggems": [
+          0.06634975910186768,
+          0.06209184169769287,
+          0.06111231803894043,
+          0.06200895786285401,
+          0.06111968040466308,
+          0.062131519317626956,
+          0.0609932804107666
+        ],
+        "candidate": [
+          0.07662144184112549,
+          0.07613920211791993,
+          0.07811295986175537,
+          0.0759171199798584,
+          0.07708960056304931,
+          0.07558976173400879,
+          0.07701663970947266
+        ]
+      }
+    },
+    {
+      "case_id": 19,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.060361599922180174,
+      "candidate_ms": 0.07535071849822998,
+      "speedup": 0.8010753065824859,
+      "samples_ms": {
+        "flaggems": [
+          0.05920608043670654,
+          0.061081919670104984,
+          0.06031680107116699,
+          0.060799360275268555,
+          0.0600435209274292,
+          0.06110239982604981,
+          0.060361599922180174
+        ],
+        "candidate": [
+          0.07276127815246582,
+          0.07427231788635254,
+          0.07595680236816406,
+          0.07535071849822998,
+          0.07577472209930419,
+          0.07532159805297851,
+          0.07574719905853272
+        ]
+      }
+    },
+    {
+      "case_id": 20,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.07357696056365967,
+      "candidate_ms": 0.22625280380249024,
+      "speedup": 0.32519800562511236,
+      "samples_ms": {
+        "flaggems": [
+          0.07351103782653809,
+          0.07411520004272461,
+          0.07357696056365967,
+          0.07408576011657715,
+          0.0731609582901001,
+          0.07415808200836181,
+          0.07345344066619873
+        ],
+        "candidate": [
+          0.22625280380249024,
+          0.22595455169677733,
+          0.22649408340454102,
+          0.22598592758178712,
+          0.22646528244018554,
+          0.22599872589111328,
+          0.2263590431213379
+        ]
+      }
+    }
+  ]
+}

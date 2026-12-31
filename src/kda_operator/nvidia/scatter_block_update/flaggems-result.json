@@ -1,0 +1,1076 @@
+{
+  "operator": "scatter_block_update",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "triton": "3.8.0",
+  "files": {
+    "optimized.py": "e8a05dc6d53edc130a69f4efbfd61f0d669dbb1ec4ec0f46aa933420deb3b959",
+    "eval.py": "783b0df5d589d98866e17042cba48ab3135bf5944a1372a27694a487add82b12",
+    "cases.json": "da6325127d4db1b70e05da27a9bb3bb514578646aef27226e3870088dbd2ad3d",
+    "supplementary_cases.json": "87de60cc183a6019c7c4dc15063c77ac2ab5bc964a728d688000f4b347b277e3"
+  },
+  "benchmark_sha256": "dfbd33238a35026ce51db667988173357e4a8d87d853960721d820601eb1a20b",
+  "native_harness_sha256": null,
+  "flaggems": {
+    "revision": "dabc11d5a2ee8a74808501292990d499f1ca9daf",
+    "tree": "ce762befa3225fba9c579411bda89f3d764e41db",
+    "entry": "flag_gems.ops.index_put.index_put_",
+    "codegen": null,
+    "file": "src/flag_gems/ops/index_put.py",
+    "sha256": "acf250823e7afd93da643d62c6aa1614703086ad8d26b514540c5a83e03396f2"
+  },
+  "timing_boundary": "interleaved CUDA-event full calls including all adapters",
+  "full_passed": false,
+  "timed_cases": 20,
+  "timing_total": 20,
+  "speedup": 8.190477212429606,
+  "correctness": [
+    {
+      "suite": "official",
+      "case_id": 1,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 2,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 3,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 4,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 5,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 6,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 7,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 8,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 9,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 10,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 11,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 12,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 13,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 14,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 15,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 16,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 17,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 18,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 19,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": 20,
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S01",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S02",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S03",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S04",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S05",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S06",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S07",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S08",
+      "flaggems": {
+        "passed": false,
+        "error": "output mismatch vs golden (bitwise)"
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S09",
+      "flaggems": {
+        "passed": false,
+        "error": "output mismatch vs golden (bitwise)"
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S10",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S11",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S12",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S13",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S14",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S15",
+      "flaggems": {
+        "passed": true
+      },
+      "candidate": {
+        "passed": true
+      }
+    },
+    {
+      "suite": "supplementary",
+      "case_id": "S16",
+      "flaggems": {
+        "passed": false,
+        "error": "output mismatch vs golden (bitwise)"
+      },
+      "candidate": {
+        "passed": true
+      }
+    }
+  ],
+  "contract": {},
+  "timing": [
+    {
+      "case_id": 1,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04548189798990886,
+      "candidate_ms": 0.005240063985188802,
+      "speedup": 8.679645538387472,
+      "samples_ms": {
+        "flaggems": [
+          0.07940735880533854,
+          0.04541883850097656,
+          0.045490987141927085,
+          0.04548189798990886,
+          0.04552510070800781,
+          0.04531086730957031,
+          0.045301803588867186
+        ],
+        "candidate": [
+          0.0055321814219156905,
+          0.005393664042154948,
+          0.005240063985188802,
+          0.00522432009379069,
+          0.005250261306762695,
+          0.005239317258199056,
+          0.005200768152872721
+        ]
+      }
+    },
+    {
+      "case_id": 2,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.045617513020833333,
+      "candidate_ms": 0.005238229433695475,
+      "speedup": 8.708574833968472,
+      "samples_ms": {
+        "flaggems": [
+          0.045553858439127605,
+          0.045617513020833333,
+          0.045648340861002605,
+          0.04570993041992188,
+          0.0455419921875,
+          0.04566167704264323,
+          0.04547626749674479
+        ],
+        "candidate": [
+          0.005242879867553711,
+          0.005228800137837728,
+          0.005190250714619955,
+          0.0052270294825236,
+          0.005275904019673665,
+          0.005238229433695475,
+          0.005239317258199056
+        ]
+      }
+    },
+    {
+      "case_id": 3,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.045499074300130206,
+      "candidate_ms": 0.005193493207295736,
+      "speedup": 8.760784405419813,
+      "samples_ms": {
+        "flaggems": [
+          0.047452392578125,
+          0.045499074300130206,
+          0.04542271931966146,
+          0.04557527669270833,
+          0.04547748311360677,
+          0.045534337361653646,
+          0.04527679951985677
+        ],
+        "candidate": [
+          0.0052016000747680665,
+          0.005163477261861165,
+          0.0051891838709513345,
+          0.005179882685343425,
+          0.005193493207295736,
+          0.005217898686726888,
+          0.005200234731038412
+        ]
+      }
+    },
+    {
+      "case_id": 4,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04574888610839844,
+      "candidate_ms": 0.0052094720204671225,
+      "speedup": 8.781866171592611,
+      "samples_ms": {
+        "flaggems": [
+          0.045909332275390624,
+          0.04574888610839844,
+          0.04588386027018229,
+          0.04570287068684896,
+          0.04567217000325521,
+          0.045644821166992186,
+          0.04576029968261719
+        ],
+        "candidate": [
+          0.005203349431355794,
+          0.005159274737040202,
+          0.005210645357767741,
+          0.0052094720204671225,
+          0.005208319981892903,
+          0.005220629374186198,
+          0.005238762537638346
+        ]
+      }
+    },
+    {
+      "case_id": 5,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.17721599232066762,
+      "candidate_ms": 0.17774647799405185,
+      "speedup": 0.9970154926310159,
+      "samples_ms": {
+        "flaggems": [
+          0.17705324346368964,
+          0.1773604306307706,
+          0.17721599232066762,
+          0.1772791255604137,
+          0.17724930156360974,
+          0.17717992609197444,
+          0.17715752341530538
+        ],
+        "candidate": [
+          0.1777089379050515,
+          0.17774647799405185,
+          0.1777159257368608,
+          0.17777396115389738,
+          0.17779272252863104,
+          0.1777559280395508,
+          0.17766414989124646
+        ]
+      }
+    },
+    {
+      "case_id": 6,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.045704147338867185,
+      "candidate_ms": 0.005072959899902344,
+      "speedup": 9.009364994142178,
+      "samples_ms": {
+        "flaggems": [
+          0.04558423360188802,
+          0.045704147338867185,
+          0.04572605895996094,
+          0.04567274475097656,
+          0.04562154642740886,
+          0.045802261352539064,
+          0.045764053344726566
+        ],
+        "candidate": [
+          0.005072319984436035,
+          0.0050749438603719076,
+          0.005067071914672852,
+          0.00507370662689209,
+          0.00508844788869222,
+          0.005069034576416016,
+          0.005072959899902344
+        ]
+      }
+    },
+    {
+      "case_id": 7,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.045910166422526044,
+      "candidate_ms": 0.005106218655904134,
+      "speedup": 8.99103025473494,
+      "samples_ms": {
+        "flaggems": [
+          0.052339564005533856,
+          0.045910166422526044,
+          0.04590897115071615,
+          0.04587541198730469,
+          0.04581260681152344,
+          0.04603084818522135,
+          0.04616447957356771
+        ],
+        "candidate": [
+          0.005113706588745117,
+          0.0050824960072835285,
+          0.005106218655904134,
+          0.005171178817749023,
+          0.005079658508300782,
+          0.005080938657124837,
+          0.00511517874399821
+        ]
+      }
+    },
+    {
+      "case_id": 8,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.061462483723958336,
+      "candidate_ms": 0.005070805231730143,
+      "speedup": 12.120852786725457,
+      "samples_ms": {
+        "flaggems": [
+          0.06895857238769532,
+          0.061463531494140626,
+          0.06145183817545573,
+          0.061462483723958336,
+          0.06145064290364583,
+          0.061462804158528644,
+          0.06145058186848958
+        ],
+        "candidate": [
+          0.005061610539754232,
+          0.005062442779541015,
+          0.005078357378641764,
+          0.005044608116149902,
+          0.005070805231730143,
+          0.005085610707600912,
+          0.005104405403137207
+        ]
+      }
+    },
+    {
+      "case_id": 9,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.045531840006510414,
+      "candidate_ms": 0.005152362823486328,
+      "speedup": 8.83707952377885,
+      "samples_ms": {
+        "flaggems": [
+          0.04559656778971354,
+          0.04553738911946614,
+          0.045683497111002606,
+          0.0454946543375651,
+          0.045482045491536456,
+          0.045531840006510414,
+          0.04551221211751302
+        ],
+        "candidate": [
+          0.005161621411641439,
+          0.005152362823486328,
+          0.005139306704203287,
+          0.00516051197052002,
+          0.005128981272379558,
+          0.004986303965250651,
+          0.005156074523925781
+        ]
+      }
+    },
+    {
+      "case_id": 10,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.045620951334635416,
+      "candidate_ms": 0.0051074345906575525,
+      "speedup": 8.932263453375324,
+      "samples_ms": {
+        "flaggems": [
+          0.04560183715820312,
+          0.045559977213541665,
+          0.045639617919921875,
+          0.045620951334635416,
+          0.045619242350260415,
+          0.04571264139811198,
+          0.04571003723144531
+        ],
+        "candidate": [
+          0.0051337172190348305,
+          0.005124608039855957,
+          0.00506604798634847,
+          0.005105813344319661,
+          0.0051074345906575525,
+          0.005087978680928548,
+          0.005116693178812663
+        ]
+      }
+    },
+    {
+      "case_id": 11,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04595562744140625,
+      "candidate_ms": 0.005129023869832357,
+      "speedup": 8.959916858976973,
+      "samples_ms": {
+        "flaggems": [
+          0.046222401936848956,
+          0.04593601989746094,
+          0.04594782002766927,
+          0.04597676595052083,
+          0.04608840433756511,
+          0.04595562744140625,
+          0.04588426717122396
+        ],
+        "candidate": [
+          0.005069141387939453,
+          0.005188991864522298,
+          0.005129023869832357,
+          0.005074261347452799,
+          0.005143893241882324,
+          0.00514028803507487,
+          0.005125887870788574
+        ]
+      }
+    },
+    {
+      "case_id": 12,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.046604375203450524,
+      "candidate_ms": 0.005095616022745768,
+      "speedup": 9.145974695781296,
+      "samples_ms": {
+        "flaggems": [
+          0.04682950337727865,
+          0.046604375203450524,
+          0.046578369140625,
+          0.04661250305175781,
+          0.046611287434895836,
+          0.046548629760742186,
+          0.04650762430826823
+        ],
+        "candidate": [
+          0.00511729081471761,
+          0.005124160130818685,
+          0.0051059414545694985,
+          0.005095616022745768,
+          0.005079231897989909,
+          0.005081429481506348,
+          0.005089920043945312
+        ]
+      }
+    },
+    {
+      "case_id": 13,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04668352254231771,
+      "candidate_ms": 0.005171882629394531,
+      "speedup": 9.026407961578764,
+      "samples_ms": {
+        "flaggems": [
+          0.10597520955403646,
+          0.04657002766927083,
+          0.046369384765625,
+          0.0467728017171224,
+          0.0463837890625,
+          0.04668352254231771,
+          0.04684260050455729
+        ],
+        "candidate": [
+          0.0055971628824869795,
+          0.005378133138020834,
+          0.005171882629394531,
+          0.005129258791605631,
+          0.005338602701822917,
+          0.005162816047668457,
+          0.005164117177327474
+        ]
+      }
+    },
+    {
+      "case_id": 14,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.061510528564453125,
+      "candidate_ms": 0.005234602610270182,
+      "speedup": 11.75075419168797,
+      "samples_ms": {
+        "flaggems": [
+          0.061469868977864585,
+          0.061510528564453125,
+          0.06151353454589844,
+          0.061510335286458336,
+          0.06153058369954427,
+          0.0615372568766276,
+          0.061508758544921875
+        ],
+        "candidate": [
+          0.00521288522084554,
+          0.005236735979715983,
+          0.005190933227539062,
+          0.005212714513142903,
+          0.005357631683349609,
+          0.005313749313354492,
+          0.005234602610270182
+        ]
+      }
+    },
+    {
+      "case_id": 15,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04633868916829427,
+      "candidate_ms": 0.0051617279052734374,
+      "speedup": 8.977359911000486,
+      "samples_ms": {
+        "flaggems": [
+          0.0717070058186849,
+          0.04619248962402344,
+          0.04633868916829427,
+          0.04666822306315104,
+          0.04625749206542969,
+          0.04585967000325521,
+          0.04656330871582031
+        ],
+        "candidate": [
+          0.005177557309468587,
+          0.005231786727905274,
+          0.005151274681091308,
+          0.0051617279052734374,
+          0.0047748053868611655,
+          0.004422400156656901,
+          0.005194197336832683
+        ]
+      }
+    },
+    {
+      "case_id": 16,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04596115112304688,
+      "candidate_ms": 0.005219519933064779,
+      "speedup": 8.805628048643081,
+      "samples_ms": {
+        "flaggems": [
+          0.045893330891927084,
+          0.04596115112304688,
+          0.045966720581054686,
+          0.045945576985677083,
+          0.04591577657063802,
+          0.04614139811197917,
+          0.0461971181233724
+        ],
+        "candidate": [
+          0.005210453351338704,
+          0.005206528027852376,
+          0.005222869237263997,
+          0.0052296107610066735,
+          0.005258218765258789,
+          0.005213120142618815,
+          0.005219519933064779
+        ]
+      }
+    },
+    {
+      "case_id": 17,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04593742879231771,
+      "candidate_ms": 0.005255637486775716,
+      "speedup": 8.740600718353557,
+      "samples_ms": {
+        "flaggems": [
+          0.04578120422363281,
+          0.04582287089029948,
+          0.0458338368733724,
+          0.04611914571126302,
+          0.0461063232421875,
+          0.04597211710611979,
+          0.04593742879231771
+        ],
+        "candidate": [
+          0.005223189353942871,
+          0.005255637486775716,
+          0.005278271993001302,
+          0.005299200057983398,
+          0.005249258677164714,
+          0.0052429014841715495,
+          0.0052740265528361
+        ]
+      }
+    },
+    {
+      "case_id": 18,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04619464619954427,
+      "candidate_ms": 0.005240063985188802,
+      "speedup": 8.81566452816508,
+      "samples_ms": {
+        "flaggems": [
+          0.046234624226888024,
+          0.04631223551432292,
+          0.04609911600748698,
+          0.04564353942871094,
+          0.04619464619954427,
+          0.046256983439127604,
+          0.04589369710286458
+        ],
+        "candidate": [
+          0.0052458238601684574,
+          0.005216021219889323,
+          0.005240063985188802,
+          0.0052270933787027995,
+          0.0052687145868937175,
+          0.00521177609761556,
+          0.005285567919413248
+        ]
+      }
+    },
+    {
+      "case_id": 19,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.04608104451497396,
+      "candidate_ms": 0.005209642728169759,
+      "speedup": 8.845336795516314,
+      "samples_ms": {
+        "flaggems": [
+          0.0460947011311849,
+          0.04609613037109375,
+          0.046045527140299476,
+          0.04600420125325521,
+          0.04608104451497396,
+          0.04601813252766927,
+          0.046096043904622394
+        ],
+        "candidate": [
+          0.005164266586303711,
+          0.005191082636515299,
+          0.005214229265848795,
+          0.005209642728169759,
+          0.005208981196085612,
+          0.005209834734598796,
+          0.005243391990661621
+        ]
+      }
+    },
+    {
+      "case_id": 20,
+      "correctness": {
+        "flaggems": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      },
+      "flaggems_ms": 0.0458708241780599,
+      "candidate_ms": 0.005229674657185873,
+      "speedup": 8.771257713905923,
+      "samples_ms": {
+        "flaggems": [
+          0.04590796915690104,
+          0.04579125467936198,
+          0.0458708241780599,
+          0.04582914225260417,
+          0.045867691040039064,
+          0.045939351399739585,
+          0.045984405517578125
+        ],
+        "candidate": [
+          0.005244373321533203,
+          0.005206549326578776,
+          0.0052012160619099935,
+          0.005211008071899414,
+          0.005256746610005697,
+          0.005229674657185873,
+          0.005262613296508789
+        ]
+      }
+    }
+  ]
+}

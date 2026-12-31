@@ -100,31 +100,35 @@ NVIDIA 已归档 **23 个**算子，Hygon 已归档 **25 个**算子，见下方
 
 「vs CUDA 实现」指归档的原生 PyTorch / ATen CUDA 路径，不代表调用了 cuDNN。同一算子有多种 CUDA 入口时，采用原生张量方法或对应的原生算子入口，不逐用例挑最快。CANNBench golden、QuACK、Mamba 和此前的 Triton 实现另列，不算作此处的 CUDA 或 FlagGems 对照。
 
+本次补测的 FlagGems 源码来自 HG-KDA 随附快照（提交 `dabc11d5a2ee`，FlagGems 子树 `ce762befa322`），使用与归档候选相同的 RTX 5090 和冻结用例。已有 FlagGems 历史成绩保留原版本和计时口径。
+
 | 算子 | 计时用例 | vs CUDA 实现 | vs FlagGems 实现 | 其他历史对照 |
 | --- | ---: | ---: | ---: | --- |
 | `_conj_physical` | 6 | 1.0997× | 2.3756× | — |
-| `apply_rotary_pos_emb` | 20 | — | — | CANNBench golden：9.0937×；TensorRT 待实测 |
+| `apply_rotary_pos_emb` | 20 | — | [1.8885×](src/kda_operator/nvidia/apply_rotary_pos_emb/flaggems-result.json) | CANNBench golden：9.0937×；TensorRT 待实测 |
 | `conv3d_backprop_filter` | 20 | — | — | CANNBench golden：1.6504×；[cuDNN 子集](src/kda_operator/nvidia/conv3d_backprop_filter/cudnn-result.json)：1.5829×（13/20） |
-| `cross_entropy_loss` | 20 | — | — | QuACK 0.6.5：4.2874×；[Transformer Engine 硬标签](src/kda_operator/nvidia/cross_entropy_loss/transformer-engine-result.json)：8.6284×（20/20 正式计时，非全合同） |
+| `cross_entropy_loss` | 20 | — | [0.6931×](src/kda_operator/nvidia/cross_entropy_loss/flaggems-result.json)（19/20，Triton 3.6） | QuACK 0.6.5：4.2874×；[Transformer Engine 硬标签](src/kda_operator/nvidia/cross_entropy_loss/transformer-engine-result.json)：8.6284×（20/20 正式计时，非全合同） |
 | `engram_gate_fusion` | 20 | — | — | CANNBench golden：30.7979× |
 | `fused_causal_conv1d` | 20 | — | — | CANNBench golden：135.5748× |
 | `gcd` | 20 | — | 2.3196× | — |
-| `image_resize_normalize` | 20 | — | — | CANNBench 等价 PyTorch：4.9650× |
-| `log10_` | 12 | 1.0790× | — | — |
+| `image_resize_normalize` | 20 | — | [8.2625×](src/kda_operator/nvidia/image_resize_normalize/flaggems-result.json)（FlagGems 插值 + PyTorch 归一化） | CANNBench 等价 PyTorch：4.9650× |
+| `log10_` | 12 | 1.0790× | [—（运行时不兼容）](src/kda_operator/nvidia/log10_/flaggems-result.json) | — |
 | `log2_` | 12 | 1.0360× | 6.1968× | — |
 | `mhc_post_grad` | 20 | — | — | CANNBench golden：48.6098× |
 | `mla_prolog` | 20 | — | — | 此前最优 Triton：1.0070× |
 | `nan_to_num_` | 12 | 1.0935× | 6.5084× | — |
 | `native_group_norm` | 9 | 1.7118× | 1.9831× | — |
 | `negative_` | 12 | 1.0467× | 6.1808× | — |
-| `rad2deg_` | 12 | 1.2635× | — | — |
-| `scatter_block_update` | 20 | 3.4772× | — | — |
+| `rad2deg_` | 12 | 1.2635× | [1.8087×](src/kda_operator/nvidia/rad2deg_/flaggems-result.json)（Triton 3.6） | — |
+| `scatter_block_update` | 20 | 3.4772× | [8.1905×](src/kda_operator/nvidia/scatter_block_update/flaggems-result.json)（20/20 正式；补充 13/16） | — |
 | `selective_scan` | 20 | — | — | Mamba 2.3.2.post1：4.5288× |
-| `selu_` | 12 | 1.1702× | — | — |
+| `selu_` | 12 | 1.1702× | [2.0004×](src/kda_operator/nvidia/selu_/flaggems-result.json) | — |
 | `special_xlogy_` | 12 | 1.1192× | 6.3550× | — |
 | `subtract_` | 12 | 1.0296× | 5.7705× | — |
 | `uniform` | 9 | — | 3.2951× | — |
 | `value_selecting_reduction_backward` | 18 | 1.5431× | 1.4871× | — |
+
+指定快照未找到覆盖原合同的 `conv3d_backprop_filter`、`engram_gate_fusion`、`fused_causal_conv1d`、`mhc_post_grad`、`mla_prolog` 和 `selective_scan` 的完整对照。FlagGems 的 Conv3D 前向、普通 Conv1D、mHC 前向和 MLA attention 等不替代权重梯度、状态更新、反向或 Prolog；上述 `—` 不代表性能为零。
 
 ### 海光 BW1000（`gfx936`）
 
@@ -209,6 +213,21 @@ NVTE_PROJECT_BUILDING=1 PYTHONPATH=src OMP_NUM_THREADS=1 python -m kda_operator.
 ```
 
 TensorRT 路径在同一引擎中调用两次 `IRotaryEmbeddingLayer`，同时返回 Q 和 K；计时包含布局和 dtype 转换，不含引擎构建。当前环境未装成 TensorRT 运行库，未测得分数。Transformer Engine 的 **8.6284×** 来自 20/20 个正式硬标签计时用例；16 个补充用例通过 12 个，其余 4 个为官方 forward 不支持的软标签。该路径包含必要的布局转换、dtype 转换和归约；不支持的用例保留在 JSON，未通过全合同验收时命令返回非零状态。
+
+补测 `vs FlagGems` 时，在已有 CUDA PyTorch 和 Triton 的设备 Python 环境安装指定 FlagGems 快照 `pyproject.toml` 中的运行依赖。用未修改的源树运行，不覆盖任何既有成绩：
+
+```bash
+FG=/path/to/HG-KDA/development/dependencies/third_party/FlagGems
+CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=1 PYTHONPATH="$FG/src:src" \
+  python -m kda_operator.nvidia.benchmark_flaggems --flaggems "$FG" \
+  --output /tmp/kda-flaggems-5090 apply_rotary_pos_emb image_resize_normalize scatter_block_update selu_
+```
+
+RoPE 每次同时返回 Q 和 K，布局及逐批 cos/sin 适配包含在计时内。`image_resize_normalize` 的对照调用 FlagGems 的双线性插值，再用 PyTorch 完成归一化和输出转换；这是组合基线，不是 FlagGems 的同名融合算子。
+
+`scatter_block_update` 调用 FlagGems `index_put_`，包括从索引矩阵取两列的开销。全部 20 个正式用例通过逐位比较并计时，补充用例 `S08`、`S09`、`S16` 未通过，不能视为全合同成绩。原地逐元素算子在 CUDA Event 区间外恢复输入，以免重复运算改变计时数据。
+
+上面的命令使用 Triton 3.8.0。`cross_entropy_loss` 和 `rad2deg_` 的 FlagGems 路径在 3.8.0 上触发 CUDA 启动器崩溃；复测这两项请用 Triton 3.6.0，在同一版本下计时双方，并用单独的输出目录。交叉熵正式用例 12 触发 CUDA `invalid argument`，19 个有效用例上我们的实现慢于 FlagGems；补充用例 `supp_8` 触发非法内存访问，此后的补充检查受同一 CUDA 上下文错误影响，不能当作独立失败。`log10_` 的 FlagGems 路径在 3.8.0 上不兼容，而归档候选无法在 3.6.0 上编译，因此没有同环境加速比。
 
 Hygon 源码与历史证据校验（无需 DCU）：
 

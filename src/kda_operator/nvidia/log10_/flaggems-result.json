@@ -1,0 +1,622 @@
+{
+  "operator": "log10_",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "triton": "3.6.0",
+  "files": {
+    "optimized.py": "3d19db81b9e8a24e6e6c2912b96b77f8251fd0d5b1fc007024bd6146494203c2",
+    "references/pytorch/definition.json": "a0efd1c18604b4eb4a9dd48bf273c2016f7d4d616f8ec3c1e070c5f2fdd01544",
+    "references/pytorch/oracle.py": "5ecf8fcf484b0b3a4b9aab2770d184ca14604747ff867e434bcc68a064c8dbd6",
+    "references/pytorch/correctness.jsonl": "746e5ada76ca541bfa193f10ca10cb6cc0d4cb0548f7e90769247d833202a913",
+    "references/pytorch/timing.jsonl": "fc843cae44363ef80f853751720babd614361e734975c1f131fbae1825f49e5c"
+  },
+  "benchmark_sha256": "dfbd33238a35026ce51db667988173357e4a8d87d853960721d820601eb1a20b",
+  "native_harness_sha256": "2769bb44a6284ef8b17490f3c041145369c01f79597e43d031847c4b42cf3a79",
+  "flaggems": {
+    "revision": "dabc11d5a2ee8a74808501292990d499f1ca9daf",
+    "tree": "ce762befa3225fba9c579411bda89f3d764e41db",
+    "entry": "flag_gems.ops.log10.log10_",
+    "codegen": null,
+    "file": "src/flag_gems/ops/log10.py",
+    "sha256": "17399ef67e0bbacff2b69e83c3f8f711f944c752b8328b9f352a396f819d8ea3"
+  },
+  "timing_boundary": "paired CUDA events; restore original input before each call, outside timing",
+  "full_passed": false,
+  "timed_cases": 0,
+  "timing_total": 12,
+  "speedup": null,
+  "correctness": [
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-0",
+      "flaggems": {
+        "case": "log10_-correctness-0",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-0",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-1",
+      "flaggems": {
+        "case": "log10_-correctness-1",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-1",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-2",
+      "flaggems": {
+        "case": "log10_-correctness-2",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-2",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-3",
+      "flaggems": {
+        "case": "log10_-correctness-3",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-3",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-4",
+      "flaggems": {
+        "case": "log10_-correctness-4",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-4",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-5",
+      "flaggems": {
+        "case": "log10_-correctness-5",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      },
+      "candidate": {
+        "case": "log10_-correctness-5",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-6",
+      "flaggems": {
+        "case": "log10_-correctness-6",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-6",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-7",
+      "flaggems": {
+        "case": "log10_-correctness-7",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      },
+      "candidate": {
+        "case": "log10_-correctness-7",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-8",
+      "flaggems": {
+        "case": "log10_-correctness-8",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-8",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-9",
+      "flaggems": {
+        "case": "log10_-correctness-9",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-9",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-10",
+      "flaggems": {
+        "case": "log10_-correctness-10",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-10",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-11",
+      "flaggems": {
+        "case": "log10_-correctness-11",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-11",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-12",
+      "flaggems": {
+        "case": "log10_-correctness-12",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-12",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-13",
+      "flaggems": {
+        "case": "log10_-correctness-13",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      },
+      "candidate": {
+        "case": "log10_-correctness-13",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-14",
+      "flaggems": {
+        "case": "log10_-correctness-14",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-14",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-15",
+      "flaggems": {
+        "case": "log10_-correctness-15",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      },
+      "candidate": {
+        "case": "log10_-correctness-15",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-16",
+      "flaggems": {
+        "case": "log10_-correctness-16",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-16",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-17",
+      "flaggems": {
+        "case": "log10_-correctness-17",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-17",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-18",
+      "flaggems": {
+        "case": "log10_-correctness-18",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-18",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-19",
+      "flaggems": {
+        "case": "log10_-correctness-19",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-19",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-20",
+      "flaggems": {
+        "case": "log10_-correctness-20",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-20",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-21",
+      "flaggems": {
+        "case": "log10_-correctness-21",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      },
+      "candidate": {
+        "case": "log10_-correctness-21",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-22",
+      "flaggems": {
+        "case": "log10_-correctness-22",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 0
+      },
+      "candidate": {
+        "case": "log10_-correctness-22",
+        "passed": false,
+        "check": "frozen_correctness",
+        "error": "CompilationError: at 4:16:\ndef _log10_flat_masked(x_ptr, n, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    x = tl.load(x_ptr + offs, mask=mask, other=1.0).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+      }
+    },
+    {
+      "suite": "official",
+      "case_id": "log10_-correctness-23",
+      "flaggems": {
+        "case": "log10_-correctness-23",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      },
+      "candidate": {
+        "case": "log10_-correctness-23",
+        "passed": true,
+        "check": "frozen_correctness",
+        "storage_guards": 1
+      }
+    }
+  ],
+  "contract": {},
+  "timing": [
+    {
+      "case_id": "log10_-timing-0",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-0",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-0",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-1",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-1",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-1",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-2",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-2",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-2",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-3",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-3",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-3",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-4",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-4",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-4",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-5",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-5",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-5",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-6",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-6",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-6",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-7",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-7",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-7",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-8",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-8",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-8",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-9",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-9",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-9",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-10",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-10",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-10",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    },
+    {
+      "case_id": "log10_-timing-11",
+      "correctness": {
+        "flaggems": {
+          "case": "log10_-timing-11",
+          "passed": true,
+          "check": "frozen_correctness",
+          "storage_guards": 0
+        },
+        "candidate": {
+          "case": "log10_-timing-11",
+          "passed": false,
+          "check": "frozen_correctness",
+          "error": "CompilationError: at 3:16:\ndef _log10_flat(x_ptr, BLOCK: tl.constexpr):\n    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)\n    x = tl.load(x_ptr + offs).to(tl.float32)\n                ^\nAttributeError(\"'NoneType' object has no attribute 'type'\")"
+        }
+      }
+    }
+  ]
+}
