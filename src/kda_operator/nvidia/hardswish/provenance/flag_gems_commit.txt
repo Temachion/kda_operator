@@ -1,0 +1,40 @@
+FlagGems provenance for the pinned hardswish baseline
+=====================================================
+
+Repository path : /home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems
+Upstream commit : 28edd388faff9e982e7fbb3a196e54a2eda30e59
+Commit date     : 2026-12-25 15:15:23 +0800
+Commit author   : songpenglei
+Commit subject  : support profiling with other kernel
+
+git status --short (working tree clean; 0 lines):
+
+
+git rev-parse HEAD:
+28edd388faff9e982e7fbb3a196e54a2eda30e59
+
+Files copied verbatim into provenance/ (cp, unmodified) and their sha256
+(the copied files have identical sha256 to the upstream sources):
+
+  flag_gems_ops_hardswish.py        <- src/flag_gems/ops/hardswish.py
+      sha256 180657de6cf100f6a1b6ada4570ef2c584512c0afbaf350d1fd6a608d390d636
+  flag_gems_ops_hardswish_.py       <- src/flag_gems/ops/hardswish_.py
+      sha256 d60c59a48644d3383d7e0b33c394b51226bb3802c62609f2df750137ceb3ca44
+  flag_gems_test_hardswish.py       <- tests/test_hardswish.py
+      sha256 e7aa7ea622ff8a21bc220881666dc38c5012039164b7d14ced037f42bfa0808e
+
+Source sha256 (same values measured at the upstream paths):
+  180657de6cf100f6a1b6ada4570ef2c584512c0afbaf350d1fd6a608d390d636  /home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/ops/hardswish.py
+  d60c59a48644d3383d7e0b33c394b51226bb3802c62609f2df750137ceb3ca44  /home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/ops/hardswish_.py
+  e7aa7ea622ff8a21bc220881666dc38c5012039164b7d14ced037f42bfa0808e  /home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/tests/test_hardswish.py
+
+Notes
+-----
+* hardswish.py (out-of-place): x_contig = x.contiguous(); out = torch.empty_like(x_contig);
+  hardswish_kernel[grid](x_contig, out, n_elements, BLOCK_SIZE=1024) (4 default warps on
+  NVIDIA); fp32-staged x * min(max(x+3, 0), 6) * (1/6); returns out.
+* hardswish_.py (in-place) and hardswish_out (in hardswish.py) are copied as provenance
+  only; the pinned hardswish baseline is out-of-place.
+* Upstream `import flag_gems` fails in the device venv (missing optional sqlalchemy);
+  see upstream_import_failure.txt. flag_gems is never imported by baseline.py /
+  flag_gems_baseline.py, which transcribe the pinned kernel verbatim.

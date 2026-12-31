@@ -1,0 +1,50 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "hardswish",
+  "source": "starter.py",
+  "backend": "nvidia",
+  "gate": "strict_triton",
+  "reference": {
+    "kind": "pytorch",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "min(native torch 2.14.1+cu130 F.hardswish(x), torch._C._nn.hardswish(x), torch.ops.aten.hardswish(x) ATen CUDA hardswish_kernel_cuda full-calls, FlagGems 28edd388 hardswish full-call) on RTX 5090 (cuDNN 9.24 has no hardswish primitive or PyTorch binding)",
+    "reference_kind": "rtx5090_best_of_native_hardswish_entries_and_flag_gems_hardswish",
+    "path": "baseline.py"
+  },
+  "preflight": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "preflight",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "preflight.json",
+    "timeout_seconds": 1800
+  },
+  "evaluate": {
+    "command": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+      "eval.py",
+      "evaluate",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "result.json",
+    "formal_cases": 12,
+    "timeout_seconds": 3600
+  },
+  "snapshot": {
+    "exclude": [
+      "__pycache__"
+    ]
+  }
+}

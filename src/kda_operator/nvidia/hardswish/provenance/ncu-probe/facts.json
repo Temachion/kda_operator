@@ -1,0 +1,29 @@
+{
+  "backend": "nvidia",
+  "duration": {
+    "ncu": 0.0198
+  },
+  "flags": {
+    "metrics_plausible": true,
+    "release_build": true,
+    "lineinfo": true
+  },
+  "metrics": {
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed": 82.8,
+    "gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed": 82.8,
+    "gpu__time_duration.sum": 0.019808,
+    "l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum": 131072.0,
+    "l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum": 1048576.0,
+    "l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum": 1048576.0,
+    "launch__block_size": 128.0,
+    "launch__grid_size": 16384.0,
+    "launch__waves_per_multiprocessor": 8.03,
+    "lts__t_sector_hit_rate.pct": 73.87,
+    "lts__t_sectors_op_read.sum": 1048872.0,
+    "lts__t_sectors_op_write.sum": 1048821.0,
+    "sm__throughput.avg.pct_of_peak_sustained_elapsed": 19.55,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 82.44,
+    "smsp__issue_active.avg.pct_of_peak_sustained_active": 29.87,
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.pct": 100.0
+  }
+}

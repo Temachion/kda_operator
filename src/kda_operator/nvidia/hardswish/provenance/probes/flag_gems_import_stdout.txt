@@ -1,0 +1,1 @@
+[INFO] : FlagGems Unsupported GPU arch NVIDIA GeForce RTX 5090 specialization

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "v4_evaluate.json",
+    "origin": "experiments/fused-causal-conv1d-bw1000/verify/harness_runs/v4_evaluate/result.json",
+    "sha256": "1d2a1e4beb8bc087418203c7cb212ecbf38801dfde65a9448afb11c9b15f432a"
+  }
+]

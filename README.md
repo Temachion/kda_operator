@@ -57,7 +57,7 @@ uv run --group test pytest -q -k frozen_snapshot
 
 昇腾 FlagGems 基线源码固定在 `dfa256a13be7d029bc5adf87dcedaca9234897e6`。
 
-NVIDIA 已归档 **23 个**算子，Hygon 已归档 **25 个**算子，见下方分设备列表。`baseline.py` 是冻结基线本身或其原计时入口，`score.json` 记录来源及文件 SHA-256，`result.json` 保存原始评测结果。新增任务快照同时保留原始审核记录和用例清单。未通过正式验收、或缺少可绑定源码和评测快照的结果不纳入下表。
+NVIDIA 已归档 **24 个**算子，Hygon 已归档 **26 个**算子。`baseline.py` 是冻结基线或其计时入口，`score.json` 记录来源及文件 SHA-256，`result.json` 保存原始评测结果。未通过正式验收或缺少可绑定快照的结果不纳入主表。
 
 ## 2. 我们的实现相对各基线的加速比
 
@@ -111,6 +111,7 @@ NVIDIA 已归档 **23 个**算子，Hygon 已归档 **25 个**算子，见下方
 | `engram_gate_fusion` | 20 | — | — | CANNBench golden：30.7979× |
 | `fused_causal_conv1d` | 20 | — | — | CANNBench golden：135.5748× |
 | `gcd` | 20 | — | 2.3196× | — |
+| `hardswish` | 12 | 1.0072× | 2.2071× | 原混合基线：1.0053× |
 | `image_resize_normalize` | 20 | — | [8.2625×](src/kda_operator/nvidia/image_resize_normalize/flaggems-result.json)（FlagGems 插值 + PyTorch 归一化） | CANNBench 等价 PyTorch：4.9650× |
 | `log10_` | 12 | 1.0790× | [—（运行时不兼容）](src/kda_operator/nvidia/log10_/flaggems-result.json) | — |
 | `log2_` | 12 | 1.0360× | 6.1968× | — |
@@ -146,6 +147,7 @@ NVIDIA 已归档 **23 个**算子，Hygon 已归档 **25 个**算子，见下方
 | `fused_causal_conv1d` | 20 | — | — | CANNBench golden：62.0879× |
 | `gcd` | 20 | — | 4.9917× | — |
 | `hardshrink_backward` | 12 | 1.1836× | 5.2224× | — |
+| `hardswish` | 12 | 1.0686× | 4.7304× | — |
 | `image_resize_normalize` | 20 | — | — | CANNBench 等价 PyTorch：6.6735× |
 | `log10_` | 12 | 1.2790× | — | — |
 | `log2_` | 12 | 1.2913× | — | — |
@@ -161,6 +163,19 @@ NVIDIA 已归档 **23 个**算子，Hygon 已归档 **25 个**算子，见下方
 | `subtract_` | 12 | 1.0807× | 11.3055× | — |
 | `uniform` | 9 | — | 8.5905× | — |
 | `upsample_bilinear2d` | 6 | — | 5.1039× | — |
+
+### `experiments/` 独立复测
+
+下面的复测通过原评测要求，且候选源码 SHA 与归档一致。各次结果保留原计时基线，不覆盖主表或合并成新分数。逐次结果、来源及 SHA-256 见各目录的 `independent/index.json`。
+
+| 设备 | 算子 | 原计时基线 | 独立复测加速比 |
+| --- | --- | --- | --- |
+| RTX 5090 | [`conv3d_backprop_filter`](src/kda_operator/nvidia/conv3d_backprop_filter/independent/index.json) | CANNBench golden | 1.6692×、1.6456× |
+| RTX 5090 | [`engram_gate_fusion`](src/kda_operator/nvidia/engram_gate_fusion/independent/index.json) | CANNBench golden | 28.8874× |
+| RTX 5090 | [`fused_causal_conv1d`](src/kda_operator/nvidia/fused_causal_conv1d/independent/index.json) | CANNBench golden | 137.1398× |
+| BW1000 | [`apply_rotary_pos_emb`](src/kda_operator/hygon/apply_rotary_pos_emb/independent/index.json) | FlashAttention 2.8.3 DTK | 3.8838× |
+| BW1000 | [`fused_causal_conv1d`](src/kda_operator/hygon/fused_causal_conv1d/independent/index.json) | CANNBench golden | 63.2030× |
+| BW1000 | [`hardswish`](src/kda_operator/hygon/hardswish/independent/index.json) | PyTorch HIP / FlagGems 混合基线 | 1.0960×（冷启动复测） |
 
 ## 3. 测试方法
 

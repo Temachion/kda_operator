@@ -1,0 +1,210 @@
+{
+  "schema": "hgkda.task-manifest/v1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "83fe53c294db62b8f6cce55b76843b20c9ca0918d5f7a1e90ae7a78515ad7134",
+      "bytes": 281
+    },
+    {
+      "path": "flag_gems_baseline.py",
+      "sha256": "cd832be0858457dcebb9bc984a852e1ee71b84e40fc29dd66058813525af8ba7",
+      "bytes": 4721
+    },
+    {
+      "path": "baseline.py",
+      "sha256": "21cc2c5cf522bcff419eb46320bbd7a9f17e90cb40c9c816d519b6584626497f",
+      "bytes": 10142
+    },
+    {
+      "path": "timing.jsonl",
+      "sha256": "24b10b382caa557d32f1a0bef2ad0b25369ba1f0fe1795b876a0a5ab32a5aea4",
+      "bytes": 2444
+    },
+    {
+      "path": "reference.py",
+      "sha256": "33f08ef4d7039f300da4e3852f832d7228dbce8698a3588b4618b1dc513c9b56",
+      "bytes": 2441
+    },
+    {
+      "path": "task.json",
+      "sha256": "a5762b376d8ebf8159a437437b057e18e9ee86faf52b5bf4b6fc22c960621066",
+      "bytes": 1364
+    },
+    {
+      "path": "baseline-notes.md",
+      "sha256": "c1e00a95c8ed2aaaecaab97f598e0c34c7add7d0413bd05c540905b3ed15122b",
+      "bytes": 14426
+    },
+    {
+      "path": "eval.py",
+      "sha256": "e021fd060684acf4139652bdcd165303fd8071a8f934fa6924fd1fd3cd9ea7c4",
+      "bytes": 93875
+    },
+    {
+      "path": "starter.py",
+      "sha256": "b36937cbf89f5cfd9c2b323759bf275ad49481e09c9eabf5ec5e730b4fb2f27f",
+      "bytes": 4850
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "9c6ae682516895da60f5f5a9c30844f27f513a8fb9d0156229794c5d9128bcf6",
+      "bytes": 15531
+    },
+    {
+      "path": "correctness.jsonl",
+      "sha256": "0cf7078936179b0eed6339fd2cbc354364b971c82f2c7639b9cbba8c72bda94c",
+      "bytes": 4319
+    },
+    {
+      "path": "provenance/native_entries_probe.json",
+      "sha256": "c7f4092afb2fc88a419d511ca64e6ec4b6c9a02c640f6e89c0b8b22e5cb75452",
+      "bytes": 111335
+    },
+    {
+      "path": "provenance/baseline_smoke.json",
+      "sha256": "fe2a96940ff1db077546dcd85f4d933dbfbb6df44dbba9dacd773d86f4d483b2",
+      "bytes": 32920
+    },
+    {
+      "path": "provenance/flag_gems_commit.txt",
+      "sha256": "b4830f85dfb7e65fe2345255dcd2d3ae9a7fd3f1047ebf3834a361b0ee20a603",
+      "bytes": 2389
+    },
+    {
+      "path": "provenance/upstream_import_failure.txt",
+      "sha256": "6d9e7eac7b5b98072bf89457f0a976c0107858275fe65da89c75f0950e9f751b",
+      "bytes": 4089
+    },
+    {
+      "path": "provenance/cudnn-ncu-analysis.md",
+      "sha256": "b21ff107b100d1a3e31786a7c07637e6b22bc88ca266b19f6dc803e63f13ea50",
+      "bytes": 19910
+    },
+    {
+      "path": "provenance/flag_gems_ops_hardswish_.py",
+      "sha256": "d60c59a48644d3383d7e0b33c394b51226bb3802c62609f2df750137ceb3ca44",
+      "bytes": 2223
+    },
+    {
+      "path": "provenance/flag_gems_test_hardswish.py",
+      "sha256": "e7aa7ea622ff8a21bc220881666dc38c5012039164b7d14ced037f42bfa0808e",
+      "bytes": 2879
+    },
+    {
+      "path": "provenance/flag_gems_ops_hardswish.py",
+      "sha256": "180657de6cf100f6a1b6ada4570ef2c584512c0afbaf350d1fd6a608d390d636",
+      "bytes": 2210
+    },
+    {
+      "path": "provenance/ncu-probe/ncu.csv",
+      "sha256": "fb35a2952884597bec0575db9bcedc0cd125542716e1ffb23e7e97f883567d60",
+      "bytes": 6906
+    },
+    {
+      "path": "provenance/ncu-probe/facts.json",
+      "sha256": "9c8421f01f4bf951346a91887913562082034cb5a9b16f1fc42a0ee72f91d336",
+      "bytes": 1072
+    },
+    {
+      "path": "provenance/ncu-probe/ncu.log",
+      "sha256": "cae6372a93f38a1e4862dd5baafb33f3d93892a260b139032dac744d4da92103",
+      "bytes": 7741
+    },
+    {
+      "path": "provenance/probes/probe_native.log",
+      "sha256": "91128eaf43bac6dab28bca0666c8b49a60554ccf93e56877e3e7e3a0c818b562",
+      "bytes": 20178
+    },
+    {
+      "path": "provenance/probes/ncu_versions.txt",
+      "sha256": "7167a8178ad50a35b43dadc396df836dfccccbff31a8215c86bb63f3942b5e72",
+      "bytes": 846
+    },
+    {
+      "path": "provenance/probes/ncu_triage_stdout.txt",
+      "sha256": "d9c79a0f033d75502051889c1edcc9738823dcc4c876c1f1ad58fc60decd804d",
+      "bytes": 1558
+    },
+    {
+      "path": "provenance/probes/flag_gems_import_stderr.txt",
+      "sha256": "bbefa533d05c6d64da2c8a58620563d6098bf8b8a983664bd75747d88c83ebfc",
+      "bytes": 2429
+    },
+    {
+      "path": "provenance/probes/torch_compile_probe_run2.json",
+      "sha256": "0bd463eb7bdfecfc01fb5eef5de439f0f6951572d89a5fe605985c0f071efb12",
+      "bytes": 12300
+    },
+    {
+      "path": "provenance/probes/probe_native.py",
+      "sha256": "1fcb324546db211083d996d5eae59914f652337da93dd78a46c7f427d4feb2f9",
+      "bytes": 11501
+    },
+    {
+      "path": "provenance/probes/probe_compile.py",
+      "sha256": "0f51d4e2a8def6398e114e7f4e4d6c33887338d1b65cec2002fc2053b350955f",
+      "bytes": 7856
+    },
+    {
+      "path": "provenance/probes/flag_gems_import_stdout.txt",
+      "sha256": "7024dd6d54b4197eb514d055f1b4687913135936e2aef4009e9b6c96591fcea0",
+      "bytes": 78
+    },
+    {
+      "path": "provenance/probes/compile_probe_run1.log",
+      "sha256": "162f0b0bf875da24c66d839d0fb056f9e4f56043f4c9db381e1cb0d135d66402",
+      "bytes": 5682
+    },
+    {
+      "path": "provenance/probes/ncu_driver.py",
+      "sha256": "c6c49011542c1e8e54d2df226961950516bab48858f5e3896843cf194539e513",
+      "bytes": 431
+    },
+    {
+      "path": "provenance/probes/torch_compile_probe_run3.json",
+      "sha256": "12c202958c2d91d952ab34152348f90bfb35b351db3619d0b31f426a50868e80",
+      "bytes": 12308
+    },
+    {
+      "path": "provenance/probes/torch_compile_probe_run1.json",
+      "sha256": "a6d496b3524da885d2c5894630d2e17856a9f158abbbf4b6c8e52ba54d7fec03",
+      "bytes": 12302
+    },
+    {
+      "path": "provenance/probes/compile_probe_run3.log",
+      "sha256": "391b86abcdc4bb78f78c3893cebb5862fc7db3154bdd4812c3e1ee9677bc2db7",
+      "bytes": 5686
+    },
+    {
+      "path": "provenance/probes/build_probe_json.py",
+      "sha256": "146d57c90112421e7df254e82f542d0e5617eefe819841868654422360a6c40a",
+      "bytes": 16168
+    },
+    {
+      "path": "provenance/probes/ncu_stale_attempt.log",
+      "sha256": "d8e8c418f1cd43f863e3dd28857c66d2a402a3e8961a823b61fafd74b366c790",
+      "bytes": 1296
+    },
+    {
+      "path": "provenance/probes/cudnn_evidence.txt",
+      "sha256": "949d43c21411fcd5fccca7f9fdc7ab1ba236aed0a24675ab38542cc8334a59ef",
+      "bytes": 8139
+    },
+    {
+      "path": "provenance/probes/torch_c_cudnn_bindings.txt",
+      "sha256": "4e98e3655a40d6fab486734191a2c2f0d7e77746d8290128140ca43147ba3b0e",
+      "bytes": 947
+    },
+    {
+      "path": "provenance/probes/aten_dispatch_dump.txt",
+      "sha256": "e5578d94ec53e1d4dc4550ef7a57b5c43e1a451af004c67a68dcba95cd17d5e7",
+      "bytes": 6820
+    },
+    {
+      "path": "provenance/probes/compile_probe_run2.log",
+      "sha256": "408b3df0a2a4398ca4b89f2a5dfec123cec6fa455fc10aefa0ddf8f9a52b6314",
+      "bytes": 5684
+    }
+  ]
+}

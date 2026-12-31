@@ -1,0 +1,5081 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "passed": 89,
+  "total": 89,
+  "cases": [
+    {
+      "case_id": "hardswish-correctness-0",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-1",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-2",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-3",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-4",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-5",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-6",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-7",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-8",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": false,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-9",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": false,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-10",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": false,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-11",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": false,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-12",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-13",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-14",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-15",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-16",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-17",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0
+    }
+  ],
+  "official": {
+    "passed": 18,
+    "total": 18
+  },
+  "supplementary": {
+    "passed": 63,
+    "total": 63,
+    "official_mirror": 18,
+    "fresh_stream": 18,
+    "additional": 27
+  },
+  "contract_checks": {
+    "passed": 8,
+    "total": 8
+  },
+  "baseline": {
+    "kind": "dcu_hardswish__best_of_native_torch_flag_gems_5.4.0",
+    "label": "min(native torch 2.9.0 torch._C._nn.hardswish ATen HIP/CUDA hardswish kernel full-call, FlagGems 5.4.0 hardswish full-call) on Hygon BW1000",
+    "oracle_kind": "dcu_hardswish__pytorch_v1",
+    "native_pool_key": "native_c_nn",
+    "native_label": "native torch._C._nn.hardswish(x) full-call on Hygon BW1000 (torch 2.9.0, HIP 6.3.26045; builtin C binding; ATen CUDA/HIP vectorized_elementwise_kernel<8, hardswish_kernel...>; CUDA/cuDNN-class vendor counterpart; cuDNN API version reported 2018000 (MIOpen shim on DTK) / hipDNN has no hardswish API)",
+    "flag_gems_label": "FlagGems 5.4.0 hardswish full-call on Hygon BW1000 (ops/hardswish.py: x.contiguous() + torch.empty_like + hardswish_kernel, fp32-staged x*min(max(x+3,0),6)*(1/6), BLOCK_SIZE=1024; supports strided input)",
+    "flag_gems_unsupported_cases": [],
+    "flag_gems_unsupported_reason": "FlagGems 5.4.0 ops.hardswish.hardswish supports all 18 official cases: it materialises non-contiguous inputs through x.contiguous() before launching the flat hardswish_kernel and returns a dense contiguous output.  All 12 timing cases are contiguous, where x.contiguous() is a no-op.",
+    "controls": {
+      "native_f": "control only (not in the baseline pool): native torch.nn.functional.hardswish(x) full-call on Hygon BW1000 (the delivered oracle entry; Python wrapper around torch._C._nn.hardswish; same ATen CUDA/HIP hardswish kernel)",
+      "native_aten": "control only (not in the baseline pool): torch.ops.aten.hardswish OpOverloadPacket entry on Hygon BW1000 (same ATen CUDA kernel, extra dispatcher layer)",
+      "native_aten_default": "control only (not in the baseline pool): torch.ops.aten.hardswish.default OpOverload entry on Hygon BW1000 (same ATen CUDA kernel, extra dispatcher layer)",
+      "native_out": "control only (not in the baseline pool): torch.ops.aten.hardswish.out with a fresh torch.empty_like(x) output per call on Hygon BW1000 (out-variant full call; same ATen kernel)"
+    },
+    "cudnn_unavailable": true,
+    "cudnn": {
+      "name": "cudnn",
+      "available": false,
+      "label": "cuDNN API version reported 2018000 (MIOpen/hipDNN shim on DTK): no hardswish pointwise primitive or PyTorch binding (no hardswish attribute/symbol/CUDNN dispatch key/activation enum; unavailable)",
+      "reason": "The DTK stack reports torch.backends.cudnn.version() == 2018000 (enabled/available), but this is a MIOpen/hipDNN shim, not a real cuDNN 9.24, and it exposes no hardswish pointwise primitive or PyTorch binding: torch.backends.cudnn has no hardswish/swish attribute (only internal 'm'); torch._C has no hardswish symbol and no cuDNN graph API binding; the dispatch table for aten::hardswish has no CUDNN key (CPU/CUDA/Autograd/Meta/Tracer/FuncTorchBatched only); /opt/dtk/include/miopen/cudnn_mocker.hpp activation modes are SIGMOID/RELU/TANH/CLIPPED_RELU/ELU/IDENTITY/SWISH with no HARDSWISH; MIOpen activation enums and the hipDNN headers/libs (libMIOpen.so, libhipdnn.so) contain no hardswish symbol.  hardswish is a memory-bound elementwise ATen operation, so the CUDA/cuDNN-class vendor baseline is the native ATen HIP kernel."
+    },
+    "passed": 36,
+    "total": 36,
+    "native": {
+      "label": "native torch._C._nn.hardswish(x) full-call on Hygon BW1000 (torch 2.9.0, HIP 6.3.26045; builtin C binding; ATen CUDA/HIP vectorized_elementwise_kernel<8, hardswish_kernel...>; CUDA/cuDNN-class vendor counterpart; cuDNN API version reported 2018000 (MIOpen shim on DTK) / hipDNN has no hardswish API)",
+      "passed": 18,
+      "total": 18,
+      "unsupported": 0
+    },
+    "flag_gems": {
+      "label": "FlagGems 5.4.0 hardswish full-call on Hygon BW1000 (ops/hardswish.py: x.contiguous() + torch.empty_like + hardswish_kernel, fp32-staged x*min(max(x+3,0),6)*(1/6), BLOCK_SIZE=1024; supports strided input)",
+      "passed": 18,
+      "total": 18,
+      "official_total": 18,
+      "unsupported": 0,
+      "unsupported_cases": [],
+      "declared_unsupported_cases": [],
+      "unsupported_reason": "FlagGems 5.4.0 ops.hardswish.hardswish supports all 18 official cases: it materialises non-contiguous inputs through x.contiguous() before launching the flat hardswish_kernel and returns a dense contiguous output.  All 12 timing cases are contiguous, where x.contiguous() is a no-op."
+    }
+  },
+  "source_sha256": "b6bfb9e856cc1a6f408e0b0f77591934d0fdb301f26f74c50a98e80f30b0ab5e",
+  "failed_cases": [],
+  "device": "BW",
+  "device_index": 0,
+  "device_count": 1,
+  "compute_capability": [
+    9,
+    3
+  ],
+  "torch": "2.9.0",
+  "cuda": null,
+  "cudnn": 2018000,
+  "hip": "6.3.26045",
+  "visible_env": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "HIP_VISIBLE_DEVICES": "3",
+    "DTK_VISIBLE_DEVICES": "3",
+    "ROCR_VISIBLE_DEVICES": null
+  },
+  "triton": "3.6.0",
+  "flag_gems": "5.4.0",
+  "full_passed": true,
+  "score": 1.0686,
+  "raw_score": 1.068581,
+  "timed_cases": 12,
+  "supplementary_cases": [
+    {
+      "case_id": "hardswish-correctness-0",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-1",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-2",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-3",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-4",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-5",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-6",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-7",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-8",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": false,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-9",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": false,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-10",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": false,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-11",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": false,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-12",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-13",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-14",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-15",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1023,
+      "nonnan_total": 1023,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-16",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-17",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "nan_count": 2,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 61,
+      "nonnan_total": 61,
+      "bit_match_ratio": 1.0,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-0-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-0",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-0-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-0",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-1-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-1",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-1-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-1",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-6-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-6",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-6-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-6",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-7-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-7",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-7-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-7",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-12-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-12",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-12-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-12",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-13-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-13",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-correctness-13-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-13",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-timing-11-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-11",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16777216,
+      "nonnan_total": 16777216,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-timing-11-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-11",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16777216,
+      "nonnan_total": 16777216,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-timing-7-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-7",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16777216,
+      "nonnan_total": 16777216,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-timing-7-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-7",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16777216,
+      "nonnan_total": 16777216,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "hardswish-timing-3-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-3",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16711091,
+      "nonnan_total": 16777216,
+      "bit_match_ratio": 0.996059
+    },
+    {
+      "case_id": "hardswish-timing-3-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-3",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16711847,
+      "nonnan_total": 16777216,
+      "bit_match_ratio": 0.996104
+    },
+    {
+      "case_id": "additional-torch.float16-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 0,
+      "nonnan_total": 0,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float16-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float16-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 66,
+      "nonnan_total": 66,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float16-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 117,
+      "nonnan_total": 117,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float16-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16,
+      "nonnan_total": 16,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float16-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 72,
+      "nonnan_total": 72,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float16-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 113,
+      "nonnan_total": 113,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float16-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.float16-special-values",
+      "suite": "supplementary",
+      "check": "special_values_nan_inf_signed_zero",
+      "passed": true,
+      "layouts": [
+        "flat",
+        "strided"
+      ],
+      "elements": 20,
+      "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+      "zero_signbits_match_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "nan_bits_match_native_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "neg_inf_reference_is_nan_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "neg_inf_candidate_is_nan_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "bit_match_ratio": 1.0,
+      "nonnan_bits_match": 18,
+      "nonnan_total": 18,
+      "observations": {
+        "flat": {
+          "input_values": [
+            "-inf",
+            "-65504.0",
+            "-3.5",
+            "-3.0",
+            "-2.5",
+            "-0.0",
+            "0.0",
+            "0.5",
+            "2.5",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "-3.001953125",
+            "2.998046875",
+            "-3.0",
+            "3.0",
+            "-2.998046875",
+            "3.001953125"
+          ],
+          "reference_values": [
+            "nan",
+            "0.0",
+            "0.0",
+            "0.0",
+            "-0.2083740234375",
+            "0.0",
+            "0.0",
+            "0.291748046875",
+            "2.291015625",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "0.0",
+            "2.998046875",
+            "0.0",
+            "3.0",
+            "-0.0009760856628417969",
+            "3.001953125"
+          ],
+          "candidate_values": [
+            "nan",
+            "0.0",
+            "0.0",
+            "0.0",
+            "-0.2083740234375",
+            "0.0",
+            "0.0",
+            "0.291748046875",
+            "2.291015625",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "0.0",
+            "2.998046875",
+            "0.0",
+            "3.0",
+            "-0.0009760856628417969",
+            "3.001953125"
+          ],
+          "reference_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "candidate_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "zero_position_sets_match": true,
+          "both_zero_positions": 7,
+          "reference_zero_signbits": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "candidate_zero_signbits": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "zero_signbits_match": true,
+          "zero_signbits_required": false,
+          "inf_positions": [
+            12
+          ],
+          "reference_inf_signbits": [
+            false
+          ],
+          "candidate_inf_signbits": [
+            false
+          ],
+          "inf_signbits_match": true,
+          "inf_mask_match": true,
+          "nan_positions": [
+            0,
+            13
+          ],
+          "reference_nan_bits": [
+            65024,
+            32256
+          ],
+          "candidate_nan_bits": [
+            65024,
+            32256
+          ],
+          "nan_mask_match": true,
+          "nan_bits_match_native": true,
+          "nan_bits_required": false,
+          "nonnan_bits_match": 18,
+          "nonnan_total": 18,
+          "bit_match_ratio": 1.0,
+          "neg_inf_positions": [
+            0
+          ],
+          "reference_neg_inf_outputs": [
+            "nan"
+          ],
+          "candidate_neg_inf_outputs": [
+            "nan"
+          ],
+          "neg_inf_reference_is_nan": true,
+          "neg_inf_candidate_is_nan": true,
+          "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+          "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+        },
+        "strided": {
+          "input_values": [
+            "-inf",
+            "-65504.0",
+            "-3.5",
+            "-3.0",
+            "-2.5",
+            "-0.0",
+            "0.0",
+            "0.5",
+            "2.5",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "-3.001953125",
+            "2.998046875",
+            "-3.0",
+            "3.0",
+            "-2.998046875",
+            "3.001953125"
+          ],
+          "reference_values": [
+            "nan",
+            "0.0",
+            "0.0",
+            "0.0",
+            "-0.2083740234375",
+            "0.0",
+            "0.0",
+            "0.291748046875",
+            "2.291015625",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "0.0",
+            "2.998046875",
+            "0.0",
+            "3.0",
+            "-0.0009760856628417969",
+            "3.001953125"
+          ],
+          "candidate_values": [
+            "nan",
+            "0.0",
+            "0.0",
+            "0.0",
+            "-0.2083740234375",
+            "0.0",
+            "0.0",
+            "0.291748046875",
+            "2.291015625",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "0.0",
+            "2.998046875",
+            "0.0",
+            "3.0",
+            "-0.0009760856628417969",
+            "3.001953125"
+          ],
+          "reference_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "candidate_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "zero_position_sets_match": true,
+          "both_zero_positions": 7,
+          "reference_zero_signbits": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "candidate_zero_signbits": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "zero_signbits_match": true,
+          "zero_signbits_required": false,
+          "inf_positions": [
+            12
+          ],
+          "reference_inf_signbits": [
+            false
+          ],
+          "candidate_inf_signbits": [
+            false
+          ],
+          "inf_signbits_match": true,
+          "inf_mask_match": true,
+          "nan_positions": [
+            0,
+            13
+          ],
+          "reference_nan_bits": [
+            65024,
+            32256
+          ],
+          "candidate_nan_bits": [
+            65024,
+            32256
+          ],
+          "nan_mask_match": true,
+          "nan_bits_match_native": true,
+          "nan_bits_required": false,
+          "nonnan_bits_match": 18,
+          "nonnan_total": 18,
+          "bit_match_ratio": 1.0,
+          "neg_inf_positions": [
+            0
+          ],
+          "reference_neg_inf_outputs": [
+            "nan"
+          ],
+          "candidate_neg_inf_outputs": [
+            "nan"
+          ],
+          "neg_inf_reference_is_nan": true,
+          "neg_inf_candidate_is_nan": true,
+          "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+          "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+        }
+      },
+      "note": "boundary vector around -3/3, -inf, -0.0, +inf and NaN compared against the target reference with frozen tolerance + equal_nan; -inf target result, signed-zero sign bits, NaN payload bits and bit-match statistics recorded as observations only"
+    },
+    {
+      "case_id": "additional-torch.bfloat16-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 0,
+      "nonnan_total": 0,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 66,
+      "nonnan_total": 66,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 117,
+      "nonnan_total": 117,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16,
+      "nonnan_total": 16,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 72,
+      "nonnan_total": 72,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 113,
+      "nonnan_total": 113,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.bfloat16-special-values",
+      "suite": "supplementary",
+      "check": "special_values_nan_inf_signed_zero",
+      "passed": true,
+      "layouts": [
+        "flat",
+        "strided"
+      ],
+      "elements": 20,
+      "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+      "zero_signbits_match_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "nan_bits_match_native_by_layout": {
+        "flat": false,
+        "strided": false
+      },
+      "neg_inf_reference_is_nan_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "neg_inf_candidate_is_nan_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "bit_match_ratio": 1.0,
+      "nonnan_bits_match": 18,
+      "nonnan_total": 18,
+      "observations": {
+        "flat": {
+          "input_values": [
+            "-inf",
+            "-65536.0",
+            "-3.5",
+            "-3.0",
+            "-2.5",
+            "-0.0",
+            "0.0",
+            "0.5",
+            "2.5",
+            "3.0",
+            "3.5",
+            "65536.0",
+            "inf",
+            "nan",
+            "-3.015625",
+            "2.984375",
+            "-3.0",
+            "3.0",
+            "-2.984375",
+            "3.015625"
+          ],
+          "reference_values": [
+            "nan",
+            "-0.0",
+            "-0.0",
+            "-0.0",
+            "-0.2080078125",
+            "-0.0",
+            "0.0",
+            "0.291015625",
+            "2.296875",
+            "3.0",
+            "3.5",
+            "65536.0",
+            "inf",
+            "nan",
+            "-0.0",
+            "2.984375",
+            "-0.0",
+            "3.0",
+            "-0.007781982421875",
+            "3.015625"
+          ],
+          "candidate_values": [
+            "nan",
+            "-0.0",
+            "-0.0",
+            "-0.0",
+            "-0.2080078125",
+            "-0.0",
+            "0.0",
+            "0.291015625",
+            "2.296875",
+            "3.0",
+            "3.5",
+            "65536.0",
+            "inf",
+            "nan",
+            "-0.0",
+            "2.984375",
+            "-0.0",
+            "3.0",
+            "-0.007781982421875",
+            "3.015625"
+          ],
+          "reference_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "candidate_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "zero_position_sets_match": true,
+          "both_zero_positions": 7,
+          "reference_zero_signbits": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "candidate_zero_signbits": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "zero_signbits_match": true,
+          "zero_signbits_required": false,
+          "inf_positions": [
+            12
+          ],
+          "reference_inf_signbits": [
+            false
+          ],
+          "candidate_inf_signbits": [
+            false
+          ],
+          "inf_signbits_match": true,
+          "inf_mask_match": true,
+          "nan_positions": [
+            0,
+            13
+          ],
+          "reference_nan_bits": [
+            32704,
+            32704
+          ],
+          "candidate_nan_bits": [
+            32767,
+            32767
+          ],
+          "nan_mask_match": true,
+          "nan_bits_match_native": false,
+          "nan_bits_required": false,
+          "nonnan_bits_match": 18,
+          "nonnan_total": 18,
+          "bit_match_ratio": 1.0,
+          "neg_inf_positions": [
+            0
+          ],
+          "reference_neg_inf_outputs": [
+            "nan"
+          ],
+          "candidate_neg_inf_outputs": [
+            "nan"
+          ],
+          "neg_inf_reference_is_nan": true,
+          "neg_inf_candidate_is_nan": true,
+          "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+          "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+        },
+        "strided": {
+          "input_values": [
+            "-inf",
+            "-65536.0",
+            "-3.5",
+            "-3.0",
+            "-2.5",
+            "-0.0",
+            "0.0",
+            "0.5",
+            "2.5",
+            "3.0",
+            "3.5",
+            "65536.0",
+            "inf",
+            "nan",
+            "-3.015625",
+            "2.984375",
+            "-3.0",
+            "3.0",
+            "-2.984375",
+            "3.015625"
+          ],
+          "reference_values": [
+            "nan",
+            "-0.0",
+            "-0.0",
+            "-0.0",
+            "-0.2080078125",
+            "-0.0",
+            "0.0",
+            "0.291015625",
+            "2.296875",
+            "3.0",
+            "3.5",
+            "65536.0",
+            "inf",
+            "nan",
+            "-0.0",
+            "2.984375",
+            "-0.0",
+            "3.0",
+            "-0.007781982421875",
+            "3.015625"
+          ],
+          "candidate_values": [
+            "nan",
+            "-0.0",
+            "-0.0",
+            "-0.0",
+            "-0.2080078125",
+            "-0.0",
+            "0.0",
+            "0.291015625",
+            "2.296875",
+            "3.0",
+            "3.5",
+            "65536.0",
+            "inf",
+            "nan",
+            "-0.0",
+            "2.984375",
+            "-0.0",
+            "3.0",
+            "-0.007781982421875",
+            "3.015625"
+          ],
+          "reference_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "candidate_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "zero_position_sets_match": true,
+          "both_zero_positions": 7,
+          "reference_zero_signbits": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "candidate_zero_signbits": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "zero_signbits_match": true,
+          "zero_signbits_required": false,
+          "inf_positions": [
+            12
+          ],
+          "reference_inf_signbits": [
+            false
+          ],
+          "candidate_inf_signbits": [
+            false
+          ],
+          "inf_signbits_match": true,
+          "inf_mask_match": true,
+          "nan_positions": [
+            0,
+            13
+          ],
+          "reference_nan_bits": [
+            32704,
+            32704
+          ],
+          "candidate_nan_bits": [
+            32767,
+            32767
+          ],
+          "nan_mask_match": true,
+          "nan_bits_match_native": false,
+          "nan_bits_required": false,
+          "nonnan_bits_match": 18,
+          "nonnan_total": 18,
+          "bit_match_ratio": 1.0,
+          "neg_inf_positions": [
+            0
+          ],
+          "reference_neg_inf_outputs": [
+            "nan"
+          ],
+          "candidate_neg_inf_outputs": [
+            "nan"
+          ],
+          "neg_inf_reference_is_nan": true,
+          "neg_inf_candidate_is_nan": true,
+          "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+          "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+        }
+      },
+      "note": "boundary vector around -3/3, -inf, -0.0, +inf and NaN compared against the target reference with frozen tolerance + equal_nan; -inf target result, signed-zero sign bits, NaN payload bits and bit-match statistics recorded as observations only"
+    },
+    {
+      "case_id": "additional-torch.float32-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 0,
+      "nonnan_total": 0,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float32-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 1,
+      "nonnan_total": 1,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float32-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 66,
+      "nonnan_total": 66,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float32-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 117,
+      "nonnan_total": 117,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float32-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 16,
+      "nonnan_total": 16,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float32-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 1,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 72,
+      "nonnan_total": 72,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float32-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "storage_guards": 0,
+      "nan_count": 0,
+      "nan_bits_match_native": true,
+      "nonnan_bits_match": 113,
+      "nonnan_total": 113,
+      "bit_match_ratio": 1.0
+    },
+    {
+      "case_id": "additional-torch.float32-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.float32-special-values",
+      "suite": "supplementary",
+      "check": "special_values_nan_inf_signed_zero",
+      "passed": true,
+      "layouts": [
+        "flat",
+        "strided"
+      ],
+      "elements": 20,
+      "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+      "zero_signbits_match_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "nan_bits_match_native_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "neg_inf_reference_is_nan_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "neg_inf_candidate_is_nan_by_layout": {
+        "flat": true,
+        "strided": true
+      },
+      "bit_match_ratio": 1.0,
+      "nonnan_bits_match": 18,
+      "nonnan_total": 18,
+      "observations": {
+        "flat": {
+          "input_values": [
+            "-inf",
+            "-65504.0",
+            "-3.5",
+            "-3.0",
+            "-2.5",
+            "-0.0",
+            "0.0",
+            "0.5",
+            "2.5",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "-3.000000238418579",
+            "2.999999761581421",
+            "-3.0",
+            "3.0",
+            "-2.999999761581421",
+            "3.000000238418579"
+          ],
+          "reference_values": [
+            "nan",
+            "-0.0",
+            "-0.0",
+            "-0.0",
+            "-0.2083333432674408",
+            "-0.0",
+            "0.0",
+            "0.2916666865348816",
+            "2.2916667461395264",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "-0.0",
+            "2.999999761581421",
+            "-0.0",
+            "3.0",
+            "-1.1920928244535389e-07",
+            "3.000000476837158"
+          ],
+          "candidate_values": [
+            "nan",
+            "-0.0",
+            "-0.0",
+            "-0.0",
+            "-0.2083333432674408",
+            "-0.0",
+            "0.0",
+            "0.2916666865348816",
+            "2.2916667461395264",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "-0.0",
+            "2.999999761581421",
+            "-0.0",
+            "3.0",
+            "-1.1920928244535389e-07",
+            "3.000000476837158"
+          ],
+          "reference_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "candidate_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "zero_position_sets_match": true,
+          "both_zero_positions": 7,
+          "reference_zero_signbits": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "candidate_zero_signbits": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "zero_signbits_match": true,
+          "zero_signbits_required": false,
+          "inf_positions": [
+            12
+          ],
+          "reference_inf_signbits": [
+            false
+          ],
+          "candidate_inf_signbits": [
+            false
+          ],
+          "inf_signbits_match": true,
+          "inf_mask_match": true,
+          "nan_positions": [
+            0,
+            13
+          ],
+          "reference_nan_bits": [
+            4290772992,
+            2143289344
+          ],
+          "candidate_nan_bits": [
+            4290772992,
+            2143289344
+          ],
+          "nan_mask_match": true,
+          "nan_bits_match_native": true,
+          "nan_bits_required": false,
+          "nonnan_bits_match": 18,
+          "nonnan_total": 18,
+          "bit_match_ratio": 1.0,
+          "neg_inf_positions": [
+            0
+          ],
+          "reference_neg_inf_outputs": [
+            "nan"
+          ],
+          "candidate_neg_inf_outputs": [
+            "nan"
+          ],
+          "neg_inf_reference_is_nan": true,
+          "neg_inf_candidate_is_nan": true,
+          "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+          "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+        },
+        "strided": {
+          "input_values": [
+            "-inf",
+            "-65504.0",
+            "-3.5",
+            "-3.0",
+            "-2.5",
+            "-0.0",
+            "0.0",
+            "0.5",
+            "2.5",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "-3.000000238418579",
+            "2.999999761581421",
+            "-3.0",
+            "3.0",
+            "-2.999999761581421",
+            "3.000000238418579"
+          ],
+          "reference_values": [
+            "nan",
+            "-0.0",
+            "-0.0",
+            "-0.0",
+            "-0.2083333432674408",
+            "-0.0",
+            "0.0",
+            "0.2916666865348816",
+            "2.2916667461395264",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "-0.0",
+            "2.999999761581421",
+            "-0.0",
+            "3.0",
+            "-1.1920928244535389e-07",
+            "3.000000476837158"
+          ],
+          "candidate_values": [
+            "nan",
+            "-0.0",
+            "-0.0",
+            "-0.0",
+            "-0.2083333432674408",
+            "-0.0",
+            "0.0",
+            "0.2916666865348816",
+            "2.2916667461395264",
+            "3.0",
+            "3.5",
+            "65504.0",
+            "inf",
+            "nan",
+            "-0.0",
+            "2.999999761581421",
+            "-0.0",
+            "3.0",
+            "-1.1920928244535389e-07",
+            "3.000000476837158"
+          ],
+          "reference_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "candidate_zero_positions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            14,
+            16
+          ],
+          "zero_position_sets_match": true,
+          "both_zero_positions": 7,
+          "reference_zero_signbits": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "candidate_zero_signbits": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "zero_signbits_match": true,
+          "zero_signbits_required": false,
+          "inf_positions": [
+            12
+          ],
+          "reference_inf_signbits": [
+            false
+          ],
+          "candidate_inf_signbits": [
+            false
+          ],
+          "inf_signbits_match": true,
+          "inf_mask_match": true,
+          "nan_positions": [
+            0,
+            13
+          ],
+          "reference_nan_bits": [
+            4290772992,
+            2143289344
+          ],
+          "candidate_nan_bits": [
+            4290772992,
+            2143289344
+          ],
+          "nan_mask_match": true,
+          "nan_bits_match_native": true,
+          "nan_bits_required": false,
+          "nonnan_bits_match": 18,
+          "nonnan_total": 18,
+          "bit_match_ratio": 1.0,
+          "neg_inf_positions": [
+            0
+          ],
+          "reference_neg_inf_outputs": [
+            "nan"
+          ],
+          "candidate_neg_inf_outputs": [
+            "nan"
+          ],
+          "neg_inf_reference_is_nan": true,
+          "neg_inf_candidate_is_nan": true,
+          "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+          "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+        }
+      },
+      "note": "boundary vector around -3/3, -inf, -0.0, +inf and NaN compared against the target reference with frozen tolerance + equal_nan; -inf target result, signed-zero sign bits, NaN payload bits and bit-match statistics recorded as observations only"
+    }
+  ],
+  "contract_rows": [
+    {
+      "case": "outplace_new_contiguous_and_input_unchanged",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": 4,
+      "subcases": 12,
+      "note": "out is a new dense contiguous tensor; no alias; input logical elements and storage gaps bit-identical; values within frozen tolerance of target reference"
+    },
+    {
+      "case": "repeated_calls_no_cache",
+      "passed": true,
+      "error": null,
+      "calls_per_tensor": 2,
+      "distinct_tensors": 3,
+      "note": "repeated/interleaved calls return distinct fresh buffers; first output not overwritten; inputs and gaps unchanged"
+    },
+    {
+      "case": "strided_gap_protection",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": 5,
+      "subcases": 15,
+      "note": "base[..., 0], base[1::2], gappy 2-D slice, dense transpose and unaligned offset+stride views; storage gaps stay bit-identical"
+    },
+    {
+      "case": "special_values_and_signed_zero",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": [
+        "flat",
+        "strided"
+      ],
+      "observations_by_dtype": {
+        "float16": {
+          "flat": {
+            "input_values": [
+              "-inf",
+              "-65504.0",
+              "-3.5",
+              "-3.0",
+              "-2.5",
+              "-0.0",
+              "0.0",
+              "0.5",
+              "2.5",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "-3.001953125",
+              "2.998046875",
+              "-3.0",
+              "3.0",
+              "-2.998046875",
+              "3.001953125"
+            ],
+            "reference_values": [
+              "nan",
+              "0.0",
+              "0.0",
+              "0.0",
+              "-0.2083740234375",
+              "0.0",
+              "0.0",
+              "0.291748046875",
+              "2.291015625",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "0.0",
+              "2.998046875",
+              "0.0",
+              "3.0",
+              "-0.0009760856628417969",
+              "3.001953125"
+            ],
+            "candidate_values": [
+              "nan",
+              "0.0",
+              "0.0",
+              "0.0",
+              "-0.2083740234375",
+              "0.0",
+              "0.0",
+              "0.291748046875",
+              "2.291015625",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "0.0",
+              "2.998046875",
+              "0.0",
+              "3.0",
+              "-0.0009760856628417969",
+              "3.001953125"
+            ],
+            "reference_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "candidate_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "zero_position_sets_match": true,
+            "both_zero_positions": 7,
+            "reference_zero_signbits": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "candidate_zero_signbits": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "zero_signbits_match": true,
+            "zero_signbits_required": false,
+            "inf_positions": [
+              12
+            ],
+            "reference_inf_signbits": [
+              false
+            ],
+            "candidate_inf_signbits": [
+              false
+            ],
+            "inf_signbits_match": true,
+            "inf_mask_match": true,
+            "nan_positions": [
+              0,
+              13
+            ],
+            "reference_nan_bits": [
+              65024,
+              32256
+            ],
+            "candidate_nan_bits": [
+              65024,
+              32256
+            ],
+            "nan_mask_match": true,
+            "nan_bits_match_native": true,
+            "nan_bits_required": false,
+            "nonnan_bits_match": 18,
+            "nonnan_total": 18,
+            "bit_match_ratio": 1.0,
+            "neg_inf_positions": [
+              0
+            ],
+            "reference_neg_inf_outputs": [
+              "nan"
+            ],
+            "candidate_neg_inf_outputs": [
+              "nan"
+            ],
+            "neg_inf_reference_is_nan": true,
+            "neg_inf_candidate_is_nan": true,
+            "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+            "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+          },
+          "strided": {
+            "input_values": [
+              "-inf",
+              "-65504.0",
+              "-3.5",
+              "-3.0",
+              "-2.5",
+              "-0.0",
+              "0.0",
+              "0.5",
+              "2.5",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "-3.001953125",
+              "2.998046875",
+              "-3.0",
+              "3.0",
+              "-2.998046875",
+              "3.001953125"
+            ],
+            "reference_values": [
+              "nan",
+              "0.0",
+              "0.0",
+              "0.0",
+              "-0.2083740234375",
+              "0.0",
+              "0.0",
+              "0.291748046875",
+              "2.291015625",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "0.0",
+              "2.998046875",
+              "0.0",
+              "3.0",
+              "-0.0009760856628417969",
+              "3.001953125"
+            ],
+            "candidate_values": [
+              "nan",
+              "0.0",
+              "0.0",
+              "0.0",
+              "-0.2083740234375",
+              "0.0",
+              "0.0",
+              "0.291748046875",
+              "2.291015625",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "0.0",
+              "2.998046875",
+              "0.0",
+              "3.0",
+              "-0.0009760856628417969",
+              "3.001953125"
+            ],
+            "reference_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "candidate_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "zero_position_sets_match": true,
+            "both_zero_positions": 7,
+            "reference_zero_signbits": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "candidate_zero_signbits": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "zero_signbits_match": true,
+            "zero_signbits_required": false,
+            "inf_positions": [
+              12
+            ],
+            "reference_inf_signbits": [
+              false
+            ],
+            "candidate_inf_signbits": [
+              false
+            ],
+            "inf_signbits_match": true,
+            "inf_mask_match": true,
+            "nan_positions": [
+              0,
+              13
+            ],
+            "reference_nan_bits": [
+              65024,
+              32256
+            ],
+            "candidate_nan_bits": [
+              65024,
+              32256
+            ],
+            "nan_mask_match": true,
+            "nan_bits_match_native": true,
+            "nan_bits_required": false,
+            "nonnan_bits_match": 18,
+            "nonnan_total": 18,
+            "bit_match_ratio": 1.0,
+            "neg_inf_positions": [
+              0
+            ],
+            "reference_neg_inf_outputs": [
+              "nan"
+            ],
+            "candidate_neg_inf_outputs": [
+              "nan"
+            ],
+            "neg_inf_reference_is_nan": true,
+            "neg_inf_candidate_is_nan": true,
+            "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+            "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+          }
+        },
+        "bfloat16": {
+          "flat": {
+            "input_values": [
+              "-inf",
+              "-65536.0",
+              "-3.5",
+              "-3.0",
+              "-2.5",
+              "-0.0",
+              "0.0",
+              "0.5",
+              "2.5",
+              "3.0",
+              "3.5",
+              "65536.0",
+              "inf",
+              "nan",
+              "-3.015625",
+              "2.984375",
+              "-3.0",
+              "3.0",
+              "-2.984375",
+              "3.015625"
+            ],
+            "reference_values": [
+              "nan",
+              "-0.0",
+              "-0.0",
+              "-0.0",
+              "-0.2080078125",
+              "-0.0",
+              "0.0",
+              "0.291015625",
+              "2.296875",
+              "3.0",
+              "3.5",
+              "65536.0",
+              "inf",
+              "nan",
+              "-0.0",
+              "2.984375",
+              "-0.0",
+              "3.0",
+              "-0.007781982421875",
+              "3.015625"
+            ],
+            "candidate_values": [
+              "nan",
+              "-0.0",
+              "-0.0",
+              "-0.0",
+              "-0.2080078125",
+              "-0.0",
+              "0.0",
+              "0.291015625",
+              "2.296875",
+              "3.0",
+              "3.5",
+              "65536.0",
+              "inf",
+              "nan",
+              "-0.0",
+              "2.984375",
+              "-0.0",
+              "3.0",
+              "-0.007781982421875",
+              "3.015625"
+            ],
+            "reference_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "candidate_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "zero_position_sets_match": true,
+            "both_zero_positions": 7,
+            "reference_zero_signbits": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "candidate_zero_signbits": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "zero_signbits_match": true,
+            "zero_signbits_required": false,
+            "inf_positions": [
+              12
+            ],
+            "reference_inf_signbits": [
+              false
+            ],
+            "candidate_inf_signbits": [
+              false
+            ],
+            "inf_signbits_match": true,
+            "inf_mask_match": true,
+            "nan_positions": [
+              0,
+              13
+            ],
+            "reference_nan_bits": [
+              32704,
+              32704
+            ],
+            "candidate_nan_bits": [
+              32767,
+              32767
+            ],
+            "nan_mask_match": true,
+            "nan_bits_match_native": false,
+            "nan_bits_required": false,
+            "nonnan_bits_match": 18,
+            "nonnan_total": 18,
+            "bit_match_ratio": 1.0,
+            "neg_inf_positions": [
+              0
+            ],
+            "reference_neg_inf_outputs": [
+              "nan"
+            ],
+            "candidate_neg_inf_outputs": [
+              "nan"
+            ],
+            "neg_inf_reference_is_nan": true,
+            "neg_inf_candidate_is_nan": true,
+            "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+            "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+          },
+          "strided": {
+            "input_values": [
+              "-inf",
+              "-65536.0",
+              "-3.5",
+              "-3.0",
+              "-2.5",
+              "-0.0",
+              "0.0",
+              "0.5",
+              "2.5",
+              "3.0",
+              "3.5",
+              "65536.0",
+              "inf",
+              "nan",
+              "-3.015625",
+              "2.984375",
+              "-3.0",
+              "3.0",
+              "-2.984375",
+              "3.015625"
+            ],
+            "reference_values": [
+              "nan",
+              "-0.0",
+              "-0.0",
+              "-0.0",
+              "-0.2080078125",
+              "-0.0",
+              "0.0",
+              "0.291015625",
+              "2.296875",
+              "3.0",
+              "3.5",
+              "65536.0",
+              "inf",
+              "nan",
+              "-0.0",
+              "2.984375",
+              "-0.0",
+              "3.0",
+              "-0.007781982421875",
+              "3.015625"
+            ],
+            "candidate_values": [
+              "nan",
+              "-0.0",
+              "-0.0",
+              "-0.0",
+              "-0.2080078125",
+              "-0.0",
+              "0.0",
+              "0.291015625",
+              "2.296875",
+              "3.0",
+              "3.5",
+              "65536.0",
+              "inf",
+              "nan",
+              "-0.0",
+              "2.984375",
+              "-0.0",
+              "3.0",
+              "-0.007781982421875",
+              "3.015625"
+            ],
+            "reference_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "candidate_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "zero_position_sets_match": true,
+            "both_zero_positions": 7,
+            "reference_zero_signbits": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "candidate_zero_signbits": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "zero_signbits_match": true,
+            "zero_signbits_required": false,
+            "inf_positions": [
+              12
+            ],
+            "reference_inf_signbits": [
+              false
+            ],
+            "candidate_inf_signbits": [
+              false
+            ],
+            "inf_signbits_match": true,
+            "inf_mask_match": true,
+            "nan_positions": [
+              0,
+              13
+            ],
+            "reference_nan_bits": [
+              32704,
+              32704
+            ],
+            "candidate_nan_bits": [
+              32767,
+              32767
+            ],
+            "nan_mask_match": true,
+            "nan_bits_match_native": false,
+            "nan_bits_required": false,
+            "nonnan_bits_match": 18,
+            "nonnan_total": 18,
+            "bit_match_ratio": 1.0,
+            "neg_inf_positions": [
+              0
+            ],
+            "reference_neg_inf_outputs": [
+              "nan"
+            ],
+            "candidate_neg_inf_outputs": [
+              "nan"
+            ],
+            "neg_inf_reference_is_nan": true,
+            "neg_inf_candidate_is_nan": true,
+            "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+            "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+          }
+        },
+        "float32": {
+          "flat": {
+            "input_values": [
+              "-inf",
+              "-65504.0",
+              "-3.5",
+              "-3.0",
+              "-2.5",
+              "-0.0",
+              "0.0",
+              "0.5",
+              "2.5",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "-3.000000238418579",
+              "2.999999761581421",
+              "-3.0",
+              "3.0",
+              "-2.999999761581421",
+              "3.000000238418579"
+            ],
+            "reference_values": [
+              "nan",
+              "-0.0",
+              "-0.0",
+              "-0.0",
+              "-0.2083333432674408",
+              "-0.0",
+              "0.0",
+              "0.2916666865348816",
+              "2.2916667461395264",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "-0.0",
+              "2.999999761581421",
+              "-0.0",
+              "3.0",
+              "-1.1920928244535389e-07",
+              "3.000000476837158"
+            ],
+            "candidate_values": [
+              "nan",
+              "-0.0",
+              "-0.0",
+              "-0.0",
+              "-0.2083333432674408",
+              "-0.0",
+              "0.0",
+              "0.2916666865348816",
+              "2.2916667461395264",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "-0.0",
+              "2.999999761581421",
+              "-0.0",
+              "3.0",
+              "-1.1920928244535389e-07",
+              "3.000000476837158"
+            ],
+            "reference_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "candidate_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "zero_position_sets_match": true,
+            "both_zero_positions": 7,
+            "reference_zero_signbits": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "candidate_zero_signbits": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "zero_signbits_match": true,
+            "zero_signbits_required": false,
+            "inf_positions": [
+              12
+            ],
+            "reference_inf_signbits": [
+              false
+            ],
+            "candidate_inf_signbits": [
+              false
+            ],
+            "inf_signbits_match": true,
+            "inf_mask_match": true,
+            "nan_positions": [
+              0,
+              13
+            ],
+            "reference_nan_bits": [
+              4290772992,
+              2143289344
+            ],
+            "candidate_nan_bits": [
+              4290772992,
+              2143289344
+            ],
+            "nan_mask_match": true,
+            "nan_bits_match_native": true,
+            "nan_bits_required": false,
+            "nonnan_bits_match": 18,
+            "nonnan_total": 18,
+            "bit_match_ratio": 1.0,
+            "neg_inf_positions": [
+              0
+            ],
+            "reference_neg_inf_outputs": [
+              "nan"
+            ],
+            "candidate_neg_inf_outputs": [
+              "nan"
+            ],
+            "neg_inf_reference_is_nan": true,
+            "neg_inf_candidate_is_nan": true,
+            "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+            "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+          },
+          "strided": {
+            "input_values": [
+              "-inf",
+              "-65504.0",
+              "-3.5",
+              "-3.0",
+              "-2.5",
+              "-0.0",
+              "0.0",
+              "0.5",
+              "2.5",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "-3.000000238418579",
+              "2.999999761581421",
+              "-3.0",
+              "3.0",
+              "-2.999999761581421",
+              "3.000000238418579"
+            ],
+            "reference_values": [
+              "nan",
+              "-0.0",
+              "-0.0",
+              "-0.0",
+              "-0.2083333432674408",
+              "-0.0",
+              "0.0",
+              "0.2916666865348816",
+              "2.2916667461395264",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "-0.0",
+              "2.999999761581421",
+              "-0.0",
+              "3.0",
+              "-1.1920928244535389e-07",
+              "3.000000476837158"
+            ],
+            "candidate_values": [
+              "nan",
+              "-0.0",
+              "-0.0",
+              "-0.0",
+              "-0.2083333432674408",
+              "-0.0",
+              "0.0",
+              "0.2916666865348816",
+              "2.2916667461395264",
+              "3.0",
+              "3.5",
+              "65504.0",
+              "inf",
+              "nan",
+              "-0.0",
+              "2.999999761581421",
+              "-0.0",
+              "3.0",
+              "-1.1920928244535389e-07",
+              "3.000000476837158"
+            ],
+            "reference_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "candidate_zero_positions": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              14,
+              16
+            ],
+            "zero_position_sets_match": true,
+            "both_zero_positions": 7,
+            "reference_zero_signbits": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "candidate_zero_signbits": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true,
+              true
+            ],
+            "zero_signbits_match": true,
+            "zero_signbits_required": false,
+            "inf_positions": [
+              12
+            ],
+            "reference_inf_signbits": [
+              false
+            ],
+            "candidate_inf_signbits": [
+              false
+            ],
+            "inf_signbits_match": true,
+            "inf_mask_match": true,
+            "nan_positions": [
+              0,
+              13
+            ],
+            "reference_nan_bits": [
+              4290772992,
+              2143289344
+            ],
+            "candidate_nan_bits": [
+              4290772992,
+              2143289344
+            ],
+            "nan_mask_match": true,
+            "nan_bits_match_native": true,
+            "nan_bits_required": false,
+            "nonnan_bits_match": 18,
+            "nonnan_total": 18,
+            "bit_match_ratio": 1.0,
+            "neg_inf_positions": [
+              0
+            ],
+            "reference_neg_inf_outputs": [
+              "nan"
+            ],
+            "candidate_neg_inf_outputs": [
+              "nan"
+            ],
+            "neg_inf_reference_is_nan": true,
+            "neg_inf_candidate_is_nan": true,
+            "target_reference": "target PyTorch oracle (torch.nn.functional.hardswish)",
+            "comparison_policy": "target reference output compared with frozen dtype tolerance + equal_nan; NaN mask, infinity mask and signed-infinity signs must match; signed zeros and NaN payload/sign bits are recorded observations only"
+          }
+        }
+      },
+      "summary": {
+        "float16": {
+          "zero_signbits_match": {
+            "flat": true,
+            "strided": true
+          },
+          "nan_bits_match_native": {
+            "flat": true,
+            "strided": true
+          },
+          "neg_inf_reference_is_nan": {
+            "flat": true,
+            "strided": true
+          },
+          "neg_inf_candidate_is_nan": {
+            "flat": true,
+            "strided": true
+          },
+          "bit_match_ratio": {
+            "flat": 1.0,
+            "strided": 1.0
+          },
+          "nonnan_bits_match": {
+            "flat": 18,
+            "strided": 18
+          },
+          "nonnan_total": {
+            "flat": 18,
+            "strided": 18
+          }
+        },
+        "bfloat16": {
+          "zero_signbits_match": {
+            "flat": true,
+            "strided": true
+          },
+          "nan_bits_match_native": {
+            "flat": false,
+            "strided": false
+          },
+          "neg_inf_reference_is_nan": {
+            "flat": true,
+            "strided": true
+          },
+          "neg_inf_candidate_is_nan": {
+            "flat": true,
+            "strided": true
+          },
+          "bit_match_ratio": {
+            "flat": 1.0,
+            "strided": 1.0
+          },
+          "nonnan_bits_match": {
+            "flat": 18,
+            "strided": 18
+          },
+          "nonnan_total": {
+            "flat": 18,
+            "strided": 18
+          }
+        },
+        "float32": {
+          "zero_signbits_match": {
+            "flat": true,
+            "strided": true
+          },
+          "nan_bits_match_native": {
+            "flat": true,
+            "strided": true
+          },
+          "neg_inf_reference_is_nan": {
+            "flat": true,
+            "strided": true
+          },
+          "neg_inf_candidate_is_nan": {
+            "flat": true,
+            "strided": true
+          },
+          "bit_match_ratio": {
+            "flat": 1.0,
+            "strided": 1.0
+          },
+          "nonnan_bits_match": {
+            "flat": 18,
+            "strided": 18
+          },
+          "nonnan_total": {
+            "flat": 18,
+            "strided": 18
+          }
+        }
+      },
+      "note": "boundary vector [-inf, -65504, -3.5, -3, -2.5, -0, 0, 0.5, 2.5, 3, 3.5, 65504, +inf, NaN, dtype nextafter(-3), nextafter(3)] in flat and base[..., 0] strided layouts; every expectation comes from the target F.hardswish output; pass/fail is frozen tolerance + equal_nan + NaN mask + infinity mask/sign; -inf result, signed-zero bits and NaN payload bits are recorded observations (fp16 target flushes -0.0 to +0.0; bf16/fp32 keep -0.0)"
+    },
+    {
+      "case": "empty_and_scalar",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "empty_shapes": [
+        [
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          7,
+          9
+        ]
+      ],
+      "scalar_views": true,
+      "scalar_observations": {
+        "float16": {
+          "contiguous": {
+            "reference": "-0.12445068359375",
+            "candidate": "-0.12445068359375",
+            "shape": [],
+            "stride": []
+          },
+          "storage_offset_view": {
+            "input": "-2.5",
+            "reference": "-0.2083740234375",
+            "candidate": "-0.2083740234375",
+            "shape": [],
+            "stride": []
+          }
+        },
+        "bfloat16": {
+          "contiguous": {
+            "reference": "-0.1240234375",
+            "candidate": "-0.1240234375",
+            "shape": [],
+            "stride": []
+          },
+          "storage_offset_view": {
+            "input": "-2.5",
+            "reference": "-0.2080078125",
+            "candidate": "-0.2080078125",
+            "shape": [],
+            "stride": []
+          }
+        },
+        "float32": {
+          "contiguous": {
+            "reference": "-0.12443741410970688",
+            "candidate": "-0.12443741410970688",
+            "shape": [],
+            "stride": []
+          },
+          "storage_offset_view": {
+            "input": "-2.5",
+            "reference": "-0.2083333432674408",
+            "candidate": "-0.2083333432674408",
+            "shape": [],
+            "stride": []
+          }
+        }
+      },
+      "note": "empty outputs are new empty contiguous tensors; 0-d scalars and 0-d views inside a larger storage are handled without touching neighbours"
+    },
+    {
+      "case": "storage_offset_and_alignment",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "offsets": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "offset_2d": true,
+      "unaligned_strided": true
+    },
+    {
+      "case": "non_default_stream",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "stream_id": 93962666615600,
+      "bit_statistics": {
+        "float16": {
+          "nan_count": 0,
+          "nan_bits_match_native": true,
+          "nonnan_bits_match": 136,
+          "nonnan_total": 136,
+          "bit_match_ratio": 1.0
+        },
+        "bfloat16": {
+          "nan_count": 0,
+          "nan_bits_match_native": true,
+          "nonnan_bits_match": 136,
+          "nonnan_total": 136,
+          "bit_match_ratio": 1.0
+        },
+        "float32": {
+          "nan_count": 0,
+          "nan_bits_match_native": true,
+          "nonnan_bits_match": 136,
+          "nonnan_total": 136,
+          "bit_match_ratio": 1.0
+        }
+      }
+    },
+    {
+      "case": "baseline_sanity",
+      "passed": true,
+      "error": null,
+      "native_passed": 18,
+      "native_total": 18,
+      "flag_gems_supported_passed": 18,
+      "flag_gems_supported_total": 18,
+      "flag_gems_unsupported": 0,
+      "flag_gems_unsupported_cases": [],
+      "flag_gems_declared_unsupported_cases": [],
+      "flag_gems_unsupported_reason": "FlagGems 5.4.0 ops.hardswish.hardswish supports all 18 official cases: it materialises non-contiguous inputs through x.contiguous() before launching the flat hardswish_kernel and returns a dense contiguous output.  All 12 timing cases are contiguous, where x.contiguous() is a no-op.",
+      "note": "native F.hardswish passes all 18 official cases; FlagGems 5.4.0 ops.hardswish.hardswish passes all 18 official cases (it materialises non-contiguous inputs via x.contiguous())"
+    }
+  ],
+  "timing": [
+    {
+      "name": "hardswish-timing-0",
+      "dtype": "float16",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "iters": 400,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.01027,
+      "candidate_ms": 0.009491,
+      "speedup": 1.082,
+      "native_ms": 0.01027,
+      "native_speedup": 1.082,
+      "flag_gems_ms": 0.074357,
+      "flag_gems_speedup": 7.8343,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009521,
+          0.009355,
+          0.009492,
+          0.009434,
+          0.009453,
+          0.009604,
+          0.009451,
+          0.009491,
+          0.00951,
+          0.009449,
+          0.009538
+        ],
+        "native_ms": [
+          0.010282,
+          0.010353,
+          0.010241,
+          0.010331,
+          0.010264,
+          0.010261,
+          0.010232,
+          0.010274,
+          0.010294,
+          0.01027,
+          0.010191
+        ],
+        "flag_gems_ms": [
+          0.076628,
+          0.076065,
+          0.074936,
+          0.075961,
+          0.074016,
+          0.074493,
+          0.07418,
+          0.074118,
+          0.074292,
+          0.074357,
+          0.074347
+        ],
+        "native_f_ms": [
+          0.010579,
+          0.010538,
+          0.010858,
+          0.010466,
+          0.010853,
+          0.010492,
+          0.010732,
+          0.010458,
+          0.01072,
+          0.010507,
+          0.010776
+        ],
+        "native_aten_ms": [
+          0.012829,
+          0.01272,
+          0.012712,
+          0.012878,
+          0.012732,
+          0.012786,
+          0.012794,
+          0.012629,
+          0.012789,
+          0.012731,
+          0.012762
+        ],
+        "native_aten_default_ms": [
+          0.012885,
+          0.01281,
+          0.01276,
+          0.012741,
+          0.012916,
+          0.013102,
+          0.013111,
+          0.012941,
+          0.01309,
+          0.012981,
+          0.013097
+        ],
+        "native_out_ms": [
+          0.016248,
+          0.0164,
+          0.016534,
+          0.016346,
+          0.016835,
+          0.016826,
+          0.016745,
+          0.016468,
+          0.016506,
+          0.016391,
+          0.016541
+        ]
+      },
+      "native_f_ms": 0.010579,
+      "native_f_speedup": 1.1146,
+      "native_aten_ms": 0.012762,
+      "native_aten_speedup": 1.3447,
+      "native_aten_default_ms": 0.012941,
+      "native_aten_default_speedup": 1.3635,
+      "native_out_ms": 0.016506,
+      "native_out_speedup": 1.7391
+    },
+    {
+      "name": "hardswish-timing-1",
+      "dtype": "float16",
+      "shape": [
+        65536
+      ],
+      "numel": 65536,
+      "iters": 200,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.010724,
+      "candidate_ms": 0.010002,
+      "speedup": 1.0721,
+      "native_ms": 0.010724,
+      "native_speedup": 1.0721,
+      "flag_gems_ms": 0.075529,
+      "flag_gems_speedup": 7.5511,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009814,
+          0.010046,
+          0.010111,
+          0.010048,
+          0.010002,
+          0.009919,
+          0.009899,
+          0.010146,
+          0.010059,
+          0.009893,
+          0.009912
+        ],
+        "native_ms": [
+          0.01092,
+          0.010806,
+          0.010806,
+          0.01085,
+          0.010626,
+          0.010872,
+          0.010724,
+          0.010648,
+          0.010662,
+          0.010704,
+          0.01063
+        ],
+        "flag_gems_ms": [
+          0.075454,
+          0.075365,
+          0.075529,
+          0.075458,
+          0.075891,
+          0.07587,
+          0.075688,
+          0.076572,
+          0.07569,
+          0.075455,
+          0.07533
+        ],
+        "native_f_ms": [
+          0.011403,
+          0.010897,
+          0.011079,
+          0.010922,
+          0.011142,
+          0.011034,
+          0.011067,
+          0.010958,
+          0.011057,
+          0.010887,
+          0.010951
+        ],
+        "native_aten_ms": [
+          0.013423,
+          0.013226,
+          0.013337,
+          0.012953,
+          0.013207,
+          0.013174,
+          0.013182,
+          0.01314,
+          0.013162,
+          0.013262,
+          0.013017
+        ],
+        "native_aten_default_ms": [
+          0.013542,
+          0.013417,
+          0.013431,
+          0.013097,
+          0.013677,
+          0.013223,
+          0.013324,
+          0.013293,
+          0.013458,
+          0.013185,
+          0.01345
+        ],
+        "native_out_ms": [
+          0.016758,
+          0.017066,
+          0.016962,
+          0.016867,
+          0.017102,
+          0.017123,
+          0.01683,
+          0.01725,
+          0.016858,
+          0.016838,
+          0.016754
+        ]
+      },
+      "native_f_ms": 0.011034,
+      "native_f_speedup": 1.1031,
+      "native_aten_ms": 0.013182,
+      "native_aten_speedup": 1.3179,
+      "native_aten_default_ms": 0.013417,
+      "native_aten_default_speedup": 1.3414,
+      "native_out_ms": 0.016867,
+      "native_out_speedup": 1.6863
+    },
+    {
+      "name": "hardswish-timing-2",
+      "dtype": "float16",
+      "shape": [
+        1048576
+      ],
+      "numel": 1048576,
+      "iters": 60,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.011267,
+      "candidate_ms": 0.010189,
+      "speedup": 1.1057,
+      "native_ms": 0.011267,
+      "native_speedup": 1.1057,
+      "flag_gems_ms": 0.075408,
+      "flag_gems_speedup": 7.4007,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.01024,
+          0.010173,
+          0.01004,
+          0.010141,
+          0.010093,
+          0.010261,
+          0.010344,
+          0.010245,
+          0.010189,
+          0.010216,
+          0.010021
+        ],
+        "native_ms": [
+          0.011408,
+          0.011187,
+          0.011091,
+          0.011403,
+          0.011019,
+          0.011291,
+          0.011053,
+          0.01132,
+          0.011267,
+          0.011387,
+          0.011091
+        ],
+        "flag_gems_ms": [
+          0.0748,
+          0.075936,
+          0.075189,
+          0.074789,
+          0.075469,
+          0.074869,
+          0.075408,
+          0.075,
+          0.077461,
+          0.077043,
+          0.075643
+        ],
+        "native_f_ms": [
+          0.01168,
+          0.011459,
+          0.011557,
+          0.011187,
+          0.011501,
+          0.011181,
+          0.011709,
+          0.011259,
+          0.011939,
+          0.012008,
+          0.011928
+        ],
+        "native_aten_ms": [
+          0.01352,
+          0.013579,
+          0.013504,
+          0.013608,
+          0.013773,
+          0.013581,
+          0.013685,
+          0.013731,
+          0.014363,
+          0.013507,
+          0.014149
+        ],
+        "native_aten_default_ms": [
+          0.013733,
+          0.013539,
+          0.013581,
+          0.013803,
+          0.013555,
+          0.013928,
+          0.013907,
+          0.013877,
+          0.013749,
+          0.013744,
+          0.013781
+        ],
+        "native_out_ms": [
+          0.017768,
+          0.017211,
+          0.017483,
+          0.017512,
+          0.017408,
+          0.017315,
+          0.017363,
+          0.017453,
+          0.01812,
+          0.017907,
+          0.017613
+        ]
+      },
+      "native_f_ms": 0.011557,
+      "native_f_speedup": 1.1343,
+      "native_aten_ms": 0.013608,
+      "native_aten_speedup": 1.3355,
+      "native_aten_default_ms": 0.013749,
+      "native_aten_default_speedup": 1.3494,
+      "native_out_ms": 0.017483,
+      "native_out_speedup": 1.7158
+    },
+    {
+      "name": "hardswish-timing-3",
+      "dtype": "float16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "numel": 16777216,
+      "iters": 20,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.053504,
+      "candidate_ms": 0.053408,
+      "speedup": 1.0018,
+      "native_ms": 0.053504,
+      "native_speedup": 1.0018,
+      "flag_gems_ms": 0.077576,
+      "flag_gems_speedup": 1.4525,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.05376,
+          0.053064,
+          0.052536,
+          0.05284,
+          0.053528,
+          0.052824,
+          0.052528,
+          0.05356,
+          0.053408,
+          0.0536,
+          0.053432
+        ],
+        "native_ms": [
+          0.055336,
+          0.052784,
+          0.052528,
+          0.052584,
+          0.05492,
+          0.052672,
+          0.054912,
+          0.053744,
+          0.0556,
+          0.053504,
+          0.053248
+        ],
+        "flag_gems_ms": [
+          0.080336,
+          0.077112,
+          0.07648,
+          0.07784,
+          0.076808,
+          0.077208,
+          0.077504,
+          0.077576,
+          0.078016,
+          0.078056,
+          0.07872
+        ],
+        "native_f_ms": [
+          0.052864,
+          0.052208,
+          0.052664,
+          0.052232,
+          0.05276,
+          0.052312,
+          0.054984,
+          0.053056,
+          0.053648,
+          0.053056,
+          0.05372
+        ],
+        "native_aten_ms": [
+          0.052984,
+          0.052664,
+          0.052792,
+          0.052608,
+          0.05288,
+          0.052504,
+          0.05516,
+          0.053296,
+          0.053648,
+          0.053272,
+          0.056224
+        ],
+        "native_aten_default_ms": [
+          0.052672,
+          0.052768,
+          0.0526,
+          0.054936,
+          0.052632,
+          0.052616,
+          0.052528,
+          0.053368,
+          0.05332,
+          0.055784,
+          0.053352
+        ],
+        "native_out_ms": [
+          0.055552,
+          0.05296,
+          0.053088,
+          0.055184,
+          0.053024,
+          0.05288,
+          0.053136,
+          0.05364,
+          0.053936,
+          0.053792,
+          0.061344
+        ]
+      },
+      "native_f_ms": 0.052864,
+      "native_f_speedup": 0.9898,
+      "native_aten_ms": 0.052984,
+      "native_aten_speedup": 0.9921,
+      "native_aten_default_ms": 0.052768,
+      "native_aten_default_speedup": 0.988,
+      "native_out_ms": 0.05364,
+      "native_out_speedup": 1.0043
+    },
+    {
+      "name": "hardswish-timing-4",
+      "dtype": "bfloat16",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "iters": 400,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.010391,
+      "candidate_ms": 0.009409,
+      "speedup": 1.1043,
+      "native_ms": 0.010391,
+      "native_speedup": 1.1043,
+      "flag_gems_ms": 0.074345,
+      "flag_gems_speedup": 7.9013,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009604,
+          0.009662,
+          0.009482,
+          0.009504,
+          0.009484,
+          0.009252,
+          0.009262,
+          0.009383,
+          0.009229,
+          0.009409,
+          0.009395
+        ],
+        "native_ms": [
+          0.010342,
+          0.010699,
+          0.010437,
+          0.010446,
+          0.010391,
+          0.010354,
+          0.010356,
+          0.010716,
+          0.010393,
+          0.010386,
+          0.01031
+        ],
+        "flag_gems_ms": [
+          0.073769,
+          0.074892,
+          0.074345,
+          0.074197,
+          0.073967,
+          0.074122,
+          0.074165,
+          0.074856,
+          0.074471,
+          0.074662,
+          0.07487
+        ],
+        "native_f_ms": [
+          0.011114,
+          0.010706,
+          0.010883,
+          0.010719,
+          0.010916,
+          0.010849,
+          0.010741,
+          0.010791,
+          0.010888,
+          0.010712,
+          0.010867
+        ],
+        "native_aten_ms": [
+          0.012798,
+          0.0131,
+          0.012996,
+          0.01288,
+          0.012929,
+          0.012681,
+          0.012758,
+          0.012863,
+          0.012764,
+          0.01287,
+          0.012846
+        ],
+        "native_aten_default_ms": [
+          0.013008,
+          0.013118,
+          0.013114,
+          0.013131,
+          0.013017,
+          0.012889,
+          0.01323,
+          0.012984,
+          0.013171,
+          0.012858,
+          0.013069
+        ],
+        "native_out_ms": [
+          0.016532,
+          0.016555,
+          0.016711,
+          0.016779,
+          0.016832,
+          0.01672,
+          0.016747,
+          0.0168,
+          0.016729,
+          0.016651,
+          0.016707
+        ]
+      },
+      "native_f_ms": 0.010849,
+      "native_f_speedup": 1.153,
+      "native_aten_ms": 0.012863,
+      "native_aten_speedup": 1.3671,
+      "native_aten_default_ms": 0.013069,
+      "native_aten_default_speedup": 1.3889,
+      "native_out_ms": 0.01672,
+      "native_out_speedup": 1.777
+    },
+    {
+      "name": "hardswish-timing-5",
+      "dtype": "bfloat16",
+      "shape": [
+        65536
+      ],
+      "numel": 65536,
+      "iters": 200,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.010901,
+      "candidate_ms": 0.009948,
+      "speedup": 1.0958,
+      "native_ms": 0.010901,
+      "native_speedup": 1.0958,
+      "flag_gems_ms": 0.0751,
+      "flag_gems_speedup": 7.5493,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009817,
+          0.010241,
+          0.009818,
+          0.010018,
+          0.010097,
+          0.009948,
+          0.010009,
+          0.00997,
+          0.009855,
+          0.00991,
+          0.009908
+        ],
+        "native_ms": [
+          0.011104,
+          0.011246,
+          0.011101,
+          0.010901,
+          0.010818,
+          0.011106,
+          0.010744,
+          0.010862,
+          0.010806,
+          0.01098,
+          0.010831
+        ],
+        "flag_gems_ms": [
+          0.07505,
+          0.074934,
+          0.07469,
+          0.075098,
+          0.075151,
+          0.075158,
+          0.0751,
+          0.074916,
+          0.075992,
+          0.076793,
+          0.076482
+        ],
+        "native_f_ms": [
+          0.01138,
+          0.011217,
+          0.011282,
+          0.01121,
+          0.01143,
+          0.011198,
+          0.011402,
+          0.011209,
+          0.011547,
+          0.011205,
+          0.011438
+        ],
+        "native_aten_ms": [
+          0.013754,
+          0.013448,
+          0.013542,
+          0.013479,
+          0.013447,
+          0.01333,
+          0.013318,
+          0.013224,
+          0.01379,
+          0.013501,
+          0.013567
+        ],
+        "native_aten_default_ms": [
+          0.013601,
+          0.013722,
+          0.013645,
+          0.01368,
+          0.013666,
+          0.013417,
+          0.013495,
+          0.01345,
+          0.013892,
+          0.01387,
+          0.013896
+        ],
+        "native_out_ms": [
+          0.017109,
+          0.01729,
+          0.017046,
+          0.017088,
+          0.01708,
+          0.01696,
+          0.017095,
+          0.017125,
+          0.018018,
+          0.017087,
+          0.017409
+        ]
+      },
+      "native_f_ms": 0.011282,
+      "native_f_speedup": 1.1341,
+      "native_aten_ms": 0.013479,
+      "native_aten_speedup": 1.355,
+      "native_aten_default_ms": 0.013666,
+      "native_aten_default_speedup": 1.3737,
+      "native_out_ms": 0.017095,
+      "native_out_speedup": 1.7185
+    },
+    {
+      "name": "hardswish-timing-6",
+      "dtype": "bfloat16",
+      "shape": [
+        1048576
+      ],
+      "numel": 1048576,
+      "iters": 60,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.012984,
+      "candidate_ms": 0.012,
+      "speedup": 1.082,
+      "native_ms": 0.012984,
+      "native_speedup": 1.082,
+      "flag_gems_ms": 0.077771,
+      "flag_gems_speedup": 6.4809,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.01068,
+          0.012059,
+          0.012069,
+          0.011843,
+          0.011883,
+          0.012075,
+          0.01212,
+          0.012304,
+          0.011757,
+          0.012,
+          0.01176
+        ],
+        "native_ms": [
+          0.011547,
+          0.013029,
+          0.013069,
+          0.01296,
+          0.013125,
+          0.013011,
+          0.012869,
+          0.013,
+          0.012848,
+          0.012984,
+          0.012965
+        ],
+        "flag_gems_ms": [
+          0.077771,
+          0.078795,
+          0.07764,
+          0.077821,
+          0.077469,
+          0.077552,
+          0.077123,
+          0.077848,
+          0.077989,
+          0.077848,
+          0.077549
+        ],
+        "native_f_ms": [
+          0.012317,
+          0.01356,
+          0.01336,
+          0.013419,
+          0.013475,
+          0.013355,
+          0.013432,
+          0.013256,
+          0.013387,
+          0.013221,
+          0.013213
+        ],
+        "native_aten_ms": [
+          0.014376,
+          0.014371,
+          0.016,
+          0.015691,
+          0.015581,
+          0.015797,
+          0.015856,
+          0.015672,
+          0.015805,
+          0.015387,
+          0.015869
+        ],
+        "native_aten_default_ms": [
+          0.014171,
+          0.014989,
+          0.015784,
+          0.01596,
+          0.015699,
+          0.015992,
+          0.015792,
+          0.015885,
+          0.0156,
+          0.015979,
+          0.015949
+        ],
+        "native_out_ms": [
+          0.017955,
+          0.01892,
+          0.019616,
+          0.019501,
+          0.019453,
+          0.019384,
+          0.019216,
+          0.019557,
+          0.019435,
+          0.019208,
+          0.019475
+        ]
+      },
+      "native_f_ms": 0.01336,
+      "native_f_speedup": 1.1133,
+      "native_aten_ms": 0.015691,
+      "native_aten_speedup": 1.3076,
+      "native_aten_default_ms": 0.015792,
+      "native_aten_default_speedup": 1.316,
+      "native_out_ms": 0.019435,
+      "native_out_speedup": 1.6196
+    },
+    {
+      "name": "hardswish-timing-7",
+      "dtype": "bfloat16",
+      "shape": [
+        4096,
+        4096
+      ],
+      "numel": 16777216,
+      "iters": 20,
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.054072,
+      "candidate_ms": 0.054056,
+      "speedup": 1.0003,
+      "native_ms": 0.054072,
+      "native_speedup": 1.0003,
+      "flag_gems_ms": 0.080632,
+      "flag_gems_speedup": 1.4916,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.053464,
+          0.05448,
+          0.054288,
+          0.054256,
+          0.053776,
+          0.054184,
+          0.0538,
+          0.054056,
+          0.05368,
+          0.054224,
+          0.053824
+        ],
+        "native_ms": [
+          0.053008,
+          0.055624,
+          0.054192,
+          0.054072,
+          0.056248,
+          0.053888,
+          0.055832,
+          0.054024,
+          0.05348,
+          0.054184,
+          0.053664
+        ],
+        "flag_gems_ms": [
+          0.083488,
+          0.081944,
+          0.08052,
+          0.081008,
+          0.079528,
+          0.080208,
+          0.080912,
+          0.080632,
+          0.07976,
+          0.084344,
+          0.080424
+        ],
+        "native_f_ms": [
+          0.055696,
+          0.057432,
+          0.054536,
+          0.053768,
+          0.056512,
+          0.053488,
+          0.056528,
+          0.053696,
+          0.054192,
+          0.055944,
+          0.054048
+        ],
+        "native_aten_ms": [
+          0.05908,
+          0.05324,
+          0.054568,
+          0.053832,
+          0.054376,
+          0.053872,
+          0.0544,
+          0.053752,
+          0.05912,
+          0.056256,
+          0.054904
+        ],
+        "native_aten_default_ms": [
+          0.05344,
+          0.053408,
+          0.056384,
+          0.053784,
+          0.054016,
+          0.05632,
+          0.056288,
+          0.053928,
+          0.05396,
+          0.053888,
+          0.053928
+        ],
+        "native_out_ms": [
+          0.05384,
+          0.053496,
+          0.054736,
+          0.056504,
+          0.05452,
+          0.054288,
+          0.05452,
+          0.056648,
+          0.054456,
+          0.05416,
+          0.057032
+        ]
+      },
+      "native_f_ms": 0.054536,
+      "native_f_speedup": 1.0089,
+      "native_aten_ms": 0.0544,
+      "native_aten_speedup": 1.0064,
+      "native_aten_default_ms": 0.053928,
+      "native_aten_default_speedup": 0.9976,
+      "native_out_ms": 0.05452,
+      "native_out_speedup": 1.0086
+    },
+    {
+      "name": "hardswish-timing-8",
+      "dtype": "float32",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "iters": 400,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.011715,
+      "candidate_ms": 0.01077,
+      "speedup": 1.0878,
+      "native_ms": 0.011715,
+      "native_speedup": 1.0878,
+      "flag_gems_ms": 0.075505,
+      "flag_gems_speedup": 7.0109,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.009408,
+          0.011017,
+          0.010837,
+          0.010793,
+          0.010813,
+          0.01073,
+          0.010714,
+          0.010718,
+          0.01077,
+          0.010747,
+          0.010851
+        ],
+        "native_ms": [
+          0.01161,
+          0.011823,
+          0.011912,
+          0.011836,
+          0.011634,
+          0.011628,
+          0.011669,
+          0.011838,
+          0.011715,
+          0.011647,
+          0.01174
+        ],
+        "flag_gems_ms": [
+          0.07588,
+          0.075364,
+          0.074999,
+          0.075576,
+          0.075417,
+          0.075573,
+          0.075513,
+          0.075309,
+          0.075428,
+          0.075505,
+          0.075737
+        ],
+        "native_f_ms": [
+          0.0125,
+          0.012029,
+          0.012038,
+          0.012084,
+          0.011966,
+          0.012032,
+          0.012093,
+          0.011972,
+          0.011996,
+          0.011991,
+          0.012052
+        ],
+        "native_aten_ms": [
+          0.013966,
+          0.014348,
+          0.014166,
+          0.01423,
+          0.014077,
+          0.01412,
+          0.014016,
+          0.01413,
+          0.014056,
+          0.014186,
+          0.014132
+        ],
+        "native_aten_default_ms": [
+          0.014497,
+          0.014179,
+          0.014323,
+          0.014254,
+          0.014264,
+          0.014236,
+          0.014093,
+          0.014183,
+          0.014146,
+          0.014227,
+          0.014106
+        ],
+        "native_out_ms": [
+          0.01763,
+          0.017893,
+          0.017681,
+          0.017667,
+          0.017878,
+          0.017906,
+          0.017677,
+          0.01787,
+          0.017641,
+          0.01772,
+          0.017612
+        ]
+      },
+      "native_f_ms": 0.012032,
+      "native_f_speedup": 1.1172,
+      "native_aten_ms": 0.01413,
+      "native_aten_speedup": 1.312,
+      "native_aten_default_ms": 0.014227,
+      "native_aten_default_speedup": 1.321,
+      "native_out_ms": 0.017681,
+      "native_out_speedup": 1.6418
+    },
+    {
+      "name": "hardswish-timing-9",
+      "dtype": "float32",
+      "shape": [
+        65536
+      ],
+      "numel": 65536,
+      "iters": 200,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.01194,
+      "candidate_ms": 0.010942,
+      "speedup": 1.0912,
+      "native_ms": 0.01194,
+      "native_speedup": 1.0912,
+      "flag_gems_ms": 0.075503,
+      "flag_gems_speedup": 6.9001,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.010496,
+          0.011018,
+          0.010942,
+          0.010827,
+          0.010912,
+          0.010841,
+          0.011038,
+          0.010949,
+          0.011196,
+          0.010781,
+          0.011098
+        ],
+        "native_ms": [
+          0.01181,
+          0.011888,
+          0.01197,
+          0.012523,
+          0.011935,
+          0.011985,
+          0.011842,
+          0.012032,
+          0.011717,
+          0.01194,
+          0.012021
+        ],
+        "flag_gems_ms": [
+          0.07649,
+          0.075282,
+          0.07494,
+          0.076226,
+          0.076024,
+          0.07517,
+          0.075655,
+          0.075282,
+          0.075503,
+          0.075482,
+          0.075682
+        ],
+        "native_f_ms": [
+          0.013439,
+          0.012339,
+          0.012034,
+          0.012424,
+          0.012481,
+          0.012194,
+          0.012506,
+          0.01232,
+          0.012295,
+          0.012235,
+          0.012487
+        ],
+        "native_aten_ms": [
+          0.01466,
+          0.014681,
+          0.014434,
+          0.014164,
+          0.01475,
+          0.014218,
+          0.014246,
+          0.0142,
+          0.014324,
+          0.014354,
+          0.014374
+        ],
+        "native_aten_default_ms": [
+          0.014854,
+          0.014669,
+          0.014745,
+          0.014267,
+          0.014274,
+          0.01439,
+          0.014396,
+          0.014627,
+          0.014278,
+          0.014348,
+          0.014538
+        ],
+        "native_out_ms": [
+          0.018132,
+          0.018577,
+          0.01785,
+          0.017774,
+          0.018165,
+          0.017905,
+          0.017928,
+          0.017927,
+          0.01811,
+          0.017995,
+          0.01801
+        ]
+      },
+      "native_f_ms": 0.012339,
+      "native_f_speedup": 1.1277,
+      "native_aten_ms": 0.014354,
+      "native_aten_speedup": 1.3118,
+      "native_aten_default_ms": 0.014396,
+      "native_aten_default_speedup": 1.3156,
+      "native_out_ms": 0.017995,
+      "native_out_speedup": 1.6445
+    },
+    {
+      "name": "hardswish-timing-10",
+      "dtype": "float32",
+      "shape": [
+        1048576
+      ],
+      "numel": 1048576,
+      "iters": 60,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.012621,
+      "candidate_ms": 0.011419,
+      "speedup": 1.1053,
+      "native_ms": 0.012621,
+      "native_speedup": 1.1053,
+      "flag_gems_ms": 0.07604,
+      "flag_gems_speedup": 6.6593,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.010008,
+          0.011573,
+          0.011331,
+          0.012168,
+          0.011427,
+          0.011352,
+          0.011141,
+          0.011389,
+          0.011419,
+          0.011563,
+          0.011437
+        ],
+        "native_ms": [
+          0.012901,
+          0.012781,
+          0.012717,
+          0.012621,
+          0.012589,
+          0.012611,
+          0.012251,
+          0.012696,
+          0.012571,
+          0.012685,
+          0.012424
+        ],
+        "flag_gems_ms": [
+          0.076339,
+          0.078133,
+          0.076053,
+          0.075843,
+          0.07604,
+          0.075483,
+          0.075435,
+          0.075595,
+          0.076141,
+          0.075504,
+          0.076147
+        ],
+        "native_f_ms": [
+          0.012973,
+          0.012677,
+          0.013088,
+          0.012912,
+          0.012987,
+          0.012923,
+          0.012957,
+          0.012949,
+          0.012957,
+          0.013064,
+          0.012867
+        ],
+        "native_aten_ms": [
+          0.015493,
+          0.014875,
+          0.015635,
+          0.014869,
+          0.015339,
+          0.014728,
+          0.015184,
+          0.014965,
+          0.015117,
+          0.014885,
+          0.015163
+        ],
+        "native_aten_default_ms": [
+          0.015288,
+          0.015587,
+          0.016157,
+          0.015333,
+          0.015381,
+          0.015488,
+          0.015259,
+          0.015091,
+          0.015128,
+          0.015485,
+          0.015189
+        ],
+        "native_out_ms": [
+          0.019069,
+          0.019355,
+          0.019155,
+          0.018491,
+          0.018997,
+          0.018904,
+          0.018901,
+          0.018773,
+          0.01912,
+          0.018851,
+          0.019075
+        ]
+      },
+      "native_f_ms": 0.012957,
+      "native_f_speedup": 1.1348,
+      "native_aten_ms": 0.015117,
+      "native_aten_speedup": 1.3239,
+      "native_aten_default_ms": 0.015333,
+      "native_aten_default_speedup": 1.3428,
+      "native_out_ms": 0.018997,
+      "native_out_speedup": 1.6637
+    },
+    {
+      "name": "hardswish-timing-11",
+      "dtype": "float32",
+      "shape": [
+        4096,
+        4096
+      ],
+      "numel": 16777216,
+      "iters": 20,
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "baseline_ms": 0.102352,
+      "candidate_ms": 0.10196,
+      "speedup": 1.0038,
+      "native_ms": 0.102352,
+      "native_speedup": 1.0038,
+      "flag_gems_ms": 0.108344,
+      "flag_gems_speedup": 1.0626,
+      "baseline_source": "native",
+      "samples": {
+        "candidate_ms": [
+          0.102056,
+          0.10196,
+          0.101768,
+          0.101808,
+          0.101624,
+          0.101744,
+          0.101536,
+          0.102568,
+          0.10216,
+          0.10296,
+          0.10224
+        ],
+        "native_ms": [
+          0.112272,
+          0.102352,
+          0.102208,
+          0.102088,
+          0.101992,
+          0.10216,
+          0.101856,
+          0.102952,
+          0.105232,
+          0.103336,
+          0.102808
+        ],
+        "flag_gems_ms": [
+          0.106344,
+          0.108712,
+          0.11032,
+          0.108344,
+          0.106024,
+          0.105816,
+          0.108144,
+          0.111912,
+          0.106592,
+          0.118152,
+          0.109072
+        ],
+        "native_f_ms": [
+          0.105728,
+          0.101432,
+          0.103232,
+          0.10188,
+          0.10212,
+          0.106424,
+          0.101992,
+          0.10268,
+          0.105416,
+          0.105728,
+          0.10308
+        ],
+        "native_aten_ms": [
+          0.108232,
+          0.10208,
+          0.102728,
+          0.104472,
+          0.102376,
+          0.101896,
+          0.104616,
+          0.105216,
+          0.103032,
+          0.10628,
+          0.110728
+        ],
+        "native_aten_default_ms": [
+          0.103112,
+          0.10688,
+          0.106712,
+          0.10216,
+          0.102008,
+          0.10208,
+          0.104272,
+          0.10272,
+          0.102872,
+          0.103152,
+          0.103168
+        ],
+        "native_out_ms": [
+          0.105448,
+          0.107144,
+          0.103016,
+          0.102328,
+          0.10464,
+          0.104504,
+          0.105632,
+          0.105648,
+          0.10332,
+          0.102976,
+          0.10424
+        ]
+      },
+      "native_f_ms": 0.10308,
+      "native_f_speedup": 1.011,
+      "native_aten_ms": 0.104472,
+      "native_aten_speedup": 1.0246,
+      "native_aten_default_ms": 0.103112,
+      "native_aten_default_speedup": 1.0113,
+      "native_out_ms": 0.104504,
+      "native_out_speedup": 1.025
+    }
+  ],
+  "control_errors": [],
+  "timing_protocol": {
+    "warmup_rounds": 5,
+    "trials": 11,
+    "iters_by_numel": [
+      [
+        1024,
+        400
+      ],
+      [
+        65536,
+        200
+      ],
+      [
+        1048576,
+        60
+      ]
+    ],
+    "large_iters": 20,
+    "timing": "torch.cuda.Event around a batch of iters calls, divided by iters; median of 11 trials; odd trials reversed",
+    "interleaving": "candidate, native, FlagGems and controls timed interleaved in each trial on independent input tensors",
+    "input_reset": "none required: hardswish is out-of-place and does not mutate its input",
+    "baseline_denominator": "baseline_ms = min(native_ms, flag_gems_ms); score = geomean(baseline_ms / candidate_ms)"
+  },
+  "native_geo_mean": 1.0686,
+  "flag_gems_geo_mean": 4.7304,
+  "native_f_geo_mean": 1.0937,
+  "native_aten_geo_mean": 1.2411,
+  "native_aten_default_geo_mean": 1.249,
+  "native_out_geo_mean": 1.4861,
+  "min_speedup": 1.0003,
+  "checks": {
+    "official": {
+      "status": "passed",
+      "passed": 18,
+      "total": 18
+    },
+    "supplementary": {
+      "status": "passed",
+      "passed": 63,
+      "total": 63
+    },
+    "contract": {
+      "status": "passed",
+      "passed": 8,
+      "total": 8
+    },
+    "baseline_native": {
+      "status": "passed",
+      "passed": 18,
+      "total": 18
+    },
+    "baseline_flag_gems": {
+      "status": "passed",
+      "passed": 18,
+      "total": 18,
+      "official_total": 18,
+      "unsupported": 0,
+      "unsupported_cases": [],
+      "unsupported_reason": "FlagGems 5.4.0 ops.hardswish.hardswish supports all 18 official cases: it materialises non-contiguous inputs through x.contiguous() before launching the flat hardswish_kernel and returns a dense contiguous output.  All 12 timing cases are contiguous, where x.contiguous() is a no-op."
+    },
+    "task_evaluate": {
+      "status": "passed"
+    }
+  },
+  "wrapper": {
+    "ssh_host": "baai-bw1000",
+    "container": "kda-torchprof-bw1000",
+    "workdir": "/work/kda-hardswish/task-runs/work/20261230T175559-b6bfb9e856cc-evaluate-1973567",
+    "gpu_lock": "/work/kda-hardswish/gpu.lock",
+    "device_python": "/flagos/bin/python3",
+    "device": "3",
+    "elapsed_seconds": 45.9,
+    "evaluator_returncode": 0
+  }
+}

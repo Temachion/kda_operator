@@ -1,0 +1,142 @@
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+INFO {"torch": "2.14.1+cu130", "cuda_runtime": "13.0", "cudnn_version": 92400, "gpu": "NVIDIA GeForce RTX 5090", "device_capability": [12, 0], "python": "3.10.12"}
+USDT:2026-12-30 17:13:55 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:55 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_functional 1024 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_c_nn 1024 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_aten 1024 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_nn_module 1024 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_aten_out 1024 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_functional 1048576 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_c_nn 1048576 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_aten 1048576 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_nn_module 1048576 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_aten_out 1048576 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_functional 4096x4096 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_c_nn 4096x4096 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_aten 4096x4096 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_nn_module 4096x4096 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_aten_out 4096x4096 float16: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_functional 4096x4096 float32: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_c_nn 4096x4096 float32: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_aten 4096x4096 float32: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_nn_module 4096x4096 float32: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)']
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:13:56 1939358:1939358 SyncActivityProfilerHandler.cpp:46] profiler_stop
+DISPATCH native_aten_out 4096x4096 float32: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)']
+IDENTITY all_equal: True
+TIME 1024 float16 native_functional: event_median=8.231us event_min=8.176us host_median=8.228us
+TIME 1024 float16 native_c_nn: event_median=8.121us event_min=8.063us host_median=8.115us
+TIME 1024 float16 native_aten: event_median=8.934us event_min=8.919us host_median=8.949us
+TIME 1024 float16 native_nn_module: event_median=9.054us event_min=9.023us host_median=9.077us
+TIME 1024 float16 native_aten_out: event_median=10.072us event_min=10.001us host_median=10.034us
+TIME 1024 bfloat16 native_functional: event_median=8.254us event_min=8.205us host_median=8.23us
+TIME 1024 bfloat16 native_c_nn: event_median=8.133us event_min=8.08us host_median=8.108us
+TIME 1024 bfloat16 native_aten: event_median=8.993us event_min=8.947us host_median=8.978us
+TIME 1024 bfloat16 native_nn_module: event_median=9.104us event_min=9.075us host_median=9.107us
+TIME 1024 bfloat16 native_aten_out: event_median=10.09us event_min=10.055us host_median=10.078us
+TIME 1024 float32 native_functional: event_median=8.214us event_min=8.184us host_median=8.202us
+TIME 1024 float32 native_c_nn: event_median=8.122us event_min=8.023us host_median=8.125us
+TIME 1024 float32 native_aten: event_median=8.918us event_min=8.902us host_median=8.913us
+TIME 1024 float32 native_nn_module: event_median=9.08us event_min=9.033us host_median=9.073us
+TIME 1024 float32 native_aten_out: event_median=10.076us event_min=9.952us host_median=10.057us
+TIME 65536 float16 native_functional: event_median=8.215us event_min=8.18us host_median=8.205us
+TIME 65536 float16 native_c_nn: event_median=8.097us event_min=8.023us host_median=8.085us
+TIME 65536 float16 native_aten: event_median=8.961us event_min=8.87us host_median=8.933us
+TIME 65536 float16 native_nn_module: event_median=9.047us event_min=8.994us host_median=9.042us
+TIME 65536 float16 native_aten_out: event_median=10.08us event_min=10.011us host_median=10.023us
+TIME 65536 bfloat16 native_functional: event_median=8.255us event_min=8.197us host_median=8.236us
+TIME 65536 bfloat16 native_c_nn: event_median=8.125us event_min=8.083us host_median=8.139us
+TIME 65536 bfloat16 native_aten: event_median=8.963us event_min=8.925us host_median=8.941us
+TIME 65536 bfloat16 native_nn_module: event_median=9.089us event_min=9.019us host_median=9.081us
+TIME 65536 bfloat16 native_aten_out: event_median=10.046us event_min=9.98us host_median=10.022us
+TIME 65536 float32 native_functional: event_median=8.184us event_min=8.141us host_median=8.156us
+TIME 65536 float32 native_c_nn: event_median=8.086us event_min=8.032us host_median=8.059us
+TIME 65536 float32 native_aten: event_median=8.961us event_min=8.881us host_median=8.936us
+TIME 65536 float32 native_nn_module: event_median=9.023us event_min=8.998us host_median=9.034us
+TIME 65536 float32 native_aten_out: event_median=10.007us event_min=9.981us host_median=9.979us
+TIME 1048576 float16 native_functional: event_median=8.474us event_min=8.367us host_median=8.409us
+TIME 1048576 float16 native_c_nn: event_median=8.366us event_min=8.317us host_median=8.311us
+TIME 1048576 float16 native_aten: event_median=9.153us event_min=9.116us host_median=9.201us
+TIME 1048576 float16 native_nn_module: event_median=9.332us event_min=9.216us host_median=9.313us
+TIME 1048576 float16 native_aten_out: event_median=10.234us event_min=10.186us host_median=10.193us
+TIME 1048576 bfloat16 native_functional: event_median=8.45us event_min=8.38us host_median=8.417us
+TIME 1048576 bfloat16 native_c_nn: event_median=8.386us event_min=8.314us host_median=8.321us
+TIME 1048576 bfloat16 native_aten: event_median=9.148us event_min=9.014us host_median=9.124us
+TIME 1048576 bfloat16 native_nn_module: event_median=9.282us event_min=9.193us host_median=9.308us
+TIME 1048576 bfloat16 native_aten_out: event_median=10.243us event_min=10.146us host_median=10.237us
+TIME 1048576 float32 native_functional: event_median=8.665us event_min=8.617us host_median=8.662us
+TIME 1048576 float32 native_c_nn: event_median=8.419us event_min=8.358us host_median=8.453us
+TIME 1048576 float32 native_aten: event_median=9.09us event_min=8.935us host_median=9.133us
+TIME 1048576 float32 native_nn_module: event_median=9.28us event_min=9.157us host_median=9.301us
+TIME 1048576 float32 native_aten_out: event_median=10.158us event_min=10.071us host_median=10.153us
+TIME 4096x4096 float16 native_functional: event_median=12.613us event_min=12.553us host_median=8.156us
+TIME 4096x4096 float16 native_c_nn: event_median=12.599us event_min=12.567us host_median=7.968us
+TIME 4096x4096 float16 native_aten: event_median=12.643us event_min=12.612us host_median=8.896us
+TIME 4096x4096 float16 native_nn_module: event_median=12.653us event_min=12.633us host_median=8.941us
+TIME 4096x4096 float16 native_aten_out: event_median=12.693us event_min=12.666us host_median=9.964us
+TIME 4096x4096 bfloat16 native_functional: event_median=12.598us event_min=12.571us host_median=8.194us
+TIME 4096x4096 bfloat16 native_c_nn: event_median=12.614us event_min=12.553us host_median=8.079us
+TIME 4096x4096 bfloat16 native_aten: event_median=12.658us event_min=12.627us host_median=8.937us
+TIME 4096x4096 bfloat16 native_nn_module: event_median=12.673us event_min=12.641us host_median=8.921us
+TIME 4096x4096 bfloat16 native_aten_out: event_median=12.685us event_min=12.634us host_median=9.957us
+TIME 4096x4096 float32 native_functional: event_median=74.24us event_min=73.159us host_median=8.135us
+TIME 4096x4096 float32 native_c_nn: event_median=74.242us event_min=73.571us host_median=7.999us
+TIME 4096x4096 float32 native_aten: event_median=74.023us event_min=73.578us host_median=8.926us
+TIME 4096x4096 float32 native_nn_module: event_median=74.346us event_min=73.563us host_median=8.988us
+TIME 4096x4096 float32 native_aten_out: event_median=74.295us event_min=73.433us host_median=10.115us
+DONE
+WROTE /tmp/hardswish_probe/native_probe_raw.json

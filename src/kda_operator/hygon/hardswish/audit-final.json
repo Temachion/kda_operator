@@ -1,0 +1,62 @@
+{
+  "evidence_verified": true,
+  "backend": "dcu",
+  "reference_kind": "dcu_hardswish__pytorch_v1",
+  "rows": [
+    {
+      "operator": "hardswish",
+      "source_sha256": "b6bfb9e856cc1a6f408e0b0f77591934d0fdb301f26f74c50a98e80f30b0ab5e",
+      "full_passed": true,
+      "formal_cases": 12,
+      "geo_mean": 1.0686,
+      "accepted": true,
+      "checks": {
+        "official": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "supplementary": {
+          "status": "passed",
+          "passed": 63,
+          "total": 63
+        },
+        "contract": {
+          "status": "passed",
+          "passed": 8,
+          "total": 8
+        },
+        "baseline_native": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18
+        },
+        "baseline_flag_gems": {
+          "status": "passed",
+          "passed": 18,
+          "total": 18,
+          "official_total": 18,
+          "unsupported": 0,
+          "unsupported_cases": [],
+          "unsupported_reason": "FlagGems 5.4.0 ops.hardswish.hardswish supports all 18 official cases: it materialises non-contiguous inputs through x.contiguous() before launching the flat hardswish_kernel and returns a dense contiguous output.  All 12 timing cases are contiguous, where x.contiguous() is a no-op."
+        },
+        "task_evaluate": {
+          "status": "passed"
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/hardswish_bw1000/task.json"
+      }
+    }
+  ],
+  "command": [
+    "python3",
+    "remote_eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-bw1000/hardswish-20261230-bw1000-r1/formal-b6bfb9e856cc/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-bw1000/hardswish-20261230-bw1000-r1/formal-b6bfb9e856cc/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-bw1000/hardswish-20261230-bw1000-r1/formal-b6bfb9e856cc/evaluation/command.log"
+}

@@ -1,0 +1,40 @@
+==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1940896 (/usr/bin/python3.10)
+==PROF== Disconnected from process 1940896
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","82.80"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed","%","82.80"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","gpu__time_duration.sum","ns","19808"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum","","131072"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum","sector","1048576"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum","sector","1048576"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","launch__block_size","","128"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","launch__grid_size","","16384"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","launch__waves_per_multiprocessor","","8.03"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","lts__t_sector_hit_rate.pct","%","73.87"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","lts__t_sectors_op_read.sum","sector","1048872"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","lts__t_sectors_op_write.sum","sector","1048821"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","19.55"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","82.44"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","smsp__issue_active.avg.pct_of_peak_sustained_active","%","29.87"
+"0","1940896","python3.10","127.0.0.1","void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)","1","7","(128, 1, 1)","(16384, 1, 1)","0","12.0","Command line profiler metrics","smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.pct","%","100"
+
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored

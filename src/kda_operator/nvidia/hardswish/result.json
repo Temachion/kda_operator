@@ -1,0 +1,5171 @@
+{
+  "schema": "hardswish_rtx5090.eval/v1",
+  "operator": "hardswish",
+  "status": "PASSED",
+  "score": 1.0052581494196775,
+  "geo_mean": 1.0052581494196775,
+  "min_speedup": 0.9957882439082169,
+  "full_passed": true,
+  "source_sha256": "5f3613caff3d9a34bd292df167274a72f7060c43c828f94d9a504907ed4f1520",
+  "contract_identity": {
+    "definition.json": "83fe53c294db62b8f6cce55b76843b20c9ca0918d5f7a1e90ae7a78515ad7134",
+    "reference.py": "33f08ef4d7039f300da4e3852f832d7228dbce8698a3588b4618b1dc513c9b56",
+    "correctness.jsonl": "0cf7078936179b0eed6339fd2cbc354364b971c82f2c7639b9cbba8c72bda94c",
+    "timing.jsonl": "24b10b382caa557d32f1a0bef2ad0b25369ba1f0fe1795b876a0a5ab32a5aea4",
+    "baseline.py": "21cc2c5cf522bcff419eb46320bbd7a9f17e90cb40c9c816d519b6584626497f",
+    "flag_gems_baseline.py": "cd832be0858457dcebb9bc984a852e1ee71b84e40fc29dd66058813525af8ba7",
+    "eval.py": "e021fd060684acf4139652bdcd165303fd8071a8f934fa6924fd1fd3cd9ea7c4",
+    "task.json": "a5762b376d8ebf8159a437437b057e18e9ee86faf52b5bf4b6fc22c960621066",
+    "starter.py": "b36937cbf89f5cfd9c2b323759bf275ad49481e09c9eabf5ec5e730b4fb2f27f",
+    "baseline-notes.md": "c1e00a95c8ed2aaaecaab97f598e0c34c7add7d0413bd05c540905b3ed15122b",
+    "PROVENANCE.md": "9c6ae682516895da60f5f5a9c30844f27f513a8fb9d0156229794c5d9128bcf6",
+    "provenance/flag_gems_ops_hardswish.py": "180657de6cf100f6a1b6ada4570ef2c584512c0afbaf350d1fd6a608d390d636",
+    "provenance/flag_gems_ops_hardswish_.py": "d60c59a48644d3383d7e0b33c394b51226bb3802c62609f2df750137ceb3ca44",
+    "provenance/flag_gems_test_hardswish.py": "e7aa7ea622ff8a21bc220881666dc38c5012039164b7d14ced037f42bfa0808e",
+    "provenance/flag_gems_commit.txt": "b4830f85dfb7e65fe2345255dcd2d3ae9a7fd3f1047ebf3834a361b0ee20a603",
+    "provenance/cudnn-ncu-analysis.md": "b21ff107b100d1a3e31786a7c07637e6b22bc88ca266b19f6dc803e63f13ea50",
+    "provenance/native_entries_probe.json": "c7f4092afb2fc88a419d511ca64e6ec4b6c9a02c640f6e89c0b8b22e5cb75452",
+    "provenance/upstream_import_failure.txt": "6d9e7eac7b5b98072bf89457f0a976c0107858275fe65da89c75f0950e9f751b",
+    "provenance/baseline_smoke.json": "fe2a96940ff1db077546dcd85f4d933dbfbb6df44dbba9dacd773d86f4d483b2"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "reference": "CUDA/PyTorch out-of-place F.hardswish(x) (reference.py == delivered oracle semantics)",
+  "baseline": "min(native torch 2.14.1+cu130 F.hardswish(x), torch._C._nn.hardswish(x), torch.ops.aten.hardswish(x) ATen CUDA hardswish_kernel_cuda full-calls, FlagGems 28edd388 hardswish full-call) on RTX 5090 (cuDNN 9.24 has no hardswish primitive or PyTorch binding)",
+  "baseline_reference_kind": "rtx5090_best_of_native_hardswish_entries_and_flag_gems_hardswish",
+  "baseline_candidates": [
+    {
+      "name": "native_functional",
+      "label": "native F.hardswish(x) full-call on RTX 5090 (torch 2.14.1+cu130, CUDA 13.0; ATen vectorized_elementwise_kernel hardswish_kernel; CUDA/cuDNN-class vendor counterpart; same entry as the delivered oracle)",
+      "timed": true
+    },
+    {
+      "name": "native_c_nn",
+      "label": "native torch._C._nn.hardswish(x) full-call on RTX 5090 (torch 2.14.1+cu130, CUDA 13.0; ATen binding entry, same hardswish_kernel_cuda kernel as F.hardswish)",
+      "timed": true
+    },
+    {
+      "name": "native_aten",
+      "label": "native torch.ops.aten.hardswish(x) full-call on RTX 5090 (torch 2.14.1+cu130, CUDA 13.0; ATen OpOverload entry, same hardswish_kernel_cuda kernel)",
+      "timed": true
+    },
+    {
+      "name": "flag_gems",
+      "label": "FlagGems 28edd388 hardswish full-call on RTX 5090 (ops/hardswish.py: x.contiguous() + torch.empty_like + BLOCK_SIZE=1024 4-warp flat masked kernel, fp32-staged x*min(max(x+3,0),6)*(1/6); self-contained transcription; all layouts supported via x.contiguous())",
+      "timed": true
+    },
+    {
+      "name": "cudnn",
+      "available": false,
+      "label": "cuDNN 9.24: no hardswish activation/pointwise primitive or PyTorch binding (activation modes SIGMOID/RELU/TANH/CLIPPED_RELU/ELU/IDENTITY/SWISH only; pointwise mode set has no HARD_SWISH; no cudnn/cudnn_frontend Python binding; unavailable)",
+      "reason": "cuDNN 9.24 (torch.backends.cudnn.version() == 92400) exposes no hardswish activation or pointwise primitive and no PyTorch binding: cudnn_graph.h defines CUDNN_ACTIVATION_SIGMOID=0, RELU=1, TANH=2, CLIPPED_RELU=3, ELU=4, IDENTITY=5, SWISH=6 only (no HARD_SWISH) and CUDNN_POINTWISE_* modes for add/mul/min/max/div/mod/pow/sub/abs/ceil/cos/exp/floor/log/neg/rsqrt/sin/sqrt/tan/erf/identity/reciprocal/atan2 plus RELU/TANH/SIGMOID/ELU/GELU/SOFTPLUS/SWISH/GELU_APPROX_TANH forwards (no hardswish mode); there is no cudnnHardSwish API, the cudnn and cudnn_frontend Python packages are not installed in the evaluation venv, and aten::hardswish dispatches to the ATen CUDA kernel at::native::vectorized_elementwise_kernel<4, hardswish_kernel(...)>, never to cuDNN.  A 5-node composition (add -> max -> min -> mul -> mul) is not a cuDNN hardswish primitive, needs intermediate tensors and an unavailable cuDNN graph binding, and is not a fair single-call vendor counterpart.  Internal engine libraries contain CUTLASS-epilogue tag strings (kHardSwish/hard_swish/ScaledHardSwish in libcudnn_engines_precompiled.so.9 and libcudnn_engines_tensor_ir.so.9), but these are internal strings only: no public cuDNN header enum/attribute, exported symbol or Python binding can request a standalone hardswish op.  hardswish is a memory-bound elementwise ATen operation, so the CUDA/cuDNN-class baseline is the native ATen CUDA hardswish_kernel_cuda."
+    }
+  ],
+  "controls": [
+    {
+      "name": "native_nn_module",
+      "label": "control only (not in the baseline pool): torch.nn.Hardswish()(x) module call on RTX 5090 (same ATen hardswish_kernel_cuda kernel)",
+      "timed": true,
+      "in_baseline_pool": false
+    },
+    {
+      "name": "native_aten_out",
+      "label": "control only (not in the baseline pool): torch.ops.aten.hardswish.out(x, out=torch.empty_like(x)) full-call on RTX 5090 (explicit output buffer, same ATen kernel)",
+      "timed": true,
+      "in_baseline_pool": false
+    }
+  ],
+  "worst_workload_uuid": "hardswish-timing-7",
+  "correctness_passed": 89,
+  "correctness_total": 89,
+  "official_passed": 18,
+  "official_total": 18,
+  "supplementary_passed": 63,
+  "supplementary_total": 63,
+  "contract_passed": 8,
+  "contract_total": 8,
+  "baseline_sanity": {
+    "passed": 72,
+    "total": 72,
+    "supported_passed": 72,
+    "unsupported": 0,
+    "failed": 0,
+    "by_baseline": {
+      "native_functional": {
+        "passed": 18,
+        "total": 18,
+        "supported_passed": 18,
+        "unsupported": 0,
+        "failed": 0,
+        "input_contiguous_passed": 12,
+        "input_contiguous_total": 12,
+        "input_noncontiguous_supported_passed": 6,
+        "input_noncontiguous_unsupported": 0,
+        "input_noncontiguous_total": 6,
+        "spec_strided_supported_passed": 9,
+        "spec_strided_unsupported": 0,
+        "spec_strided_total": 9
+      },
+      "native_c_nn": {
+        "passed": 18,
+        "total": 18,
+        "supported_passed": 18,
+        "unsupported": 0,
+        "failed": 0,
+        "input_contiguous_passed": 12,
+        "input_contiguous_total": 12,
+        "input_noncontiguous_supported_passed": 6,
+        "input_noncontiguous_unsupported": 0,
+        "input_noncontiguous_total": 6,
+        "spec_strided_supported_passed": 9,
+        "spec_strided_unsupported": 0,
+        "spec_strided_total": 9
+      },
+      "native_aten": {
+        "passed": 18,
+        "total": 18,
+        "supported_passed": 18,
+        "unsupported": 0,
+        "failed": 0,
+        "input_contiguous_passed": 12,
+        "input_contiguous_total": 12,
+        "input_noncontiguous_supported_passed": 6,
+        "input_noncontiguous_unsupported": 0,
+        "input_noncontiguous_total": 6,
+        "spec_strided_supported_passed": 9,
+        "spec_strided_unsupported": 0,
+        "spec_strided_total": 9
+      },
+      "flag_gems": {
+        "passed": 18,
+        "total": 18,
+        "supported_passed": 18,
+        "unsupported": 0,
+        "failed": 0,
+        "input_contiguous_passed": 12,
+        "input_contiguous_total": 12,
+        "input_noncontiguous_supported_passed": 6,
+        "input_noncontiguous_unsupported": 0,
+        "input_noncontiguous_total": 6,
+        "spec_strided_supported_passed": 9,
+        "spec_strided_unsupported": 0,
+        "spec_strided_total": 9
+      }
+    },
+    "policy": "All four pinned baseline pool entries (native_functional F.hardswish, native_c_nn torch._C._nn.hardswish, native_aten torch.ops.aten.hardswish, FlagGems 28edd388 hardswish) must pass all 18 official correctness cases under the out-of-place contract. Upstream FlagGems hardswish handles non-contiguous inputs via x.contiguous(), so all layouts are supported; all 12 timing cases are contiguous."
+  },
+  "flag_gems_support": {
+    "upstream_commit": "28edd388faff9e982e7fbb3a196e54a2eda30e59",
+    "contiguous_only": false,
+    "all_layouts_supported": true,
+    "official_passed": 18,
+    "official_total": 18,
+    "official_spec_contiguous": 9,
+    "official_spec_strided": 9,
+    "official_input_contiguous": 12,
+    "official_input_noncontiguous": 6,
+    "spec_strided_physically_contiguous": 3,
+    "spec_strided_supported_passed": 9,
+    "spec_strided_unsupported": 0,
+    "input_contiguous_passed": 12,
+    "input_noncontiguous_passed": 6,
+    "input_noncontiguous_unsupported": 0,
+    "supported_passed": 18,
+    "unsupported": 0,
+    "failed": 0,
+    "note": "All four pinned baseline pool entries (native_functional F.hardswish, native_c_nn torch._C._nn.hardswish, native_aten torch.ops.aten.hardswish, FlagGems 28edd388 hardswish) must pass all 18 official correctness cases under the out-of-place contract. Upstream FlagGems hardswish handles non-contiguous inputs via x.contiguous(), so all layouts are supported; all 12 timing cases are contiguous."
+  },
+  "timing_passed": 12,
+  "timing_total": 12,
+  "cases": [
+    {
+      "case_id": "hardswish-correctness-0",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-1",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        2
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-2",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-3",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": false
+    },
+    {
+      "case_id": "hardswish-correctness-4",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-5",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": false
+    },
+    {
+      "case_id": "hardswish-correctness-6",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-7",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        2
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-8",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-9",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": false
+    },
+    {
+      "case_id": "hardswish-correctness-10",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-11",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": false
+    },
+    {
+      "case_id": "hardswish-correctness-12",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-13",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        2
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-14",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-15",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": false
+    },
+    {
+      "case_id": "hardswish-correctness-16",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-17",
+      "suite": "official",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": false
+    }
+  ],
+  "supplementary_cases": [
+    {
+      "case_id": "hardswish-correctness-0",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-1",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        2
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-2",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-3",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-4",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-5",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-6",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-7",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        2
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-8",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-9",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-10",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-11",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.015,
+        "rtol": 0.015,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-12",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-13",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        2
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-14",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-15",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        1
+      ],
+      "input_contiguous": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-16",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 0,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": true,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-17",
+      "suite": "supplementary",
+      "label": "candidate",
+      "tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "required_matched_ratio": 1.0,
+        "equal_nan": true
+      },
+      "passed": true,
+      "storage_guards": 1,
+      "out_contiguous": true,
+      "out_dense": true,
+      "out_stride": [
+        9,
+        1
+      ],
+      "ref_contiguous": true,
+      "ref_stride": [
+        9,
+        1
+      ],
+      "input_contiguous": false,
+      "check": "official_mirror"
+    },
+    {
+      "case_id": "hardswish-correctness-0-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-0",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-0-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-0",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-1-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-1",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 1,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-1-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-1",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 1,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-6-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-6",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-6-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-6",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-7-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-7",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 1,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-7-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-7",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 1,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-12-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-12",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-12-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-12",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-13-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-13",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 1,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-correctness-13-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-correctness-13",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 1,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-timing-11-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-11",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-timing-11-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-11",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-timing-7-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-7",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-timing-7-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-7",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-timing-3-fresh-stream-0",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-3",
+      "stream_index": 0,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "hardswish-timing-3-fresh-stream-1",
+      "suite": "supplementary",
+      "check": "fresh_input_and_stream",
+      "source_case": "hardswish-timing-3",
+      "stream_index": 1,
+      "passed": true,
+      "storage_guards": 0,
+      "input_contiguous": true
+    },
+    {
+      "case_id": "additional-torch.float16-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float16-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float16-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float16-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 2
+    },
+    {
+      "case_id": "additional-torch.float16-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float16-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        15,
+        16,
+        31,
+        32
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.float16-special-hardswish",
+      "suite": "supplementary",
+      "check": "special_hardswish_values",
+      "passed": true,
+      "values": [
+        "0.0",
+        "-0.0",
+        "nan",
+        "inf",
+        "-inf",
+        "-1.0",
+        "1.0",
+        "-0.5",
+        "0.5",
+        "-1.5",
+        "1.5",
+        "-2.5",
+        "2.5",
+        "-3.0",
+        "3.0",
+        "-3.5",
+        "3.5",
+        "-3.001953125",
+        "-2.998046875",
+        "2.998046875",
+        "3.001953125",
+        "6.103515625e-05",
+        "-6.103515625e-05",
+        "65504.0",
+        "-65504.0",
+        "0.0009765625",
+        "-0.0009765625"
+      ],
+      "value_names": [
+        "pos_zero",
+        "neg_zero",
+        "nan",
+        "pos_inf",
+        "neg_inf",
+        "neg1",
+        "pos1",
+        "neg_half",
+        "pos_half",
+        "neg1p5",
+        "pos1p5",
+        "neg2p5",
+        "pos2p5",
+        "neg3",
+        "pos3",
+        "neg3p5",
+        "pos3p5",
+        "na_neg3_lo",
+        "na_neg3_hi",
+        "na_pos3_lo",
+        "na_pos3_hi",
+        "tiny",
+        "neg_tiny",
+        "max",
+        "neg_max",
+        "eps",
+        "neg_eps"
+      ],
+      "storage_guards": 1,
+      "special_checks": "hardswish(nan)=nan, hardswish(+inf)=+inf, hardswish(-inf)=nan, x<=-3 -> 0 (sign not enforced), x>=3 -> x, -3<x<3 -> x*(x+3)/6, |x| near zero within atol of 0, including nextafter(-3,+/-inf) and nextafter(3,+/-inf); flat + gapped-view layouts"
+    },
+    {
+      "case_id": "additional-torch.bfloat16-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.bfloat16-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.bfloat16-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.bfloat16-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 2
+    },
+    {
+      "case_id": "additional-torch.bfloat16-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.bfloat16-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        15,
+        16,
+        31,
+        32
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.bfloat16-special-hardswish",
+      "suite": "supplementary",
+      "check": "special_hardswish_values",
+      "passed": true,
+      "values": [
+        "0.0",
+        "-0.0",
+        "nan",
+        "inf",
+        "-inf",
+        "-1.0",
+        "1.0",
+        "-0.5",
+        "0.5",
+        "-1.5",
+        "1.5",
+        "-2.5",
+        "2.5",
+        "-3.0",
+        "3.0",
+        "-3.5",
+        "3.5",
+        "-3.015625",
+        "-2.984375",
+        "2.984375",
+        "3.015625",
+        "1.1754943508222875e-38",
+        "-1.1754943508222875e-38",
+        "3.3895313892515355e+38",
+        "-3.3895313892515355e+38",
+        "0.0078125",
+        "-0.0078125"
+      ],
+      "value_names": [
+        "pos_zero",
+        "neg_zero",
+        "nan",
+        "pos_inf",
+        "neg_inf",
+        "neg1",
+        "pos1",
+        "neg_half",
+        "pos_half",
+        "neg1p5",
+        "pos1p5",
+        "neg2p5",
+        "pos2p5",
+        "neg3",
+        "pos3",
+        "neg3p5",
+        "pos3p5",
+        "na_neg3_lo",
+        "na_neg3_hi",
+        "na_pos3_lo",
+        "na_pos3_hi",
+        "tiny",
+        "neg_tiny",
+        "max",
+        "neg_max",
+        "eps",
+        "neg_eps"
+      ],
+      "storage_guards": 1,
+      "special_checks": "hardswish(nan)=nan, hardswish(+inf)=+inf, hardswish(-inf)=nan, x<=-3 -> 0 (sign not enforced), x>=3 -> x, -3<x<3 -> x*(x+3)/6, |x| near zero within atol of 0, including nextafter(-3,+/-inf) and nextafter(3,+/-inf); flat + gapped-view layouts"
+    },
+    {
+      "case_id": "additional-torch.float32-empty",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float32-scalar",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float32-offset",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float32-transpose",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 0
+    },
+    {
+      "case_id": "additional-torch.float32-slice2d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float32-permuted3d",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 2,
+      "storage_guards": 2
+    },
+    {
+      "case_id": "additional-torch.float32-tail",
+      "suite": "supplementary",
+      "check": "independent_layout_semantics",
+      "passed": true,
+      "subcases": 1,
+      "storage_guards": 1
+    },
+    {
+      "case_id": "additional-torch.float32-alignment-sequence",
+      "suite": "supplementary",
+      "check": "same_shape_pointer_alignment",
+      "passed": true,
+      "offset_sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        15,
+        16,
+        31,
+        32
+      ],
+      "elements": 1024
+    },
+    {
+      "case_id": "additional-torch.float32-special-hardswish",
+      "suite": "supplementary",
+      "check": "special_hardswish_values",
+      "passed": true,
+      "values": [
+        "0.0",
+        "-0.0",
+        "nan",
+        "inf",
+        "-inf",
+        "-1.0",
+        "1.0",
+        "-0.5",
+        "0.5",
+        "-1.5",
+        "1.5",
+        "-2.5",
+        "2.5",
+        "-3.0",
+        "3.0",
+        "-3.5",
+        "3.5",
+        "-3.000000238418579",
+        "-2.999999761581421",
+        "2.999999761581421",
+        "3.000000238418579",
+        "1.1754943508222875e-38",
+        "-1.1754943508222875e-38",
+        "3.4028234663852886e+38",
+        "-3.4028234663852886e+38",
+        "1.1920928955078125e-07",
+        "-1.1920928955078125e-07"
+      ],
+      "value_names": [
+        "pos_zero",
+        "neg_zero",
+        "nan",
+        "pos_inf",
+        "neg_inf",
+        "neg1",
+        "pos1",
+        "neg_half",
+        "pos_half",
+        "neg1p5",
+        "pos1p5",
+        "neg2p5",
+        "pos2p5",
+        "neg3",
+        "pos3",
+        "neg3p5",
+        "pos3p5",
+        "na_neg3_lo",
+        "na_neg3_hi",
+        "na_pos3_lo",
+        "na_pos3_hi",
+        "tiny",
+        "neg_tiny",
+        "max",
+        "neg_max",
+        "eps",
+        "neg_eps"
+      ],
+      "storage_guards": 1,
+      "special_checks": "hardswish(nan)=nan, hardswish(+inf)=+inf, hardswish(-inf)=nan, x<=-3 -> 0 (sign not enforced), x>=3 -> x, -3<x<3 -> x*(x+3)/6, |x| near zero within atol of 0, including nextafter(-3,+/-inf) and nextafter(3,+/-inf); flat + gapped-view layouts"
+    }
+  ],
+  "contract_rows": [
+    {
+      "case": "outplace_alias_and_input_untouched",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": 12,
+      "note": "output is a fresh dense tensor (contiguous where native F.hardswish is contiguous; dense non-contiguous allowed for dense transpose/channels-last); input bit-identical and metadata/gaps unchanged"
+    },
+    {
+      "case": "repeated_calls_no_cache",
+      "passed": true,
+      "error": null,
+      "calls_per_tensor": 2,
+      "distinct_tensors": 3,
+      "dtype_switch": true,
+      "refill_checked": true,
+      "refill_value": 1.5,
+      "refill_expected": 1.125,
+      "pointer_reuse_observed": true,
+      "pointer_reuse_attempts": 1,
+      "cross_dtype_pointer_reuse_observed": true
+    },
+    {
+      "case": "strided_gap_protection",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "layouts": 6,
+      "subcases": 18
+    },
+    {
+      "case": "special_values_and_boundaries",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "special_values": 27,
+      "boundary_ladder": 20,
+      "layouts": [
+        "flat",
+        "gapped-view"
+      ],
+      "note": "hardswish(nan)=nan, hardswish(+inf)=+inf, hardswish(-inf)=nan, x<=-3 -> 0 (+-0 accepted), x>=3 -> x, -3<x<3 -> x*(x+3)/6, |x| near zero within atol of 0; tolerance assert_close plus NaN mask, infinity mask and signed-infinity equality; delivered boundary ladder [-inf, -finfo.max, -3.5, -3, -2.5, -0., 0., 0.5, 2.5, 3., 3.5, finfo.max, +inf, nan] + nextafter(-3,+/-inf), -3, 3, nextafter(3,+/-inf) flat and through a gapped base[..., 0] view"
+    },
+    {
+      "case": "empty_and_scalar",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "empty_shapes": [
+        [
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "scalar_views": true,
+      "scalar_view_value": 1.5,
+      "scalar_view_expected": 1.125
+    },
+    {
+      "case": "storage_offset_and_alignment",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        15,
+        16,
+        31,
+        32
+      ],
+      "offset_2d": true,
+      "unaligned_strided": true
+    },
+    {
+      "case": "non_default_stream",
+      "passed": true,
+      "error": null,
+      "dtypes": 3,
+      "stream_ids": [
+        94777225241904,
+        94777225292464
+      ],
+      "stream_checks": 19,
+      "fresh_stream_per_call": true
+    },
+    {
+      "case": "baseline_sanity",
+      "passed": true,
+      "error": null,
+      "passed_by_baseline": {
+        "native_functional": 18,
+        "native_c_nn": 18,
+        "native_aten": 18,
+        "flag_gems": 18
+      },
+      "supported_by_baseline": {
+        "native_functional": 18,
+        "native_c_nn": 18,
+        "native_aten": 18,
+        "flag_gems": 18
+      },
+      "unsupported_by_baseline": {
+        "native_functional": 0,
+        "native_c_nn": 0,
+        "native_aten": 0,
+        "flag_gems": 0
+      },
+      "failed_by_baseline": {
+        "native_functional": 0,
+        "native_c_nn": 0,
+        "native_aten": 0,
+        "flag_gems": 0
+      },
+      "total": 18,
+      "flag_gems_official_passed": 18,
+      "flag_gems_official_total": 18,
+      "flag_gems_unsupported": 0,
+      "flag_gems_failed": 0,
+      "flag_gems_contiguous_passed": 12,
+      "flag_gems_contiguous_total": 12,
+      "flag_gems_noncontiguous_passed": 6,
+      "flag_gems_noncontiguous_unsupported": 0,
+      "flag_gems_noncontiguous_total": 6,
+      "flag_gems_spec_strided_passed": 9,
+      "flag_gems_spec_strided_unsupported": 0,
+      "flag_gems_spec_strided_total": 9,
+      "note": "All four pinned baseline pool entries (native_functional F.hardswish, native_c_nn torch._C._nn.hardswish, native_aten torch.ops.aten.hardswish, FlagGems 28edd388 hardswish) must pass all 18 official correctness cases under the out-of-place contract. Upstream FlagGems hardswish handles non-contiguous inputs via x.contiguous(), so all layouts are supported; all 12 timing cases are contiguous."
+    }
+  ],
+  "baseline_rows": {
+    "native_functional": [
+      {
+        "case_id": "hardswish-correctness-0",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-1",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-2",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-3",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-4",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-5",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-6",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-7",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-8",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-9",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-10",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-11",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-12",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-13",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-14",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-15",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-16",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-17",
+        "suite": "baseline_sanity",
+        "label": "native_functional",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      }
+    ],
+    "native_c_nn": [
+      {
+        "case_id": "hardswish-correctness-0",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-1",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-2",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-3",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-4",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-5",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-6",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-7",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-8",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-9",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-10",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-11",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-12",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-13",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-14",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-15",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-16",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-17",
+        "suite": "baseline_sanity",
+        "label": "native_c_nn",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      }
+    ],
+    "native_aten": [
+      {
+        "case_id": "hardswish-correctness-0",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-1",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-2",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-3",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-4",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-5",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-6",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-7",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-8",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-9",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-10",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-11",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-12",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-13",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-14",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-15",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-16",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-17",
+        "suite": "baseline_sanity",
+        "label": "native_aten",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      }
+    ],
+    "flag_gems": [
+      {
+        "case_id": "hardswish-correctness-0",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-1",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          2
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-2",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-3",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-4",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-5",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-6",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-7",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          2
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-8",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-9",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-10",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-11",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.015,
+          "rtol": 0.015,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-12",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-13",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          2
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-14",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-15",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-16",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 0,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": true,
+        "spec_strided": false,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      },
+      {
+        "case_id": "hardswish-correctness-17",
+        "suite": "baseline_sanity",
+        "label": "flag_gems",
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "required_matched_ratio": 1.0,
+          "equal_nan": true
+        },
+        "passed": true,
+        "storage_guards": 1,
+        "out_contiguous": true,
+        "out_dense": true,
+        "out_stride": [
+          9,
+          1
+        ],
+        "ref_contiguous": true,
+        "ref_stride": [
+          9,
+          1
+        ],
+        "input_contiguous": false,
+        "spec_strided": true,
+        "expected_unsupported": false,
+        "supported": true,
+        "status": "passed"
+      }
+    ]
+  },
+  "failed_cases": [],
+  "per_workload": [
+    {
+      "uuid": "hardswish-timing-0",
+      "phase": "timing",
+      "case": "hardswish-timing-0",
+      "status": "PASSED",
+      "speedup": 1.002933622708249,
+      "latency_ms": 0.006621151924133301,
+      "baseline_latency_ms": 0.006640575885772705,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.006667935848236084,
+        "native_c_nn": 0.006640575885772705,
+        "native_aten": 0.007607840061187744,
+        "flag_gems": 0.017237951278686523
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.007718239784240723,
+        "native_aten_out": 0.008226240158081054
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006598527908325195,
+        0.00660646390914917,
+        0.006614048004150391,
+        0.006616096019744873,
+        0.006621151924133301,
+        0.006626495838165283,
+        0.006632224082946777,
+        0.006633471965789795,
+        0.006708479881286621
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.006643904209136963,
+          0.006659999847412109,
+          0.006664703845977784,
+          0.006666399955749512,
+          0.006667935848236084,
+          0.006671840190887451,
+          0.006673503875732422,
+          0.006676703929901123,
+          0.006680416107177734
+        ],
+        "native_c_nn": [
+          0.006619264125823974,
+          0.006626783847808838,
+          0.006627039909362793,
+          0.006631392002105713,
+          0.006640575885772705,
+          0.006644927978515625,
+          0.006658080101013183,
+          0.006658783912658691,
+          0.006702591896057129
+        ],
+        "native_aten": [
+          0.0075556797981262205,
+          0.007575967788696289,
+          0.007591104030609131,
+          0.007604671955108643,
+          0.007607840061187744,
+          0.007620607852935791,
+          0.0076251840591430664,
+          0.007625984191894531,
+          0.007643519878387451
+        ],
+        "flag_gems": [
+          0.017144960403442384,
+          0.0172096004486084,
+          0.01721891212463379,
+          0.01723641586303711,
+          0.017237951278686523,
+          0.017242624282836915,
+          0.01725382423400879,
+          0.0173287353515625,
+          0.017342784881591796
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.007688064098358155,
+          0.0077132158279418946,
+          0.007714943885803223,
+          0.007715712070465088,
+          0.007718239784240723,
+          0.007721792221069336,
+          0.007722879886627197,
+          0.0077264318466186525,
+          0.007726719856262207
+        ],
+        "native_aten_out": [
+          0.008202752113342286,
+          0.008211551666259765,
+          0.00821491241455078,
+          0.00822435188293457,
+          0.008226240158081054,
+          0.00823043155670166,
+          0.00824182415008545,
+          0.008267135620117187,
+          0.008278911590576171
+        ]
+      },
+      "iters": 1000,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-1",
+      "phase": "timing",
+      "case": "hardswish-timing-1",
+      "status": "PASSED",
+      "speedup": 1.0059114135135219,
+      "latency_ms": 0.006647424221038818,
+      "baseline_latency_ms": 0.006686719894409179,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.006702591896057129,
+        "native_c_nn": 0.006686719894409179,
+        "native_aten": 0.007661248207092285,
+        "flag_gems": 0.01736857604980469
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.007801087856292724,
+        "native_aten_out": 0.008265151977539062
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006615488052368164,
+        0.006624383926391602,
+        0.006631487846374511,
+        0.006635327816009521,
+        0.006647424221038818,
+        0.006650559902191162,
+        0.00665772819519043,
+        0.006659071922302246,
+        0.00666758394241333
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.006673855781555176,
+          0.006686016082763672,
+          0.006688447952270507,
+          0.006695807933807373,
+          0.006702591896057129,
+          0.0067086081504821775,
+          0.006712831974029541,
+          0.006716159820556641,
+          0.006719679832458496
+        ],
+        "native_c_nn": [
+          0.006646975994110107,
+          0.006672575950622559,
+          0.00667577600479126,
+          0.006680768013000488,
+          0.006686719894409179,
+          0.006688255786895752,
+          0.006690303802490235,
+          0.006702208042144776,
+          0.006707583904266358
+        ],
+        "native_aten": [
+          0.007610496044158936,
+          0.007622911930084229,
+          0.007636991977691651,
+          0.007658751964569091,
+          0.007661248207092285,
+          0.007677055835723877,
+          0.0076991357803344726,
+          0.007700223922729493,
+          0.0077079682350158696
+        ],
+        "flag_gems": [
+          0.017308223724365236,
+          0.01734668731689453,
+          0.017349376678466796,
+          0.0173571834564209,
+          0.01736857604980469,
+          0.017552576065063476,
+          0.017583423614501954,
+          0.0175863037109375,
+          0.017696447372436523
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.00775980806350708,
+          0.007782144069671631,
+          0.0077968001365661625,
+          0.0077983360290527345,
+          0.007801087856292724,
+          0.007807104110717773,
+          0.007809023857116699,
+          0.007811071872711181,
+          0.007819519996643067
+        ],
+        "native_aten_out": [
+          0.008208319664001465,
+          0.008243776321411133,
+          0.00825119972229004,
+          0.008260160446166993,
+          0.008265151977539062,
+          0.008270976066589355,
+          0.00828262424468994,
+          0.00828384017944336,
+          0.008285247802734375
+        ]
+      },
+      "iters": 500,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-2",
+      "phase": "timing",
+      "case": "hardswish-timing-2",
+      "status": "PASSED",
+      "speedup": 1.010085958038226,
+      "latency_ms": 0.006250240206718445,
+      "baseline_latency_ms": 0.006313279867172241,
+      "baseline_name": "native_functional",
+      "baseline_latencies_ms": {
+        "native_functional": 0.006313279867172241,
+        "native_c_nn": 0.006490240097045899,
+        "native_aten": 0.007168639898300171,
+        "flag_gems": 0.017004799842834473
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.007008320093154908,
+        "native_aten_out": 0.007865599989891052
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.005570240020751953,
+        0.005689600110054016,
+        0.005693439841270447,
+        0.00585919976234436,
+        0.006250240206718445,
+        0.006615359783172608,
+        0.006672319769859314,
+        0.006743040084838867,
+        0.006749119758605957
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.00557919979095459,
+          0.005652160048484802,
+          0.005657920241355896,
+          0.005870400071144104,
+          0.006313279867172241,
+          0.00671455979347229,
+          0.00671455979347229,
+          0.006718400120735169,
+          0.006736000180244446
+        ],
+        "native_c_nn": [
+          0.005553600192070007,
+          0.0055622398853302,
+          0.005657600164413452,
+          0.0058969599008560185,
+          0.006490240097045899,
+          0.006668800115585327,
+          0.006700800061225891,
+          0.006714879870414734,
+          0.006803839802742005
+        ],
+        "native_aten": [
+          0.0064191997051239015,
+          0.00642687976360321,
+          0.006476160287857056,
+          0.00658079981803894,
+          0.007168639898300171,
+          0.0072665601968765255,
+          0.007276160120964051,
+          0.007314239740371704,
+          0.007331519722938538
+        ],
+        "flag_gems": [
+          0.01648128032684326,
+          0.016558400392532348,
+          0.01660159945487976,
+          0.01681663990020752,
+          0.017004799842834473,
+          0.017349120378494263,
+          0.017349120378494263,
+          0.017418559789657593,
+          0.01766528010368347
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.00664896011352539,
+          0.00666047990322113,
+          0.006662399768829346,
+          0.006908479928970337,
+          0.007008320093154908,
+          0.0074524801969528195,
+          0.007454079985618592,
+          0.0074566400051116945,
+          0.007469120025634765
+        ],
+        "native_aten_out": [
+          0.007284799814224243,
+          0.007323520183563232,
+          0.007376319766044617,
+          0.007447360157966614,
+          0.007865599989891052,
+          0.008349440097808837,
+          0.008375040292739867,
+          0.008426880240440368,
+          0.008432639837265015
+        ]
+      },
+      "iters": 100,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-3",
+      "phase": "timing",
+      "case": "hardswish-timing-3",
+      "status": "PASSED",
+      "speedup": 0.9963573635744222,
+      "latency_ms": 0.012884266177813212,
+      "baseline_latency_ms": 0.01283733348051707,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.012863999605178833,
+        "native_c_nn": 0.01283733348051707,
+        "native_aten": 0.012890666723251343,
+        "flag_gems": 0.01803093353907267
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.012925866246223449,
+        "native_aten_out": 0.012930132945378621
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.012844799955685934,
+        0.012863999605178833,
+        0.012872533003489176,
+        0.012873599926630655,
+        0.012884266177813212,
+        0.012894933422406515,
+        0.012903466820716858,
+        0.012921599547068278,
+        0.01332906683286031
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.012825600306193034,
+          0.012838400403658549,
+          0.012854400277137756,
+          0.01285653313000997,
+          0.012863999605178833,
+          0.012876799702644348,
+          0.012877866625785828,
+          0.012887466947237651,
+          0.01309440036614736
+        ],
+        "native_c_nn": [
+          0.012803199887275695,
+          0.012807466586430867,
+          0.012826666235923767,
+          0.012829867005348206,
+          0.01283733348051707,
+          0.012846933801968892,
+          0.012846933801968892,
+          0.012859732906023661,
+          0.012868266304334004
+        ],
+        "native_aten": [
+          0.012861866752306621,
+          0.01286720037460327,
+          0.012871467073758443,
+          0.012887466947237651,
+          0.012890666723251343,
+          0.012897066275278727,
+          0.012897066275278727,
+          0.012899200121561686,
+          0.013025066256523133
+        ],
+        "flag_gems": [
+          0.017895466089248656,
+          0.017926400899887084,
+          0.017992534240086875,
+          0.018026665846506754,
+          0.01803093353907267,
+          0.018102399508158364,
+          0.018122667074203493,
+          0.018189867337544758,
+          0.01992853283882141
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.012880000472068786,
+          0.012894933422406515,
+          0.0129013329744339,
+          0.01290559967358907,
+          0.012925866246223449,
+          0.012943999965985616,
+          0.01295360028743744,
+          0.012955733140309652,
+          0.01311360001564026
+        ],
+        "native_aten_out": [
+          0.012892799576123555,
+          0.0129120002190272,
+          0.0129120002190272,
+          0.012929067015647888,
+          0.012930132945378621,
+          0.012963199615478515,
+          0.012970667084058125,
+          0.012973866860071818,
+          0.013006933530171712
+        ]
+      },
+      "iters": 30,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-4",
+      "phase": "timing",
+      "case": "hardswish-timing-4",
+      "status": "PASSED",
+      "speedup": 1.0032814236002625,
+      "latency_ms": 0.0066312642097473146,
+      "baseline_latency_ms": 0.006653024196624756,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.006655935764312744,
+        "native_c_nn": 0.006653024196624756,
+        "native_aten": 0.007599391937255859,
+        "flag_gems": 0.017359136581420898
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.0076811199188232425,
+        "native_aten_out": 0.008196864128112793
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006612768173217773,
+        0.0066143999099731446,
+        0.006626848220825195,
+        0.006630496025085449,
+        0.0066312642097473146,
+        0.006637663841247559,
+        0.006658016204833984,
+        0.006718239784240723,
+        0.006782559871673584
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.006647776126861573,
+          0.006649343967437744,
+          0.006654304027557373,
+          0.0066557440757751465,
+          0.006655935764312744,
+          0.006659488201141358,
+          0.00666710376739502,
+          0.006672671794891357,
+          0.0066743998527526854
+        ],
+        "native_c_nn": [
+          0.006623392105102539,
+          0.0066367039680480956,
+          0.006637663841247559,
+          0.006643167972564697,
+          0.006653024196624756,
+          0.006658207893371582,
+          0.006664063930511475,
+          0.00667414379119873,
+          0.006679999828338623
+        ],
+        "native_aten": [
+          0.0075235838890075684,
+          0.007582623958587647,
+          0.007583680152893066,
+          0.007596447944641114,
+          0.007599391937255859,
+          0.007607295989990235,
+          0.0076111359596252445,
+          0.007620448112487793,
+          0.007632287979125976
+        ],
+        "flag_gems": [
+          0.017244895935058593,
+          0.01725382423400879,
+          0.01731497573852539,
+          0.0173450870513916,
+          0.017359136581420898,
+          0.01737436866760254,
+          0.017379007339477538,
+          0.017451263427734374,
+          0.017470848083496093
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.007634848117828369,
+          0.007654751777648926,
+          0.007667679786682129,
+          0.007677728176116943,
+          0.0076811199188232425,
+          0.007698368072509765,
+          0.007707007884979248,
+          0.007740608215332031,
+          0.007800704002380371
+        ],
+        "native_aten_out": [
+          0.00816767978668213,
+          0.008171232223510742,
+          0.008178688049316407,
+          0.008189472198486328,
+          0.008196864128112793,
+          0.008227199554443359,
+          0.008238656044006348,
+          0.008269696235656739,
+          0.0083123197555542
+        ]
+      },
+      "iters": 1000,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-5",
+      "phase": "timing",
+      "case": "hardswish-timing-5",
+      "status": "PASSED",
+      "speedup": 1.0051160273577746,
+      "latency_ms": 0.006454976081848145,
+      "baseline_latency_ms": 0.00648799991607666,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.00649510383605957,
+        "native_c_nn": 0.00648799991607666,
+        "native_aten": 0.007523647785186768,
+        "flag_gems": 0.01714739227294922
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.007559552192687989,
+        "native_aten_out": 0.008146176338195801
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.005538368225097656,
+        0.006155392169952392,
+        0.0064471039772033695,
+        0.006447423934936523,
+        0.006454976081848145,
+        0.006463103771209717,
+        0.006463488101959228,
+        0.006475135803222656,
+        0.006500351905822754
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.005637440204620361,
+          0.006435200214385987,
+          0.0064646401405334475,
+          0.006491775989532471,
+          0.00649510383605957,
+          0.006495744228363037,
+          0.00650822401046753,
+          0.006515200138092041,
+          0.006517183780670166
+        ],
+        "native_c_nn": [
+          0.005496128082275391,
+          0.006465536117553711,
+          0.0064702720642089845,
+          0.006481472015380859,
+          0.00648799991607666,
+          0.006491583824157715,
+          0.006497536182403564,
+          0.006498559951782227,
+          0.006499904155731201
+        ],
+        "native_aten": [
+          0.006486144065856934,
+          0.007502912044525146,
+          0.0075054078102111815,
+          0.007516928195953369,
+          0.007523647785186768,
+          0.007531392097473145,
+          0.0075326719284057615,
+          0.007538432121276855,
+          0.00754911994934082
+        ],
+        "flag_gems": [
+          0.016608959197998048,
+          0.017033599853515626,
+          0.017094079971313476,
+          0.017115392684936524,
+          0.01714739227294922,
+          0.01719161605834961,
+          0.017203392028808592,
+          0.017212799072265625,
+          0.017253631591796874
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.00661023998260498,
+          0.0066130561828613285,
+          0.00755731201171875,
+          0.007558015823364258,
+          0.007559552192687989,
+          0.007596479892730713,
+          0.007609407901763916,
+          0.007609920024871826,
+          0.007610559940338135
+        ],
+        "native_aten_out": [
+          0.0073062400817871095,
+          0.0075636482238769535,
+          0.008129856109619141,
+          0.008142271995544433,
+          0.008146176338195801,
+          0.008194496154785156,
+          0.008203840255737305,
+          0.008223487854003906,
+          0.008339903831481933
+        ]
+      },
+      "iters": 500,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-6",
+      "phase": "timing",
+      "case": "hardswish-timing-6",
+      "status": "PASSED",
+      "speedup": 1.0120182050062194,
+      "latency_ms": 0.006443520188331604,
+      "baseline_latency_ms": 0.006520959734916687,
+      "baseline_name": "native_functional",
+      "baseline_latencies_ms": {
+        "native_functional": 0.006520959734916687,
+        "native_c_nn": 0.006526399850845337,
+        "native_aten": 0.007253440022468567,
+        "flag_gems": 0.017500159740448
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.00742143988609314,
+        "native_aten_out": 0.008199679851531982
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006367679834365845,
+        0.006379200220108032,
+        0.006410560011863709,
+        0.006432639956474304,
+        0.006443520188331604,
+        0.006458879709243775,
+        0.006478719711303711,
+        0.006761279702186584,
+        0.007284799814224243
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.0064499199390411375,
+          0.006488000154495239,
+          0.006490560173988342,
+          0.006491519808769226,
+          0.006520959734916687,
+          0.006528319716453552,
+          0.006528639793395996,
+          0.006540799736976624,
+          0.006609920263290405
+        ],
+        "native_c_nn": [
+          0.006373440027236939,
+          0.006488639712333679,
+          0.006509760022163391,
+          0.006518399715423584,
+          0.006526399850845337,
+          0.006532160043716431,
+          0.006592000126838684,
+          0.00659712016582489,
+          0.007218559980392456
+        ],
+        "native_aten": [
+          0.007107200026512146,
+          0.007115839719772339,
+          0.00722495973110199,
+          0.0072358399629592896,
+          0.007253440022468567,
+          0.0072620797157287595,
+          0.007283520102500916,
+          0.0073043197393417355,
+          0.007325119972229004
+        ],
+        "flag_gems": [
+          0.01732223987579346,
+          0.017420480251312254,
+          0.01746016025543213,
+          0.01747231960296631,
+          0.017500159740448,
+          0.017500159740448,
+          0.01750208020210266,
+          0.017535680532455446,
+          0.018363200426101685
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.007287359833717346,
+          0.007292479872703552,
+          0.007311360239982605,
+          0.00737280011177063,
+          0.00742143988609314,
+          0.007427200078964234,
+          0.007443839907646179,
+          0.007522559762001038,
+          0.0075417602062225345
+        ],
+        "native_aten_out": [
+          0.008121280074119568,
+          0.008167359828948974,
+          0.008169280290603638,
+          0.008195840120315552,
+          0.008199679851531982,
+          0.008201919794082642,
+          0.008206080198287963,
+          0.008212159872055053,
+          0.008249279856681824
+        ]
+      },
+      "iters": 100,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-7",
+      "phase": "timing",
+      "case": "hardswish-timing-7",
+      "status": "PASSED",
+      "speedup": 0.9957882439082169,
+      "latency_ms": 0.012916266918182373,
+      "baseline_latency_ms": 0.012861866752306621,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.012870400150616964,
+        "native_c_nn": 0.012861866752306621,
+        "native_aten": 0.012876799702644348,
+        "flag_gems": 0.01809599995613098
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.01293226679166158,
+        "native_aten_out": 0.01295253336429596
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.012845866878827413,
+        0.012878933548927307,
+        0.012903466820716858,
+        0.012904533743858337,
+        0.012916266918182373,
+        0.012940800189971924,
+        0.012945066889127095,
+        0.012958932916323345,
+        0.013481600085894267
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.01283093293507894,
+          0.012844799955685934,
+          0.012844799955685934,
+          0.012861866752306621,
+          0.012870400150616964,
+          0.012873599926630655,
+          0.012875733772913615,
+          0.012882133324941,
+          0.013211733102798462
+        ],
+        "native_c_nn": [
+          0.012781866391499837,
+          0.012822399536768595,
+          0.012854400277137756,
+          0.012859732906023661,
+          0.012861866752306621,
+          0.012863999605178833,
+          0.012875733772913615,
+          0.012883200248082479,
+          0.012889599800109864
+        ],
+        "native_aten": [
+          0.012845866878827413,
+          0.012851199507713318,
+          0.0128629336754481,
+          0.012865066528320312,
+          0.012876799702644348,
+          0.012880000472068786,
+          0.012914133071899415,
+          0.012922666470209758,
+          0.01304639975229899
+        ],
+        "flag_gems": [
+          0.01781760056813558,
+          0.017870932817459106,
+          0.01798080007235209,
+          0.01808213392893473,
+          0.01809599995613098,
+          0.018153599898020425,
+          0.018199467658996583,
+          0.018580265839894614,
+          0.020824533700942994
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.012843733032544455,
+          0.012893866499265034,
+          0.0129013329744339,
+          0.012917332847913106,
+          0.01293226679166158,
+          0.01293333371480306,
+          0.012935466567675273,
+          0.012958932916323345,
+          0.013192533453305563
+        ],
+        "native_aten_out": [
+          0.012913067142168682,
+          0.0129311998685201,
+          0.012937600413958231,
+          0.012946133812268576,
+          0.01295253336429596,
+          0.01295253336429596,
+          0.012968533237775167,
+          0.012984533111254375,
+          0.013038933277130127
+        ]
+      },
+      "iters": 30,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-8",
+      "phase": "timing",
+      "case": "hardswish-timing-8",
+      "status": "PASSED",
+      "speedup": 1.0056724524135463,
+      "latency_ms": 0.006436704158782959,
+      "baseline_latency_ms": 0.00647321605682373,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.006478559970855713,
+        "native_c_nn": 0.00647321605682373,
+        "native_aten": 0.007422431945800782,
+        "flag_gems": 0.017275487899780274
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.007538943767547607,
+        "native_aten_out": 0.008133888244628906
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006388768196105957,
+        0.006395584106445313,
+        0.006424799919128418,
+        0.00643552017211914,
+        0.006436704158782959,
+        0.0064419198036193845,
+        0.006449120044708252,
+        0.00644982385635376,
+        0.006473440170288086
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.006470016002655029,
+          0.006470623970031738,
+          0.006474656105041504,
+          0.006477983951568603,
+          0.006478559970855713,
+          0.006490335941314697,
+          0.006490464210510254,
+          0.006494944095611572,
+          0.006507840156555176
+        ],
+        "native_c_nn": [
+          0.0064404158592224125,
+          0.0064676799774169924,
+          0.006468031883239746,
+          0.006472288131713867,
+          0.00647321605682373,
+          0.006478015899658203,
+          0.006478367805480957,
+          0.006478559970855713,
+          0.006493087768554688
+        ],
+        "native_aten": [
+          0.0074035201072692874,
+          0.00740940809249878,
+          0.007411968231201172,
+          0.007417119979858398,
+          0.007422431945800782,
+          0.007423327922821045,
+          0.0074551358222961425,
+          0.007472832202911377,
+          0.007473536014556885
+        ],
+        "flag_gems": [
+          0.017172447204589845,
+          0.017187040328979494,
+          0.017243871688842772,
+          0.017259584426879884,
+          0.017275487899780274,
+          0.017279392242431642,
+          0.01736000061035156,
+          0.01738431930541992,
+          0.017390176773071288
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.007516287803649903,
+          0.007531712055206299,
+          0.0075351037979125976,
+          0.007535552024841309,
+          0.007538943767547607,
+          0.007549248218536377,
+          0.007549312114715576,
+          0.007559360027313233,
+          0.007567808151245117
+        ],
+        "native_aten_out": [
+          0.008068960189819336,
+          0.008073984146118164,
+          0.008106111526489258,
+          0.008116127967834473,
+          0.008133888244628906,
+          0.008142111778259277,
+          0.008145631790161133,
+          0.008189056396484375,
+          0.008404352188110352
+        ]
+      },
+      "iters": 1000,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-9",
+      "phase": "timing",
+      "case": "hardswish-timing-9",
+      "status": "PASSED",
+      "speedup": 1.0100133651094922,
+      "latency_ms": 0.006423423767089844,
+      "baseline_latency_ms": 0.006487743854522705,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.0065112318992614744,
+        "native_c_nn": 0.006487743854522705,
+        "native_aten": 0.00755353593826294,
+        "flag_gems": 0.017294656753540038
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.00762886381149292,
+        "native_aten_out": 0.008201408386230468
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006389696121215821,
+        0.006396416187286377,
+        0.006401919841766358,
+        0.006409791946411133,
+        0.006423423767089844,
+        0.006436031818389892,
+        0.006440256118774414,
+        0.006455872058868408,
+        0.006467584133148193
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.0064897918701171875,
+          0.0065016961097717286,
+          0.006507584095001221,
+          0.006507775783538818,
+          0.0065112318992614744,
+          0.006518080234527588,
+          0.00652345609664917,
+          0.0065287680625915525,
+          0.006542592048645019
+        ],
+        "native_c_nn": [
+          0.006469056129455566,
+          0.006475840091705322,
+          0.006478400230407715,
+          0.006486591815948487,
+          0.006487743854522705,
+          0.006490303993225098,
+          0.006491775989532471,
+          0.0064967041015625,
+          0.006501760005950928
+        ],
+        "native_aten": [
+          0.007506879806518554,
+          0.007509632110595703,
+          0.00753657579421997,
+          0.007542208194732666,
+          0.00755353593826294,
+          0.0075548157691955565,
+          0.007556352138519287,
+          0.0075903358459472655,
+          0.0075907201766967775
+        ],
+        "flag_gems": [
+          0.017243520736694336,
+          0.017260160446166992,
+          0.01727097511291504,
+          0.017289344787597655,
+          0.017294656753540038,
+          0.017299264907836915,
+          0.017327999114990233,
+          0.017402240753173828,
+          0.017436031341552735
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.007608255863189697,
+          0.007613183975219727,
+          0.007620607852935791,
+          0.007625408172607422,
+          0.00762886381149292,
+          0.007632192134857178,
+          0.007634687900543213,
+          0.00764243221282959,
+          0.007670015811920166
+        ],
+        "native_aten_out": [
+          0.008185407638549805,
+          0.008194239616394042,
+          0.008195008277893066,
+          0.00820089626312256,
+          0.008201408386230468,
+          0.00821401596069336,
+          0.008215167999267577,
+          0.00822432041168213,
+          0.008228608131408691
+        ]
+      },
+      "iters": 500,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-10",
+      "phase": "timing",
+      "case": "hardswish-timing-10",
+      "status": "PASSED",
+      "speedup": 1.0089856929658445,
+      "latency_ms": 0.006445760130882263,
+      "baseline_latency_ms": 0.0065036797523498535,
+      "baseline_name": "native_c_nn",
+      "baseline_latencies_ms": {
+        "native_functional": 0.006524800062179565,
+        "native_c_nn": 0.0065036797523498535,
+        "native_aten": 0.007232000231742859,
+        "flag_gems": 0.017272640466690064
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.007360320091247558,
+        "native_aten_out": 0.008190400004386901
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.006403840184211731,
+        0.006415359973907471,
+        0.006436480283737183,
+        0.006445119976997375,
+        0.006445760130882263,
+        0.006466240286827087,
+        0.006524159908294678,
+        0.006524479985237122,
+        0.0065350401401519775
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.006477760076522827,
+          0.0065116798877716065,
+          0.006521599888801574,
+          0.006524479985237122,
+          0.006524800062179565,
+          0.006535999774932862,
+          0.006543359756469727,
+          0.006546239852905273,
+          0.006547840237617493
+        ],
+        "native_c_nn": [
+          0.0064547199010849,
+          0.0064934402704238895,
+          0.006494399905204773,
+          0.006498879790306091,
+          0.0065036797523498535,
+          0.006509760022163391,
+          0.006514559984207153,
+          0.006515200138092041,
+          0.006559360027313233
+        ],
+        "native_aten": [
+          0.007178559899330139,
+          0.007213119864463807,
+          0.007215039730072021,
+          0.007227200269699097,
+          0.007232000231742859,
+          0.007254080176353455,
+          0.0072553598880767825,
+          0.007256320118904114,
+          0.007266240119934082
+        ],
+        "flag_gems": [
+          0.017164160013198853,
+          0.017195520401000978,
+          0.017208640575408937,
+          0.017242239713668825,
+          0.017272640466690064,
+          0.01730847954750061,
+          0.017319999933242798,
+          0.017325439453125,
+          0.01789247989654541
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.007224000096321106,
+          0.007299200296401977,
+          0.007337279915809632,
+          0.007342720031738281,
+          0.007360320091247558,
+          0.0073705601692199705,
+          0.007391039729118348,
+          0.007393280267715454,
+          0.007412480115890503
+        ],
+        "native_aten_out": [
+          0.008125439882278443,
+          0.008145920038223266,
+          0.008162239789962769,
+          0.008170880079269409,
+          0.008190400004386901,
+          0.008196799755096436,
+          0.008243839740753173,
+          0.008271039724349975,
+          0.008299199938774109
+        ]
+      },
+      "iters": 100,
+      "rounds": 9
+    },
+    {
+      "uuid": "hardswish-timing-11",
+      "phase": "timing",
+      "case": "hardswish-timing-11",
+      "status": "PASSED",
+      "speedup": 1.007077430208962,
+      "latency_ms": 0.07294507026672363,
+      "baseline_latency_ms": 0.07346133391062419,
+      "baseline_name": "flag_gems",
+      "baseline_latencies_ms": {
+        "native_functional": 0.07379093170166015,
+        "native_c_nn": 0.07409813404083251,
+        "native_aten": 0.07411626974741618,
+        "flag_gems": 0.07346133391062419
+      },
+      "control_latencies_ms": {
+        "native_nn_module": 0.07426133155822753,
+        "native_aten_out": 0.07409599622090658
+      },
+      "log": "",
+      "candidate_trials_ms": [
+        0.07262720266977946,
+        0.0728063980738322,
+        0.0728063980738322,
+        0.07283946673075357,
+        0.07294507026672363,
+        0.0730400005976359,
+        0.07306239604949952,
+        0.07310933272043864,
+        0.07347626686096191
+      ],
+      "baseline_trials_ms": {
+        "native_functional": [
+          0.0732149362564087,
+          0.07340479691823323,
+          0.07373440265655518,
+          0.07374719778696696,
+          0.07379093170166015,
+          0.0738602638244629,
+          0.07396693229675293,
+          0.07399573326110839,
+          0.07412266731262207
+        ],
+        "native_c_nn": [
+          0.07376426855723063,
+          0.07377920150756836,
+          0.07384959856669109,
+          0.07392746607462565,
+          0.07409813404083251,
+          0.07414186795552571,
+          0.07416213353474935,
+          0.07418453693389893,
+          0.07472853660583496
+        ],
+        "native_aten": [
+          0.0739135980606079,
+          0.07402026653289795,
+          0.07409599622090658,
+          0.07410240173339844,
+          0.07411626974741618,
+          0.07412906487782796,
+          0.07417600154876709,
+          0.07419093449910481,
+          0.07432320117950439
+        ],
+        "flag_gems": [
+          0.07316160202026367,
+          0.0732863982518514,
+          0.07330986658732096,
+          0.07331519921620687,
+          0.07346133391062419,
+          0.07357652982076009,
+          0.07362453142801921,
+          0.07375040054321289,
+          0.07528213659922282
+        ]
+      },
+      "control_trials_ms": {
+        "native_nn_module": [
+          0.07391146818796794,
+          0.07412799994150797,
+          0.07415146827697754,
+          0.0741919994354248,
+          0.07426133155822753,
+          0.07432640393575032,
+          0.07435200214385987,
+          0.07443626721700032,
+          0.07461760044097901
+        ],
+        "native_aten_out": [
+          0.07383039792378744,
+          0.07383466561635335,
+          0.07395946979522705,
+          0.07409280141194662,
+          0.07409599622090658,
+          0.07413547039031983,
+          0.07416213353474935,
+          0.07416319847106934,
+          0.0743893305460612
+        ]
+      },
+      "iters": 30,
+      "rounds": 9
+    }
+  ],
+  "settings": {
+    "warmup_ms": 500,
+    "rounds": 9,
+    "iters_by_numel": {
+      "<=1024": 1000,
+      "<=65536": 500,
+      "<=1048576": 100,
+      "otherwise": 30
+    },
+    "timing_scope": "full Python call; batched CUDA-event span per call; median of 9 order-rotated rounds; equal 500 ms warmup per implementation",
+    "baseline_pool": "per-case min(native F.hardswish(x), native torch._C._nn.hardswish(x), native torch.ops.aten.hardswish(x), flag_gems 28edd388 hardswish(x))",
+    "control": "torch.nn.Hardswish()(x) and torch.ops.aten.hardswish.out(x, out=torch.empty_like(x)) (timed, excluded from baseline_ms)",
+    "layout_rule": "output must be a fresh dense (non-overlapping and dense) tensor; contiguous output required where native F.hardswish output is contiguous; exact stride equality not required",
+    "baseline_policy": "All four pinned baseline pool entries (native_functional F.hardswish, native_c_nn torch._C._nn.hardswish, native_aten torch.ops.aten.hardswish, FlagGems 28edd388 hardswish) must pass all 18 official correctness cases under the out-of-place contract. Upstream FlagGems hardswish handles non-contiguous inputs via x.contiguous(), so all layouts are supported; all 12 timing cases are contiguous."
+  },
+  "checks": {
+    "task_evaluate": {
+      "status": "passed"
+    },
+    "official": {
+      "passed": 18,
+      "total": 18,
+      "status": "passed"
+    },
+    "supplementary": {
+      "passed": 63,
+      "total": 63,
+      "status": "passed"
+    },
+    "contract": {
+      "passed": 8,
+      "total": 8,
+      "status": "passed"
+    },
+    "baseline_sanity": {
+      "status": "passed",
+      "passed": 72,
+      "total": 72,
+      "supported_passed": 72,
+      "unsupported": 0,
+      "failed": 0,
+      "by_baseline": {
+        "native_functional": {
+          "passed": 18,
+          "total": 18,
+          "supported_passed": 18,
+          "unsupported": 0,
+          "failed": 0,
+          "input_contiguous_passed": 12,
+          "input_contiguous_total": 12,
+          "input_noncontiguous_supported_passed": 6,
+          "input_noncontiguous_unsupported": 0,
+          "input_noncontiguous_total": 6,
+          "spec_strided_supported_passed": 9,
+          "spec_strided_unsupported": 0,
+          "spec_strided_total": 9
+        },
+        "native_c_nn": {
+          "passed": 18,
+          "total": 18,
+          "supported_passed": 18,
+          "unsupported": 0,
+          "failed": 0,
+          "input_contiguous_passed": 12,
+          "input_contiguous_total": 12,
+          "input_noncontiguous_supported_passed": 6,
+          "input_noncontiguous_unsupported": 0,
+          "input_noncontiguous_total": 6,
+          "spec_strided_supported_passed": 9,
+          "spec_strided_unsupported": 0,
+          "spec_strided_total": 9
+        },
+        "native_aten": {
+          "passed": 18,
+          "total": 18,
+          "supported_passed": 18,
+          "unsupported": 0,
+          "failed": 0,
+          "input_contiguous_passed": 12,
+          "input_contiguous_total": 12,
+          "input_noncontiguous_supported_passed": 6,
+          "input_noncontiguous_unsupported": 0,
+          "input_noncontiguous_total": 6,
+          "spec_strided_supported_passed": 9,
+          "spec_strided_unsupported": 0,
+          "spec_strided_total": 9
+        },
+        "flag_gems": {
+          "passed": 18,
+          "total": 18,
+          "supported_passed": 18,
+          "unsupported": 0,
+          "failed": 0,
+          "input_contiguous_passed": 12,
+          "input_contiguous_total": 12,
+          "input_noncontiguous_supported_passed": 6,
+          "input_noncontiguous_unsupported": 0,
+          "input_noncontiguous_total": 6,
+          "spec_strided_supported_passed": 9,
+          "spec_strided_unsupported": 0,
+          "spec_strided_total": 9
+        }
+      },
+      "policy": "All four pinned baseline pool entries (native_functional F.hardswish, native_c_nn torch._C._nn.hardswish, native_aten torch.ops.aten.hardswish, FlagGems 28edd388 hardswish) must pass all 18 official correctness cases under the out-of-place contract. Upstream FlagGems hardswish handles non-contiguous inputs via x.contiguous(), so all layouts are supported; all 12 timing cases are contiguous."
+    }
+  },
+  "reason": "All frozen correctness, supplementary and contract checks passed; all four pinned baseline pool entries (native_functional F.hardswish, native_c_nn torch._C._nn.hardswish, native_aten torch.ops.aten.hardswish, FlagGems 28edd388 hardswish) passed all 18 official cases; all 12 timing cases were measured against the per-case minimum of the 4-entry baseline pool.",
+  "recorded_at": "2026-12-30T10:51:49Z"
+}

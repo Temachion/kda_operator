@@ -1,0 +1,52 @@
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+torch 2.14.1+cu130 cuda 13.0 triton n/a
+COMPILED {"shape": [1024], "dtype": "float16", "numel": 1024, "compile_first_call_s": 2.375, "bit_identical_to_native": true, "max_abs_diff_vs_native": 0.0}
+USDT:2026-12-30 17:16:26 1942189:1942189 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:16:26 1942189:1942189 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 17:16:26 1942189:1942189 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:16:26 1942189:1942189 SyncActivityProfilerHandler.cpp:46] profiler_stop
+KERNELS compile: ['triton_poi_fused_hardswish_0']
+KERNELS native: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+PAIR [1024] float16: native_event=8.381us compile_event=27.274us ratio=3.254 delta=18.893us | native_host=8.307us compile_host=27.136us ratio=3.267
+COMPILED {"shape": [1048576], "dtype": "float16", "numel": 1048576, "compile_first_call_s": 0.115, "bit_identical_to_native": true, "max_abs_diff_vs_native": 0.0}
+USDT:2026-12-30 17:16:27 1942189:1942189 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:16:27 1942189:1942189 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 17:16:27 1942189:1942189 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:16:27 1942189:1942189 SyncActivityProfilerHandler.cpp:46] profiler_stop
+KERNELS compile: ['triton_poi_fused_hardswish_0']
+KERNELS native: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+PAIR [1048576] float16: native_event=8.584us compile_event=30.147us ratio=3.512 delta=21.563us | native_host=8.374us compile_host=29.597us ratio=3.534
+COMPILED {"shape": [4096, 4096], "dtype": "float16", "numel": 16777216, "compile_first_call_s": 0.175, "bit_identical_to_native": true, "max_abs_diff_vs_native": 0.0}
+USDT:2026-12-30 17:16:27 1942189:1942189 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:16:27 1942189:1942189 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 17:16:27 1942189:1942189 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:16:27 1942189:1942189 SyncActivityProfilerHandler.cpp:46] profiler_stop
+KERNELS compile: ['triton_poi_fused_hardswish_0']
+KERNELS native: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)']
+PAIR [4096, 4096] float16: native_event=12.812us compile_event=33.455us ratio=2.611 delta=20.643us | native_host=8.33us compile_host=32.335us ratio=3.882
+COMPILED {"shape": [4096, 4096], "dtype": "float32", "numel": 16777216, "compile_first_call_s": 0.062, "bit_identical_to_native": true, "max_abs_diff_vs_native": 0.0}
+USDT:2026-12-30 17:16:28 1942189:1942189 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:16:28 1942189:1942189 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-30 17:16:28 1942189:1942189 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-30 17:16:28 1942189:1942189 SyncActivityProfilerHandler.cpp:46] profiler_stop
+KERNELS compile: ['triton_poi_fused_hardswish_0']
+KERNELS native: ['void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)']
+PAIR [4096, 4096] float32: native_event=73.669us compile_event=71.469us ratio=0.97 delta=-2.2us | native_host=8.301us compile_host=31.948us ratio=3.849
+WROTE /tmp/hardswish_probe/torch_compile_probe_run3.json

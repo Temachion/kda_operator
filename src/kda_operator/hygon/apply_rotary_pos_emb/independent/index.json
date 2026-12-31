@@ -1,0 +1,7 @@
+[
+  {
+    "file": "cand_7c_evaluate.json",
+    "origin": "experiments/apply-rotary-pos-emb-bw1000/verify-sota/runs/cand_7c_evaluate/result.json",
+    "sha256": "4a4ea1c0b04f6bf25d6c100b24e0114d5120fe79fdc57b7c1a0a2d54a9b09f2b"
+  }
+]

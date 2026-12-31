@@ -71,6 +71,12 @@ def verify_snapshot(directory):
         manifest = read_json(directory / "task-manifest.json")
         for entry in manifest["files"]:
             assert meta["files"][entry["path"]] == entry["sha256"]
+    independent = directory / "independent"
+    if independent.is_dir():
+        for entry in read_json(independent / "index.json"):
+            path = independent / entry["file"]
+            assert sha256(path) == entry["sha256"]
+            checked_score(meta, read_json(path))
     if meta["replay"] == "native":
         request = read_json(directory / "request.json")
         source, = request["implementation"]["sources"]

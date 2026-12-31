@@ -1,0 +1,8 @@
+$ <device_python> -c "<inspect torch._C cudnn bindings>"
+torch 2.14.1+cu130 cuda 13.0 cudnn_version 92400
+torch._C cudnn attrs: ['_can_use_cudnn_attention', '_cuda_get_cudnn_benchmark_limit', '_cuda_set_cudnn_benchmark_limit', '_cudnn', '_cudnn_clear_dropout_state', '_cudnn_set_conv_benchmark_empty_cache', '_get_cudnn_allow_tf32', '_get_cudnn_batch_norm_reserve_space_size', '_get_cudnn_benchmark', '_get_cudnn_depthwise_kernel', '_get_cudnn_deterministic', '_get_cudnn_enabled', '_get_cudnn_sdp_enabled', '_has_cudnn', '_set_cudnn_allow_tf32', '_set_cudnn_benchmark', '_set_cudnn_depthwise_kernel', '_set_cudnn_deterministic', '_set_cudnn_enabled', '_set_sdp_use_cudnn']
+torch._C._cudnn attrs: ['RNNMode', 'getCompileVersion', 'getRuntimeVersion', 'getVersionInt', 'is_cuda']
+python module 'cudnn': None
+python module 'cudnn_frontend': None
+python module 'cudnn_convolution': None
+installed nvidia/cudnn dists: ['nvidia-cudnn-cu13==9.24.0.43']

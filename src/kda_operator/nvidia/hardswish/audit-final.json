@@ -1,0 +1,119 @@
+{
+  "evidence_verified": true,
+  "backend": "nvidia",
+  "reference_kind": "pytorch",
+  "rows": [
+    {
+      "operator": "hardswish",
+      "source_sha256": "5f3613caff3d9a34bd292df167274a72f7060c43c828f94d9a504907ed4f1520",
+      "full_passed": true,
+      "formal_cases": 12,
+      "geo_mean": 1.0052581494196775,
+      "accepted": true,
+      "checks": {
+        "task_evaluate": {
+          "status": "passed"
+        },
+        "official": {
+          "passed": 18,
+          "total": 18,
+          "status": "passed"
+        },
+        "supplementary": {
+          "passed": 63,
+          "total": 63,
+          "status": "passed"
+        },
+        "contract": {
+          "passed": 8,
+          "total": 8,
+          "status": "passed"
+        },
+        "baseline_sanity": {
+          "status": "passed",
+          "passed": 72,
+          "total": 72,
+          "supported_passed": 72,
+          "unsupported": 0,
+          "failed": 0,
+          "by_baseline": {
+            "native_functional": {
+              "passed": 18,
+              "total": 18,
+              "supported_passed": 18,
+              "unsupported": 0,
+              "failed": 0,
+              "input_contiguous_passed": 12,
+              "input_contiguous_total": 12,
+              "input_noncontiguous_supported_passed": 6,
+              "input_noncontiguous_unsupported": 0,
+              "input_noncontiguous_total": 6,
+              "spec_strided_supported_passed": 9,
+              "spec_strided_unsupported": 0,
+              "spec_strided_total": 9
+            },
+            "native_c_nn": {
+              "passed": 18,
+              "total": 18,
+              "supported_passed": 18,
+              "unsupported": 0,
+              "failed": 0,
+              "input_contiguous_passed": 12,
+              "input_contiguous_total": 12,
+              "input_noncontiguous_supported_passed": 6,
+              "input_noncontiguous_unsupported": 0,
+              "input_noncontiguous_total": 6,
+              "spec_strided_supported_passed": 9,
+              "spec_strided_unsupported": 0,
+              "spec_strided_total": 9
+            },
+            "native_aten": {
+              "passed": 18,
+              "total": 18,
+              "supported_passed": 18,
+              "unsupported": 0,
+              "failed": 0,
+              "input_contiguous_passed": 12,
+              "input_contiguous_total": 12,
+              "input_noncontiguous_supported_passed": 6,
+              "input_noncontiguous_unsupported": 0,
+              "input_noncontiguous_total": 6,
+              "spec_strided_supported_passed": 9,
+              "spec_strided_unsupported": 0,
+              "spec_strided_total": 9
+            },
+            "flag_gems": {
+              "passed": 18,
+              "total": 18,
+              "supported_passed": 18,
+              "unsupported": 0,
+              "failed": 0,
+              "input_contiguous_passed": 12,
+              "input_contiguous_total": 12,
+              "input_noncontiguous_supported_passed": 6,
+              "input_noncontiguous_unsupported": 0,
+              "input_noncontiguous_total": 6,
+              "spec_strided_supported_passed": 9,
+              "spec_strided_unsupported": 0,
+              "spec_strided_total": 9
+            }
+          },
+          "policy": "All four pinned baseline pool entries (native_functional F.hardswish, native_c_nn torch._C._nn.hardswish, native_aten torch.ops.aten.hardswish, FlagGems 28edd388 hardswish) must pass all 18 official correctness cases under the out-of-place contract. Upstream FlagGems hardswish handles non-contiguous inputs via x.contiguous(), so all layouts are supported; all 12 timing cases are contiguous."
+        }
+      },
+      "task": {
+        "path": "/home/songpl/orca/projects/kda/tasks/hardswish_rtx5090/task.json"
+      }
+    }
+  ],
+  "command": [
+    "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+    "eval.py",
+    "evaluate",
+    "--source",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/hardswish-20261230-stage2/formal-5f3613caff3d/candidate.py",
+    "--output",
+    "/home/songpl/orca/projects/kda/runs-rtx5090/hardswish-20261230-stage2/formal-5f3613caff3d/evaluation"
+  ],
+  "log": "/home/songpl/orca/projects/kda/runs-rtx5090/hardswish-20261230-stage2/formal-5f3613caff3d/evaluation/command.log"
+}

@@ -1,0 +1,66 @@
+Upstream FlagGems import failure evidence
+=========================================
+Intent: reproduce standalone `import flag_gems` in the evaluation venv with
+PYTHONPATH pointing at the pinned FlagGems src. No packages were installed.
+
+Command:
+  cd /tmp && PYTHONPATH=/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python -c "import flag_gems"
+
+Exit code: 1
+
+--- stdout ---
+[INFO] : FlagGems Unsupported GPU arch NVIDIA GeForce RTX 5090 specialization
+
+--- stderr (verbatim) ---
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/__init__.py", line 25, in <module>
+    from flag_gems.fused import *  # noqa: F403
+  File "/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/fused/__init__.py", line 16, in <module>
+    from flag_gems.fused.add_rms_norm import add_rms_norm
+  File "/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/fused/add_rms_norm.py", line 25, in <module>
+    from flag_gems.utils import libentry
+  File "/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/utils/__init__.py", line 15, in <module>
+    from flag_gems.utils.libentry import libentry, libtuner
+  File "/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/utils/libentry.py", line 75, in <module>
+    from flag_gems.utils.models import PersistantModel, SQLPersistantModel
+  File "/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/utils/models/__init__.py", line 16, in <module>
+    from .sql import SQLPersistantModel
+  File "/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems/src/flag_gems/utils/models/sql.py", line 32, in <module>
+    import sqlalchemy
+ModuleNotFoundError: No module named 'sqlalchemy'
+
+--- interpretation ---
+* The only import error is: ModuleNotFoundError: No module named 'sqlalchemy'
+  raised at src/flag_gems/utils/models/sql.py:32, reached through
+  flag_gems/__init__.py -> flag_gems.fused -> ... -> flag_gems.utils.libentry
+  -> flag_gems.utils.models.sql.
+* sqlalchemy is an optional dependency of the package registry and is not
+  installed in the evaluation venv; it was intentionally NOT installed
+  (no installations are allowed for this task).
+* The nvidia_cutlass_dsl .pth traceback lines above are a harmless pre-existing
+  venv site-packages warning, unrelated to FlagGems.
+* stdout also prints: '[INFO] : FlagGems Unsupported GPU arch NVIDIA GeForce
+  RTX 5090 specialization' from flag_gems/runtime/backend/__init__.py:199
+  (RTX 5090 sm_120 is not in the pinned FlagGems NVIDIA ARCH_MAP); the import
+  still fails later on sqlalchemy before that matters.
+* Therefore baseline.py never imports flag_gems; flag_gems_baseline.py is a
+  self-contained verbatim transcription of src/flag_gems/ops/hardswish.py.

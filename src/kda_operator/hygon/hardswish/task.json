@@ -1,0 +1,52 @@
+{
+  "schema": "hgkda.task/v1",
+  "operator": "hardswish",
+  "source": "starter.py",
+  "backend": "dcu",
+  "gate": "strict_triton",
+  "reference": {
+    "kind": "dcu_hardswish__pytorch_v1",
+    "path": "reference.py"
+  },
+  "threshold": 1.0,
+  "baseline": {
+    "score": 1.0,
+    "label": "min(native torch 2.9.0 torch._C._nn.hardswish ATen HIP/CUDA hardswish kernel full-call, FlagGems 5.4.0 hardswish full-call) on Hygon BW1000",
+    "reference_kind": "dcu_hardswish__best_of_native_torch_flag_gems_5.4.0",
+    "path": "baseline.py"
+  },
+  "preflight": {
+    "command": [
+      "python3",
+      "remote_eval.py",
+      "preflight",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "preflight.json",
+    "timeout_seconds": 3600
+  },
+  "evaluate": {
+    "command": [
+      "python3",
+      "remote_eval.py",
+      "evaluate",
+      "--source",
+      "{source}",
+      "--output",
+      "{output}"
+    ],
+    "result": "result.json",
+    "formal_cases": 12,
+    "timeout_seconds": 7200
+  },
+  "snapshot": {
+    "exclude": [
+      "provenance",
+      "__pycache__",
+      "step_exec"
+    ]
+  }
+}

@@ -1,0 +1,3686 @@
+{
+  "schema": "hgkda.hardswish_provenance.native_entries_probe/v1",
+  "operator": "hardswish",
+  "task": "/home/songpl/orca/projects/kda/tasks/hardswish_rtx5090",
+  "generated_at_utc": "2026-12-30T09:20:07+00:00",
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "cudnn_version": 92400,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "device_capability": [
+      12,
+      0
+    ],
+    "python": "3.10.12",
+    "triton": "3.8.0",
+    "nvidia_cudnn_cu13_dist": "9.24.0.43",
+    "device_python": "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/bin/python",
+    "ncu": "/usr/local/NVIDIA-Nsight-Compute-2026.3/ncu"
+  },
+  "baseline_pool": {
+    "reference_kind": "rtx5090_best_of_native_hardswish_entries_and_flag_gems_hardswish",
+    "baseline": "min(native torch 2.14.1+cu130 F.hardswish(x), torch._C._nn.hardswish(x), torch.ops.aten.hardswish(x) ATen CUDA hardswish_kernel_cuda full-calls, FlagGems 28edd388 hardswish full-call) on RTX 5090 (cuDNN 9.24 has no hardswish primitive or PyTorch binding)",
+    "pool_entries": [
+      "native_functional = F.hardswish(x)",
+      "native_c_nn = torch._C._nn.hardswish(x)",
+      "native_aten = torch.ops.aten.hardswish(x)",
+      "flag_gems = FlagGems 28edd388 hardswish full-call (self-contained transcription; not probed here)"
+    ],
+    "control_only_entries": [
+      "native_nn_module = torch.nn.Hardswish()(x)",
+      "native_aten_out = torch.ops.aten.hardswish.out(x, out=empty_like(x))"
+    ],
+    "vendor_counterpart": "ATen CUDA hardswish_kernel_cuda (vectorized_elementwise_kernel<4, hardswish_kernel...>); cuDNN 9.24 has no hardswish primitive or PyTorch binding",
+    "fairness": {
+      "contract": "out-of-place; returns a freshly allocated dense tensor; x not mutated; output does not alias x",
+      "timing_cases": 12,
+      "timing_cases_contiguous": true,
+      "tolerances": {
+        "float16": {
+          "atol": 0.015,
+          "rtol": 0.015
+        },
+        "bfloat16": {
+          "atol": 0.015,
+          "rtol": 0.015
+        },
+        "float32": {
+          "atol": 0.0001,
+          "rtol": 0.0001
+        }
+      },
+      "equal_nan": true,
+      "required_matched_ratio": 1.0,
+      "dtypes": [
+        "float16",
+        "bfloat16",
+        "float32"
+      ],
+      "timing_shapes": [
+        [
+          1024
+        ],
+        [
+          65536
+        ],
+        [
+          1048576
+        ],
+        [
+          4096,
+          4096
+        ]
+      ]
+    }
+  },
+  "method": {
+    "device": "cuda",
+    "shapes": [
+      [
+        1024
+      ],
+      [
+        65536
+      ],
+      [
+        1048576
+      ],
+      [
+        4096,
+        4096
+      ]
+    ],
+    "dtypes": [
+      "float16",
+      "bfloat16",
+      "float32"
+    ],
+    "entries": {
+      "native_functional": "F.hardswish(x)",
+      "native_c_nn": "torch._C._nn.hardswish(x)",
+      "native_aten": "torch.ops.aten.hardswish(x)",
+      "native_nn_module": "torch.nn.Hardswish()(x)",
+      "native_aten_out": "torch.ops.aten.hardswish.out(x, out=empty_like(x))"
+    },
+    "baseline_pool_entries": [
+      "native_functional",
+      "native_c_nn",
+      "native_aten"
+    ],
+    "control_only_entries": [
+      "native_nn_module",
+      "native_aten_out"
+    ],
+    "timing_primary": "cuda_event_batched_us: batched CUDA-event elapsed / iters over 9 rounds, median across rounds; same convention as eval.py interleaved_timing (iters = 1000/500/100/30 for <=1024, <=65536, <=1048576, >1048576 elements).",
+    "timing_secondary": "host_loop_us: perf_counter around an iters-call CPU loop (CUDA dispatch + launch, one synchronize after the loop), median of 9 rounds; informational.",
+    "warmup_ms": 100,
+    "rounds": 9,
+    "iters_by_shape": {
+      "1024": 1000,
+      "65536": 500,
+      "1048576": 100,
+      "4096x4096": 30
+    },
+    "order_rotation": "entry order rotated each round (round_index % n_entries), like eval.py",
+    "note": "probe timings are informational only; final baseline minima come from the trusted evaluator, not this probe. Small (<1us) native entry ordering is near measurement noise; see _winner_* variability across shapes/dtypes."
+  },
+  "dispatch": {
+    "summary": "All native out-of-place entries dispatch to the same ATen CUDA kernel (vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel...>); no cuDNN kernel is ever launched. Observed kernel name includes the torch 2.14.1 lambda chain {lambda()#1}::{lambda()#3}::{lambda(c10::Half)#1} (or ::{lambda(float)#1} for fp32); the expected '...::{lambda(c10::Half)#1}' shape matches this observed name.",
+    "kernel_names_by_case": [
+      {
+        "tag": "native_functional:1024:float16",
+        "input": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_functional",
+        "expr": "F.hardswish(x)"
+      },
+      {
+        "tag": "native_c_nn:1024:float16",
+        "input": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_c_nn",
+        "expr": "torch._C._nn.hardswish(x)"
+      },
+      {
+        "tag": "native_aten:1024:float16",
+        "input": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_aten",
+        "expr": "torch.ops.aten.hardswish(x)"
+      },
+      {
+        "tag": "native_nn_module:1024:float16",
+        "input": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_nn_module",
+        "expr": "torch.nn.Hardswish()(x)"
+      },
+      {
+        "tag": "native_aten_out:1024:float16",
+        "input": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_aten_out",
+        "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))"
+      },
+      {
+        "tag": "native_functional:1048576:float16",
+        "input": {
+          "shape": [
+            1048576
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_functional",
+        "expr": "F.hardswish(x)"
+      },
+      {
+        "tag": "native_c_nn:1048576:float16",
+        "input": {
+          "shape": [
+            1048576
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_c_nn",
+        "expr": "torch._C._nn.hardswish(x)"
+      },
+      {
+        "tag": "native_aten:1048576:float16",
+        "input": {
+          "shape": [
+            1048576
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_aten",
+        "expr": "torch.ops.aten.hardswish(x)"
+      },
+      {
+        "tag": "native_nn_module:1048576:float16",
+        "input": {
+          "shape": [
+            1048576
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_nn_module",
+        "expr": "torch.nn.Hardswish()(x)"
+      },
+      {
+        "tag": "native_aten_out:1048576:float16",
+        "input": {
+          "shape": [
+            1048576
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_aten_out",
+        "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))"
+      },
+      {
+        "tag": "native_functional:4096x4096:float16",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_functional",
+        "expr": "F.hardswish(x)"
+      },
+      {
+        "tag": "native_c_nn:4096x4096:float16",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_c_nn",
+        "expr": "torch._C._nn.hardswish(x)"
+      },
+      {
+        "tag": "native_aten:4096x4096:float16",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_aten",
+        "expr": "torch.ops.aten.hardswish(x)"
+      },
+      {
+        "tag": "native_nn_module:4096x4096:float16",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_nn_module",
+        "expr": "torch.nn.Hardswish()(x)"
+      },
+      {
+        "tag": "native_aten_out:4096x4096:float16",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float16"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_aten_out",
+        "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))"
+      },
+      {
+        "tag": "native_functional:4096x4096:float32",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_functional",
+        "expr": "F.hardswish(x)"
+      },
+      {
+        "tag": "native_c_nn:4096x4096:float32",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_c_nn",
+        "expr": "torch._C._nn.hardswish(x)"
+      },
+      {
+        "tag": "native_aten:4096x4096:float32",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_aten",
+        "expr": "torch.ops.aten.hardswish(x)"
+      },
+      {
+        "tag": "native_nn_module:4096x4096:float32",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_nn_module",
+        "expr": "torch.nn.Hardswish()(x)"
+      },
+      {
+        "tag": "native_aten_out:4096x4096:float32",
+        "input": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        "num_cuda_kernel_events": 3,
+        "cuda_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+        ],
+        "all_events_same_kernel": true,
+        "entry": "native_aten_out",
+        "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))"
+      }
+    ],
+    "bit_identity": {
+      "all_bit_identical": true,
+      "cases": [
+        {
+          "shape": [
+            1024
+          ],
+          "dtype": "float16",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "dtype": "float16",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "dtype": "bfloat16",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "dtype": "bfloat16",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            65536
+          ],
+          "dtype": "float16",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            65536
+          ],
+          "dtype": "float16",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            65536
+          ],
+          "dtype": "bfloat16",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            65536
+          ],
+          "dtype": "bfloat16",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            65536
+          ],
+          "dtype": "float32",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            65536
+          ],
+          "dtype": "float32",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1048576
+          ],
+          "dtype": "float16",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1048576
+          ],
+          "dtype": "float16",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1048576
+          ],
+          "dtype": "bfloat16",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1048576
+          ],
+          "dtype": "bfloat16",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1048576
+          ],
+          "dtype": "float32",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            1048576
+          ],
+          "dtype": "float32",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "float16",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "float16",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "bfloat16",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "bfloat16",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "float32",
+          "special": false,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        },
+        {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "float32",
+          "special": true,
+          "bit_identical_functional_vs_aten": true,
+          "bit_identical_functional_vs_c_nn": true,
+          "bit_identical_functional_vs_nn_module": true,
+          "bit_identical_functional_vs_aten_out": true
+        }
+      ]
+    }
+  },
+  "native_entry_timings": {
+    "1024": {
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "iters": 1000,
+      "float16": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.231,
+            "min_us": 8.176,
+            "max_us": 8.269,
+            "samples_us": [
+              8.269,
+              8.242,
+              8.228,
+              8.229,
+              8.176,
+              8.224,
+              8.234,
+              8.231,
+              8.25
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.228,
+            "min_us": 8.117,
+            "max_us": 8.282,
+            "samples_us": [
+              8.266,
+              8.117,
+              8.151,
+              8.211,
+              8.282,
+              8.233,
+              8.228,
+              8.203,
+              8.233
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.121,
+            "min_us": 8.063,
+            "max_us": 8.154,
+            "samples_us": [
+              8.121,
+              8.154,
+              8.13,
+              8.107,
+              8.063,
+              8.124,
+              8.145,
+              8.098,
+              8.118
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.115,
+            "min_us": 8.025,
+            "max_us": 8.156,
+            "samples_us": [
+              8.13,
+              8.156,
+              8.1,
+              8.061,
+              8.025,
+              8.116,
+              8.089,
+              8.115,
+              8.118
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.934,
+            "min_us": 8.919,
+            "max_us": 9.015,
+            "samples_us": [
+              9.015,
+              8.959,
+              8.927,
+              8.929,
+              8.958,
+              8.97,
+              8.934,
+              8.919,
+              8.932
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.949,
+            "min_us": 8.911,
+            "max_us": 8.991,
+            "samples_us": [
+              8.991,
+              8.986,
+              8.911,
+              8.957,
+              8.949,
+              8.964,
+              8.948,
+              8.927,
+              8.949
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.054,
+            "min_us": 9.023,
+            "max_us": 9.115,
+            "samples_us": [
+              9.115,
+              9.073,
+              9.042,
+              9.028,
+              9.072,
+              9.054,
+              9.079,
+              9.023,
+              9.043
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.077,
+            "min_us": 9.033,
+            "max_us": 9.087,
+            "samples_us": [
+              9.071,
+              9.078,
+              9.053,
+              9.033,
+              9.063,
+              9.077,
+              9.086,
+              9.087,
+              9.08
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.072,
+            "min_us": 10.001,
+            "max_us": 10.139,
+            "samples_us": [
+              10.072,
+              10.05,
+              10.113,
+              10.076,
+              10.001,
+              10.139,
+              10.093,
+              10.01,
+              10.01
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.034,
+            "min_us": 9.989,
+            "max_us": 10.066,
+            "samples_us": [
+              10.058,
+              10.001,
+              10.066,
+              10.027,
+              10.035,
+              10.034,
+              10.053,
+              9.989,
+              10.008
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.231,
+          "native_c_nn": 8.121,
+          "native_aten": 8.934
+        },
+        "_pool_min_us": {
+          "native_functional": 8.176,
+          "native_c_nn": 8.063,
+          "native_aten": 8.919
+        }
+      },
+      "bfloat16": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.254,
+            "min_us": 8.205,
+            "max_us": 8.311,
+            "samples_us": [
+              8.311,
+              8.278,
+              8.264,
+              8.254,
+              8.238,
+              8.264,
+              8.205,
+              8.244,
+              8.242
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.23,
+            "min_us": 8.201,
+            "max_us": 8.291,
+            "samples_us": [
+              8.291,
+              8.23,
+              8.23,
+              8.242,
+              8.236,
+              8.256,
+              8.201,
+              8.213,
+              8.221
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.133,
+            "min_us": 8.08,
+            "max_us": 8.164,
+            "samples_us": [
+              8.162,
+              8.144,
+              8.124,
+              8.133,
+              8.127,
+              8.164,
+              8.142,
+              8.08,
+              8.099
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.108,
+            "min_us": 8.09,
+            "max_us": 8.193,
+            "samples_us": [
+              8.193,
+              8.127,
+              8.104,
+              8.108,
+              8.186,
+              8.158,
+              8.108,
+              8.102,
+              8.09
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.993,
+            "min_us": 8.947,
+            "max_us": 9.012,
+            "samples_us": [
+              8.997,
+              9.012,
+              8.958,
+              8.947,
+              8.996,
+              8.993,
+              8.978,
+              8.995,
+              8.985
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.978,
+            "min_us": 8.933,
+            "max_us": 9.026,
+            "samples_us": [
+              8.979,
+              9.026,
+              8.967,
+              8.97,
+              8.978,
+              9.001,
+              8.974,
+              8.933,
+              8.983
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.104,
+            "min_us": 9.075,
+            "max_us": 9.225,
+            "samples_us": [
+              9.12,
+              9.118,
+              9.089,
+              9.082,
+              9.118,
+              9.225,
+              9.075,
+              9.093,
+              9.104
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.107,
+            "min_us": 9.069,
+            "max_us": 9.134,
+            "samples_us": [
+              9.107,
+              9.134,
+              9.099,
+              9.128,
+              9.127,
+              9.087,
+              9.069,
+              9.096,
+              9.108
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.09,
+            "min_us": 10.055,
+            "max_us": 10.139,
+            "samples_us": [
+              10.139,
+              10.09,
+              10.07,
+              10.086,
+              10.097,
+              10.123,
+              10.09,
+              10.055,
+              10.07
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.078,
+            "min_us": 10.058,
+            "max_us": 10.142,
+            "samples_us": [
+              10.142,
+              10.078,
+              10.058,
+              10.075,
+              10.08,
+              10.107,
+              10.059,
+              10.068,
+              10.082
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.254,
+          "native_c_nn": 8.133,
+          "native_aten": 8.993
+        },
+        "_pool_min_us": {
+          "native_functional": 8.205,
+          "native_c_nn": 8.08,
+          "native_aten": 8.947
+        }
+      },
+      "float32": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.214,
+            "min_us": 8.184,
+            "max_us": 8.312,
+            "samples_us": [
+              8.26,
+              8.216,
+              8.186,
+              8.222,
+              8.312,
+              8.194,
+              8.202,
+              8.184,
+              8.214
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.202,
+            "min_us": 8.162,
+            "max_us": 8.241,
+            "samples_us": [
+              8.241,
+              8.21,
+              8.182,
+              8.208,
+              8.202,
+              8.195,
+              8.218,
+              8.188,
+              8.162
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.122,
+            "min_us": 8.023,
+            "max_us": 8.155,
+            "samples_us": [
+              8.119,
+              8.122,
+              8.133,
+              8.13,
+              8.155,
+              8.137,
+              8.102,
+              8.107,
+              8.023
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.125,
+            "min_us": 8.036,
+            "max_us": 8.46,
+            "samples_us": [
+              8.127,
+              8.125,
+              8.096,
+              8.149,
+              8.16,
+              8.115,
+              8.46,
+              8.097,
+              8.036
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.918,
+            "min_us": 8.902,
+            "max_us": 8.964,
+            "samples_us": [
+              8.964,
+              8.914,
+              8.941,
+              8.926,
+              8.902,
+              8.95,
+              8.918,
+              8.911,
+              8.902
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.913,
+            "min_us": 8.711,
+            "max_us": 8.96,
+            "samples_us": [
+              8.913,
+              8.711,
+              8.96,
+              8.918,
+              8.93,
+              8.93,
+              8.9,
+              8.905,
+              8.864
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.08,
+            "min_us": 9.033,
+            "max_us": 9.108,
+            "samples_us": [
+              9.08,
+              9.108,
+              9.063,
+              9.062,
+              9.044,
+              9.085,
+              9.101,
+              9.096,
+              9.033
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.073,
+            "min_us": 9.042,
+            "max_us": 9.104,
+            "samples_us": [
+              9.071,
+              9.044,
+              9.042,
+              9.077,
+              9.073,
+              9.087,
+              9.057,
+              9.104,
+              9.073
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 1000,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.076,
+            "min_us": 9.952,
+            "max_us": 10.099,
+            "samples_us": [
+              10.077,
+              10.051,
+              10.099,
+              10.089,
+              10.076,
+              10.084,
+              10.031,
+              10.048,
+              9.952
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.057,
+            "min_us": 9.952,
+            "max_us": 10.119,
+            "samples_us": [
+              10.049,
+              10.055,
+              10.119,
+              10.049,
+              10.073,
+              10.07,
+              10.057,
+              10.094,
+              9.952
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.214,
+          "native_c_nn": 8.122,
+          "native_aten": 8.918
+        },
+        "_pool_min_us": {
+          "native_functional": 8.184,
+          "native_c_nn": 8.023,
+          "native_aten": 8.902
+        }
+      }
+    },
+    "65536": {
+      "shape": [
+        65536
+      ],
+      "numel": 65536,
+      "iters": 500,
+      "float16": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.215,
+            "min_us": 8.18,
+            "max_us": 8.314,
+            "samples_us": [
+              8.314,
+              8.258,
+              8.195,
+              8.18,
+              8.186,
+              8.254,
+              8.206,
+              8.215,
+              8.218
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.205,
+            "min_us": 8.167,
+            "max_us": 8.304,
+            "samples_us": [
+              8.304,
+              8.233,
+              8.174,
+              8.167,
+              8.189,
+              8.257,
+              8.181,
+              8.205,
+              8.213
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.097,
+            "min_us": 8.023,
+            "max_us": 8.144,
+            "samples_us": [
+              8.144,
+              8.023,
+              8.075,
+              8.097,
+              8.084,
+              8.114,
+              8.072,
+              8.098,
+              8.098
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.085,
+            "min_us": 8.034,
+            "max_us": 8.121,
+            "samples_us": [
+              8.036,
+              8.034,
+              8.118,
+              8.085,
+              8.101,
+              8.052,
+              8.049,
+              8.097,
+              8.121
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.961,
+            "min_us": 8.87,
+            "max_us": 9.034,
+            "samples_us": [
+              8.961,
+              8.934,
+              8.998,
+              9.034,
+              8.996,
+              8.95,
+              8.87,
+              8.939,
+              8.98
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.933,
+            "min_us": 8.874,
+            "max_us": 9.005,
+            "samples_us": [
+              9.005,
+              8.933,
+              8.973,
+              9.002,
+              8.984,
+              8.874,
+              8.88,
+              8.88,
+              8.933
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.047,
+            "min_us": 8.994,
+            "max_us": 9.143,
+            "samples_us": [
+              9.036,
+              9.143,
+              9.103,
+              9.023,
+              9.063,
+              9.051,
+              9.007,
+              9.047,
+              8.994
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.042,
+            "min_us": 8.99,
+            "max_us": 9.129,
+            "samples_us": [
+              9.08,
+              9.129,
+              9.042,
+              8.99,
+              9.031,
+              9.048,
+              9.023,
+              9.042,
+              9.015
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.08,
+            "min_us": 10.011,
+            "max_us": 10.159,
+            "samples_us": [
+              10.129,
+              10.159,
+              10.11,
+              10.095,
+              10.031,
+              10.08,
+              10.021,
+              10.065,
+              10.011
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.023,
+            "min_us": 9.989,
+            "max_us": 10.115,
+            "samples_us": [
+              10.076,
+              10.115,
+              10.111,
+              10.062,
+              10.023,
+              9.998,
+              10.01,
+              9.989,
+              10.01
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.215,
+          "native_c_nn": 8.097,
+          "native_aten": 8.961
+        },
+        "_pool_min_us": {
+          "native_functional": 8.18,
+          "native_c_nn": 8.023,
+          "native_aten": 8.87
+        }
+      },
+      "bfloat16": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.255,
+            "min_us": 8.197,
+            "max_us": 8.295,
+            "samples_us": [
+              8.206,
+              8.255,
+              8.268,
+              8.261,
+              8.295,
+              8.245,
+              8.234,
+              8.261,
+              8.197
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.236,
+            "min_us": 8.171,
+            "max_us": 8.286,
+            "samples_us": [
+              8.171,
+              8.236,
+              8.286,
+              8.188,
+              8.244,
+              8.261,
+              8.263,
+              8.218,
+              8.229
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.125,
+            "min_us": 8.083,
+            "max_us": 8.182,
+            "samples_us": [
+              8.083,
+              8.115,
+              8.125,
+              8.159,
+              8.168,
+              8.182,
+              8.133,
+              8.123,
+              8.085
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.139,
+            "min_us": 8.103,
+            "max_us": 8.162,
+            "samples_us": [
+              8.103,
+              8.133,
+              8.155,
+              8.112,
+              8.162,
+              8.159,
+              8.139,
+              8.142,
+              8.111
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.963,
+            "min_us": 8.925,
+            "max_us": 8.982,
+            "samples_us": [
+              8.964,
+              8.932,
+              8.98,
+              8.982,
+              8.959,
+              8.963,
+              8.971,
+              8.934,
+              8.925
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.941,
+            "min_us": 8.914,
+            "max_us": 9.007,
+            "samples_us": [
+              8.945,
+              8.933,
+              8.914,
+              8.935,
+              8.963,
+              8.919,
+              9.007,
+              9.007,
+              8.941
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.089,
+            "min_us": 9.019,
+            "max_us": 9.13,
+            "samples_us": [
+              9.072,
+              9.019,
+              9.102,
+              9.029,
+              9.102,
+              9.13,
+              9.097,
+              9.089,
+              9.06
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.081,
+            "min_us": 9.029,
+            "max_us": 10.863,
+            "samples_us": [
+              9.049,
+              10.863,
+              9.096,
+              9.029,
+              9.11,
+              9.081,
+              9.092,
+              9.047,
+              9.069
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.046,
+            "min_us": 9.98,
+            "max_us": 10.1,
+            "samples_us": [
+              10.027,
+              10.048,
+              10.052,
+              10.023,
+              10.028,
+              10.046,
+              9.98,
+              10.1,
+              10.047
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.022,
+            "min_us": 9.979,
+            "max_us": 10.099,
+            "samples_us": [
+              10.049,
+              9.979,
+              9.987,
+              10.009,
+              10.022,
+              10.036,
+              10.009,
+              10.047,
+              10.099
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.255,
+          "native_c_nn": 8.125,
+          "native_aten": 8.963
+        },
+        "_pool_min_us": {
+          "native_functional": 8.197,
+          "native_c_nn": 8.083,
+          "native_aten": 8.925
+        }
+      },
+      "float32": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.184,
+            "min_us": 8.141,
+            "max_us": 8.237,
+            "samples_us": [
+              8.237,
+              8.235,
+              8.162,
+              8.201,
+              8.226,
+              8.176,
+              8.144,
+              8.184,
+              8.141
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.156,
+            "min_us": 8.111,
+            "max_us": 8.236,
+            "samples_us": [
+              8.204,
+              8.236,
+              8.156,
+              8.148,
+              8.139,
+              8.185,
+              8.139,
+              8.111,
+              8.159
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.086,
+            "min_us": 8.032,
+            "max_us": 8.175,
+            "samples_us": [
+              8.175,
+              8.115,
+              8.051,
+              8.093,
+              8.092,
+              8.074,
+              8.086,
+              8.05,
+              8.032
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.059,
+            "min_us": 7.994,
+            "max_us": 8.143,
+            "samples_us": [
+              8.143,
+              8.132,
+              8.059,
+              8.067,
+              8.08,
+              8.056,
+              8.026,
+              7.994,
+              8.058
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.961,
+            "min_us": 8.881,
+            "max_us": 9.064,
+            "samples_us": [
+              8.962,
+              8.948,
+              9.064,
+              8.994,
+              8.975,
+              8.961,
+              8.942,
+              8.922,
+              8.881
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.936,
+            "min_us": 8.882,
+            "max_us": 9.014,
+            "samples_us": [
+              8.938,
+              8.952,
+              8.882,
+              8.918,
+              8.955,
+              8.91,
+              8.936,
+              9.014,
+              8.924
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.023,
+            "min_us": 8.998,
+            "max_us": 9.088,
+            "samples_us": [
+              9.088,
+              9.076,
+              9.023,
+              9.022,
+              9.04,
+              9.072,
+              9.006,
+              9.017,
+              8.998
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.034,
+            "min_us": 8.993,
+            "max_us": 9.099,
+            "samples_us": [
+              9.099,
+              9.055,
+              8.993,
+              9.062,
+              9.039,
+              9.034,
+              9.013,
+              9.014,
+              9.005
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 500,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.007,
+            "min_us": 9.981,
+            "max_us": 10.074,
+            "samples_us": [
+              10.001,
+              10.039,
+              9.981,
+              10.008,
+              10.006,
+              10.007,
+              10.005,
+              10.014,
+              10.074
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.979,
+            "min_us": 9.948,
+            "max_us": 10.087,
+            "samples_us": [
+              9.979,
+              10.032,
+              9.96,
+              9.984,
+              9.971,
+              9.948,
+              9.991,
+              9.956,
+              10.087
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.184,
+          "native_c_nn": 8.086,
+          "native_aten": 8.961
+        },
+        "_pool_min_us": {
+          "native_functional": 8.141,
+          "native_c_nn": 8.032,
+          "native_aten": 8.881
+        }
+      }
+    },
+    "1048576": {
+      "shape": [
+        1048576
+      ],
+      "numel": 1048576,
+      "iters": 100,
+      "float16": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.474,
+            "min_us": 8.367,
+            "max_us": 8.554,
+            "samples_us": [
+              8.513,
+              8.367,
+              8.474,
+              8.464,
+              8.436,
+              8.469,
+              8.483,
+              8.554,
+              8.539
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.409,
+            "min_us": 8.316,
+            "max_us": 8.51,
+            "samples_us": [
+              8.51,
+              8.428,
+              8.484,
+              8.444,
+              8.393,
+              8.385,
+              8.409,
+              8.318,
+              8.316
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.366,
+            "min_us": 8.317,
+            "max_us": 8.481,
+            "samples_us": [
+              8.335,
+              8.357,
+              8.317,
+              8.333,
+              8.366,
+              8.41,
+              8.441,
+              8.444,
+              8.481
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.311,
+            "min_us": 8.274,
+            "max_us": 8.416,
+            "samples_us": [
+              8.409,
+              8.416,
+              8.409,
+              8.367,
+              8.311,
+              8.285,
+              8.28,
+              8.274,
+              8.279
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.153,
+            "min_us": 9.116,
+            "max_us": 9.275,
+            "samples_us": [
+              9.147,
+              9.134,
+              9.116,
+              9.145,
+              9.153,
+              9.228,
+              9.266,
+              9.217,
+              9.275
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.201,
+            "min_us": 9.07,
+            "max_us": 9.401,
+            "samples_us": [
+              9.235,
+              9.244,
+              9.248,
+              9.201,
+              9.19,
+              9.073,
+              9.07,
+              9.113,
+              9.401
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.332,
+            "min_us": 9.216,
+            "max_us": 9.38,
+            "samples_us": [
+              9.284,
+              9.216,
+              9.332,
+              9.271,
+              9.328,
+              9.353,
+              9.341,
+              9.379,
+              9.38
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.313,
+            "min_us": 9.127,
+            "max_us": 9.703,
+            "samples_us": [
+              9.319,
+              9.352,
+              9.333,
+              9.31,
+              9.313,
+              9.703,
+              9.206,
+              9.201,
+              9.127
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.234,
+            "min_us": 10.186,
+            "max_us": 10.349,
+            "samples_us": [
+              10.212,
+              10.192,
+              10.234,
+              10.186,
+              10.22,
+              10.247,
+              10.298,
+              10.349,
+              10.344
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.193,
+            "min_us": 10.103,
+            "max_us": 10.306,
+            "samples_us": [
+              10.306,
+              10.289,
+              10.242,
+              10.193,
+              10.227,
+              10.171,
+              10.151,
+              10.103,
+              10.11
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.474,
+          "native_c_nn": 8.366,
+          "native_aten": 9.153
+        },
+        "_pool_min_us": {
+          "native_functional": 8.367,
+          "native_c_nn": 8.317,
+          "native_aten": 9.116
+        }
+      },
+      "bfloat16": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.45,
+            "min_us": 8.38,
+            "max_us": 8.603,
+            "samples_us": [
+              8.603,
+              8.544,
+              8.45,
+              8.485,
+              8.514,
+              8.446,
+              8.38,
+              8.387,
+              8.399
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.417,
+            "min_us": 8.345,
+            "max_us": 8.905,
+            "samples_us": [
+              8.38,
+              8.345,
+              8.368,
+              8.379,
+              8.905,
+              8.417,
+              8.483,
+              8.481,
+              8.453
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.386,
+            "min_us": 8.314,
+            "max_us": 8.468,
+            "samples_us": [
+              8.448,
+              8.468,
+              8.379,
+              8.386,
+              8.342,
+              8.396,
+              8.4,
+              8.314,
+              8.347
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.321,
+            "min_us": 8.257,
+            "max_us": 8.385,
+            "samples_us": [
+              8.27,
+              8.257,
+              8.263,
+              8.321,
+              8.308,
+              8.364,
+              8.342,
+              8.385,
+              8.35
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.148,
+            "min_us": 9.014,
+            "max_us": 9.315,
+            "samples_us": [
+              9.315,
+              9.274,
+              9.267,
+              9.128,
+              9.014,
+              9.061,
+              9.148,
+              9.099,
+              9.188
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.124,
+            "min_us": 9.038,
+            "max_us": 9.219,
+            "samples_us": [
+              9.072,
+              9.038,
+              9.074,
+              9.075,
+              9.219,
+              9.124,
+              9.184,
+              9.157,
+              9.194
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.282,
+            "min_us": 9.193,
+            "max_us": 9.44,
+            "samples_us": [
+              9.44,
+              9.416,
+              9.391,
+              9.347,
+              9.282,
+              9.193,
+              9.24,
+              9.22,
+              9.228
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.308,
+            "min_us": 9.154,
+            "max_us": 9.384,
+            "samples_us": [
+              9.211,
+              9.185,
+              9.246,
+              9.154,
+              9.325,
+              9.344,
+              9.318,
+              9.308,
+              9.384
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.243,
+            "min_us": 10.146,
+            "max_us": 10.414,
+            "samples_us": [
+              10.414,
+              10.321,
+              10.294,
+              10.328,
+              10.231,
+              10.228,
+              10.243,
+              10.146,
+              10.241
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.237,
+            "min_us": 10.124,
+            "max_us": 10.342,
+            "samples_us": [
+              10.342,
+              10.198,
+              10.17,
+              10.191,
+              10.124,
+              10.275,
+              10.31,
+              10.237,
+              10.301
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.45,
+          "native_c_nn": 8.386,
+          "native_aten": 9.148
+        },
+        "_pool_min_us": {
+          "native_functional": 8.38,
+          "native_c_nn": 8.314,
+          "native_aten": 9.014
+        }
+      },
+      "float32": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.665,
+            "min_us": 8.617,
+            "max_us": 8.876,
+            "samples_us": [
+              8.876,
+              8.681,
+              8.617,
+              8.717,
+              8.621,
+              8.624,
+              8.699,
+              8.665,
+              8.618
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.662,
+            "min_us": 8.522,
+            "max_us": 8.71,
+            "samples_us": [
+              8.563,
+              8.522,
+              8.563,
+              8.578,
+              8.67,
+              8.669,
+              8.71,
+              8.662,
+              8.664
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 8.419,
+            "min_us": 8.358,
+            "max_us": 8.605,
+            "samples_us": [
+              8.589,
+              8.572,
+              8.419,
+              8.358,
+              8.418,
+              8.434,
+              8.402,
+              8.605,
+              8.405
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.453,
+            "min_us": 8.34,
+            "max_us": 8.536,
+            "samples_us": [
+              8.429,
+              8.403,
+              8.34,
+              8.344,
+              8.494,
+              8.453,
+              8.536,
+              8.532,
+              8.453
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.09,
+            "min_us": 8.935,
+            "max_us": 9.274,
+            "samples_us": [
+              9.274,
+              9.27,
+              9.125,
+              8.935,
+              9.073,
+              9.056,
+              9.053,
+              9.09,
+              9.194
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.133,
+            "min_us": 9.049,
+            "max_us": 9.198,
+            "samples_us": [
+              9.125,
+              9.133,
+              9.049,
+              9.052,
+              9.136,
+              9.167,
+              9.16,
+              9.198,
+              9.087
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 9.28,
+            "min_us": 9.157,
+            "max_us": 9.668,
+            "samples_us": [
+              9.336,
+              9.356,
+              9.323,
+              9.668,
+              9.28,
+              9.157,
+              9.221,
+              9.198,
+              9.246
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.301,
+            "min_us": 9.195,
+            "max_us": 9.342,
+            "samples_us": [
+              9.195,
+              9.206,
+              9.202,
+              9.232,
+              9.301,
+              9.342,
+              9.303,
+              9.328,
+              9.304
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 100,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 10.158,
+            "min_us": 10.071,
+            "max_us": 10.309,
+            "samples_us": [
+              10.309,
+              10.221,
+              10.071,
+              10.247,
+              10.112,
+              10.083,
+              10.098,
+              10.17,
+              10.158
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.153,
+            "min_us": 10.14,
+            "max_us": 10.234,
+            "samples_us": [
+              10.147,
+              10.234,
+              10.153,
+              10.226,
+              10.145,
+              10.175,
+              10.153,
+              10.209,
+              10.14
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 8.665,
+          "native_c_nn": 8.419,
+          "native_aten": 9.09
+        },
+        "_pool_min_us": {
+          "native_functional": 8.617,
+          "native_c_nn": 8.358,
+          "native_aten": 8.935
+        }
+      }
+    },
+    "4096x4096": {
+      "shape": [
+        4096,
+        4096
+      ],
+      "numel": 16777216,
+      "iters": 30,
+      "float16": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.613,
+            "min_us": 12.553,
+            "max_us": 12.748,
+            "samples_us": [
+              12.748,
+              12.619,
+              12.553,
+              12.586,
+              12.657,
+              12.593,
+              12.572,
+              12.613,
+              12.618
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.156,
+            "min_us": 7.98,
+            "max_us": 8.273,
+            "samples_us": [
+              8.273,
+              8.079,
+              8.237,
+              8.19,
+              7.98,
+              8.071,
+              8.219,
+              8.0,
+              8.156
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.599,
+            "min_us": 12.567,
+            "max_us": 12.625,
+            "samples_us": [
+              12.581,
+              12.608,
+              12.599,
+              12.618,
+              12.587,
+              12.613,
+              12.567,
+              12.582,
+              12.625
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 7.968,
+            "min_us": 7.802,
+            "max_us": 8.256,
+            "samples_us": [
+              8.256,
+              7.824,
+              7.923,
+              7.802,
+              7.968,
+              8.028,
+              8.176,
+              7.961,
+              8.13
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.643,
+            "min_us": 12.612,
+            "max_us": 12.723,
+            "samples_us": [
+              12.723,
+              12.655,
+              12.66,
+              12.631,
+              12.639,
+              12.649,
+              12.643,
+              12.612,
+              12.639
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.896,
+            "min_us": 8.752,
+            "max_us": 9.015,
+            "samples_us": [
+              8.752,
+              8.928,
+              8.992,
+              8.838,
+              9.015,
+              8.925,
+              8.867,
+              8.818,
+              8.896
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.653,
+            "min_us": 12.633,
+            "max_us": 12.724,
+            "samples_us": [
+              12.724,
+              12.659,
+              12.643,
+              12.643,
+              12.655,
+              12.653,
+              12.633,
+              12.652,
+              12.668
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.941,
+            "min_us": 8.79,
+            "max_us": 9.272,
+            "samples_us": [
+              8.998,
+              9.085,
+              8.952,
+              8.79,
+              8.868,
+              8.869,
+              8.83,
+              8.941,
+              9.272
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.693,
+            "min_us": 12.666,
+            "max_us": 12.752,
+            "samples_us": [
+              12.683,
+              12.679,
+              12.722,
+              12.738,
+              12.666,
+              12.693,
+              12.693,
+              12.752,
+              12.713
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.964,
+            "min_us": 9.786,
+            "max_us": 10.192,
+            "samples_us": [
+              10.192,
+              9.786,
+              9.79,
+              9.964,
+              10.137,
+              9.932,
+              10.061,
+              10.008,
+              9.944
+            ]
+          }
+        },
+        "_winner_median": "native_c_nn",
+        "_winner_min": "native_functional",
+        "_pool_median_us": {
+          "native_functional": 12.613,
+          "native_c_nn": 12.599,
+          "native_aten": 12.643
+        },
+        "_pool_min_us": {
+          "native_functional": 12.553,
+          "native_c_nn": 12.567,
+          "native_aten": 12.612
+        }
+      },
+      "bfloat16": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.598,
+            "min_us": 12.571,
+            "max_us": 12.74,
+            "samples_us": [
+              12.74,
+              12.596,
+              12.58,
+              12.571,
+              12.58,
+              12.598,
+              12.627,
+              12.618,
+              12.608
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.194,
+            "min_us": 8.05,
+            "max_us": 8.234,
+            "samples_us": [
+              8.208,
+              8.213,
+              8.234,
+              8.059,
+              8.05,
+              8.167,
+              8.147,
+              8.194,
+              8.215
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.614,
+            "min_us": 12.553,
+            "max_us": 12.637,
+            "samples_us": [
+              12.626,
+              12.606,
+              12.603,
+              12.553,
+              12.622,
+              12.621,
+              12.637,
+              12.614,
+              12.583
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.079,
+            "min_us": 7.886,
+            "max_us": 8.213,
+            "samples_us": [
+              8.079,
+              8.092,
+              7.963,
+              8.108,
+              8.213,
+              8.137,
+              7.886,
+              7.997,
+              8.054
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.658,
+            "min_us": 12.627,
+            "max_us": 12.719,
+            "samples_us": [
+              12.719,
+              12.675,
+              12.655,
+              12.676,
+              12.647,
+              12.643,
+              12.658,
+              12.677,
+              12.627
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.937,
+            "min_us": 8.772,
+            "max_us": 9.157,
+            "samples_us": [
+              9.157,
+              8.847,
+              8.913,
+              9.035,
+              8.937,
+              8.772,
+              8.948,
+              9.043,
+              8.835
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.673,
+            "min_us": 12.641,
+            "max_us": 12.738,
+            "samples_us": [
+              12.738,
+              12.683,
+              12.687,
+              12.673,
+              12.695,
+              12.641,
+              12.659,
+              12.667,
+              12.643
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.921,
+            "min_us": 8.84,
+            "max_us": 9.136,
+            "samples_us": [
+              8.921,
+              8.84,
+              8.944,
+              9.03,
+              8.854,
+              8.971,
+              9.136,
+              8.917,
+              8.864
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 12.685,
+            "min_us": 12.634,
+            "max_us": 12.75,
+            "samples_us": [
+              12.717,
+              12.657,
+              12.695,
+              12.634,
+              12.695,
+              12.685,
+              12.75,
+              12.652,
+              12.652
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 9.957,
+            "min_us": 9.801,
+            "max_us": 10.101,
+            "samples_us": [
+              9.801,
+              9.995,
+              10.101,
+              10.028,
+              9.957,
+              10.084,
+              9.802,
+              9.811,
+              9.903
+            ]
+          }
+        },
+        "_winner_median": "native_functional",
+        "_winner_min": "native_c_nn",
+        "_pool_median_us": {
+          "native_functional": 12.598,
+          "native_c_nn": 12.614,
+          "native_aten": 12.658
+        },
+        "_pool_min_us": {
+          "native_functional": 12.571,
+          "native_c_nn": 12.553,
+          "native_aten": 12.627
+        }
+      },
+      "float32": {
+        "native_functional": {
+          "expr": "F.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 74.24,
+            "min_us": 73.159,
+            "max_us": 74.769,
+            "samples_us": [
+              74.769,
+              74.307,
+              74.329,
+              73.159,
+              74.244,
+              74.24,
+              73.574,
+              73.487,
+              73.819
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.135,
+            "min_us": 7.972,
+            "max_us": 8.365,
+            "samples_us": [
+              8.365,
+              8.135,
+              8.274,
+              8.17,
+              8.231,
+              8.058,
+              8.098,
+              7.972,
+              8.117
+            ]
+          }
+        },
+        "native_c_nn": {
+          "expr": "torch._C._nn.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 74.242,
+            "min_us": 73.571,
+            "max_us": 74.641,
+            "samples_us": [
+              74.549,
+              74.384,
+              74.641,
+              74.242,
+              74.351,
+              73.879,
+              73.571,
+              74.226,
+              73.746
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 7.999,
+            "min_us": 7.862,
+            "max_us": 8.079,
+            "samples_us": [
+              8.04,
+              7.862,
+              8.072,
+              7.952,
+              7.97,
+              8.079,
+              8.073,
+              7.999,
+              7.924
+            ]
+          }
+        },
+        "native_aten": {
+          "expr": "torch.ops.aten.hardswish(x)",
+          "in_baseline_pool": true,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 74.023,
+            "min_us": 73.578,
+            "max_us": 74.722,
+            "samples_us": [
+              74.722,
+              74.476,
+              74.599,
+              74.023,
+              74.082,
+              73.83,
+              73.578,
+              73.588,
+              73.902
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.926,
+            "min_us": 8.747,
+            "max_us": 9.042,
+            "samples_us": [
+              8.747,
+              8.926,
+              9.036,
+              8.802,
+              9.042,
+              9.0,
+              8.929,
+              8.812,
+              8.864
+            ]
+          }
+        },
+        "native_nn_module": {
+          "expr": "torch.nn.Hardswish()(x)",
+          "in_baseline_pool": false,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 74.346,
+            "min_us": 73.563,
+            "max_us": 74.759,
+            "samples_us": [
+              74.759,
+              74.636,
+              74.346,
+              74.45,
+              74.399,
+              74.028,
+              73.643,
+              73.563,
+              74.171
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 8.988,
+            "min_us": 8.853,
+            "max_us": 9.237,
+            "samples_us": [
+              9.009,
+              9.135,
+              8.853,
+              8.88,
+              9.085,
+              8.857,
+              8.92,
+              8.988,
+              9.237
+            ]
+          }
+        },
+        "native_aten_out": {
+          "expr": "torch.ops.aten.hardswish.out(x, out=empty_like(x))",
+          "in_baseline_pool": false,
+          "iters": 30,
+          "rounds": 9,
+          "cuda_event_batched_us": {
+            "median_us": 74.295,
+            "min_us": 73.433,
+            "max_us": 74.781,
+            "samples_us": [
+              74.781,
+              74.407,
+              74.724,
+              74.389,
+              74.295,
+              73.433,
+              73.756,
+              73.767,
+              73.914
+            ]
+          },
+          "host_loop_us": {
+            "median_us": 10.115,
+            "min_us": 9.902,
+            "max_us": 10.194,
+            "samples_us": [
+              10.193,
+              9.902,
+              10.112,
+              10.115,
+              10.123,
+              10.015,
+              10.178,
+              10.194,
+              9.928
+            ]
+          }
+        },
+        "_winner_median": "native_aten",
+        "_winner_min": "native_functional",
+        "_pool_median_us": {
+          "native_functional": 74.24,
+          "native_c_nn": 74.242,
+          "native_aten": 74.023
+        },
+        "_pool_min_us": {
+          "native_functional": 73.159,
+          "native_c_nn": 73.571,
+          "native_aten": 73.578
+        }
+      }
+    }
+  },
+  "torch_compile_probe": {
+    "informational_only": true,
+    "pinned_in_baseline_pool": false,
+    "why_not_pinned": "torch.compile(F.hardswish) is a shape-specialized graph-compiled path generated by TorchInductor, not a vendor cuDNN/CUDA primitive. It incurs Python guard/dispatch overhead on small/medium shapes (much slower than the ~8-9us native ATen full call) and its Inductor Triton kernel is a compiler artifact, not a pinned vendor baseline; only a noisy large-fp32 case was ~4% faster in one probe, which does not justify a non-primitive baseline. It is therefore informational and excluded from baseline.py's baseline pool.",
+    "method": {
+      "device": "cuda",
+      "cases": [
+        [
+          [
+            1024
+          ],
+          "float16"
+        ],
+        [
+          [
+            1048576
+          ],
+          "float16"
+        ],
+        [
+          [
+            4096,
+            4096
+          ],
+          "float16"
+        ],
+        [
+          [
+            4096,
+            4096
+          ],
+          "float32"
+        ]
+      ],
+      "timing_primary": "cuda_event_batched_us (evaluator convention: batched CUDA events / iters, 9 rounds, median, rotated order)",
+      "timing_secondary": "host_loop_us (perf_counter around iters-call CPU loop, median of 9 rounds)",
+      "iters_by_case": {
+        "1024:float16": 1000,
+        "1048576:float16": 100,
+        "4096x4096:float16": 30,
+        "4096x4096:float32": 30
+      }
+    },
+    "runs": 3,
+    "run_interpretation": "Three independent interleaved runs. compile_first_call_s for the first case (1024 fp16) includes cold TorchInductor compilation (~2.3 s); later cases were compiled after the Inductor/Triton disk cache was warm (~0.06-0.2 s). On a cold cache every new shape pays a similar seconds-scale compile cost. bit_identical_to_native was True and max_abs_diff_vs_native == 0.0 in all 12 case/runs for the inductor Triton kernel.",
+    "cases": [
+      {
+        "shape": [
+          1024
+        ],
+        "dtype": "float16",
+        "numel": 1024,
+        "iters": 1000,
+        "bit_identical_to_native": true,
+        "max_abs_diff_vs_native": 0.0,
+        "inductor_kernel_names": [
+          "triton_poi_fused_hardswish_0"
+        ],
+        "native_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "compile_first_call_s": [
+          2.271,
+          2.362,
+          2.375
+        ],
+        "native_cuda_event_median_us": [
+          8.342,
+          8.504,
+          8.381
+        ],
+        "compile_cuda_event_median_us": [
+          26.881,
+          26.74,
+          27.274
+        ],
+        "compile_over_native_event_ratio": [
+          3.222,
+          3.144,
+          3.254
+        ],
+        "compile_minus_native_event_us": [
+          18.539,
+          18.236,
+          18.893
+        ],
+        "native_host_loop_median_us": [
+          8.32,
+          8.492,
+          8.307
+        ],
+        "compile_host_loop_median_us": [
+          26.836,
+          26.688,
+          27.136
+        ],
+        "summary_event": {
+          "native_median_us": 8.381,
+          "compile_median_us": 26.881,
+          "ratio_median": 3.222,
+          "ratio_min": 3.144,
+          "ratio_max": 3.254,
+          "delta_median_us": 18.539
+        }
+      },
+      {
+        "shape": [
+          1048576
+        ],
+        "dtype": "float16",
+        "numel": 1048576,
+        "iters": 100,
+        "bit_identical_to_native": true,
+        "max_abs_diff_vs_native": 0.0,
+        "inductor_kernel_names": [
+          "triton_poi_fused_hardswish_0"
+        ],
+        "native_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "compile_first_call_s": [
+          0.203,
+          0.2,
+          0.115
+        ],
+        "native_cuda_event_median_us": [
+          8.586,
+          8.478,
+          8.584
+        ],
+        "compile_cuda_event_median_us": [
+          30.001,
+          29.572,
+          30.147
+        ],
+        "compile_over_native_event_ratio": [
+          3.494,
+          3.488,
+          3.512
+        ],
+        "compile_minus_native_event_us": [
+          21.415,
+          21.094,
+          21.563
+        ],
+        "native_host_loop_median_us": [
+          8.379,
+          8.49,
+          8.374
+        ],
+        "compile_host_loop_median_us": [
+          29.949,
+          29.577,
+          29.597
+        ],
+        "summary_event": {
+          "native_median_us": 8.584,
+          "compile_median_us": 30.001,
+          "ratio_median": 3.494,
+          "ratio_min": 3.488,
+          "ratio_max": 3.512,
+          "delta_median_us": 21.415
+        }
+      },
+      {
+        "shape": [
+          4096,
+          4096
+        ],
+        "dtype": "float16",
+        "numel": 16777216,
+        "iters": 30,
+        "bit_identical_to_native": true,
+        "max_abs_diff_vs_native": 0.0,
+        "inductor_kernel_names": [
+          "triton_poi_fused_hardswish_0"
+        ],
+        "native_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::Half)#1}, std::array<char*, 2ul>)"
+        ],
+        "compile_first_call_s": [
+          0.094,
+          0.095,
+          0.175
+        ],
+        "native_cuda_event_median_us": [
+          12.814,
+          12.757,
+          12.812
+        ],
+        "compile_cuda_event_median_us": [
+          33.574,
+          33.087,
+          33.455
+        ],
+        "compile_over_native_event_ratio": [
+          2.62,
+          2.594,
+          2.611
+        ],
+        "compile_minus_native_event_us": [
+          20.76,
+          20.33,
+          20.643
+        ],
+        "native_host_loop_median_us": [
+          8.477,
+          8.54,
+          8.33
+        ],
+        "compile_host_loop_median_us": [
+          32.221,
+          31.977,
+          32.335
+        ],
+        "summary_event": {
+          "native_median_us": 12.812,
+          "compile_median_us": 33.455,
+          "ratio_median": 2.611,
+          "ratio_min": 2.594,
+          "ratio_max": 2.62,
+          "delta_median_us": 20.643
+        }
+      },
+      {
+        "shape": [
+          4096,
+          4096
+        ],
+        "dtype": "float32",
+        "numel": 16777216,
+        "iters": 30,
+        "bit_identical_to_native": true,
+        "max_abs_diff_vs_native": 0.0,
+        "inductor_kernel_names": [
+          "triton_poi_fused_hardswish_0"
+        ],
+        "native_kernel_names": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::hardswish_kernel(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)"
+        ],
+        "compile_first_call_s": [
+          0.062,
+          0.061,
+          0.062
+        ],
+        "native_cuda_event_median_us": [
+          72.753,
+          72.565,
+          73.669
+        ],
+        "compile_cuda_event_median_us": [
+          70.986,
+          70.911,
+          71.469
+        ],
+        "compile_over_native_event_ratio": [
+          0.976,
+          0.977,
+          0.97
+        ],
+        "compile_minus_native_event_us": [
+          -1.767,
+          -1.654,
+          -2.2
+        ],
+        "native_host_loop_median_us": [
+          8.335,
+          8.449,
+          8.301
+        ],
+        "compile_host_loop_median_us": [
+          32.108,
+          31.731,
+          31.948
+        ],
+        "summary_event": {
+          "native_median_us": 72.753,
+          "compile_median_us": 70.986,
+          "ratio_median": 0.976,
+          "ratio_min": 0.97,
+          "ratio_max": 0.977,
+          "delta_median_us": -1.767
+        }
+      }
+    ]
+  },
+  "ncu": {
+    "ncu_version": "2026.3.1.0 (build 38829034) (public-release)",
+    "ncu_path": "/usr/local/NVIDIA-Nsight-Compute-2026.3/ncu",
+    "list_chips_contains_gb202": true,
+    "list_chips_contains_gb20b": true,
+    "list_chips": "ad102, ad103, ad104, ad106, ad107, ga100, ga102, ga103, ga104, ga106, ga107, ga10b, gb100, gb102, gb10b, gb110, gb112, gb202, gb203, gb205, gb206, gb207, gb20b, gb20c, gh100, gr100, tu102, tu104, tu106, tu116, tu117",
+    "stale_ncu_path": "/usr/local/cuda-12.4/bin/ncu",
+    "stale_ncu_version": "2024.1.0.0 (build 33681293) (public-release)",
+    "stale_ncu_list_chips_lacks_gb202_gb20b": true,
+    "stale_ncu_attempt_error": "==ERROR== Profiling is not supported on device 0. To find out supported GPUs refer --list-chips option.",
+    "triage_script_path": "/home/songpl/.dsh/profiles/web/node_modules/hgkda-kernel-design/skills/kernel-design/scripts/ncu_triage.py",
+    "triage_invocation": "<device_python> <skill>/scripts/ncu_triage.py --driver <driver.py> --kernel 'regex:vectorized_elementwise_kernel' --python <device_python> --ncu /usr/local/NVIDIA-Nsight-Compute-2026.3/ncu --out <provenance>/ncu-probe [--distribution <distribution root from kda_doctor>] [--nsys-ms <ms>]",
+    "triage_defaults": {
+      "clock_control": "none",
+      "cache_control": "none",
+      "launch_count": "1",
+      "clock_cache_note": "uncontrolled GPU caches/clocks (ncu warns results may be inconsistent); settings identical for comparing candidates",
+      "metric_set": "16 metrics in ncu_triage.py METRICS (gpu__time_duration.sum, throughputs, occupancy, issue, sectors, L2 hit, bytes/sector)",
+      "router": "optional --distribution calls python -m hgkda triage --facts facts.json --output triage.json"
+    },
+    "one_launch_capture": {
+      "driver": "provenance/probes/ncu_driver.py",
+      "driver_input": {
+        "shape": [
+          4096,
+          4096
+        ],
+        "dtype": "float16"
+      },
+      "kernel_filter": "regex:vectorized_elementwise_kernel (ncu sees the base kernel name; 'hardswish' is not in ncu's kernel-name list, so regex:hardswish matched no kernels)",
+      "captured_kernel_name": "void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)",
+      "captured_kernel_duration_ms": 0.0198,
+      "captured_facts": {
+        "backend": "nvidia",
+        "duration": {
+          "ncu": 0.0198
+        },
+        "flags": {
+          "metrics_plausible": true,
+          "release_build": true,
+          "lineinfo": true
+        },
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 82.8,
+          "gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed": 82.8,
+          "gpu__time_duration.sum": 0.019808,
+          "l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum": 131072.0,
+          "l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum": 1048576.0,
+          "l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum": 1048576.0,
+          "launch__block_size": 128.0,
+          "launch__grid_size": 16384.0,
+          "launch__waves_per_multiprocessor": 8.03,
+          "lts__t_sector_hit_rate.pct": 73.87,
+          "lts__t_sectors_op_read.sum": 1048872.0,
+          "lts__t_sectors_op_write.sum": 1048821.0,
+          "sm__throughput.avg.pct_of_peak_sustained_elapsed": 19.55,
+          "sm__warps_active.avg.pct_of_peak_sustained_active": 82.44,
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": 29.87,
+          "smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.pct": 100.0
+        }
+      },
+      "note": "ncu replay duration is a profiled kernel duration, not operator full-call latency; formal latency comes from the evaluator."
+    },
+    "evidence_files": [
+      "provenance/ncu-probe/facts.json",
+      "provenance/ncu-probe/ncu.csv",
+      "provenance/ncu-probe/ncu.log",
+      "provenance/probes/ncu_versions.txt",
+      "provenance/probes/ncu_triage_stdout.txt",
+      "provenance/probes/ncu_stale_attempt.log"
+    ]
+  },
+  "cudnn": {
+    "version_int": 92400,
+    "version_str": "9.24.0.43 (nvidia-cudnn-cu13==9.24.0.43)",
+    "headers_dir": "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia/cudnn/include",
+    "libs_dir": "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia/cudnn/lib",
+    "loaded_by_torch": [
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia/cudnn/lib/libcudnn_graph.so.9",
+      "/home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia/cudnn/lib/libcudnn.so.9"
+    ],
+    "activation_modes_in_cudnn_graph_h": {
+      "CUDNN_ACTIVATION_SIGMOID": 0,
+      "CUDNN_ACTIVATION_RELU": 1,
+      "CUDNN_ACTIVATION_TANH": 2,
+      "CUDNN_ACTIVATION_CLIPPED_RELU": 3,
+      "CUDNN_ACTIVATION_ELU": 4,
+      "CUDNN_ACTIVATION_IDENTITY": 5,
+      "CUDNN_ACTIVATION_SWISH": 6
+    },
+    "public_header_hardswish_matches": 0,
+    "pointwise_modes_no_hardswish": true,
+    "exported_hardswish_symbols": 0,
+    "python_cudnn_modules_installed": {
+      "cudnn": false,
+      "cudnn_frontend": false
+    },
+    "torch_c_cudnn_bindings": {
+      "torch._C._cudnn": [
+        "RNNMode",
+        "getCompileVersion",
+        "getRuntimeVersion",
+        "getVersionInt",
+        "is_cuda"
+      ],
+      "torch._C cudnn attrs": [
+        "_can_use_cudnn_attention",
+        "_cuda_get_cudnn_benchmark_limit",
+        "_cuda_set_cudnn_benchmark_limit",
+        "_cudnn",
+        "_cudnn_clear_dropout_state",
+        "_cudnn_set_conv_benchmark_empty_cache",
+        "_get_cudnn_allow_tf32",
+        "_get_cudnn_batch_norm_reserve_space_size",
+        "_get_cudnn_benchmark",
+        "_get_cudnn_depthwise_kernel",
+        "_get_cudnn_deterministic",
+        "_get_cudnn_enabled",
+        "_get_cudnn_sdp_enabled",
+        "_has_cudnn",
+        "_set_cudnn_allow_tf32",
+        "_set_cudnn_benchmark",
+        "_set_cudnn_depthwise_kernel",
+        "_set_cudnn_deterministic",
+        "_set_cudnn_enabled",
+        "_set_sdp_use_cudnn"
+      ],
+      "graph_frontend_binding": false
+    },
+    "internal_engine_string_note": "Raw strings (-a) in two internal engine libraries contain CUTLASS-epilogue tag names: libcudnn_engines_precompiled.so.9 (3 matches: kHardSwish, hard_swish, ScaledHardSwish) and libcudnn_engines_tensor_ir.so.9 (2 matches: kHardSwish, hard_swish). These are internal engine/kernel tag strings, not public API: no exported symbol (nm -D) and no public header enum/attribute exposes hardswish, and no CUDNN_POINTWISE_/CUDNN_ACTIVATION_ mode can request it.",
+    "dispatch": "aten::hardswish CUDA kernel registered at RegisterCUDA_0.cpp:40914; no cuDNN/CUDNN dispatch key or kernel; torch.profiler shows only the ATen vectorized_elementwise_kernel hardswish kernel."
+  },
+  "flag_gems": {
+    "repo": "/home/songpl/orca/projects/kda/Ascend-Optimization/development/dependencies/third_party/FlagGems",
+    "commit": "28edd388faff9e982e7fbb3a196e54a2eda30e59",
+    "commit_date": "2026-12-25 15:15:23 +0800",
+    "commit_subject": "support profiling with other kernel",
+    "worktree_clean": true,
+    "upstream_import": "fails: ModuleNotFoundError: No module named 'sqlalchemy' (see provenance/upstream_import_failure.txt); sqlalchemy intentionally not installed",
+    "copied_files_sha256": {
+      "provenance/flag_gems_ops_hardswish.py": "180657de6cf100f6a1b6ada4570ef2c584512c0afbaf350d1fd6a608d390d636",
+      "provenance/flag_gems_ops_hardswish_.py": "d60c59a48644d3383d7e0b33c394b51226bb3802c62609f2df750137ceb3ca44",
+      "provenance/flag_gems_test_hardswish.py": "e7aa7ea622ff8a21bc220881666dc38c5012039164b7d14ced037f42bfa0808e"
+    },
+    "note": "FlagGems baseline is outside this probe's timing scope (this JSON covers native entries and compile/ncu/cuDNN provenance); its timings come from the trusted evaluator."
+  },
+  "notes": [
+    "All timings are informational probe measurements, not formal scores; final baseline minima come from the trusted evaluator (eval.py interleaved_timing).",
+    "Primary timing metric mirrors eval.py: batched CUDA-event elapsed / iters over 9 rounds, median across rounds, entry order rotated per round; iters = 1000/500/100/30 for <=1024/<=65536/<=1048576/>1048576 elements. Secondary host_loop_us (perf_counter around the iters loop) is informational.",
+    "Small-shape native differences (<1 us) are near host/measurement noise: native_c_nn is usually fastest at 1024-1M elements, native_aten ~0.7-0.9 us slower, controls slightly slower than the pool; at 4096x4096 fp32 all three pool entries are within ~0.3 us (median winner varies).",
+    "At 4096x4096 fp32 the event-timed calls are ~74 us; at 4096x4096 fp16/bf16 ~12.6 us; at 1024-1M elements ~8.0-9.2 us (host dispatch bound).",
+    "torch.compile is informational and NOT in the baseline pool: it is a shape-specialized Inductor graph-compiled path (Triton kernel triton_poi_fused_hardswish_0), not a vendor cuDNN/CUDA primitive; it adds ~18-21 us of Python guard/dispatch overhead over the native full call on small/medium/large-fp16 shapes (2.6x-3.5x slower) and was only ~2.3-3.0% faster on 4096x4096 fp32 in 3 probes, which is within noise and does not justify a non-primitive baseline.",
+    "No files outside provenance/ were modified; no packages installed; no commits; no full evaluations run; run directories untouched."
+  ],
+  "artifacts": {
+    "provenance/flag_gems_ops_hardswish.py": "180657de6cf100f6a1b6ada4570ef2c584512c0afbaf350d1fd6a608d390d636",
+    "provenance/flag_gems_ops_hardswish_.py": "d60c59a48644d3383d7e0b33c394b51226bb3802c62609f2df750137ceb3ca44",
+    "provenance/flag_gems_test_hardswish.py": "e7aa7ea622ff8a21bc220881666dc38c5012039164b7d14ced037f42bfa0808e",
+    "provenance/flag_gems_commit.txt": "b4830f85dfb7e65fe2345255dcd2d3ae9a7fd3f1047ebf3834a361b0ee20a603",
+    "provenance/upstream_import_failure.txt": "6d9e7eac7b5b98072bf89457f0a976c0107858275fe65da89c75f0950e9f751b",
+    "provenance/ncu-probe/facts.json": "9c8421f01f4bf951346a91887913562082034cb5a9b16f1fc42a0ee72f91d336",
+    "provenance/ncu-probe/ncu.csv": "fb35a2952884597bec0575db9bcedc0cd125542716e1ffb23e7e97f883567d60",
+    "provenance/ncu-probe/ncu.log": "cae6372a93f38a1e4862dd5baafb33f3d93892a260b139032dac744d4da92103",
+    "provenance/probes/probe_native.py": "1fcb324546db211083d996d5eae59914f652337da93dd78a46c7f427d4feb2f9",
+    "provenance/probes/probe_compile.py": "0f51d4e2a8def6398e114e7f4e4d6c33887338d1b65cec2002fc2053b350955f",
+    "provenance/probes/ncu_driver.py": "c6c49011542c1e8e54d2df226961950516bab48858f5e3896843cf194539e513",
+    "provenance/probes/build_probe_json.py": "146d57c90112421e7df254e82f542d0e5617eefe819841868654422360a6c40a",
+    "provenance/probes/probe_native.log": "91128eaf43bac6dab28bca0666c8b49a60554ccf93e56877e3e7e3a0c818b562",
+    "provenance/probes/compile_probe_run1.log": "162f0b0bf875da24c66d839d0fb056f9e4f56043f4c9db381e1cb0d135d66402",
+    "provenance/probes/compile_probe_run2.log": "408b3df0a2a4398ca4b89f2a5dfec123cec6fa455fc10aefa0ddf8f9a52b6314",
+    "provenance/probes/compile_probe_run3.log": "391b86abcdc4bb78f78c3893cebb5862fc7db3154bdd4812c3e1ee9677bc2db7",
+    "provenance/probes/torch_compile_probe_run1.json": "a6d496b3524da885d2c5894630d2e17856a9f158abbbf4b6c8e52ba54d7fec03",
+    "provenance/probes/torch_compile_probe_run2.json": "0bd463eb7bdfecfc01fb5eef5de439f0f6951572d89a5fe605985c0f071efb12",
+    "provenance/probes/torch_compile_probe_run3.json": "12c202958c2d91d952ab34152348f90bfb35b351db3619d0b31f426a50868e80",
+    "provenance/probes/ncu_triage_stdout.txt": "d9c79a0f033d75502051889c1edcc9738823dcc4c876c1f1ad58fc60decd804d",
+    "provenance/probes/ncu_stale_attempt.log": "d8e8c418f1cd43f863e3dd28857c66d2a402a3e8961a823b61fafd74b366c790",
+    "provenance/probes/ncu_versions.txt": "7167a8178ad50a35b43dadc396df836dfccccbff31a8215c86bb63f3942b5e72",
+    "provenance/probes/aten_dispatch_dump.txt": "e5578d94ec53e1d4dc4550ef7a57b5c43e1a451af004c67a68dcba95cd17d5e7",
+    "provenance/probes/torch_c_cudnn_bindings.txt": "4e98e3655a40d6fab486734191a2c2f0d7e77746d8290128140ca43147ba3b0e",
+    "provenance/probes/cudnn_evidence.txt": "949d43c21411fcd5fccca7f9fdc7ab1ba236aed0a24675ab38542cc8334a59ef",
+    "provenance/probes/flag_gems_import_stdout.txt": "7024dd6d54b4197eb514d055f1b4687913135936e2aef4009e9b6c96591fcea0",
+    "provenance/probes/flag_gems_import_stderr.txt": "bbefa533d05c6d64da2c8a58620563d6098bf8b8a983664bd75747d88c83ebfc"
+  }
+}

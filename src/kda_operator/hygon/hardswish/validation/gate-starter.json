@@ -1,0 +1,52 @@
+{
+  "schema_version": "hgkda.result/v1",
+  "operation": "gate",
+  "status": "completed",
+  "inputs": [
+    {
+      "path": "starter.py",
+      "sha256": "5d980a7ce0e2e2ab473f24486db0e92b1aeddafaa0c4d79c50e013c4c7e4b238",
+      "bytes": 6199,
+      "kind": "file"
+    }
+  ],
+  "result": {
+    "source_sha256": "5d980a7ce0e2e2ab473f24486db0e92b1aeddafaa0c4d79c50e013c4c7e4b238",
+    "issues": [],
+    "triton_kernels": [
+      "_hardswish_value",
+      "_hardswish_flat",
+      "_hardswish_strided"
+    ],
+    "host_calls": [
+      "NotImplementedError",
+      "TypeError",
+      "_hardswish_flat[grid]",
+      "_hardswish_strided[grid]",
+      "_merge_dims",
+      "isinstance",
+      "len",
+      "list",
+      "torch.empty",
+      "triton.cdiv",
+      "tuple",
+      "x.is_contiguous",
+      "x.numel",
+      "x.stride",
+      "zip"
+    ],
+    "static_passed": true,
+    "bridge_candidates": [],
+    "admission": "review_required",
+    "scope": "AST screening of known entry points, not a complete execution-path proof",
+    "portability": {
+      "schema": "hgkda.portability/v1",
+      "backend": "dcu",
+      "required": false,
+      "findings": [],
+      "target_native": [],
+      "scope": "AST screening for Ascend-only launch, stream, device, and profiler paths",
+      "reason": null
+    }
+  }
+}

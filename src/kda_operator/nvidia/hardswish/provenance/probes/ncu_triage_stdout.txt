@@ -1,0 +1,29 @@
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+Error processing line 1 of /home/songpl/profiling-survey-experiments/NVIDIA-SOFTMAX-NSYS-NCU-20261106/.venv/lib/python3.10/site-packages/nvidia_cutlass_dsl_packages.pth:
+
+  Traceback (most recent call last):
+    File "/usr/lib/python3.10/site.py", line 192, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'
+
+Remainder of file ignored
+kernel: void vectorized_elementwise_kernel<4, unnamed>::hardswish_kernel(TensorIterator &)::[lambda() (instance 1)]::operator ()() lambda() (instance 3)]::operator ()() lambda(Half) (instance 1)], array<char *, 2>, 0>(int, T2, T3)
+duration_ms: 0.0198
+  sm__throughput.avg.pct_of_peak_sustained_elapsed: 19.55
+  gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed: 82.8
+  dram__throughput.avg.pct_of_peak_sustained_elapsed: 82.8
+  smsp__issue_active.avg.pct_of_peak_sustained_active: 29.87
+  sm__warps_active.avg.pct_of_peak_sustained_active: 82.44
+  launch__waves_per_multiprocessor: 8.03
+  launch__block_size: 128
+  launch__grid_size: 16384
+  smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.pct: 100

@@ -1,0 +1,5852 @@
+{
+  "mode": "evaluate",
+  "status": "passed",
+  "full_passed": true,
+  "score": 1.645621160481978,
+  "raw_score": 1.645621160481978,
+  "score_definition": "geometric mean of baseline_ms / candidate_ms over the 20 official cases; reported only when full_passed (all 20 official + all supplementary cases pass and all 20 official cases were timed)",
+  "cases": [
+    {
+      "case_id": 1,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        2,
+        32,
+        16,
+        32,
+        32
+      ],
+      "grad_shape": [
+        2,
+        64,
+        14,
+        30,
+        30
+      ],
+      "filter_size": [
+        64,
+        32,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          64,
+          32,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1926406430,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            32,
+            16,
+            32,
+            32
+          ],
+          "stride": [
+            524288,
+            16384,
+            1024,
+            32,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            64,
+            14,
+            30,
+            30
+          ],
+          "stride": [
+            806400,
+            12600,
+            900,
+            30,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 6.370439084631904e-07,
+          "mare": 0.005742690281148151,
+          "overall_mere": 6.370439084631904e-07,
+          "overall_mare": 0.005742690281148151,
+          "max_diff": 0.0625,
+          "mean_diff": 3.7634400305924593e-06,
+          "mismatch_count": 0,
+          "total_count": 55296,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.096,
+      "native_s": 0.0415,
+      "baseline_ms": 0.086065,
+      "cand_ms": 0.048302,
+      "reference_us": 86.065,
+      "candidate_us": 48.302,
+      "speedup": 1.78182,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.133952,
+        "cand_pilot_ms": 0.071904,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.133952,
+        "cand_pilot_event_ms": 0.071904
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.086065,
+          0.092202,
+          0.083046,
+          0.08851,
+          0.082165,
+          0.087591,
+          0.081899
+        ],
+        "cand": [
+          0.051731,
+          0.050155,
+          0.048302,
+          0.04845,
+          0.048271,
+          0.048275,
+          0.04818
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 2,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        3,
+        32,
+        16,
+        32,
+        32
+      ],
+      "grad_shape": [
+        3,
+        64,
+        16,
+        32,
+        32
+      ],
+      "filter_size": [
+        64,
+        32,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          64,
+          32,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1405380790,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            3,
+            32,
+            16,
+            32,
+            32
+          ],
+          "stride": [
+            524288,
+            16384,
+            1024,
+            32,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            3,
+            64,
+            16,
+            32,
+            32
+          ],
+          "stride": [
+            1048576,
+            16384,
+            1024,
+            32,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 4.6019435953722713e-07,
+          "mare": 0.0017652046452865608,
+          "overall_mere": 4.6019435953722713e-07,
+          "overall_mare": 0.0017652046452865608,
+          "max_diff": 0.25,
+          "mean_diff": 2.5594951929869474e-05,
+          "mismatch_count": 0,
+          "total_count": 55296,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.1241,
+      "native_s": 0.0535,
+      "baseline_ms": 0.088952,
+      "cand_ms": 0.059036,
+      "reference_us": 88.952,
+      "candidate_us": 59.036,
+      "speedup": 1.506751,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.111104,
+        "cand_pilot_ms": 0.072544,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.111104,
+        "cand_pilot_event_ms": 0.072544
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.075812,
+          0.096562,
+          0.088952,
+          0.097326,
+          0.087525,
+          0.096116,
+          0.088289
+        ],
+        "cand": [
+          0.059022,
+          0.058947,
+          0.059142,
+          0.058995,
+          0.05909,
+          0.059036,
+          0.059087
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 3,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "bfloat16",
+      "x_shape": [
+        2,
+        64,
+        8,
+        64,
+        64
+      ],
+      "grad_shape": [
+        2,
+        128,
+        8,
+        64,
+        64
+      ],
+      "filter_size": [
+        128,
+        64,
+        5,
+        5,
+        5
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          128,
+          64,
+          5,
+          5,
+          5
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1370626552,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            64,
+            8,
+            64,
+            64
+          ],
+          "stride": [
+            2097152,
+            32768,
+            4096,
+            64,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            128,
+            8,
+            64,
+            64
+          ],
+          "stride": [
+            4194304,
+            32768,
+            4096,
+            64,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 2.808844988620463e-07,
+          "mare": 0.007575757570018366,
+          "overall_mere": 5.203619861915587e-07,
+          "overall_mare": 0.1069006142423774,
+          "max_diff": 4.0,
+          "mean_diff": 2.2219184786081315e-05,
+          "mismatch_count": 1,
+          "total_count": 1024000,
+          "small_value_passed": true,
+          "small_value_total_count": 1,
+          "small_value_error_count": 1,
+          "small_value_cpu_error_count": 1,
+          "cancel_passed": true,
+          "cancel_total_count": 145,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 1023854,
+          "normal_mere": 2.808844988620463e-07,
+          "normal_mare": 0.007575757570018366
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 1.0486,
+      "native_s": 0.0812,
+      "baseline_ms": 0.707938,
+      "cand_ms": 0.752609,
+      "reference_us": 707.938,
+      "candidate_us": 752.609,
+      "speedup": 0.940645,
+      "timing_iters": 32,
+      "timing_iters_cand": 135,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 135,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.788416,
+        "cand_pilot_ms": 0.741728,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.788416,
+        "cand_pilot_event_ms": 0.741728
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.699928,
+          0.710493,
+          0.707011,
+          0.711037,
+          0.707938,
+          0.711919,
+          0.70784
+        ],
+        "cand": [
+          0.72681,
+          0.748378,
+          0.748466,
+          0.758067,
+          0.752609,
+          0.758683,
+          0.753055
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 4,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        4,
+        64,
+        16,
+        32,
+        32
+      ],
+      "grad_shape": [
+        4,
+        128,
+        8,
+        16,
+        16
+      ],
+      "filter_size": [
+        128,
+        64,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          2,
+          2,
+          2
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          128,
+          64,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1905957370,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            4,
+            64,
+            16,
+            32,
+            32
+          ],
+          "stride": [
+            1048576,
+            16384,
+            1024,
+            32,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            4,
+            128,
+            8,
+            16,
+            16
+          ],
+          "stride": [
+            262144,
+            2048,
+            256,
+            16,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 4.842112672485099e-07,
+          "mare": 0.0054756892931289,
+          "overall_mere": 4.842112672485099e-07,
+          "overall_mare": 0.0054756892931289,
+          "max_diff": 4.0,
+          "mean_diff": 0.00013100204092484933,
+          "mismatch_count": 0,
+          "total_count": 221184,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.066,
+      "native_s": 0.0256,
+      "baseline_ms": 0.096273,
+      "cand_ms": 0.058238,
+      "reference_us": 96.273,
+      "candidate_us": 58.238,
+      "speedup": 1.653085,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.125248,
+        "cand_pilot_ms": 0.0768,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.125248,
+        "cand_pilot_event_ms": 0.0768
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.105938,
+          0.109827,
+          0.096273,
+          0.098694,
+          0.089855,
+          0.096152,
+          0.089018
+        ],
+        "cand": [
+          0.058032,
+          0.058087,
+          0.058331,
+          0.058238,
+          0.058301,
+          0.058203,
+          0.058257
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 5,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "bfloat16",
+      "x_shape": [
+        2,
+        64,
+        8,
+        32,
+        32
+      ],
+      "grad_shape": [
+        2,
+        128,
+        6,
+        30,
+        30
+      ],
+      "filter_size": [
+        128,
+        64,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          2,
+          2,
+          2
+        ],
+        "groups": 1,
+        "filter_size": [
+          128,
+          64,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1901509017,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            64,
+            8,
+            32,
+            32
+          ],
+          "stride": [
+            524288,
+            8192,
+            1024,
+            32,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            128,
+            6,
+            30,
+            30
+          ],
+          "stride": [
+            691200,
+            5400,
+            900,
+            30,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 3.87549749957621e-07,
+          "mare": 0.007246376811591639,
+          "overall_mere": 3.87549749957621e-07,
+          "overall_mare": 0.007246376811591639,
+          "max_diff": 2048.0,
+          "mean_diff": 0.02501395896629051,
+          "mismatch_count": 0,
+          "total_count": 221184,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.0674,
+      "native_s": 0.0293,
+      "baseline_ms": 0.091656,
+      "cand_ms": 0.062454,
+      "reference_us": 91.656,
+      "candidate_us": 62.454,
+      "speedup": 1.46757,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.131136,
+        "cand_pilot_ms": 0.07936,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.131136,
+        "cand_pilot_event_ms": 0.07936
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.091656,
+          0.096485,
+          0.089806,
+          0.095881,
+          0.088551,
+          0.0963,
+          0.088871
+        ],
+        "cand": [
+          0.062454,
+          0.062401,
+          0.062491,
+          0.062435,
+          0.062555,
+          0.062377,
+          0.062523
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 6,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "bfloat16",
+      "x_shape": [
+        2,
+        128,
+        4,
+        16,
+        16
+      ],
+      "grad_shape": [
+        2,
+        256,
+        4,
+        16,
+        16
+      ],
+      "filter_size": [
+        256,
+        128,
+        1,
+        1,
+        1
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          256,
+          128,
+          1,
+          1,
+          1
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 71577444,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            128,
+            4,
+            16,
+            16
+          ],
+          "stride": [
+            131072,
+            1024,
+            256,
+            16,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            256,
+            4,
+            16,
+            16
+          ],
+          "stride": [
+            262144,
+            1024,
+            256,
+            16,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 9.818123984525332e-07,
+          "mare": 0.0067567567567210895,
+          "overall_mere": 9.818123984525332e-07,
+          "overall_mare": 0.0067567567567210895,
+          "max_diff": 65536.0,
+          "mean_diff": 2.255126953125,
+          "mismatch_count": 0,
+          "total_count": 32768,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.0025,
+      "native_s": 0.003,
+      "baseline_ms": 0.052559,
+      "cand_ms": 0.027604,
+      "reference_us": 52.559,
+      "candidate_us": 27.604,
+      "speedup": 1.904018,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.081056,
+        "cand_pilot_ms": 0.030016,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.081056,
+        "cand_pilot_event_ms": 0.030016
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.051566,
+          0.057385,
+          0.051691,
+          0.057211,
+          0.051995,
+          0.057184,
+          0.052559
+        ],
+        "cand": [
+          0.027523,
+          0.027527,
+          0.027678,
+          0.027604,
+          0.027651,
+          0.027405,
+          0.027694
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 7,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        3,
+        31,
+        15,
+        31,
+        31
+      ],
+      "grad_shape": [
+        3,
+        63,
+        15,
+        31,
+        31
+      ],
+      "filter_size": [
+        63,
+        31,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          63,
+          31,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 2053354911,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            3,
+            31,
+            15,
+            31,
+            31
+          ],
+          "stride": [
+            446865,
+            14415,
+            961,
+            31,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            3,
+            63,
+            15,
+            31,
+            31
+          ],
+          "stride": [
+            908145,
+            14415,
+            961,
+            31,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 6.029077982876664e-06,
+          "mare": 0.000974658480292287,
+          "overall_mere": 3.2076412154412984e-05,
+          "overall_mare": 0.5062754477406594,
+          "max_diff": 0.001953125,
+          "mean_diff": 2.153700029365537e-06,
+          "mismatch_count": 8,
+          "total_count": 52731,
+          "small_value_passed": true,
+          "small_value_total_count": 35,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 1975,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 50721,
+          "normal_mere": 6.029077982876664e-06,
+          "normal_mare": 0.000974658480292287
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.0924,
+      "native_s": 0.0474,
+      "baseline_ms": 0.103888,
+      "cand_ms": 0.058996,
+      "reference_us": 103.888,
+      "candidate_us": 58.996,
+      "speedup": 1.760937,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.12464,
+        "cand_pilot_ms": 0.07392,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.12464,
+        "cand_pilot_event_ms": 0.07392
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.092403,
+          0.11276,
+          0.102975,
+          0.109386,
+          0.103888,
+          0.110812,
+          0.103582
+        ],
+        "cand": [
+          0.058787,
+          0.058887,
+          0.059096,
+          0.059018,
+          0.058996,
+          0.058936,
+          0.059025
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 8,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        2,
+        63,
+        7,
+        61,
+        61
+      ],
+      "grad_shape": [
+        2,
+        127,
+        7,
+        61,
+        61
+      ],
+      "filter_size": [
+        127,
+        63,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          127,
+          63,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1095724812,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            63,
+            7,
+            61,
+            61
+          ],
+          "stride": [
+            1640961,
+            26047,
+            3721,
+            61,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            127,
+            7,
+            61,
+            61
+          ],
+          "stride": [
+            3307969,
+            26047,
+            3721,
+            61,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 1.1874890336201668e-05,
+          "mare": 0.0007874015747953995,
+          "overall_mere": 1.1874890336201668e-05,
+          "overall_mare": 0.0007874015747953995,
+          "max_diff": 8.0,
+          "mean_diff": 0.13705694195632953,
+          "mismatch_count": 0,
+          "total_count": 216027,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.1887,
+      "native_s": 0.0403,
+      "baseline_ms": 0.201697,
+      "cand_ms": 0.145177,
+      "reference_us": 201.697,
+      "candidate_us": 145.177,
+      "speedup": 1.389313,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.259008,
+        "cand_pilot_ms": 0.164352,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.259008,
+        "cand_pilot_event_ms": 0.164352
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.200508,
+          0.207263,
+          0.201385,
+          0.206272,
+          0.201321,
+          0.20612,
+          0.201697
+        ],
+        "cand": [
+          0.145012,
+          0.145152,
+          0.145361,
+          0.145199,
+          0.145356,
+          0.145177,
+          0.145056
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 9,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "bfloat16",
+      "x_shape": [
+        3,
+        47,
+        5,
+        23,
+        23
+      ],
+      "grad_shape": [
+        3,
+        95,
+        3,
+        12,
+        12
+      ],
+      "filter_size": [
+        95,
+        47,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          2,
+          2,
+          2
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          95,
+          47,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1929539789,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            3,
+            47,
+            5,
+            23,
+            23
+          ],
+          "stride": [
+            124315,
+            2645,
+            529,
+            23,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            3,
+            95,
+            3,
+            12,
+            12
+          ],
+          "stride": [
+            41040,
+            432,
+            144,
+            12,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 4.2176744456273983e-07,
+          "mare": 0.006849315068346547,
+          "overall_mere": 4.2176744456273983e-07,
+          "overall_mare": 0.006849315068346547,
+          "max_diff": 32.0,
+          "mean_diff": 0.002388951101157148,
+          "mismatch_count": 0,
+          "total_count": 120555,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.0019,
+      "native_s": 0.0672,
+      "baseline_ms": 0.09949,
+      "cand_ms": 0.035819,
+      "reference_us": 99.49,
+      "candidate_us": 35.819,
+      "speedup": 2.777605,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.18016,
+        "cand_pilot_ms": 0.043424,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.18016,
+        "cand_pilot_event_ms": 0.043424
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.113446,
+          0.10211,
+          0.093775,
+          0.100144,
+          0.09316,
+          0.09949,
+          0.093296
+        ],
+        "cand": [
+          0.039202,
+          0.036958,
+          0.036025,
+          0.03577,
+          0.035743,
+          0.035819,
+          0.035814
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 10,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        5,
+        97,
+        7,
+        43,
+        43
+      ],
+      "grad_shape": [
+        5,
+        195,
+        5,
+        41,
+        41
+      ],
+      "filter_size": [
+        195,
+        97,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          2,
+          2,
+          2
+        ],
+        "groups": 1,
+        "filter_size": [
+          195,
+          97,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 859073378,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            5,
+            97,
+            7,
+            43,
+            43
+          ],
+          "stride": [
+            1255471,
+            12943,
+            1849,
+            43,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            5,
+            195,
+            5,
+            41,
+            41
+          ],
+          "stride": [
+            1638975,
+            8405,
+            1681,
+            41,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 510705,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0,
+          "no_valid_positions": true
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.2654,
+      "native_s": 0.0681,
+      "baseline_ms": 0.409575,
+      "cand_ms": 0.45018,
+      "reference_us": 409.575,
+      "candidate_us": 450.18,
+      "speedup": 0.909802,
+      "timing_iters": 32,
+      "timing_iters_cand": 215,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 215,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.445504,
+        "cand_pilot_ms": 0.4656,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.445504,
+        "cand_pilot_event_ms": 0.4656
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.407405,
+          0.413984,
+          0.407059,
+          0.41076,
+          0.407914,
+          0.412877,
+          0.409575
+        ],
+        "cand": [
+          0.45013,
+          0.449978,
+          0.450135,
+          0.45018,
+          0.450209,
+          0.452097,
+          0.452356
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 11,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        2,
+        33,
+        17,
+        33,
+        33
+      ],
+      "grad_shape": [
+        2,
+        65,
+        17,
+        33,
+        33
+      ],
+      "filter_size": [
+        65,
+        33,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          65,
+          33,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 776991755,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            33,
+            17,
+            33,
+            33
+          ],
+          "stride": [
+            610929,
+            18513,
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            65,
+            17,
+            33,
+            33
+          ],
+          "stride": [
+            1203345,
+            18513,
+            1089,
+            33,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 57915,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0,
+          "no_valid_positions": true
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.1154,
+      "native_s": 0.061,
+      "baseline_ms": 0.115036,
+      "cand_ms": 0.157185,
+      "reference_us": 115.036,
+      "candidate_us": 157.185,
+      "speedup": 0.731853,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.16768,
+        "cand_pilot_ms": 0.169632,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.16768,
+        "cand_pilot_event_ms": 0.169632
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.114897,
+          0.123905,
+          0.115036,
+          0.12285,
+          0.114874,
+          0.122097,
+          0.114803
+        ],
+        "cand": [
+          0.156997,
+          0.157185,
+          0.157339,
+          0.157169,
+          0.157232,
+          0.157125,
+          0.157325
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 12,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "bfloat16",
+      "x_shape": [
+        3,
+        7,
+        13,
+        13,
+        13
+      ],
+      "grad_shape": [
+        3,
+        14,
+        13,
+        13,
+        13
+      ],
+      "filter_size": [
+        14,
+        7,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          14,
+          7,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1104581230,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            3,
+            7,
+            13,
+            13,
+            13
+          ],
+          "stride": [
+            15379,
+            2197,
+            169,
+            13,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            3,
+            14,
+            13,
+            13,
+            13
+          ],
+          "stride": [
+            30758,
+            2197,
+            169,
+            13,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 2.6614714743478226e-06,
+          "mare": 0.007042253521124339,
+          "overall_mere": 2.6614714743478226e-06,
+          "overall_mare": 0.007042253521124339,
+          "max_diff": 2048.0,
+          "mean_diff": 0.7739984882842026,
+          "mismatch_count": 0,
+          "total_count": 2646,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.0011,
+      "native_s": 0.0227,
+      "baseline_ms": 0.092811,
+      "cand_ms": 0.029926,
+      "reference_us": 92.811,
+      "candidate_us": 29.926,
+      "speedup": 3.101363,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.135424,
+        "cand_pilot_ms": 0.034976,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.135424,
+        "cand_pilot_event_ms": 0.034976
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.100007,
+          0.101025,
+          0.086279,
+          0.094711,
+          0.08663,
+          0.092811,
+          0.084791
+        ],
+        "cand": [
+          0.031539,
+          0.030963,
+          0.029926,
+          0.029763,
+          0.030033,
+          0.029703,
+          0.029091
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 13,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "bfloat16",
+      "x_shape": [
+        2,
+        31,
+        15,
+        31,
+        31
+      ],
+      "grad_shape": [
+        2,
+        63,
+        15,
+        31,
+        31
+      ],
+      "filter_size": [
+        63,
+        31,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          63,
+          31,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1107995336,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            31,
+            15,
+            31,
+            31
+          ],
+          "stride": [
+            446865,
+            14415,
+            961,
+            31,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            63,
+            15,
+            31,
+            31
+          ],
+          "stride": [
+            908145,
+            14415,
+            961,
+            31,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 1.3962652899023922e-05,
+          "mare": 0.03937007874015748,
+          "overall_mere": 1.3962652899023922e-05,
+          "overall_mare": 0.03937007874015748,
+          "max_diff": 8.112963841460668e+31,
+          "mean_diff": 2.309168660107744e+28,
+          "mismatch_count": 0,
+          "total_count": 52731,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.0719,
+      "native_s": 0.0645,
+      "baseline_ms": 0.099521,
+      "cand_ms": 0.048605,
+      "reference_us": 99.521,
+      "candidate_us": 48.605,
+      "speedup": 2.047525,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.112512,
+        "cand_pilot_ms": 0.06624,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.112512,
+        "cand_pilot_event_ms": 0.06624
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.099521,
+          0.107431,
+          0.098065,
+          0.106602,
+          0.098521,
+          0.1072,
+          0.097442
+        ],
+        "cand": [
+          0.048441,
+          0.048546,
+          0.048605,
+          0.048574,
+          0.048824,
+          0.048686,
+          0.048967
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 14,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        2,
+        11,
+        5,
+        13,
+        17
+      ],
+      "grad_shape": [
+        2,
+        22,
+        5,
+        13,
+        17
+      ],
+      "filter_size": [
+        22,
+        11,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          22,
+          11,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1683466112,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            11,
+            5,
+            13,
+            17
+          ],
+          "stride": [
+            12155,
+            1105,
+            221,
+            17,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            22,
+            5,
+            13,
+            17
+          ],
+          "stride": [
+            24310,
+            1105,
+            221,
+            17,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 4.418391526155489e-06,
+          "mare": 0.002020195333559526,
+          "overall_mere": 4.418391526155489e-06,
+          "overall_mare": 0.002020195333559526,
+          "max_diff": 0.125,
+          "mean_diff": 8.297054126133495e-05,
+          "mismatch_count": 0,
+          "total_count": 6534,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.001,
+      "native_s": 0.0429,
+      "baseline_ms": 0.08563,
+      "cand_ms": 0.03297,
+      "reference_us": 85.63,
+      "candidate_us": 32.97,
+      "speedup": 2.59721,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.125728,
+        "cand_pilot_ms": 0.038784,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.125728,
+        "cand_pilot_event_ms": 0.038784
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.101716,
+          0.088408,
+          0.079031,
+          0.08563,
+          0.077553,
+          0.086959,
+          0.079135
+        ],
+        "cand": [
+          0.036298,
+          0.032834,
+          0.03297,
+          0.032842,
+          0.03299,
+          0.032813,
+          0.032992
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 15,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "bfloat16",
+      "x_shape": [
+        4,
+        63,
+        7,
+        31,
+        31
+      ],
+      "grad_shape": [
+        4,
+        127,
+        7,
+        31,
+        31
+      ],
+      "filter_size": [
+        127,
+        63,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          127,
+          63,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 518742374,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            4,
+            63,
+            7,
+            31,
+            31
+          ],
+          "stride": [
+            423801,
+            6727,
+            961,
+            31,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            4,
+            127,
+            7,
+            31,
+            31
+          ],
+          "stride": [
+            854329,
+            6727,
+            961,
+            31,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 4.064021124064079e-06,
+          "mare": 0.007751931831024655,
+          "overall_mere": 1.6088627346213304e-05,
+          "overall_mare": 0.21334683913824803,
+          "max_diff": 0.0078125,
+          "mean_diff": 1.7884573674146452e-06,
+          "mismatch_count": 2,
+          "total_count": 216027,
+          "small_value_passed": true,
+          "small_value_total_count": 1314,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 40894,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 173819,
+          "normal_mere": 4.064021124064079e-06,
+          "normal_mare": 0.007751931831024655
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.1206,
+      "native_s": 0.0482,
+      "baseline_ms": 0.121385,
+      "cand_ms": 0.091125,
+      "reference_us": 121.385,
+      "candidate_us": 91.125,
+      "speedup": 1.332066,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.174272,
+        "cand_pilot_ms": 0.107872,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.174272,
+        "cand_pilot_event_ms": 0.107872
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.11788,
+          0.130217,
+          0.120814,
+          0.127943,
+          0.121186,
+          0.128516,
+          0.121385
+        ],
+        "cand": [
+          0.09075,
+          0.091068,
+          0.09117,
+          0.090966,
+          0.091125,
+          0.091134,
+          0.091193
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 16,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        2,
+        32,
+        8,
+        16,
+        16
+      ],
+      "grad_shape": [
+        2,
+        32,
+        8,
+        16,
+        16
+      ],
+      "filter_size": [
+        32,
+        16,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 2,
+        "filter_size": [
+          32,
+          16,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 975543558,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            32,
+            8,
+            16,
+            16
+          ],
+          "stride": [
+            65536,
+            2048,
+            256,
+            16,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            32,
+            8,
+            16,
+            16
+          ],
+          "stride": [
+            65536,
+            2048,
+            256,
+            16,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 3.857136273635731e-06,
+          "mare": 0.008848873251023742,
+          "overall_mere": 3.857136273635731e-06,
+          "overall_mare": 0.008848873251023742,
+          "max_diff": 0.03125,
+          "mean_diff": 1.60221286393978e-05,
+          "mismatch_count": 0,
+          "total_count": 13824,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.002,
+      "native_s": 0.0441,
+      "baseline_ms": 0.084817,
+      "cand_ms": 0.032371,
+      "reference_us": 84.817,
+      "candidate_us": 32.371,
+      "speedup": 2.620184,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.1296,
+        "cand_pilot_ms": 0.05616,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.1296,
+        "cand_pilot_event_ms": 0.05616
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.095502,
+          0.086538,
+          0.078151,
+          0.085255,
+          0.077491,
+          0.084817,
+          0.077863
+        ],
+        "cand": [
+          0.034314,
+          0.032371,
+          0.032466,
+          0.032289,
+          0.03236,
+          0.032263,
+          0.032477
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 17,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        2,
+        64,
+        8,
+        32,
+        32
+      ],
+      "grad_shape": [
+        2,
+        64,
+        8,
+        32,
+        32
+      ],
+      "filter_size": [
+        64,
+        1,
+        1,
+        1,
+        1
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 64,
+        "filter_size": [
+          64,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 573278432,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            64,
+            8,
+            32,
+            32
+          ],
+          "stride": [
+            524288,
+            8192,
+            1024,
+            32,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            64,
+            8,
+            32,
+            32
+          ],
+          "stride": [
+            524288,
+            8192,
+            1024,
+            32,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 64,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 0.0007,
+      "native_s": 0.0014,
+      "baseline_ms": 0.043319,
+      "cand_ms": 0.020408,
+      "reference_us": 43.319,
+      "candidate_us": 20.408,
+      "speedup": 2.122674,
+      "timing_iters": 32,
+      "timing_iters_cand": 256,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 256,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 0.060288,
+        "cand_pilot_ms": 0.038656,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 0.060288,
+        "cand_pilot_event_ms": 0.038656
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          0.046834,
+          0.045064,
+          0.041026,
+          0.043319,
+          0.041342,
+          0.043379,
+          0.040752
+        ],
+        "cand": [
+          0.020607,
+          0.021056,
+          0.020379,
+          0.020245,
+          0.020456,
+          0.020353,
+          0.020408
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 18,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "bfloat16",
+      "x_shape": [
+        2,
+        128,
+        8,
+        64,
+        64
+      ],
+      "grad_shape": [
+        2,
+        256,
+        8,
+        64,
+        64
+      ],
+      "filter_size": [
+        256,
+        128,
+        5,
+        5,
+        5
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          256,
+          128,
+          5,
+          5,
+          5
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1531411528,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            128,
+            8,
+            64,
+            64
+          ],
+          "stride": [
+            4194304,
+            32768,
+            4096,
+            64,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            256,
+            8,
+            64,
+            64
+          ],
+          "stride": [
+            8388608,
+            32768,
+            4096,
+            64,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 6.558591737539136e-07,
+          "mare": 0.9999999783783788,
+          "overall_mere": 6.558591737539136e-07,
+          "overall_mare": 0.9999999783783788,
+          "max_diff": 1048576.0,
+          "mean_diff": 3.945448211669922,
+          "mismatch_count": 1,
+          "total_count": 4096000,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 4096000,
+          "normal_mere": 6.558591737539136e-07,
+          "normal_mare": 0.9999999783783788,
+          "normal_mare_ratio": 0.22424242424242424,
+          "normal_mere_ratio": 0.00016789994848100188
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 2.8843,
+      "native_s": 0.1571,
+      "baseline_ms": 3.825455,
+      "cand_ms": 2.846172,
+      "reference_us": 3825.455,
+      "candidate_us": 2846.172,
+      "speedup": 1.34407,
+      "timing_iters": 27,
+      "timing_iters_cand": 36,
+      "timing_plan": {
+        "iters_base": 27,
+        "iters_cand": 36,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 3.711168,
+        "cand_pilot_ms": 2.783744,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 3.711168,
+        "cand_pilot_event_ms": 2.783744
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          3.718679,
+          3.825455,
+          3.819714,
+          3.838158,
+          3.829647,
+          3.830361,
+          3.817774
+        ],
+        "cand": [
+          2.827407,
+          2.844568,
+          2.844808,
+          2.85191,
+          2.846172,
+          2.853149,
+          2.847298
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 19,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        2,
+        64,
+        16,
+        128,
+        128
+      ],
+      "grad_shape": [
+        2,
+        128,
+        16,
+        128,
+        128
+      ],
+      "filter_size": [
+        128,
+        64,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1
+        ],
+        "groups": 1,
+        "filter_size": [
+          128,
+          64,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 1313181336,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            64,
+            16,
+            128,
+            128
+          ],
+          "stride": [
+            16777216,
+            262144,
+            16384,
+            128,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            128,
+            16,
+            128,
+            128
+          ],
+          "stride": [
+            33554432,
+            262144,
+            16384,
+            128,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 5.846673867491599e-07,
+          "mare": 0.0009746557565770144,
+          "overall_mere": 1.19942253241497e-06,
+          "overall_mare": 0.026694266317682017,
+          "max_diff": 0.125,
+          "mean_diff": 9.612688801199612e-06,
+          "mismatch_count": 3,
+          "total_count": 221184,
+          "small_value_passed": true,
+          "small_value_total_count": 2,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 1,
+          "cancel_passed": true,
+          "cancel_total_count": 112,
+          "cancel_error_count": 1,
+          "cancel_cpu_error_count": 7,
+          "normal_passed": true,
+          "normal_total_count": 221070,
+          "normal_mere": 5.846673867491599e-07,
+          "normal_mare": 0.0009746557565770144
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 1.6104,
+      "native_s": 0.1493,
+      "baseline_ms": 1.956611,
+      "cand_ms": 1.28707,
+      "reference_us": 1956.611,
+      "candidate_us": 1287.07,
+      "speedup": 1.520206,
+      "timing_iters": 32,
+      "timing_iters_cand": 78,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 78,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 1.96464,
+        "cand_pilot_ms": 1.281536,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 1.96464,
+        "cand_pilot_event_ms": 1.281536
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          1.950256,
+          1.956611,
+          1.951644,
+          1.963505,
+          1.95194,
+          1.966627,
+          1.959237
+        ],
+        "cand": [
+          1.274689,
+          1.30932,
+          1.282823,
+          1.320456,
+          1.28707,
+          1.321273,
+          1.282051
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    },
+    {
+      "case_id": 20,
+      "suite": "official",
+      "operator": "Conv3DBackpropFilter",
+      "dtype": "float16",
+      "x_shape": [
+        2,
+        128,
+        16,
+        64,
+        64
+      ],
+      "grad_shape": [
+        2,
+        256,
+        14,
+        62,
+        62
+      ],
+      "filter_size": [
+        256,
+        128,
+        3,
+        3,
+        3
+      ],
+      "attrs": {
+        "strides": [
+          1,
+          1,
+          1
+        ],
+        "pads": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          2,
+          2,
+          2
+        ],
+        "groups": 1,
+        "filter_size": [
+          256,
+          128,
+          3,
+          3,
+          3
+        ]
+      },
+      "outputs_pass": true,
+      "correctness": "passed",
+      "seed": 132601802,
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            128,
+            16,
+            64,
+            64
+          ],
+          "stride": [
+            8388608,
+            65536,
+            4096,
+            64,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            256,
+            14,
+            62,
+            62
+          ],
+          "stride": [
+            13776896,
+            53816,
+            3844,
+            62,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 884736,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0,
+          "no_valid_positions": true
+        }
+      ],
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      },
+      "golden_fp64_s": 1.2031,
+      "native_s": 0.1529,
+      "baseline_ms": 1.6457,
+      "cand_ms": 1.022325,
+      "reference_us": 1645.7,
+      "candidate_us": 1022.325,
+      "speedup": 1.609763,
+      "timing_iters": 32,
+      "timing_iters_cand": 98,
+      "timing_plan": {
+        "iters_base": 32,
+        "iters_cand": 98,
+        "warmup_base": 3,
+        "warmup_cand": 10,
+        "base_pilot_ms": 1.629792,
+        "cand_pilot_ms": 1.015552,
+        "base_pilot_source": "event",
+        "cand_pilot_source": "event",
+        "base_pilot_event_ms": 1.629792,
+        "cand_pilot_event_ms": 1.015552
+      },
+      "timing_raw_ms": {
+        "baseline": [
+          1.604091,
+          1.6457,
+          1.637052,
+          1.651652,
+          1.634251,
+          1.657881,
+          1.649016
+        ],
+        "cand": [
+          1.008563,
+          1.019544,
+          1.019356,
+          1.027766,
+          1.022342,
+          1.029074,
+          1.022325
+        ]
+      },
+      "timing_restore_required": false,
+      "timing_restore_ok": true,
+      "timing_inputs_unchanged": true,
+      "mutation_detected": false
+    }
+  ],
+  "supplementary_cases": [
+    {
+      "case_id": "s01_asym_6way_pads_groups1_fp16",
+      "suite": "supplementary",
+      "note": "x [2,6,8,10,12] -> grad [2,9,9,10,13]; x range [-1,1], grad [-1,1]",
+      "purpose": "asymmetric 6-way pads [Df=1,Db=2,Ht=0,Hb=2,Wl=2,Wr=1]; groups=1; fp16; stride=1; dilation=1",
+      "seed": 41001,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0589,
+      "golden_fp64_s": 0.0011,
+      "native_s": 0.0511,
+      "x_shape": [
+        2,
+        6,
+        8,
+        10,
+        12
+      ],
+      "grad_shape": [
+        2,
+        9,
+        9,
+        10,
+        13
+      ],
+      "filter_size": [
+        9,
+        6,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1458,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            6,
+            8,
+            10,
+            12
+          ],
+          "stride": [
+            5760,
+            960,
+            120,
+            12,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            9,
+            9,
+            10,
+            13
+          ],
+          "stride": [
+            10530,
+            1170,
+            130,
+            13,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s02_nonsym_pads_stride2_groups1_bf16",
+      "suite": "supplementary",
+      "note": "x [2,8,12,13,11] -> grad [2,12,6,6,6]; x range [-2,2], grad [-1,1]",
+      "purpose": "non-symmetric pads [1,0,0,1,2,1] with stride (2,2,2); groups=1; bf16",
+      "seed": 41002,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0544,
+      "golden_fp64_s": 0.0011,
+      "native_s": 0.0445,
+      "x_shape": [
+        2,
+        8,
+        12,
+        13,
+        11
+      ],
+      "grad_shape": [
+        2,
+        12,
+        6,
+        6,
+        6
+      ],
+      "filter_size": [
+        12,
+        8,
+        3,
+        3,
+        3
+      ],
+      "dtype": "bfloat16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 2592,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            8,
+            12,
+            13,
+            11
+          ],
+          "stride": [
+            13728,
+            1716,
+            143,
+            11,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            12,
+            6,
+            6,
+            6
+          ],
+          "stride": [
+            2592,
+            216,
+            36,
+            6,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s03_stride2_groups2_dilation2_fp16",
+      "suite": "supplementary",
+      "note": "x [2,8,10,12,12] -> grad [2,12,4,10,5]; x range [-1,1], grad [-2,2]",
+      "purpose": "mixed stride (2,1,2); groups=2 non-depthwise (C_in=8->4, C_out=12->6); dilation=2; asymmetric pads; fp16",
+      "seed": 41003,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0141,
+      "golden_fp64_s": 0.0012,
+      "native_s": 0.0025,
+      "x_shape": [
+        2,
+        8,
+        10,
+        12,
+        12
+      ],
+      "grad_shape": [
+        2,
+        12,
+        4,
+        10,
+        5
+      ],
+      "filter_size": [
+        12,
+        4,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 4.298132589961181e-07,
+          "mare": 0.0005570379836589691,
+          "overall_mere": 4.298132589961181e-07,
+          "overall_mare": 0.0005570379836589691,
+          "max_diff": 4.76837158203125e-07,
+          "mean_diff": 3.6792990602092976e-10,
+          "mismatch_count": 0,
+          "total_count": 1296,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            8,
+            10,
+            12,
+            12
+          ],
+          "stride": [
+            11520,
+            1440,
+            144,
+            12,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            12,
+            4,
+            10,
+            5
+          ],
+          "stride": [
+            2400,
+            200,
+            50,
+            5,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s04_dilation3_groups1_bf16",
+      "suite": "supplementary",
+      "note": "x [2,8,10,10,10] -> grad [2,16,6,6,6]; x range [-1,1], grad [-1,1]",
+      "purpose": "dilation (3,3,3); groups=1; bf16; symmetric pads 1",
+      "seed": 41004,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0341,
+      "golden_fp64_s": 0.0008,
+      "native_s": 0.0241,
+      "x_shape": [
+        2,
+        8,
+        10,
+        10,
+        10
+      ],
+      "grad_shape": [
+        2,
+        16,
+        6,
+        6,
+        6
+      ],
+      "filter_size": [
+        16,
+        8,
+        3,
+        3,
+        3
+      ],
+      "dtype": "bfloat16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 3456,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            8,
+            10,
+            10,
+            10
+          ],
+          "stride": [
+            8000,
+            1000,
+            100,
+            10,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            16,
+            6,
+            6,
+            6
+          ],
+          "stride": [
+            3456,
+            216,
+            36,
+            6,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s05_mixed_kernel_dilation_stride_groups2_bf16",
+      "suite": "supplementary",
+      "note": "x [2,6,9,11,10] -> grad [2,8,8,4,11]; x range [-1,1], grad [-1,1]",
+      "purpose": "non-cubic kernel (2,3,2); dilation (2,3,2); stride (1,2,1); groups=2; asymmetric pads; bf16",
+      "seed": 41005,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.035,
+      "golden_fp64_s": 0.0008,
+      "native_s": 0.0183,
+      "x_shape": [
+        2,
+        6,
+        9,
+        11,
+        10
+      ],
+      "grad_shape": [
+        2,
+        8,
+        8,
+        4,
+        11
+      ],
+      "filter_size": [
+        8,
+        3,
+        2,
+        3,
+        2
+      ],
+      "dtype": "bfloat16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 288,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            6,
+            9,
+            11,
+            10
+          ],
+          "stride": [
+            5940,
+            990,
+            110,
+            10,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            8,
+            8,
+            4,
+            11
+          ],
+          "stride": [
+            2816,
+            352,
+            44,
+            11,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s06_groups2_kernel3_fp16",
+      "suite": "supplementary",
+      "note": "x [2,8,8,8,8] -> grad [2,10,8,8,8]; x range [-1,1], grad [-1,1]",
+      "purpose": "groups=2 non-depthwise (C_in=8->4, C_out=10->5); 3x3x3; fp16; symmetric pads 1",
+      "seed": 41006,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0425,
+      "golden_fp64_s": 0.0008,
+      "native_s": 0.0346,
+      "x_shape": [
+        2,
+        8,
+        8,
+        8,
+        8
+      ],
+      "grad_shape": [
+        2,
+        10,
+        8,
+        8,
+        8
+      ],
+      "filter_size": [
+        10,
+        4,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1080,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            8,
+            8,
+            8,
+            8
+          ],
+          "stride": [
+            4096,
+            512,
+            64,
+            8,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            10,
+            8,
+            8,
+            8
+          ],
+          "stride": [
+            5120,
+            512,
+            64,
+            8,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s07_groups64_depthwise_k3_bf16",
+      "suite": "supplementary",
+      "note": "x [1,64,5,7,7] -> grad [1,64,5,7,7]; x range [-1,1], grad [-1,1]",
+      "purpose": "groups=64 depthwise (C_in=C_out=64, C_in/groups=1); 3x3x3; bf16; symmetric pads 1",
+      "seed": 41007,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0128,
+      "golden_fp64_s": 0.0007,
+      "native_s": 0.0019,
+      "x_shape": [
+        1,
+        64,
+        5,
+        7,
+        7
+      ],
+      "grad_shape": [
+        1,
+        64,
+        5,
+        7,
+        7
+      ],
+      "filter_size": [
+        64,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "bfloat16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1728,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            64,
+            5,
+            7,
+            7
+          ],
+          "stride": [
+            15680,
+            245,
+            49,
+            7,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            64,
+            5,
+            7,
+            7
+          ],
+          "stride": [
+            15680,
+            245,
+            49,
+            7,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s08_groups8_multichannel_stride2_fp16",
+      "suite": "supplementary",
+      "note": "x [2,16,8,8,8] -> grad [2,24,4,4,4]; x range [-1,1], grad [-1,1]",
+      "purpose": "groups=8 (C_in=16->2, C_out=24->3); stride (2,2,2); pads [1,0,1,0,1,0]; fp16",
+      "seed": 41008,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0213,
+      "golden_fp64_s": 0.0007,
+      "native_s": 0.0151,
+      "x_shape": [
+        2,
+        16,
+        8,
+        8,
+        8
+      ],
+      "grad_shape": [
+        2,
+        24,
+        4,
+        4,
+        4
+      ],
+      "filter_size": [
+        24,
+        2,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 9.911818982456551e-07,
+          "mare": 0.00064892857676536,
+          "overall_mere": 9.911818982456551e-07,
+          "overall_mare": 0.00064892857676536,
+          "max_diff": 6.103515625e-05,
+          "mean_diff": 4.746295787669994e-08,
+          "mismatch_count": 0,
+          "total_count": 1296,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            16,
+            8,
+            8,
+            8
+          ],
+          "stride": [
+            8192,
+            512,
+            64,
+            8,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            24,
+            4,
+            4,
+            4
+          ],
+          "stride": [
+            1536,
+            64,
+            16,
+            4,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s09_kernel1x1x1_stride2_groups4_bf16",
+      "suite": "supplementary",
+      "note": "x [2,16,8,9,9] -> grad [2,24,4,5,5]; x range [-2,2], grad [-2,2]",
+      "purpose": "1x1x1 kernel; stride (2,2,2); groups=4 (C_in=16->4, C_out=24->6); bf16",
+      "seed": 41009,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0469,
+      "golden_fp64_s": 0.0005,
+      "native_s": 0.0394,
+      "x_shape": [
+        2,
+        16,
+        8,
+        9,
+        9
+      ],
+      "grad_shape": [
+        2,
+        24,
+        4,
+        5,
+        5
+      ],
+      "filter_size": [
+        24,
+        4,
+        1,
+        1,
+        1
+      ],
+      "dtype": "bfloat16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 96,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            16,
+            8,
+            9,
+            9
+          ],
+          "stride": [
+            10368,
+            648,
+            81,
+            9,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            24,
+            4,
+            5,
+            5
+          ],
+          "stride": [
+            2400,
+            100,
+            25,
+            5,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s10_kernel5x5x5_pads2_groups1_fp16",
+      "suite": "supplementary",
+      "note": "x [1,8,8,8,8] -> grad [1,16,8,8,8]; x range [-1,1], grad [-1,1]",
+      "purpose": "5x5x5 kernel; pads 2; groups=1; fp16",
+      "seed": 41010,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.058,
+      "golden_fp64_s": 0.0009,
+      "native_s": 0.0451,
+      "x_shape": [
+        1,
+        8,
+        8,
+        8,
+        8
+      ],
+      "grad_shape": [
+        1,
+        16,
+        8,
+        8,
+        8
+      ],
+      "filter_size": [
+        16,
+        8,
+        5,
+        5,
+        5
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 4.6173666598152916e-07,
+          "mare": 0.0008888888484345698,
+          "overall_mere": 4.6173666598152916e-07,
+          "overall_mare": 0.0008888888484345698,
+          "max_diff": 0.00390625,
+          "mean_diff": 7.588118314743042e-07,
+          "mismatch_count": 0,
+          "total_count": 16000,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            8,
+            8,
+            8,
+            8
+          ],
+          "stride": [
+            4096,
+            512,
+            64,
+            8,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            16,
+            8,
+            8,
+            8
+          ],
+          "stride": [
+            8192,
+            512,
+            64,
+            8,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s11_noncontig_x_rowpad_fp16",
+      "suite": "supplementary",
+      "note": "x [1,4,6,8,10] backing W=13; grad [1,6,5,7,9]; sentinel 3.5 in x padding",
+      "purpose": "x is a non-contiguous row-padded view (pad_left=1, pad_right=2; last-dim stride 1); grad contiguous; asymmetric pads; fp16",
+      "seed": 41011,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0527,
+      "golden_fp64_s": 0.0005,
+      "native_s": 0.0473,
+      "x_shape": [
+        1,
+        4,
+        6,
+        8,
+        10
+      ],
+      "grad_shape": [
+        1,
+        6,
+        5,
+        7,
+        9
+      ],
+      "filter_size": [
+        6,
+        4,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 1.0301798762226519e-06,
+          "mare": 0.0006675565597922784,
+          "overall_mere": 1.0301798762226519e-06,
+          "overall_mare": 0.0006675565597922784,
+          "max_diff": 0.000244140625,
+          "mean_diff": 3.767602237654321e-07,
+          "mismatch_count": 0,
+          "total_count": 648,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "row_pad",
+          "shape": [
+            1,
+            4,
+            6,
+            8,
+            10
+          ],
+          "stride": [
+            2496,
+            624,
+            104,
+            13,
+            1
+          ],
+          "storage_offset": 1,
+          "is_contiguous": false,
+          "backing_shape": [
+            1,
+            4,
+            6,
+            8,
+            13
+          ]
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            6,
+            5,
+            7,
+            9
+          ],
+          "stride": [
+            1890,
+            315,
+            63,
+            9,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s12_noncontig_grad_stridedpad_D_bf16",
+      "suite": "supplementary",
+      "note": "x [2,8,9,7,7] -> grad [2,8,9,7,4] with backing D=12; sentinel 3.5 in grad padding",
+      "purpose": "grad is a non-contiguous view padded along dim 2 (D: pad_left=1, pad_right=2; last-dim stride 1); x contiguous; stride (1,1,2); bf16",
+      "seed": 41012,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0577,
+      "golden_fp64_s": 0.001,
+      "native_s": 0.0428,
+      "x_shape": [
+        2,
+        8,
+        9,
+        7,
+        7
+      ],
+      "grad_shape": [
+        2,
+        8,
+        9,
+        7,
+        4
+      ],
+      "filter_size": [
+        8,
+        8,
+        3,
+        3,
+        3
+      ],
+      "dtype": "bfloat16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1728,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            8,
+            9,
+            7,
+            7
+          ],
+          "stride": [
+            3528,
+            441,
+            49,
+            7,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "strided_pad",
+          "shape": [
+            2,
+            8,
+            9,
+            7,
+            4
+          ],
+          "stride": [
+            2688,
+            336,
+            28,
+            4,
+            1
+          ],
+          "storage_offset": 28,
+          "is_contiguous": false,
+          "backing_shape": [
+            2,
+            8,
+            12,
+            7,
+            4
+          ]
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s13_noncontig_both_groups2_stride2_dilation2_fp16",
+      "suite": "supplementary",
+      "note": "x [1,8,8,10,9] -> grad [1,8,3,4,6]; x range [-1,1], grad [-1,1]",
+      "purpose": "x non-contiguous strided_pad on H (dim=3, 2+1); grad non-contiguous row_pad (2+1); groups=2; stride (2,2,1); dilation=2; asymmetric pads; fp16",
+      "seed": 41013,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0185,
+      "golden_fp64_s": 0.0005,
+      "native_s": 0.0019,
+      "x_shape": [
+        1,
+        8,
+        8,
+        10,
+        9
+      ],
+      "grad_shape": [
+        1,
+        8,
+        3,
+        4,
+        6
+      ],
+      "filter_size": [
+        8,
+        4,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 864,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "strided_pad",
+          "shape": [
+            1,
+            8,
+            8,
+            10,
+            9
+          ],
+          "stride": [
+            7488,
+            936,
+            117,
+            9,
+            1
+          ],
+          "storage_offset": 18,
+          "is_contiguous": false,
+          "backing_shape": [
+            1,
+            8,
+            8,
+            13,
+            9
+          ]
+        },
+        "grad": {
+          "kind": "row_pad",
+          "shape": [
+            1,
+            8,
+            3,
+            4,
+            6
+          ],
+          "stride": [
+            864,
+            108,
+            36,
+            9,
+            1
+          ],
+          "storage_offset": 2,
+          "is_contiguous": false,
+          "backing_shape": [
+            1,
+            8,
+            3,
+            4,
+            9
+          ]
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s14_dense_offset_views_fp16",
+      "suite": "supplementary",
+      "note": "x [2,4,5,6,7] -> grad [2,6,5,6,7]; data_ptr shifted into sentinel-filled backing",
+      "purpose": "x and grad are dense views with storage_offset>0 (x offset=1, grad offset=2; contiguous); fp16; groups=1",
+      "seed": 41014,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0558,
+      "golden_fp64_s": 0.0008,
+      "native_s": 0.0477,
+      "x_shape": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "grad_shape": [
+        2,
+        6,
+        5,
+        6,
+        7
+      ],
+      "filter_size": [
+        6,
+        4,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 8.951332858941772e-07,
+          "mare": 0.0005800463692594268,
+          "overall_mere": 8.951332858941772e-07,
+          "overall_mare": 0.0005800463692594268,
+          "max_diff": 0.0009765625,
+          "mean_diff": 1.5070408950617283e-06,
+          "mismatch_count": 0,
+          "total_count": 648,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "dense_offset",
+          "shape": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "stride": [
+            840,
+            210,
+            42,
+            7,
+            1
+          ],
+          "storage_offset": 840,
+          "is_contiguous": true,
+          "backing_shape": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "grad": {
+          "kind": "dense_offset",
+          "shape": [
+            2,
+            6,
+            5,
+            6,
+            7
+          ],
+          "stride": [
+            1260,
+            210,
+            42,
+            7,
+            1
+          ],
+          "storage_offset": 2520,
+          "is_contiguous": true,
+          "backing_shape": [
+            4,
+            6,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s15_tiny_values_fp16",
+      "suite": "supplementary",
+      "note": "x [2,6,7,8,9] -> grad [2,8,7,8,9]; x/grad range [-2e-3, 2e-3]",
+      "purpose": "tiny value ranges x,grad in [-2e-3, 2e-3] on fp16: golden outputs fall in the small-value region (< 2^-11); groups=1; 3x3x3",
+      "seed": 41015,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0608,
+      "golden_fp64_s": 0.001,
+      "native_s": 0.0471,
+      "x_shape": [
+        2,
+        6,
+        7,
+        8,
+        9
+      ],
+      "grad_shape": [
+        2,
+        8,
+        7,
+        8,
+        9
+      ],
+      "filter_size": [
+        8,
+        6,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1296,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            6,
+            7,
+            8,
+            9
+          ],
+          "stride": [
+            3024,
+            504,
+            72,
+            9,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            8,
+            7,
+            8,
+            9
+          ],
+          "stride": [
+            4032,
+            504,
+            72,
+            9,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s16_bf16_wide_dynamic_range",
+      "suite": "supplementary",
+      "note": "x [1,4,4,5,6] -> grad [1,6,4,5,6]; output magnitude ~1e20 (within bf16 max ~3.39e38)",
+      "purpose": "bf16 wide dynamic range: x,grad in [-1e10, 1e10]; output finite in bf16; groups=1; 3x3x3",
+      "seed": 41016,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0617,
+      "golden_fp64_s": 0.0006,
+      "native_s": 0.0513,
+      "x_shape": [
+        1,
+        4,
+        4,
+        5,
+        6
+      ],
+      "grad_shape": [
+        1,
+        6,
+        4,
+        5,
+        6
+      ],
+      "filter_size": [
+        6,
+        4,
+        3,
+        3,
+        3
+      ],
+      "dtype": "bfloat16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 648,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            4,
+            4,
+            5,
+            6
+          ],
+          "stride": [
+            480,
+            120,
+            30,
+            6,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            6,
+            4,
+            5,
+            6
+          ],
+          "stride": [
+            720,
+            120,
+            30,
+            6,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s17_fp16_boundary_values_depthwise_1x1x1",
+      "suite": "supplementary",
+      "note": "x [1,8,2,2,2] -> grad [1,8,2,2,2]; each output sums R=8 products ~4.3e9",
+      "purpose": "fp16 full finite range x,grad in [-65504, 65504]; depthwise groups=8; 1x1x1 kernel; outputs saturate to +/-inf (golden fp64 finite; native fp16 inf)",
+      "seed": 41017,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0091,
+      "golden_fp64_s": 0.0006,
+      "native_s": 0.0012,
+      "x_shape": [
+        1,
+        8,
+        2,
+        2,
+        2
+      ],
+      "grad_shape": [
+        1,
+        8,
+        2,
+        2,
+        2
+      ],
+      "filter_size": [
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 8,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0,
+          "no_valid_positions": true
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            8,
+            2,
+            2,
+            2
+          ],
+          "stride": [
+            64,
+            8,
+            4,
+            2,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            8,
+            2,
+            2,
+            2
+          ],
+          "stride": [
+            64,
+            8,
+            4,
+            2,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s18_min_shape_pads1_3x3x3_fp16",
+      "suite": "supplementary",
+      "note": "x [1,1,1,1,1] -> grad [1,3,1,1,1]; x/grad range [-1,1]",
+      "purpose": "shape edge: N=1, C_in=1, D=H=W=1, C_out=3, pads 1, 3x3x3 kernel (R=1); fp16",
+      "seed": 41018,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0196,
+      "golden_fp64_s": 0.0008,
+      "native_s": 0.0022,
+      "x_shape": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "grad_shape": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "filter_size": [
+        3,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 81,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "stride": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            3,
+            1,
+            1,
+            1
+          ],
+          "stride": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s19_mixed_kernel_stride3_groups2_dilation_bf16",
+      "suite": "supplementary",
+      "note": "x [2,6,10,9,10] -> grad [2,8,4,6,5]; x range [-1,1], grad [-1,1]",
+      "purpose": "non-cubic kernel (2,3,4); stride (3,1,2); dilation (1,2,1); groups=2; asymmetric pads; bf16",
+      "seed": 41019,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0477,
+      "golden_fp64_s": 0.0008,
+      "native_s": 0.0318,
+      "x_shape": [
+        2,
+        6,
+        10,
+        9,
+        10
+      ],
+      "grad_shape": [
+        2,
+        8,
+        4,
+        6,
+        5
+      ],
+      "filter_size": [
+        8,
+        3,
+        2,
+        3,
+        4
+      ],
+      "dtype": "bfloat16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "bfloat16",
+          "passed": true,
+          "threshold": 0.0078125,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 576,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            6,
+            10,
+            9,
+            10
+          ],
+          "stride": [
+            5400,
+            900,
+            90,
+            10,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            2,
+            8,
+            4,
+            6,
+            5
+          ],
+          "stride": [
+            960,
+            120,
+            30,
+            5,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    },
+    {
+      "case_id": "s20_noncontig_x_rowpad_groups64_stride2_fp16",
+      "suite": "supplementary",
+      "note": "x [1,64,5,7,9] -> grad [1,64,3,7,5]; grad contiguous",
+      "purpose": "x non-contiguous row_pad (1+2); groups=64 depthwise; 3x3x3; stride (2,1,2); pads 1; fp16",
+      "seed": 41020,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.0144,
+      "golden_fp64_s": 0.001,
+      "native_s": 0.001,
+      "x_shape": [
+        1,
+        64,
+        5,
+        7,
+        9
+      ],
+      "grad_shape": [
+        1,
+        64,
+        3,
+        7,
+        5
+      ],
+      "filter_size": [
+        64,
+        1,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "float16",
+          "passed": true,
+          "threshold": 0.0009765625,
+          "mere": 0.0,
+          "mare": 0.0,
+          "overall_mere": 0.0,
+          "overall_mare": 0.0,
+          "max_diff": 0.0,
+          "mean_diff": 0.0,
+          "mismatch_count": 0,
+          "total_count": 1728,
+          "small_value_passed": true,
+          "small_value_total_count": 0,
+          "small_value_error_count": 0,
+          "small_value_cpu_error_count": 0,
+          "cancel_passed": true,
+          "cancel_total_count": 0,
+          "cancel_error_count": 0,
+          "cancel_cpu_error_count": 0,
+          "normal_passed": true,
+          "normal_total_count": 0,
+          "normal_mere": 0.0,
+          "normal_mare": 0.0
+        }
+      ],
+      "layout": {
+        "x": {
+          "kind": "row_pad",
+          "shape": [
+            1,
+            64,
+            5,
+            7,
+            9
+          ],
+          "stride": [
+            26880,
+            420,
+            84,
+            12,
+            1
+          ],
+          "storage_offset": 1,
+          "is_contiguous": false,
+          "backing_shape": [
+            1,
+            64,
+            5,
+            7,
+            12
+          ]
+        },
+        "grad": {
+          "kind": "contiguous",
+          "shape": [
+            1,
+            64,
+            3,
+            7,
+            5
+          ],
+          "stride": [
+            6720,
+            105,
+            35,
+            5,
+            1
+          ],
+          "storage_offset": 0,
+          "is_contiguous": true
+        }
+      },
+      "identity": {
+        "output_type": "Tensor",
+        "output_is_tensor": true,
+        "y_is_contiguous": true,
+        "y_aliasing": null
+      }
+    }
+  ],
+  "failed_cases": [],
+  "official": {
+    "passed": 20,
+    "total": 20
+  },
+  "supplementary": {
+    "passed": 20,
+    "total": 20,
+    "failed_cases": []
+  },
+  "timed_cases": 20,
+  "timed_passed_cases": 20,
+  "source_sha256": "22b507b060ca49e5134f544ad7cbd8f4619444222c554f1a1460c7786075f57d",
+  "device": {
+    "device": "NVIDIA GeForce RTX 5090",
+    "device_index": 0,
+    "gcn_arch": "NVIDIA GeForce RTX 5090",
+    "total_memory_bytes": 33633533952,
+    "multi_processor_count": 170,
+    "compute_capability": "12.0",
+    "hip": null,
+    "cuda": "13.0",
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "cpu_threads": 128
+  },
+  "operator": "Conv3DBackpropFilter",
+  "function": "conv_3d_backprop_filter",
+  "golden_precision": "fp64_cpu",
+  "native_precision": "native_cpu",
+  "golden_reference_device": "cpu_fp64",
+  "native_reference_device": "cpu",
+  "checker": "relative_error",
+  "cases_sha256": "49afb977becf1102506611a260f707eb59fc35a94d71648932734f167790cdf5",
+  "reference_sha256": "e0198ca577a8b86b0c896b65990329fe0d20c1c92f982460d73f1e7f6d0b1673",
+  "supplementary_sha256": "21f9523cf0d3ce4c886112963f865043fa05f58744aa04bf451511de02fda2ca",
+  "thresholds": {
+    "float16": {
+      "threshold": 0.0009765625,
+      "small_value_threshold": 0.00048828125,
+      "small_value_error": 1.52587890625e-05,
+      "cancel_boundary": 0.03125,
+      "cancel_zero_threshold": 0.03125
+    },
+    "bfloat16": {
+      "threshold": 0.0078125,
+      "small_value_threshold": 0.00390625,
+      "small_value_error": 1.52587890625e-05,
+      "cancel_boundary": 0.125,
+      "cancel_zero_threshold": 0.125
+    }
+  },
+  "eval_seed": 0,
+  "official_case_id_prefix": "level3/conv_3d_backprop_filter",
+  "candidate_call": "conv_3d_backprop_filter(**params) keyword call, 2 tensor inputs (x, grad) + 5 attrs (strides, pads, dilations, groups, filter_size)",
+  "golden_call": "reference.conv_3d_backprop_filter(**params) on CPU copies; fp64 upcast for golden, original dtype for native",
+  "timing": {
+    "trials": 7,
+    "target_batch_ms": 100.0,
+    "max_iters_base": 32,
+    "max_iters_cand": 256,
+    "warmup_target_ms": 100.0,
+    "warmup_base_max": 3,
+    "warmup_cand_max": 10,
+    "iters_base_formula": "clamp(round(100 / baseline_pilot_ms), 1, 32)",
+    "iters_cand_formula": "clamp(round(100 / candidate_pilot_ms), 1, 256)",
+    "warmup_formula": "baseline: clamp(ceil(100 / baseline_pilot_ms), 1, 3); candidate: clamp(ceil(100 / candidate_pilot_ms), 1, 10)",
+    "metric": "per-call CUDA-event latency (ms); baseline and candidate interleaved per trial with alternating order; per-call ms = mean of per-call event windows within a trial; reported value = median of 7 trials; both sides target ~100 ms per trial with independent iters; candidate JIT compile is excluded by untimed pilot/warmup calls",
+    "restore_targets": "none (baseline and contract-conforming candidates are pure)",
+    "restore_selfcheck": "no between-call restore copy is performed because neither the golden baseline nor a contract-conforming candidate mutates x/grad; instead timing inputs and backing storages are compared against pristine clones after the timed loops (timing_inputs_unchanged), and any mutation fails the case (mutation_detected=true)",
+    "pilot_robustness": "events primed with a real device pulse before pilots; untimed call settles/compiles; up to 3 event pilots, nonpositive/nonfinite discarded; fallback to wall-clock pilot, then fixed 0.5 ms pilot; trials retried if per-call event windows are not all finite nonnegative with positive mean",
+    "baseline": "golden-faithful PyTorch device path on the local NVIDIA RTX 5090: reference.conv_3d_backprop_filter(**inputs, **attrs) executed on cuda:0 inputs (includes F.pad; the imported bundle has no evaluator and no RTX 5090 baseline_perf_us; 910b2 metadata is not comparable)",
+    "device": "NVIDIA GeForce RTX 5090 (sm_120, 170 SMs), torch 2.14.1+cu130 / CUDA 13.0, Triton 3.8.0"
+  },
+  "reason": "20 official cases + 20 supplementary cases passed; score is the geometric mean of per-case speedups vs the golden-faithful PyTorch device baseline on local NVIDIA RTX 5090 (reference.conv_3d_backprop_filter on cuda:0)",
+  "elapsed_s": 27.016,
+  "checks": {
+    "task_evaluate": {
+      "status": "passed",
+      "official": "20/20",
+      "supplementary": "20/20",
+      "timed_cases": "20/20",
+      "timed_passed_cases": "20/20"
+    }
+  }
+}

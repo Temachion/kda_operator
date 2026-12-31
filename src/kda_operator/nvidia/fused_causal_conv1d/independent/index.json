@@ -1,0 +1,7 @@
+[
+  {
+    "file": "evaluate.json",
+    "origin": "experiments/fused-causal-conv1d-rtx5090/verify/indep_eval/d6290957/evaluate/result.json",
+    "sha256": "44498df7da361bd8ff87ef9251a3b847c8710389440c9677f308d881195f22ee"
+  }
+]
