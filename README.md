@@ -103,9 +103,9 @@ NVIDIA 已归档 **23 个**算子，Hygon 已归档 **25 个**算子，见下方
 | 算子 | 计时用例 | vs CUDA 实现 | vs FlagGems 实现 | 其他历史对照 |
 | --- | ---: | ---: | ---: | --- |
 | `_conj_physical` | 6 | 1.0997× | 2.3756× | — |
-| `apply_rotary_pos_emb` | 20 | — | — | CANNBench golden：9.0937× |
-| `conv3d_backprop_filter` | 20 | — | — | CANNBench golden：1.6504× |
-| `cross_entropy_loss` | 20 | — | — | QuACK 0.6.5：4.2874× |
+| `apply_rotary_pos_emb` | 20 | — | — | CANNBench golden：9.0937×；TensorRT 待实测 |
+| `conv3d_backprop_filter` | 20 | — | — | CANNBench golden：1.6504×；[cuDNN 子集](src/kda_operator/nvidia/conv3d_backprop_filter/cudnn-result.json)：1.5829×（13/20） |
+| `cross_entropy_loss` | 20 | — | — | QuACK 0.6.5：4.2874×；[Transformer Engine 硬标签](src/kda_operator/nvidia/cross_entropy_loss/transformer-engine-result.json)：8.6284×（20/20 正式计时，非全合同） |
 | `engram_gate_fusion` | 20 | — | — | CANNBench golden：30.7979× |
 | `fused_causal_conv1d` | 20 | — | — | CANNBench golden：135.5748× |
 | `gcd` | 20 | — | 2.3196× | — |
@@ -185,6 +185,30 @@ CUDA_VISIBLE_DEVICES=0 KDA_RUN_NVIDIA=1 python -m pytest -q -s \
 去掉 `-k` 可以依次复测全部算子。不启用 `KDA_RUN_NVIDIA=1` 时只跑离线检查。原评测设备为 RTX 5090，主要运行环境为 PyTorch `2.14.1+cu130`、Triton `3.8.0`。除常规 CUDA / PyTorch / Triton 环境外，`cross_entropy_loss` 需要 QuACK 0.6.5 及其 CUDA/CuTe DSL 依赖；`selective_scan` 需要为 `sm_120` 构建的 `mamba-ssm==2.3.2.post1` CUDA 扩展。复测调用原评测器，先验正确性、再报告实测加速比；不要求跨设备逐字复现历史数值。
 
 新增任务的 CUDA 基线适配器及运行依赖见各目录的 `baseline-notes.md`。pytest 直接调用归档的 `eval.py`，不会使用原 `task.json` 中的主机专用解释器路径。
+
+`conv3d_backprop_filter` 的 cuDNN 对照独立于原 CANNBench golden 归档。请在独占 RTX 5090 上，用 CUDA 13、cuDNN 9.24 的设备 Python 安装 `nvidia-cudnn-frontend==1.35.1`，从仓库根目录执行：
+
+```bash
+CUDA_VISIBLE_DEVICES=0 CUDNN_FRONTEND_CUDART_LIB_NAME=libcudart.so.13 OMP_NUM_THREADS=1 \
+  PYTHONPATH=src python -m kda_operator.nvidia.conv3d_backprop_filter.benchmark_cudnn \
+  --output /tmp/conv3d-cudnn-result.json
+```
+
+复用冻结的正确性用例与交错 CUDA Event 计时协议。cuDNN 图计划构建不计时；每次调用所需的输入布局转换、输出和工作区分配均包含在调用边界内。RTX 5090 实测 cuDNN 通过 13/20 个正式用例和 20/20 个补充用例；正式用例 1–5、18、19 未通过原数值检查。我们相对 cuDNN 的 **1.5829×** 只汇总双方均通过的 13 个正式用例，不是全量成绩。未通过全量验收时，命令保留逐用例 JSON 并以非零状态退出。
+
+RoPE 和交叉熵的官方库对照也独立于原归档。在 RTX 5090 的设备 Python 环境运行：
+
+```bash
+# 安装支持 IRotaryEmbeddingLayer 的 NVIDIA TensorRT（例如 11.5，须包含运行库）。
+PYTHONPATH=src OMP_NUM_THREADS=1 python -m kda_operator.nvidia.benchmark_official \
+  apply_rotary_pos_emb --output /tmp/rope-tensorrt.json
+
+# 安装 transformer-engine==2.22.0；此对照只加载官方 Triton forward，不需要编译 PyTorch 扩展。
+NVTE_PROJECT_BUILDING=1 PYTHONPATH=src OMP_NUM_THREADS=1 python -m kda_operator.nvidia.benchmark_official \
+  cross_entropy_loss --output /tmp/ce-transformer-engine.json
+```
+
+TensorRT 路径在同一引擎中调用两次 `IRotaryEmbeddingLayer`，同时返回 Q 和 K；计时包含布局和 dtype 转换，不含引擎构建。当前环境未装成 TensorRT 运行库，未测得分数。Transformer Engine 的 **8.6284×** 来自 20/20 个正式硬标签计时用例；16 个补充用例通过 12 个，其余 4 个为官方 forward 不支持的软标签。该路径包含必要的布局转换、dtype 转换和归约；不支持的用例保留在 JSON，未通过全合同验收时命令返回非零状态。
 
 Hygon 源码与历史证据校验（无需 DCU）：
 
